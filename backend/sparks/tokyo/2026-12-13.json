@@ -1,0 +1,14 @@
+{
+  "city": "tokyo",
+  "day": "2026-12-13",
+  "sparks": [
+    {
+      "kind": "flea",
+      "title": { "en": "flea market under the shibuya garden tower.", "de": "flohmarkt unter dem shibuya garden tower.", "tr": "shibuya garden tower'ın altında pire pazarı." },
+      "line": { "en": "a sunday flea market on the second and fourth sundays, usually 10:00 to 16:00. go in the morning.", "de": "ein sonntagsflohmarkt am zweiten und vierten sonntag des monats, meist 10:00 bis 16:00. komm am vormittag.", "tr": "ayın ikinci ve dördüncü pazar günleri kurulan pire pazarı, genelde 10:00 ile 16:00 arası. sabah git." },
+      "place": { "en": "shibuya garden tower", "de": "shibuya garden tower", "tr": "shibuya garden tower" },
+      "hour": 10, "minute": 0,
+      "why": "Tokyo Cheapo lists the Tokyo Romantic Flea Market for Sun 13 Dec 2026 at Shibuya Garden Tower, held on the second and fourth Sundays, 10:00 to 16:00."
+    }
+  ]
+}

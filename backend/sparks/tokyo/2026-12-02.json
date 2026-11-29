@@ -1,0 +1,14 @@
+{
+  "city": "tokyo",
+  "day": "2026-12-02",
+  "sparks": [
+    {
+      "kind": "walk",
+      "title": { "en": "lit walk through azabudai hills.", "de": "lichterspaziergang durch azabudai hills.", "tr": "azabudai hills'te ışıklı yürüyüş." },
+      "line": { "en": "the christmas market and lights in azabudai hills run until 25 december, open 11:00 to 21:00. go after work, when it is already dark.", "de": "der weihnachtsmarkt und die lichter in azabudai hills laufen bis 25. dezember, geöffnet 11:00 bis 21:00. komm nach der arbeit, wenn es schon dunkel ist.", "tr": "azabudai hills'teki noel pazarı ve ışıklar 25 aralık'a kadar sürüyor, 11:00 ile 21:00 arası açık. iş çıkışı gel, hava çoktan kararmış olur." },
+      "place": { "en": "azabudai hills", "de": "azabudai hills", "tr": "azabudai hills" },
+      "hour": 17, "minute": 30,
+      "why": "Have A Good Holiday lists the Azabudai Hills Christmas Market for 21 Nov to 25 Dec 2026, 11:00 to 21:00; sunset that week is about 16:30 (NAOJ)."
+    }
+  ]
+}

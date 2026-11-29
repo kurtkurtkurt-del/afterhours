@@ -1,0 +1,14 @@
+{
+  "city": "tokyo",
+  "day": "2026-12-04",
+  "sparks": [
+    {
+      "kind": "festival",
+      "title": { "en": "tokyo christmas market in shiba park.", "de": "tokyo weihnachtsmarkt im shiba park.", "tr": "shiba park'ta tokyo noel pazarı." },
+      "line": { "en": "the market opens on its first night at 16:00 and runs to 25 december. come at 17:00, when it is dark and the stalls are open.", "de": "der markt öffnet am ersten abend um 16:00 und läuft bis 25. dezember. komm um 17:00, wenn es dunkel ist und die stände offen sind.", "tr": "pazar ilk gece 16:00'da açılıyor ve 25 aralık'a kadar sürüyor. 17:00'de gel, hava kararmış ve tezgâhlar açık olur." },
+      "place": { "en": "shiba park", "de": "shiba park", "tr": "shiba park" },
+      "hour": 17, "minute": 0,
+      "why": "Tokyo Cheapo and Real Japan Guide list the Shiba Park Christmas market for 4 to 25 Dec 2026, opening day from 16:00; check the official listing for hours."
+    }
+  ]
+}
