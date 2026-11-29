@@ -1,0 +1,26 @@
+{
+ "city": "philadelphia",
+ "day": "2026-11-29",
+ "nights": [
+  {
+   "id": "11b2e316-f0ef-4daf-8058-a99229eee9b9",
+   "slug": "blasterjaxx-ages-21-4021422f",
+   "title": "Blasterjaxx - Ages 21+",
+   "act": "Blasterjaxx",
+   "name": "Blasterjaxx",
+   "description": "Dutch electronic music duo",
+   "source_url": "https://en.wikipedia.org/wiki/Blasterjaxx",
+   "extract": "Blasterjaxx is a Dutch DJ and record production duo composed of Thom Jongkind and Idir Makhlaf, originated in The Hague and active since 2010. They are mostly known for producing big room house and electro house music, being more active in the first genre."
+  },
+  {
+   "id": "d6bc8a66-d697-46af-a55c-e7086390940c",
+   "slug": "grayscale-5c406ff6",
+   "title": "Grayscale",
+   "act": "Grayscale",
+   "name": "Grayscale",
+   "description": "American rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Grayscale_(band)",
+   "extract": "Grayscale are an American rock band from Philadelphia, Pennsylvania. Formed in 2011, the group features lead vocalist and guitarist Collin Walsh, lead guitarist and backing vocalist Andrew Kyne, rhythm guitarist and backing vocalist Dallas Molster, and drummer Nick Veno."
+  }
+ ]
+}

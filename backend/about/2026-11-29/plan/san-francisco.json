@@ -1,0 +1,46 @@
+{
+ "city": "san-francisco",
+ "day": "2026-11-29",
+ "nights": [
+  {
+   "id": "341db2c7-7f1a-4884-9132-52518636a6fb",
+   "slug": "russ-lorenson-christmas-in-san-francisco-the-20t-ae562136",
+   "title": "Russ Lorenson: Christmas in San Francisco: The 20th Anniversary Celebration",
+   "act": "Russ Lorenson",
+   "name": "Russ Lorenson",
+   "description": "American singer and actor (born 1963)",
+   "source_url": "https://en.wikipedia.org/wiki/Russ_Lorenson",
+   "extract": "Russ Lorenson is an American singer and actor, often called \"San Francisco's Favorite Crooner\". Though a stage actor since childhood, Lorenson established a reputation in the mid-2000s as an interpreter of jazz standards. With a retro crooner style, his sound and approach have been described as an amalgam of Broadway, jazz, and pop. His recordings include the albums A Little Travelin' Music, What I Want for Christmas, In The Holiday Spirit, and Standard Time: Live In New York. He has performed alongside artists such as Eartha Kitt, Karen Mason, Andrea Marcovicci, Teri Ralston, Dale Kristien, and Wesla Whitfield. Lorenson's work has received praise from publications such as DownBeat* magazine, TalkinBroadway.com, and the Los Angeles Times."
+  },
+  {
+   "id": "ddb6edcb-f3bb-4898-8c12-5d0eccd89d3e",
+   "slug": "nirosta-steel-143cc2ff",
+   "title": "Nirosta Steel",
+   "act": "Nirosta Steel",
+   "name": "Nirosta Steel",
+   "description": "Scottish musician",
+   "source_url": "https://en.wikipedia.org/wiki/Nirosta_Steel",
+   "extract": "Steven Hall, known professionally as Nirosta Steel, is a Scottish musician. A key member of the 1980s downtown arts scene in New York City, Hall garnered broader recognition with the release of the 2026 compilation album My Skyscraper."
+  },
+  {
+   "id": "9be5f8c8-c463-4c16-8030-087292fd270f",
+   "slug": "sleepyhead-fdeccb43",
+   "title": "Sleepyhead",
+   "act": "Sleepyhead",
+   "name": "Sleepyhead",
+   "description": "Indie rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Sleepyhead_(band)",
+   "extract": "Sleepyhead is an American indie rock band formed in 1989 in New York, New York, United States."
+  },
+  {
+   "id": "111470b1-4fd8-456c-83e5-aab324a497c9",
+   "slug": "trivium-crown-in-the-grave-world-tour-f537714c",
+   "title": "TRIVIUM: CROWN IN THE GRAVE WORLD TOUR",
+   "act": "TRIVIUM",
+   "name": "Trivium",
+   "description": "American metal band",
+   "source_url": "https://en.wikipedia.org/wiki/Trivium_(band)",
+   "extract": "Trivium is an American heavy metal band from Orlando, Florida, formed in 1999. The band's creative core comprises three long-time members; vocalist and guitarist Matt Heafy, guitarist Corey Beaulieu, and bassist Paolo Gregoletto. The band has changed drummers numerous times, with Alex Rüdinger becoming the most recent addition in October 2025."
+  }
+ ]
+}

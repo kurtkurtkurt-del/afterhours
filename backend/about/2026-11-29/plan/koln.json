@@ -1,0 +1,46 @@
+{
+ "city": "koln",
+ "day": "2026-11-29",
+ "nights": [
+  {
+   "id": "d90a118f-f64d-4738-b59f-283462542395",
+   "slug": "quadeca-life-1-tour-11b4d94b",
+   "title": "Quadeca - Life 1 Tour",
+   "act": "Quadeca",
+   "name": "Quadeca",
+   "description": "American musician, producer, and YouTuber (born 2000)",
+   "source_url": "https://en.wikipedia.org/wiki/Quadeca",
+   "extract": "Benjamin Fernando Barajas Lasky, better known by his stage name Quadeca, is an American singer-songwriter, record producer and rapper. Lasky began uploading songs and videos to his YouTube channel in the 2010s and began pursuing his musical career in the 2020s, which has since been met with critical acclaim."
+  },
+  {
+   "id": "5c21e496-8b41-47c4-84bd-771de3c7f58f",
+   "slug": "mollie-elizabeth-people-pleaser-live-569b49bf",
+   "title": "Mollie Elizabeth - People Pleaser Live",
+   "act": "Mollie Elizabeth",
+   "name": "Mollie Elizabeth",
+   "description": "American singer (born 2003)",
+   "source_url": "https://en.wikipedia.org/wiki/Mollie_Elizabeth",
+   "extract": "Mollie Elizabeth, known on social media as doeyedfairie, is an American singer. She first gained attention when her song \"Vegas Venetian\" went viral in January 2025. After signing with Neon Gold Records, she achieved further recognition with her 2026 single \"Run Rabbit\"."
+  },
+  {
+   "id": "0e0d4ca4-be8d-4926-a1bb-6485161fd412",
+   "slug": "bella-kay-the-reckless-tour-a855044d",
+   "title": "Bella Kay - The Reckless Tour",
+   "act": "Bella Kay",
+   "name": "Bella Kay",
+   "description": "American singer-songwriter",
+   "source_url": "https://en.wikipedia.org/wiki/Bella_Kay",
+   "extract": "Bella Kathleen Ann Williams, better known as Bella Kay, is an American indie pop singer-songwriter based in Orlando, Florida. She gained popularity in 2025 with her debut single \"The Sick\" that peaked at number 33 on the UK singles chart. Her 2026 single \"Iloveitiloveitiloveit\" became her first entry on the US Billboard Hot 100, peaking at number 17. It also charted in the UK at number 2. In November 2025, she released her debut EP Sick to My Stomach. Later on, in July 2026, Kay released her debut album My Reckless Abandon."
+  },
+  {
+   "id": "011b837b-f278-4d6e-b715-239fbfc54620",
+   "slug": "dead-poet-society-3605d835",
+   "title": "Dead Poet Society",
+   "act": "Dead Poet Society",
+   "name": "Dead Poet Society",
+   "description": "American rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Dead_Poet_Society",
+   "extract": "Dead Poet Society is an American rock band formed in Boston, Massachusetts in 2013."
+  }
+ ]
+}

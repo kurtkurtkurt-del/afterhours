@@ -1,0 +1,26 @@
+{
+ "city": "las-vegas",
+ "day": "2026-11-29",
+ "nights": [
+  {
+   "id": "b7b82cb7-482e-451e-9914-6d2f47f2d27f",
+   "slug": "jonas-brothers-the-burning-up-tour-all-over-agai-088b11ac",
+   "title": "Jonas Brothers: The Burning Up Tour All Over Again",
+   "act": "Jonas Brothers",
+   "name": "Jonas Brothers",
+   "description": "American pop rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Jonas_Brothers",
+   "extract": "The Jonas Brothers are an American pop rock band formed in 2005 comprising brothers Kevin Jonas, Joe Jonas, and Nick Jonas. Raised in Wyckoff, New Jersey, the Jonas Brothers moved to Little Falls, New Jersey, in 2005, where they wrote their first record that made its release on Hollywood Records, a Disney-owned record label, after which they gained popularity from their appearances on Disney Channel. They starred in the 2008 Disney Channel Original Movie Camp Rock and its 2010 sequel, Camp Rock 2: The Final Jam. They also starred in their own Disney Channel series Jonas, which was rebranded as Jonas L.A. for its second season. The band has released seven albums: It's About Time (2006), Jonas Brothers (2007), A Little Bit Longer (2008), Lines, Vines and Trying Times (2009), Happiness Begins (2019), The Album (2023) and Greetings from Your Hometown (2025)."
+  },
+  {
+   "id": "66a52d72-4af7-45c8-8be7-8dac4fdafc91",
+   "slug": "alicia-villarreal-bendita-locura-tour-2026-07e8856c",
+   "title": "Alicia Villarreal - Bendita Locura Tour 2026",
+   "act": "Alicia Villarreal",
+   "name": "Alicia Villarreal",
+   "description": "Mexican singer",
+   "source_url": "https://en.wikipedia.org/wiki/Alicia_Villarreal",
+   "extract": "Martha Alicia Villarreal Esparza, known simply and professionally as Alicia Villarreal, is a Mexican singer."
+  }
+ ]
+}

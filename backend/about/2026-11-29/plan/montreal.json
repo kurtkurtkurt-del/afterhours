@@ -1,0 +1,46 @@
+{
+ "city": "montreal",
+ "day": "2026-11-29",
+ "nights": [
+  {
+   "id": "72c57f21-4f90-40d6-a7c9-533b17873fdc",
+   "slug": "lily-seabird-4c2f7169",
+   "title": "LILY SEABIRD",
+   "act": "LILY SEABIRD",
+   "name": "Lily Seabird",
+   "description": "American indie rock musician",
+   "source_url": "https://en.wikipedia.org/wiki/Lily_Seabird",
+   "extract": "Lily Seabird is an American indie rock musician based in Burlington, Vermont. Seabird is currently signed to Lame-O Records."
+  },
+  {
+   "id": "2a9997ef-52e1-49de-a36d-f73614a60a49",
+   "slug": "mesto-01c1a528",
+   "title": "MESTO",
+   "act": "MESTO",
+   "name": "Mesto",
+   "description": "Dutch electronic musician, remixer and DJ",
+   "source_url": "https://en.wikipedia.org/wiki/Mesto",
+   "extract": "Melle Kiet Stomp, known professionally as Mesto, is a Dutch musician, DJ, record producer and remixer. He rose to fame after working and collaborating with Martin Garrix on the single \"Bouncybob\"."
+  },
+  {
+   "id": "a9af390d-5d0d-47cc-8ea2-2f7e1074943b",
+   "slug": "dounia-batma-1c70043e",
+   "title": "Dounia Batma",
+   "act": "Dounia Batma",
+   "name": "Dounia Batma",
+   "description": "Moroccan actress and singer (born 1991)",
+   "source_url": "https://en.wikipedia.org/wiki/Dounia_Batma",
+   "extract": "Dounia Batma is a Moroccan singer and actress who rose to popularity as the runner-up of the first season of Arab Idol on MBC. She lost the title against Egyptian contestant Carmen Suleiman."
+  },
+  {
+   "id": "6120ce3d-2b95-48f9-8f4a-f768717e46a2",
+   "slug": "shakey-graves-fondness-etc-tour-9f494fa6",
+   "title": "Shakey Graves - Fondness, Etc.  Tour",
+   "act": "Shakey Graves",
+   "name": "Shakey Graves",
+   "description": "American Americana musician",
+   "source_url": "https://en.wikipedia.org/wiki/Shakey_Graves",
+   "extract": "Shakey Graves is an American musician and actor from Austin, Texas."
+  }
+ ]
+}

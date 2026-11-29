@@ -1,0 +1,46 @@
+{
+ "city": "istanbul",
+ "day": "2026-11-29",
+ "nights": [
+  {
+   "id": "51bbf37d-7bc1-407b-b069-f87521239929",
+   "slug": "ogun-sanl-soy-99e3779a",
+   "title": "Ogün Sanlısoy",
+   "act": "Ogün Sanlısoy",
+   "name": "Ogün Sanlısoy",
+   "description": "Turkish musician (born 1971)",
+   "source_url": "https://en.wikipedia.org/wiki/Og%C3%BCn_Sanl%C4%B1soy",
+   "extract": "Ogün Sanlısoy is a Turkish musician, vocalist and guitarist for thrash metal band Mezarkabul."
+  },
+  {
+   "id": "17f8a106-7dc6-490e-bbd3-8f05312d61cb",
+   "slug": "sebnem-ferah-b0eab07e",
+   "title": "Şebnem Ferah",
+   "act": "Şebnem Ferah",
+   "name": "Şebnem Ferah",
+   "description": "Turkish rock singer",
+   "source_url": "https://en.wikipedia.org/wiki/%C5%9Eebnem_Ferah",
+   "extract": "Şebnem Ferah is a Turkish singer, songwriter, composer, and guitarist. She was the lead vocalist of the all-female hard rock band Volvox until 1994, after which she went on to pursue an illustrious solo career. Her music style varies from pop rock to hard rock though her later albums have progressively incorporated more of the hard rock sound."
+  },
+  {
+   "id": "348b4367-f5d2-4f45-9e83-2b4d83926d18",
+   "slug": "leyla-the-band-3c4287d1",
+   "title": "Leyla The Band",
+   "act": "Leyla The Band",
+   "name": "Leyla The Band",
+   "description": "Turkish rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Leyla_The_Band",
+   "extract": "Leyla The Band is a Turkish rock band. Its formation was announced in March 2013 on the social media accounts for the TV series Leyla and Mecnun. The series' leading actor Ali Atay served as the main vocalist for the band. Other members included director Onur Ünlü on drums, Serkan Keskin on bass guitar, Osman Sonant on keyboard, Fırat İkisivri on guitar, Sarp Aydınoğlu on percussion and Sarper Aksoy on clarinet. The band's first song and musiv video \"Yokluğunda\" was first played during an episodes of Leyla and Mecnun and later uploaded on YouTube. The music video was viewed over 100 million times on YouTube and became one of the most viewed videos in Turkey in 2013. Their second song \"Aşk Bitti\" expanded their fan base. It was followed by a third song titled \"Zaman\"."
+  },
+  {
+   "id": "84e808ae-4ce0-4f47-a841-6afd8fa61f65",
+   "slug": "teoman-cea7e8be",
+   "title": "Teoman",
+   "act": "Teoman",
+   "name": "Teoman",
+   "description": "Turkish singer and songwriter",
+   "source_url": "https://en.wikipedia.org/wiki/Teoman_(singer)",
+   "extract": "Fazlı Teoman Yakupoğlu is a Turkish acoustic rock singer and songwriter. His biggest hits include Paramparça, Senden Önce Senden Sonra, 17 and Papatya. On Papatya, Turkish rock singer Özlem Tekin is featured as a backing vocalist. Şebnem Ferah has also been featured on a couple of Teoman's tracks."
+  }
+ ]
+}

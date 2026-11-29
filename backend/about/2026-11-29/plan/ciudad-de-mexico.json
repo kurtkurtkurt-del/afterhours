@@ -1,0 +1,16 @@
+{
+ "city": "ciudad-de-mexico",
+ "day": "2026-11-29",
+ "nights": [
+  {
+   "id": "ba5169d0-8b77-4325-973e-5d2cc7dea2ad",
+   "slug": "atarashii-gakko-8af4781a",
+   "title": "ATARASHII GAKKO!",
+   "act": "ATARASHII GAKKO!",
+   "name": "Atarashii Gakko!",
+   "description": "Japanese girl group formed in 2015",
+   "source_url": "https://en.wikipedia.org/wiki/Atarashii_Gakko!",
+   "extract": "Atarashii Gakko!, known in Japan as Atarashii Gakkou no Leaders , is a Japanese girl group formed in 2015. The group is jointly managed with Asobisystem, Twin Planet and TV Asahi Music. They made their Japanese debut in June 2017 under Victor Entertainment with the single \"Dokubana\", and their worldwide debut in January 2021 under 88rising with the single \"Nainainai\"."
+  }
+ ]
+}

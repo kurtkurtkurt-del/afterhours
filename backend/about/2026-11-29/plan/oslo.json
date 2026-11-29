@@ -1,0 +1,16 @@
+{
+ "city": "oslo",
+ "day": "2026-11-29",
+ "nights": [
+  {
+   "id": "7ed88ab3-23fa-4112-90b1-26fb4b6368a9",
+   "slug": "trollfest-6974b67e",
+   "title": "Trollfest",
+   "act": "Trollfest",
+   "name": "Trollfest",
+   "description": "Norwegian folk metal band",
+   "source_url": "https://en.wikipedia.org/wiki/Trollfest",
+   "extract": "Trollfest is a Norwegian folk metal band. They released their debut album, Willkommen Folk Tell Drekka Fest, in 2005. The album name translates roughly to \"Welcome Folk to the Drinking Feast\" in English. Their second album, Brakebein, was released in 2006. The band performed at the 2007 Barther Metal Openair festival in Germany, which was their first-ever live appearance. In 2008, they played at the pagan metal Ragnarök Festival. In January 2022, the band were announced as an act in Melodi Grand Prix 2022 with the song \"Dance Like a Pink Flamingo\"."
+  }
+ ]
+}

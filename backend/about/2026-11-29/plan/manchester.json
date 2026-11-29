@@ -1,0 +1,106 @@
+{
+ "city": "manchester",
+ "day": "2026-11-29",
+ "nights": [
+  {
+   "id": "5b3d2e39-56b2-469e-99bd-7bada5b98f2d",
+   "slug": "jessie-ware-the-superbloom-tour-2026-b202000e",
+   "title": "Jessie Ware: The Superbloom Tour 2026",
+   "act": "Jessie Ware",
+   "name": "Jessie Ware",
+   "description": "British singer (born 1984)",
+   "source_url": "https://en.wikipedia.org/wiki/Jessie_Ware",
+   "extract": "Jessica Lois Ware is a British singer and songwriter. She came to prominence following the release of her debut album, Devotion (2012), which peaked at number five on the UK Albums Chart and produced the single \"Wildest Moments\". Her second album, Tough Love (2014), reached number nine in the UK and produced the singles \"Tough Love\" and \"Say You Love Me\". Her third album, Glasshouse (2017), reached number seven in the UK."
+  },
+  {
+   "id": "c87d6ed0-1495-409e-966f-72c058c65797",
+   "slug": "shed-seven-ab0f54a2",
+   "title": "Shed Seven",
+   "act": "Shed Seven",
+   "name": "Shed Seven",
+   "description": "English alternative rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Shed_Seven",
+   "extract": "Shed Seven are an English alternative rock band, formed in York in 1990. The band originally comprised singer Rick Witter, guitarist/keyboardist Joe Johnson, bassist Tom Gladwin and drummer Alan Leach. Johnson was later replaced by Paul Banks, but a later line-up of the band included both Johnson and Banks."
+  },
+  {
+   "id": "b9e1cd78-21bb-4039-9375-7a61a505bac8",
+   "slug": "the-bug-club-70141d66",
+   "title": "The Bug Club",
+   "act": "The Bug Club",
+   "name": "The Bug Club",
+   "description": "Welsh indie rock band",
+   "source_url": "https://en.wikipedia.org/wiki/The_Bug_Club",
+   "extract": "The Bug Club is a Welsh indie rock band from Caldicot, Monmouthshire, Great Britain. Formed in 2016, the current lineup consists of Sam Willmett and Tilly Harris. Initially playing blues music, the band now has a contemporary indie rock sound and is signed to Sub Pop."
+  },
+  {
+   "id": "c1a0a9cf-0610-40d3-9f64-0af767d83746",
+   "slug": "hard-fi-99cf25ad",
+   "title": "Hard-Fi",
+   "act": "Hard-Fi",
+   "name": "Hard-Fi",
+   "description": "English indie rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Hard-Fi",
+   "extract": "Hard-Fi are an English indie rock band, formed in 2003 in Staines-upon-Thames, Surrey. The band consists of Richard Archer, Ross Phillips, Kai Stephens and Steve Kemp."
+  },
+  {
+   "id": "c88b3471-2bd6-49f8-add5-98bf66aaa9aa",
+   "slug": "vistas-manchester-gorilla-1bada436",
+   "title": "Vistas | Manchester, Gorilla",
+   "act": "Vistas",
+   "name": "Vistas",
+   "description": "Scottish indie rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Vistas_(band)",
+   "extract": "Vistas are a Scottish indie rock band from Edinburgh, Scotland. They released their debut studio album Everything Changes in the End in May 2020. The group consists of Prentice Robertson, Dylan Rush and Jamie Law."
+  },
+  {
+   "id": "f4f9b0fb-4c13-4862-927e-78e070e072fb",
+   "slug": "elmiene-41672e2f",
+   "title": "Elmiene",
+   "act": "Elmiene",
+   "name": "Elmiene",
+   "description": "British singer-songwriter (born 2001)",
+   "source_url": "https://en.wikipedia.org/wiki/Elmiene",
+   "extract": "Abdala Elamin, known professionally as Elmiene, is a British-Sudanese singer from Oxford. He placed fifth in the BBC Sound of 2024 poll and was nominated for the Brit Award for Rising Star in 2025."
+  },
+  {
+   "id": "7379a85a-35e3-43a0-ad07-5d744ffd65ba",
+   "slug": "the-blackout-8584b8ea",
+   "title": "The Blackout",
+   "act": "The Blackout",
+   "name": "The Blackout",
+   "description": "Welsh rock band",
+   "source_url": "https://en.wikipedia.org/wiki/The_Blackout_(band)",
+   "extract": "The Blackout are a Welsh rock band from Merthyr Tydfil, formed in 2003. In 2007, the band released their debut album, We Are the Dynamite. Their second record, The Best in Town, was released in 2009. The band's third album, Hope, was released in 2011 and charted at number 27 in the UK album chart. Their fourth studio album, Start the Party, was released in 2013. The Blackout's final release was a five-track EP entitled Wolves, with their farewell tour held in early 2015, finishing in their hometown of Merthyr Tydfil in March 2015."
+  },
+  {
+   "id": "096a30d0-fba9-428b-87be-58d5feb1ff5c",
+   "slug": "nemzzz-locked-in-tour-cd43901b",
+   "title": "Nemzzz - Locked In Tour",
+   "act": "Nemzzz",
+   "name": "Nemzzz",
+   "description": "British rapper (born 2004)",
+   "source_url": "https://en.wikipedia.org/wiki/Nemzzz",
+   "extract": "Nemiah Emmanuel Simms, known professionally as Nemzzz, is a British rapper who gained recognition in 2021 with the tracks \"Elevate\" and \"2MS\". He released his first mixtape Do Not Disturb in 2024, which debuted at number 17 on the UK Albums Chart."
+  },
+  {
+   "id": "d505c486-394a-4ef0-8720-7998f2ef4354",
+   "slug": "tiffany-day-4ad87799",
+   "title": "Tiffany Day",
+   "act": "Tiffany Day",
+   "name": "Tiffany Day",
+   "description": "American singer and songwriter",
+   "source_url": "https://en.wikipedia.org/wiki/Tiffany_Day_(musician)",
+   "extract": "Tiffany Day Ruan, is a Canadian-American singer, songwriter, and record producer. Raised in Wichita, Kansas, she began independently releasing music after a 2017 video of her singing into a well in Italy went viral on Twitter. She released her debut studio album, Lover Tofu Fruit, in 2024. She signed to Broke Records the following year, through which she released her second studio album, Halo, in 2026."
+  },
+  {
+   "id": "5a11f011-1e38-4e69-9db1-3793d164e3d0",
+   "slug": "tori-kelly-god-must-really-love-me-europe-tour-ea2bf6eb",
+   "title": "Tori Kelly - God Must Really Love Me Europe Tour",
+   "act": "Tori Kelly",
+   "name": "Tori Kelly",
+   "description": "American singer-songwriter (born 1992)",
+   "source_url": "https://en.wikipedia.org/wiki/Tori_Kelly",
+   "extract": "Victoria Loren \"Tori\" Kelly is an American singer-songwriter. She first gained recognition on YouTube before making it through to Hollywood week on the ninth season of American Idol in 2010 and eventually releasing her debut EP, Handmade Songs (2012)."
+  }
+ ]
+}

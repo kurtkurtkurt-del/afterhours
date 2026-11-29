@@ -1,0 +1,46 @@
+{
+ "city": "washington",
+ "day": "2026-11-29",
+ "nights": [
+  {
+   "id": "c464ae68-154d-4753-8776-f689d6527ca1",
+   "slug": "shaun-cassidy-unwrapped-songs-and-stories-for-th-c068c20e",
+   "title": "Shaun Cassidy - UNWRAPPED: Songs & Stories For The Holidays",
+   "act": "Shaun Cassidy",
+   "name": "Shaun Cassidy",
+   "description": "American singer, actor, producer and writer (born 1958)",
+   "source_url": "https://en.wikipedia.org/wiki/Shaun_Cassidy",
+   "extract": "Shaun Paul Cassidy is an American singer, actor, television producer and screenwriter. He has created or produced a number of television series, including American Gothic, Roar, and Invasion. Cassidy was also an executive producer and writer for NBC's medical drama New Amsterdam."
+  },
+  {
+   "id": "ad3cdc68-782c-460e-9340-5b16040459a2",
+   "slug": "montell-fish-the-nest-tour-46475b31",
+   "title": "Montell Fish - The Nest Tour",
+   "act": "Montell Fish",
+   "name": "Montell Fish",
+   "description": "American singer-songwriter (born 1997)",
+   "source_url": "https://en.wikipedia.org/wiki/Montell_Fish",
+   "extract": "Montell James Frazier, also known as Montell Fish, is an American singer-songwriter. Formerly making music under the CCM genre, he switched to alternative R&B and neo soul. He has since signed to Virgin Music Group for distribution and released two albums under the deal: Jamie in 2022 and Charlotte in 2024."
+  },
+  {
+   "id": "1bfd6447-a061-440e-8969-4de6453702bf",
+   "slug": "gwar-25c9c5cd",
+   "title": "GWAR",
+   "act": "GWAR",
+   "name": "Gwar",
+   "description": "American heavy metal band",
+   "source_url": "https://en.wikipedia.org/wiki/Gwar",
+   "extract": "Gwar is an American heavy metal band formed in Richmond, Virginia, in 1984, composed of and operated by a frequently rotating line-up of musicians, artists, and filmmakers collectively known as Slave Pit Inc. Since the death of frontman Dave Brockie in 2014, the collective has continued recording and performing without any of its founding artists or musicians."
+  },
+  {
+   "id": "499de6eb-2a5a-4d12-ad69-c21c036000a5",
+   "slug": "gallant-bdadeda9",
+   "title": "Gallant",
+   "act": "Gallant",
+   "name": "Gallant",
+   "description": "American singer-songwriter (born 1991)",
+   "source_url": "https://en.wikipedia.org/wiki/Gallant_(singer)",
+   "extract": "Christopher Joseph Gallant III, known professionally as Gallant, is an American singer and songwriter from Columbia, Maryland, signed to Mind of a Genius Records and Warner Bros. Records."
+  }
+ ]
+}

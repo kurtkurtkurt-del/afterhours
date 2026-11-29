@@ -1,0 +1,36 @@
+{
+ "city": "glasgow",
+ "day": "2026-11-29",
+ "nights": [
+  {
+   "id": "0cdd1340-56c2-419f-845c-2c00434c74a1",
+   "slug": "vistas-d14c6005",
+   "title": "Vistas",
+   "act": "Vistas",
+   "name": "Vistas",
+   "description": "Scottish indie rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Vistas_(band)",
+   "extract": "Vistas are a Scottish indie rock band from Edinburgh, Scotland. They released their debut studio album Everything Changes in the End in May 2020. The group consists of Prentice Robertson, Dylan Rush and Jamie Law."
+  },
+  {
+   "id": "970fd788-10cf-4aee-951c-6f01d4081d7f",
+   "slug": "del-amitri-past-to-present-four-decades-of-their-d8c279c2",
+   "title": "Del Amitri: Past to Present - Four Decades Of Their Greatest Music",
+   "act": "Del Amitri",
+   "name": "Del Amitri",
+   "description": "Scottish alternative rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Del_Amitri",
+   "extract": "Del Amitri are a Scottish alternative rock band formed in Glasgow in 1980. \nThey are best known for their 1990 single \"Nothing Ever Happens\", which reached No. 11 in the UK, and their 1995 hit \"Roll to Me\", which reached the top 10 in both Canada and the United States. They have released seven studio albums, five of which have reached the UK top 10. Del Amitri has sold over six million albums worldwide."
+  },
+  {
+   "id": "f1f4571b-7272-4036-bb2d-bfe118c62099",
+   "slug": "barenaked-ladies-409bca06",
+   "title": "Barenaked Ladies",
+   "act": "Barenaked Ladies",
+   "name": "Barenaked Ladies",
+   "description": "Canadian rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Barenaked_Ladies",
+   "extract": "Barenaked Ladies are a Canadian rock band formed in Scarborough, Ontario, in 1988. The group began as a duo of singer-guitarists Ed Robertson and Steven Page and expanded to a quintet with bassist Jim Creeggan, percussionist and keyboardist Andy Creeggan, and drummer Tyler Stewart. Multi-instrumentalist Kevin Hearn replaced Andy Creeggan in 1995. Page left the band in 2009; Robertson, Jim Creeggan, Stewart and Hearn have continued as a quartet."
+  }
+ ]
+}

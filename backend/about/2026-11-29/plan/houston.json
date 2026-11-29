@@ -1,0 +1,16 @@
+{
+ "city": "houston",
+ "day": "2026-11-29",
+ "nights": [
+  {
+   "id": "80ba25ef-836a-4a24-a4ff-f807e36960f9",
+   "slug": "bella-white-3ca50503",
+   "title": "Bella White",
+   "act": "Bella White",
+   "name": "Bella White",
+   "description": "Canadian-American singer-songwriter (born 2000)",
+   "source_url": "https://en.wikipedia.org/wiki/Bella_White",
+   "extract": "Isabel Farley White, better known under her stage name Bella White, is a Canadian-American singer-songwriter and guitarist from Calgary, Alberta. Known for her work in Americana and bluegrass music, she has been recognized for blending traditional Appalachian music with contemporary songwriting. White has released three full-length albums and is signed to Rounder Records."
+  }
+ ]
+}

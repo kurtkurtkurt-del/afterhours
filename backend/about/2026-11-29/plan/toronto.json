@@ -1,0 +1,36 @@
+{
+ "city": "toronto",
+ "day": "2026-11-29",
+ "nights": [
+  {
+   "id": "cf44dbde-8111-4f00-a9d0-a26225f0e18c",
+   "slug": "dax-the-anger-management-tour-11a6c7a9",
+   "title": "Dax: The Anger Management Tour",
+   "act": "Dax",
+   "name": "Dax",
+   "description": "Canadian rapper, singer, and songwriter (born 1994)",
+   "source_url": "https://en.wikipedia.org/wiki/Dax_(rapper)",
+   "extract": "Daniel Nwosu Jr., professionally known by his stage name Dax, is a Nigerian-Canadian and American singer and rapper. He has recorded three albums, Pain Paints Paintings (2021), From a Man's Perspective (2024) and Anger Management (2026). He has achieved certifications in Canada and the United States for his singles \"Dear God\", \"Dear Alcohol\" and \"To Be a Man.\""
+  },
+  {
+   "id": "9e9536b8-75aa-48ce-a38c-aa4b111a7bbf",
+   "slug": "dragonforce-inhuman-rampage-20th-anniversary-03941851",
+   "title": "DragonForce: Inhuman Rampage 20th Anniversary",
+   "act": "DragonForce",
+   "name": "DragonForce",
+   "description": "British power metal band",
+   "source_url": "https://en.wikipedia.org/wiki/DragonForce",
+   "extract": "DragonForce are a British power metal band from London, formed in 1999. They are known for their long and fast guitar solos, fantasy-themed lyrics and retro video game-influenced sound. The band themselves refer to their music as \"extreme power metal\"."
+  },
+  {
+   "id": "b804cc0d-18d7-4e70-92c1-fd08f8db50d1",
+   "slug": "josie-edwards-ac63cc53",
+   "title": "Josie Edwards",
+   "act": "Josie Edwards",
+   "name": "Josie Edwards",
+   "description": "American musician",
+   "source_url": "https://en.wikipedia.org/wiki/Josie_Edwards",
+   "extract": "Josie Edwards is an American musician and songwriter. She is best known for her 2026 single “Chemical Light\", as well as her 2025 hit “good girls”. She has released two EPs and performed at All Points East as a supporting act for Twenty One Pilots alongside Gang of Youths, Bbno$, and Jessie Murph."
+  }
+ ]
+}

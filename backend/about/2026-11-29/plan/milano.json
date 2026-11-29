@@ -1,0 +1,16 @@
+{
+ "city": "milano",
+ "day": "2026-11-29",
+ "nights": [
+  {
+   "id": "799177fa-9b4b-4a3b-9a79-c31604f9cf57",
+   "slug": "kaleo-way-down-we-go-tour-5c3403ed",
+   "title": "KALEO - Way Down We Go Tour",
+   "act": "KALEO",
+   "name": "Kaleo",
+   "description": "Icelandic rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Kaleo_(band)",
+   "extract": "KALEO is an Icelandic blues rock band which formed in Mosfellsbær in 2012. It consists of lead vocalist and guitarist Jökull Júlíusson, drummer Davíð Antonsson, bassist Daniel Kristjánsson, lead guitarist Rubin Pollock and harmonicist Þorleifur Gaukur Davíðsson. They have released four studio albums, Kaleo (2013), A/B (2016), Surface Sounds (2021), and Mixed Emotions (2025), as well as the EP Glasshouse (2013)."
+  }
+ ]
+}

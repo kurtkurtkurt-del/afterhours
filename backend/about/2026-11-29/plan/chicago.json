@@ -1,0 +1,26 @@
+{
+ "city": "chicago",
+ "day": "2026-11-29",
+ "nights": [
+  {
+   "id": "50fb29bc-4c0b-4320-8310-4c63550abee5",
+   "slug": "bleood-60c50c54",
+   "title": "bleood",
+   "act": "bleood",
+   "name": "Bleood",
+   "description": "American rapper and record producer (born 2005)",
+   "source_url": "https://en.wikipedia.org/wiki/Bleood",
+   "extract": "Jamari Isiaha Spencer-Brown, known professionally as Bleood, is an American rapper and record producer. He initially emerged as a member of New York City rapper Xaviersobased's collective 1c34."
+  },
+  {
+   "id": "f319ff7c-431e-43ff-a9b8-e30e43747f1d",
+   "slug": "yaelokre-ae03e9fa",
+   "title": "Yaelokre",
+   "act": "Yaelokre",
+   "name": "Yaelokre",
+   "description": "Filipino-Icelandic singer-songwriter and multimedia artist",
+   "source_url": "https://en.wikipedia.org/wiki/Yaelokre",
+   "extract": "Christopher Kristjansson, known professionally as Keath Ósk, is a Filipino-Icelandic singer-songwriter and multimedia artist known for their folk music storytelling project under the stage name Yaelokre. Ósk began releasing music under the project name in early 2024, going viral on TikTok in July of the same year for their song \"Harpy Hare\", entering the TikTok Billboard Top 50 and topping Spotify's Global Viral Songs Chart the same year."
+  }
+ ]
+}

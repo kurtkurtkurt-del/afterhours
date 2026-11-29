@@ -1,0 +1,66 @@
+{
+ "city": "birmingham",
+ "day": "2026-11-29",
+ "nights": [
+  {
+   "id": "64a42b26-260e-4f56-a318-b8ce5d5a02db",
+   "slug": "the-blackout-0aa513b2",
+   "title": "The Blackout",
+   "act": "The Blackout",
+   "name": "The Blackout",
+   "description": "Welsh rock band",
+   "source_url": "https://en.wikipedia.org/wiki/The_Blackout_(band)",
+   "extract": "The Blackout are a Welsh rock band from Merthyr Tydfil, formed in 2003. In 2007, the band released their debut album, We Are the Dynamite. Their second record, The Best in Town, was released in 2009. The band's third album, Hope, was released in 2011 and charted at number 27 in the UK album chart. Their fourth studio album, Start the Party, was released in 2013. The Blackout's final release was a five-track EP entitled Wolves, with their farewell tour held in early 2015, finishing in their hometown of Merthyr Tydfil in March 2015."
+  },
+  {
+   "id": "24329042-62a5-4738-9660-38bfc7ad5d31",
+   "slug": "hard-fi-3909c72b",
+   "title": "Hard-Fi",
+   "act": "Hard-Fi",
+   "name": "Hard-Fi",
+   "description": "English indie rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Hard-Fi",
+   "extract": "Hard-Fi are an English indie rock band, formed in 2003 in Staines-upon-Thames, Surrey. The band consists of Richard Archer, Ross Phillips, Kai Stephens and Steve Kemp."
+  },
+  {
+   "id": "f0201667-b3c3-498b-880c-b9f63287cdd0",
+   "slug": "sam-shackleton-67e4824e",
+   "title": "Sam Shackleton",
+   "act": "Sam Shackleton",
+   "name": "Sam Shackleton",
+   "description": "Scottish folk musician",
+   "source_url": "https://en.wikipedia.org/wiki/Sam_Shackleton",
+   "extract": "Sam Shackleton, also known as Sorley the Bard, is a Scottish folk musician, singer-songwriter, and clawhammer banjoist from Stirling. Based in Edinburgh, he records traditional trans-Atlantic folk music and original tracks."
+  },
+  {
+   "id": "4f74f6d7-31f7-438b-90b7-f02a7329a777",
+   "slug": "ocean-colour-scene-c9ca7b33",
+   "title": "Ocean Colour Scene",
+   "act": "Ocean Colour Scene",
+   "name": "Ocean Colour Scene",
+   "description": "English rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Ocean_Colour_Scene",
+   "extract": "Ocean Colour Scene are an English rock band formed in Moseley, Birmingham in 1989. They have had five top 10 albums, including a number one in 1997. They have also achieved seventeen top 40 singles and six top 10 singles to date."
+  },
+  {
+   "id": "7d3ad200-20b9-4906-aa41-72d96067761e",
+   "slug": "artemas-getting-up-to-no-good-d00a6b85",
+   "title": "Artemas - Getting Up to No Good",
+   "act": "Artemas",
+   "name": "Artemas",
+   "description": "English-Cypriot singer-songwriter (born 1999)",
+   "source_url": "https://en.wikipedia.org/wiki/Artemas_(musician)",
+   "extract": "Artemas Diamandis, known mononymously as Artemas, is an English singer, songwriter and record producer. He is best known for his singles \"If U Think I'm Pretty\" and the viral \"I Like the Way You Kiss Me\". He is signed to the record label 10K Projects."
+  },
+  {
+   "id": "698850d2-30b8-4987-9b53-20c27b14ef83",
+   "slug": "ghostface-killah-ed541867",
+   "title": "Ghostface Killah",
+   "act": "Ghostface Killah",
+   "name": "Ghostface Killah",
+   "description": "American rapper (born 1970)",
+   "source_url": "https://en.wikipedia.org/wiki/Ghostface_Killah",
+   "extract": "Dennis David Coles, better known by his stage name Ghostface Killah, is an American rapper and a member of the hip-hop group Wu-Tang Clan. After the group achieved breakthrough success in the aftermath of Enter the Wu-Tang , the members went on to pursue solo careers to varying levels of success. Ghostface Killah debuted his solo career with Ironman, which was well received by music critics, in 1996. He has enjoyed continued success in the years that have followed, releasing critically acclaimed albums such as Supreme Clientele (2000) and Fishscale (2006). His stage name was taken from one of the characters in the 1979 kung fu film The Mystery of Chess Boxing. He is the founder of his own record label, Starks Enterprises."
+  }
+ ]
+}

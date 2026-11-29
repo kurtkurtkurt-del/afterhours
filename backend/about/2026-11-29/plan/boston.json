@@ -1,0 +1,16 @@
+{
+ "city": "boston",
+ "day": "2026-11-29",
+ "nights": [
+  {
+   "id": "9b643982-9175-4188-99d0-a85203410f4a",
+   "slug": "gallant-dfacf4a2",
+   "title": "Gallant",
+   "act": "Gallant",
+   "name": "Gallant",
+   "description": "American singer-songwriter (born 1991)",
+   "source_url": "https://en.wikipedia.org/wiki/Gallant_(singer)",
+   "extract": "Christopher Joseph Gallant III, known professionally as Gallant, is an American singer and songwriter from Columbia, Maryland, signed to Mind of a Genius Records and Warner Bros. Records."
+  }
+ ]
+}

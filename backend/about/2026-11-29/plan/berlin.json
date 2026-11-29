@@ -1,0 +1,16 @@
+{
+ "city": "berlin",
+ "day": "2026-11-29",
+ "nights": [
+  {
+   "id": "119c0f0a-45fe-40d7-8e0c-b36307db89be",
+   "slug": "ibeyi-6834c6b2",
+   "title": "Ibeyi",
+   "act": "Ibeyi",
+   "name": "Ibeyi",
+   "description": "French musical duo",
+   "source_url": "https://en.wikipedia.org/wiki/Ibeyi",
+   "extract": "Ibeyi is a French musical duo consisting of twin sisters Lisa-Kaindé Diaz and Naomi Diaz. The duo sings in English, French, Spanish and Yoruba, In Yoruba, Ibeyi (Ìbejì) means \"twins\"."
+  }
+ ]
+}
