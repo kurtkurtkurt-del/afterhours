@@ -1,0 +1,134 @@
+{
+  "city": "atlanta",
+  "day": "2026-11-29",
+  "nights": [
+    {
+      "id": "3e8636a2-8ca7-4c70-8de9-f283961ed3e7",
+      "slug": "nimino-keep-me-awake-tour-50c7b530",
+      "title": "nimino: keep me awake tour",
+      "name": "Nimino",
+      "source_url": "https://en.wikipedia.org/wiki/Nimino",
+      "extract": "Nimino, born Milo Evans, is a British producer and DJ. Nimino's music sits in the intersection of house, hip-hop, and garage music.",
+      "en": {
+        "kicker": "british producer and dj",
+        "who": "Nimino, born Milo Evans, is a British producer and DJ. His music sits in the intersection of house, hip-hop, and garage music.",
+        "facts": [
+          "Nimino, born Milo Evans, is a British producer and DJ.",
+          "Nimino's music sits in the intersection of house, hip-hop, and garage music."
+        ]
+      },
+      "de": {
+        "kicker": "britischer produzent und dj",
+        "who": "Nimino, geboren als Milo Evans, ist ein britischer Produzent und DJ. Seine Musik bewegt sich im Schnittbereich von House, Hip-Hop und Garage.",
+        "facts": [
+          "Nimino, geboren als Milo Evans, ist ein britischer Produzent und DJ.",
+          "Die Musik von Nimino bewegt sich im Schnittbereich von House, Hip-Hop und Garage."
+        ]
+      },
+      "tr": {
+        "kicker": "britanyalı yapımcı ve dj",
+        "who": "Milo Evans olarak doğan Nimino, britanyalı bir yapımcı ve DJ'dir. Müziği house, hip-hop ve garage türlerinin kesişiminde yer alır.",
+        "facts": [
+          "Milo Evans olarak doğan Nimino, britanyalı bir yapımcı ve DJ'dir.",
+          "Nimino'nun müziği house, hip-hop ve garage müziğin kesişiminde yer alır."
+        ]
+      }
+    },
+    {
+      "id": "72051b0f-52fe-4aa1-8131-ac03718e09b2",
+      "slug": "tyla-the-a-pop-world-tour-346f70dd",
+      "title": "TYLA - THE A*POP WORLD TOUR",
+      "name": "Tyla",
+      "source_url": "https://en.wikipedia.org/wiki/Tyla",
+      "extract": "Tyla Laura Seethal known mononymously as Tyla, is a South African singer-songwriter. Dubbed the \"Queen of Popiano\", her musical style is characterised by a fusion of pop and amapiano.",
+      "en": {
+        "kicker": "south african singer-songwriter",
+        "who": "Tyla Laura Seethal, known mononymously as Tyla, is a South African singer-songwriter. She has been dubbed the \"Queen of Popiano\", and her style fuses pop and amapiano.",
+        "facts": [
+          "Tyla Laura Seethal known mononymously as Tyla, is a South African singer-songwriter.",
+          "Dubbed the \"Queen of Popiano\", her musical style is characterised by a fusion of pop and amapiano."
+        ]
+      },
+      "de": {
+        "kicker": "südafrikanische singer-songwriterin",
+        "who": "Tyla Laura Seethal, unter dem Mononym Tyla bekannt, ist eine südafrikanische Singer-Songwriterin. Als \"Queen of Popiano\" bezeichnet, verbindet ihr Stil Pop mit Amapiano.",
+        "facts": [
+          "Tyla Laura Seethal, unter dem Mononym Tyla bekannt, ist eine südafrikanische Singer-Songwriterin.",
+          "Als \"Queen of Popiano\" bezeichnet, ist ihr Musikstil von einer Verschmelzung aus Pop und Amapiano geprägt."
+        ]
+      },
+      "tr": {
+        "kicker": "güney afrikalı şarkıcı ve söz yazarı",
+        "who": "Tyla Laura Seethal, mononim olarak Tyla adıyla bilinen bir Güney Afrikalı şarkıcı ve söz yazarıdır. \"Queen of Popiano\" olarak anılan Tyla'nın müzik tarzı pop ile amapiano'nun birleşiminden oluşur.",
+        "facts": [
+          "Tyla Laura Seethal, mononim olarak Tyla adıyla bilinen bir Güney Afrikalı şarkıcı ve söz yazarıdır.",
+          "\"Queen of Popiano\" olarak anılan Tyla'nın müzik tarzı, pop ve amapiano füzyonuyla karakterize edilir."
+        ]
+      }
+    },
+    {
+      "id": "005ea062-6bf7-4a3c-b005-39e44786c894",
+      "slug": "ax-and-the-hatchetmen-99c36b89",
+      "title": "Ax and the Hatchetmen",
+      "name": "Ax and the Hatchetmen",
+      "source_url": "https://en.wikipedia.org/wiki/Ax_and_the_Hatchetmen",
+      "extract": "Ax and the Hatchetmen are an American alternative/indie rock band formed in Chicago in 2018. Members of the group include Axel Ellis, Salvatore Defilippis (vocals/guitar), Hunter Olshefke (vocals/bass), Phil Pistone (trumpet), Quinn Dolan (saxophone), and Chaandmon Croft (drums). They are signed with Arista Records and their first album, So Much to Tell You, was released October 24, 2025 with a tour of the same name.",
+      "en": {
+        "kicker": "american alternative/indie rock band · chicago, 2018",
+        "who": "Ax and the Hatchetmen are an American alternative/indie rock band formed in Chicago in 2018. Members of the group include Axel Ellis, Salvatore Defilippis, Hunter Olshefke, Phil Pistone, Quinn Dolan and Chaandmon Croft. They are signed with Arista Records.",
+        "facts": [
+          "Ax and the Hatchetmen are an American alternative/indie rock band formed in Chicago in 2018.",
+          "Their first album, So Much to Tell You, was released October 24, 2025 with a tour of the same name."
+        ]
+      },
+      "de": {
+        "kicker": "amerikanische alternative/indie-rockband · chicago, 2018",
+        "who": "Ax and the Hatchetmen sind eine amerikanische Alternative- und Indie-Rockband, die 2018 in Chicago gegründet wurde. Zu den Mitgliedern gehören Axel Ellis, Salvatore Defilippis, Hunter Olshefke, Phil Pistone, Quinn Dolan und Chaandmon Croft. Die Band steht bei Arista Records unter Vertrag.",
+        "facts": [
+          "Ax and the Hatchetmen sind eine amerikanische Alternative- und Indie-Rockband, die 2018 in Chicago gegründet wurde.",
+          "Ihr erstes Album, So Much to Tell You, erschien am 24. Oktober 2025 zusammen mit einer gleichnamigen Tournee."
+        ]
+      },
+      "tr": {
+        "kicker": "amerikalı alternatif/indie rock grubu · chicago, 2018",
+        "who": "Ax and the Hatchetmen, 2018 yılında Chicago'da kurulan Amerikalı bir alternatif/indie rock grubudur. Grubun üyeleri arasında Axel Ellis, Salvatore Defilippis, Hunter Olshefke, Phil Pistone, Quinn Dolan ve Chaandmon Croft bulunmaktadır. Grup Arista Records ile sözleşmelidir.",
+        "facts": [
+          "Ax and the Hatchetmen, 2018 yılında Chicago'da kurulan Amerikalı bir alternatif/indie rock grubudur.",
+          "Grubun ilk albümü So Much to Tell You, aynı adı taşıyan bir turneyle birlikte 24 Ekim 2025'te yayımlandı."
+        ]
+      }
+    },
+    {
+      "id": "d88b26c1-db63-40fe-ac4e-7974f3f40efd",
+      "slug": "sabaton-legends-on-tour-4a68e854",
+      "title": "Sabaton: Legends on Tour",
+      "name": "Sabaton",
+      "source_url": "https://en.wikipedia.org/wiki/Sabaton_(band)",
+      "extract": "Sabaton is a Swedish power metal band from Falun, formed in 1999 by lead singer Joakim Brodén, bassist Pär Sundström, guitarists Oskar Montelius and Rikard Sundén, and drummer Richard Larsson. The band has gone through multiple lineup changes with Brodén and Sundström remaining the only consistent members. The vast majority of their songs are about historical events, mainly wars and significant battles. As of 2026, the band has released eleven studio albums, four live albums, five live DVDs and thirty music videos.",
+      "en": {
+        "kicker": "swedish power metal band · falun, 1999",
+        "who": "Sabaton is a Swedish power metal band from Falun, formed in 1999 by lead singer Joakim Brodén, bassist Pär Sundström, guitarists Oskar Montelius and Rikard Sundén, and drummer Richard Larsson. The band has gone through multiple lineup changes, with Brodén and Sundström remaining the only consistent members.",
+        "facts": [
+          "The vast majority of their songs are about historical events, mainly wars and significant battles.",
+          "As of 2026, the band has released eleven studio albums, four live albums, five live DVDs and thirty music videos."
+        ]
+      },
+      "de": {
+        "kicker": "schwedische power-metal-band · falun, 1999",
+        "who": "Sabaton ist eine schwedische Power-Metal-Band aus Falun, die 1999 von Sänger Joakim Brodén, Bassist Pär Sundström, den Gitarristen Oskar Montelius und Rikard Sundén sowie Schlagzeuger Richard Larsson gegründet wurde. Die Band hat mehrere Besetzungswechsel erlebt, wobei Brodén und Sundström die einzigen dauerhaften Mitglieder blieben.",
+        "facts": [
+          "Der weitaus größte Teil ihrer Songs handelt von historischen Ereignissen, vor allem von Kriegen und bedeutenden Schlachten.",
+          "Stand 2026 hat die Band elf Studioalben, vier Live-Alben, fünf Live-DVDs und dreißig Musikvideos veröffentlicht."
+        ]
+      },
+      "tr": {
+        "kicker": "isveçli power metal grubu · falun, 1999",
+        "who": "Sabaton, Falun'dan bir İsveç power metal grubudur ve 1999 yılında vokalist Joakim Brodén, basçı Pär Sundström, gitarist Oskar Montelius ve Rikard Sundén ile davulcu Richard Larsson tarafından kurulmuştur. Grup birçok kadro değişikliği yaşadı; Brodén ve Sundström tutarlı şekilde kadrodaki tek üyeler olarak kaldı.",
+        "facts": [
+          "Grubun şarkılarının büyük çoğunluğu, başta savaşlar ve önemli muharebeler olmak üzere tarihi olaylar hakkındadır.",
+          "2026 itibarıyla grup on bir stüdyo albümü, dört canlı albüm, beş canlı DVD ve otuz müzik videosu yayımlamıştır."
+        ]
+      }
+    }
+  ]
+}

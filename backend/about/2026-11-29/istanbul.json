@@ -1,0 +1,102 @@
+{
+  "city": "istanbul",
+  "day": "2026-11-29",
+  "nights": [
+    {
+      "id": "17f8a106-7dc6-490e-bbd3-8f05312d61cb",
+      "slug": "sebnem-ferah-b0eab07e",
+      "title": "Şebnem Ferah",
+      "name": "Şebnem Ferah",
+      "source_url": "https://en.wikipedia.org/wiki/%C5%9Eebnem_Ferah",
+      "extract": "Şebnem Ferah is a Turkish singer, songwriter, composer, and guitarist. She was the lead vocalist of the all-female hard rock band Volvox until 1994, after which she went on to pursue an illustrious solo career. Her music style varies from pop rock to hard rock though her later albums have progressively incorporated more of the hard rock sound.",
+      "en": {
+        "kicker": "turkish singer, songwriter and guitarist",
+        "who": "Şebnem Ferah is a Turkish singer, songwriter, composer, and guitarist. She was the lead vocalist of the all-female hard rock band Volvox until 1994, after which she went on to pursue an illustrious solo career.",
+        "facts": [
+          "She was the lead vocalist of the all-female hard rock band Volvox until 1994, after which she went on to pursue an illustrious solo career.",
+          "Her music style varies from pop rock to hard rock though her later albums have progressively incorporated more of the hard rock sound."
+        ]
+      },
+      "de": {
+        "kicker": "türkische sängerin, songwriterin und gitarristin",
+        "who": "Şebnem Ferah ist eine türkische Sängerin, Songwriterin, Komponistin und Gitarristin. Bis 1994 war sie die Leadsängerin der rein weiblich besetzten Hardrockband Volvox, danach verfolgte sie eine glanzvolle Solokarriere.",
+        "facts": [
+          "Sie war bis 1994 die Leadsängerin der rein weiblich besetzten Hardrockband Volvox, danach verfolgte sie eine glanzvolle Solokarriere.",
+          "Ihr Musikstil variiert von Poprock bis Hardrock, wobei ihre späteren Alben den Hardrock-Sound zunehmend stärker einbeziehen."
+        ]
+      },
+      "tr": {
+        "kicker": "türk şarkıcı, söz yazarı ve gitarist",
+        "who": "Şebnem Ferah bir Türk şarkıcı, söz yazarı, besteci ve gitaristtir. 1994 yılına kadar tamamı kadınlardan oluşan hard rock grubu Volvox'un baş vokalistiydi; bundan sonra parlak bir solo kariyer izledi.",
+        "facts": [
+          "1994 yılına kadar tamamı kadınlardan oluşan hard rock grubu Volvox'un baş vokalistiydi; bundan sonra parlak bir solo kariyer izledi.",
+          "Müzik tarzı pop rock ile hard rock arasında değişiyor; sonraki albümleri ise hard rock sesini giderek daha fazla içeriyor."
+        ]
+      }
+    },
+    {
+      "id": "348b4367-f5d2-4f45-9e83-2b4d83926d18",
+      "slug": "leyla-the-band-3c4287d1",
+      "title": "Leyla The Band",
+      "name": "Leyla The Band",
+      "source_url": "https://en.wikipedia.org/wiki/Leyla_The_Band",
+      "extract": "Leyla The Band is a Turkish rock band. Its formation was announced in March 2013 on the social media accounts for the TV series Leyla and Mecnun. The series' leading actor Ali Atay served as the main vocalist for the band. Other members included director Onur Ünlü on drums, Serkan Keskin on bass guitar, Osman Sonant on keyboard, Fırat İkisivri on guitar, Sarp Aydınoğlu on percussion and Sarper Aksoy on clarinet. The band's first song and musiv video \"Yokluğunda\" was first played during an episodes of Leyla and Mecnun and later uploaded on YouTube. The music video was viewed over 100 million times on YouTube and became one of the most viewed videos in Turkey in 2013. Their second song \"Aşk Bi",
+      "en": {
+        "kicker": "turkish rock band · formation announced, march 2013",
+        "who": "Leyla The Band is a Turkish rock band. The series' leading actor Ali Atay served as the main vocalist for the band.",
+        "facts": [
+          "Its formation was announced in March 2013 on the social media accounts for the TV series Leyla and Mecnun.",
+          "The band's first song and music video \"Yokluğunda\" was first played during episodes of Leyla and Mecnun and later uploaded on YouTube."
+        ]
+      },
+      "de": {
+        "kicker": "türkische rockband · gründung angekündigt, märz 2013",
+        "who": "Leyla The Band ist eine türkische Rockband. Der Hauptdarsteller der Serie, Ali Atay, war der Hauptsänger der Band.",
+        "facts": [
+          "Ihre Gründung wurde im März 2013 über die Social-Media-Konten der TV-Serie Leyla und Mecnun angekündigt.",
+          "Der erste Song der Band und das Musikvideo \"Yokluğunda\" wurde zuerst während Episoden von Leyla und Mecnun gespielt und später auf YouTube hochgeladen."
+        ]
+      },
+      "tr": {
+        "kicker": "türk rock grubu · kuruluşu mart 2013'te duyuruldu",
+        "who": "Leyla The Band bir Türk rock grubudur. Dizinin başrol oyuncusu Ali Atay, grubun baş vokalliğini üstlendi.",
+        "facts": [
+          "Kuruluşu, Mart 2013'te Leyla ve Mecnun dizisinin sosyal medya hesapları üzerinden duyuruldu.",
+          "Grubun ilk şarkısı ve müzik videosu \"Yokluğunda\", ilk kez Leyla ve Mecnun dizisinin bölümlerinde çalındı ve daha sonra YouTube'a yüklendi."
+        ]
+      }
+    },
+    {
+      "id": "84e808ae-4ce0-4f47-a841-6afd8fa61f65",
+      "slug": "teoman-cea7e8be",
+      "title": "Teoman",
+      "name": "Teoman",
+      "source_url": "https://en.wikipedia.org/wiki/Teoman_(singer)",
+      "extract": "Fazlı Teoman Yakupoğlu is a Turkish acoustic rock singer and songwriter. His biggest hits include Paramparça, Senden Önce Senden Sonra, 17 and Papatya. On Papatya, Turkish rock singer Özlem Tekin is featured as a backing vocalist. Şebnem Ferah has also been featured on a couple of Teoman's tracks.",
+      "en": {
+        "kicker": "turkish acoustic rock singer and songwriter",
+        "who": "Fazlı Teoman Yakupoğlu is a Turkish acoustic rock singer and songwriter. On Papatya, Turkish rock singer Özlem Tekin is featured as a backing vocalist.",
+        "facts": [
+          "His biggest hits include Paramparça, Senden Önce Senden Sonra, 17 and Papatya.",
+          "Şebnem Ferah has also been featured on a couple of Teoman's tracks."
+        ]
+      },
+      "de": {
+        "kicker": "türkischer akustikrock-sänger und songwriter",
+        "who": "Fazlı Teoman Yakupoğlu ist ein türkischer Akustikrock-Sänger und Songwriter. Auf Papatya ist die türkische Rocksängerin Özlem Tekin als Background-Sängerin zu hören.",
+        "facts": [
+          "Zu seinen größten Hits zählen Paramparça, Senden Önce Senden Sonra, 17 und Papatya.",
+          "Şebnem Ferah war außerdem auf ein paar Stücken von Teoman zu hören."
+        ]
+      },
+      "tr": {
+        "kicker": "türk akustik rock şarkıcısı ve söz yazarı",
+        "who": "Fazlı Teoman Yakupoğlu bir Türk akustik rock şarkıcısı ve söz yazarıdır. Papatya'da türk rock şarkıcısı Özlem Tekin arka vokal olarak yer alıyor.",
+        "facts": [
+          "En büyük hitleri arasında Paramparça, Senden Önce Senden Sonra, 17 ve Papatya bulunuyor.",
+          "Şebnem Ferah, Teoman'ın birkaç parçasında da yer aldı."
+        ]
+      }
+    }
+  ]
+}

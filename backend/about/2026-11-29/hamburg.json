@@ -1,0 +1,70 @@
+{
+  "city": "hamburg",
+  "day": "2026-11-29",
+  "nights": [
+    {
+      "id": "cb99f8a3-689e-429c-9138-310d21967e3d",
+      "slug": "lauren-sanderson-come-say-sum-tour-eu-uk-2027-4b7efd8b",
+      "title": "Lauren Sanderson - Come Say Sum Tour EU/UK 2027",
+      "name": "Lauren Sanderson",
+      "source_url": "https://en.wikipedia.org/wiki/Lauren_Sanderson",
+      "extract": "Lauren Sanderson is an American singer and songwriter originally from Fort Wayne, Indiana, currently based in Nashville. Her music blends influences from pop, R&B and hip hop, and through it she aims to empower her fans and be \"the voice for people who may not be able to speak\".",
+      "en": {
+        "kicker": "american singer and songwriter · fort wayne, indiana",
+        "who": "Lauren Sanderson is an American singer and songwriter originally from Fort Wayne, Indiana, currently based in Nashville. Her music blends influences from pop, R&B and hip hop. Through it she aims to empower her fans and be \"the voice for people who may not be able to speak\".",
+        "facts": [
+          "Lauren Sanderson is an American singer and songwriter originally from Fort Wayne, Indiana, currently based in Nashville.",
+          "Her music blends influences from pop, R&B and hip hop, and through it she aims to empower her fans and be \"the voice for people who may not be able to speak\"."
+        ]
+      },
+      "de": {
+        "kicker": "amerikanische sängerin, songwriterin · fort wayne, indiana",
+        "who": "Lauren Sanderson ist eine amerikanische Sängerin und Songwriterin, ursprünglich aus Fort Wayne, Indiana, derzeit in Nashville ansässig. Ihre Musik vereint Einflüsse aus Pop, R&B und Hip-Hop. Mit ihr möchte sie ihre Fans stärken und \"die Stimme für Menschen sein, die vielleicht nicht sprechen können\".",
+        "facts": [
+          "Lauren Sanderson ist eine amerikanische Sängerin und Songwriterin, ursprünglich aus Fort Wayne, Indiana, derzeit in Nashville ansässig.",
+          "Ihre Musik vereint Einflüsse aus Pop, R&B und Hip-Hop, und mit ihr möchte sie ihre Fans stärken und \"die Stimme für Menschen sein, die vielleicht nicht sprechen können\"."
+        ]
+      },
+      "tr": {
+        "kicker": "amerikalı şarkıcı ve söz yazarı · fort wayne, indiana",
+        "who": "Lauren Sanderson, aslen Fort Wayne, Indiana'dan olan ve şu an Nashville'de yaşayan Amerikalı bir şarkıcı ve söz yazarıdır. Müziği pop, R&B ve hip hop etkilerini harmanlar. Bu müzikle hayranlarını güçlendirmeyi ve \"konuşamayan insanların sesi\" olmayı amaçlar.",
+        "facts": [
+          "Lauren Sanderson, aslen Fort Wayne, Indiana'dan olan ve şu an Nashville'de yaşayan Amerikalı bir şarkıcı ve söz yazarıdır.",
+          "Müziği pop, R&B ve hip hop etkilerini harmanlar; bu müzikle hayranlarını güçlendirmeyi ve \"konuşamayan insanların sesi\" olmayı amaçlar."
+        ]
+      }
+    },
+    {
+      "id": "80ca1737-9da4-47cc-9b9d-c4c1a945fa6f",
+      "slug": "wizthemc-around-the-sun-tour-b01942ce",
+      "title": "WizTheMc - AROUND THE SUN TOUR",
+      "name": "WizTheMc",
+      "source_url": "https://en.wikipedia.org/wiki/WizTheMc",
+      "extract": "Sanele Sydow, better known by his stage name WizTheMc, is a South African singer-songwriter and record producer based in Berlin, Germany. He gained recognition for his 2020 single \"For a Minute\", which has over 76 million streams on Spotify, his 2025 collaboration with Bees & Honey, \"Show Me Love\" which has achieved gold certification in the UK, and top five chart positions in the UK and Germany with over 193M streams on Spotify.",
+      "en": {
+        "kicker": "south african singer-songwriter, producer · berlin",
+        "who": "Sanele Sydow, better known by his stage name WizTheMc, is a South African singer-songwriter and record producer based in Berlin, Germany. He gained recognition for his 2020 single \"For a Minute\". His 2025 collaboration with Bees & Honey, \"Show Me Love\", has achieved gold certification in the UK.",
+        "facts": [
+          "He gained recognition for his 2020 single \"For a Minute\", which has over 76 million streams on Spotify.",
+          "His 2025 collaboration with Bees & Honey, \"Show Me Love\", has achieved gold certification in the UK."
+        ]
+      },
+      "de": {
+        "kicker": "südafrikanischer singer-songwriter, produzent · berlin",
+        "who": "Sanele Sydow, besser bekannt unter seinem Künstlernamen WizTheMc, ist ein südafrikanischer Singer-Songwriter und Musikproduzent mit Sitz in Berlin, Deutschland. Bekannt wurde er durch seine Single \"For a Minute\" aus dem Jahr 2020. Seine Zusammenarbeit mit Bees & Honey, \"Show Me Love\" aus dem Jahr 2025, hat in Großbritannien Goldstatus erreicht.",
+        "facts": [
+          "Bekannt wurde er durch seine Single \"For a Minute\" aus dem Jahr 2020, die auf Spotify über 76 Millionen Streams hat.",
+          "Seine Zusammenarbeit mit Bees & Honey, \"Show Me Love\" aus dem Jahr 2025, hat in Großbritannien Goldstatus erreicht."
+        ]
+      },
+      "tr": {
+        "kicker": "güney afrikalı şarkıcı ve söz yazarı, yapımcı · berlin",
+        "who": "Sanele Sydow, sahne adı WizTheMc ile daha çok tanınan, Berlin, Almanya'da yaşayan bir Güney Afrikalı şarkıcı-söz yazarı ve plak yapımcısıdır. 2020 yılındaki \"For a Minute\" single'ı ile tanınmaya başladı. Bees & Honey ile 2025 yılında yaptığı \"Show Me Love\" işbirliği Birleşik Krallık'ta altın sertifika aldı.",
+        "facts": [
+          "2020 single'ı \"For a Minute\", Spotify'da 76 milyonu aşkın dinlenmeye sahip.",
+          "Bees & Honey ile yaptığı 2025 işbirliği \"Show Me Love\", Birleşik Krallık'ta altın sertifika kazandı."
+        ]
+      }
+    }
+  ]
+}

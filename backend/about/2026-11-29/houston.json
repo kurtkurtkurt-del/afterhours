@@ -1,0 +1,38 @@
+{
+  "city": "houston",
+  "day": "2026-11-29",
+  "nights": [
+    {
+      "id": "80ba25ef-836a-4a24-a4ff-f807e36960f9",
+      "slug": "bella-white-3ca50503",
+      "title": "Bella White",
+      "name": "Bella White",
+      "source_url": "https://en.wikipedia.org/wiki/Bella_White",
+      "extract": "Isabel Farley White, better known under her stage name Bella White, is a Canadian-American singer-songwriter and guitarist from Calgary, Alberta. Known for her work in Americana and bluegrass music, she has been recognized for blending traditional Appalachian music with contemporary songwriting. White has released three full-length albums and is signed to Rounder Records.",
+      "en": {
+        "kicker": "canadian-american singer-songwriter · calgary, alberta",
+        "who": "Isabel Farley White, better known under her stage name Bella White, is a Canadian-American singer-songwriter and guitarist from Calgary, Alberta. She works in Americana and bluegrass music.",
+        "facts": [
+          "Known for her work in Americana and bluegrass music, she has been recognized for blending traditional Appalachian music with contemporary songwriting.",
+          "White has released three full-length albums and is signed to Rounder Records."
+        ]
+      },
+      "de": {
+        "kicker": "kanadische singer-songwriterin · calgary, alberta",
+        "who": "Isabel Farley White, besser bekannt unter ihrem Künstlernamen Bella White, ist eine kanadisch-amerikanische Singer-Songwriterin und Gitarristin aus Calgary, Alberta. Sie arbeitet im Bereich Americana und Bluegrass.",
+        "facts": [
+          "Sie ist für ihre Arbeit im Bereich Americana und Bluegrass bekannt und wurde dafür gewürdigt, traditionelle Appalachen-Musik mit zeitgenössischem Songwriting zu verbinden.",
+          "White hat drei Langspielalben veröffentlicht und steht bei Rounder Records unter Vertrag."
+        ]
+      },
+      "tr": {
+        "kicker": "kanada-amerikalı şarkıcı-söz yazarı · calgary, alberta",
+        "who": "Isabel Farley White, sahne adı Bella White ile daha çok tanınan, Calgary, Alberta kökenli bir Kanada-Amerikalı şarkıcı-söz yazarı ve gitaristtir. Americana ve bluegrass müziğinde çalışır.",
+        "facts": [
+          "Americana ve bluegrass müziğindeki çalışmalarıyla tanınır ve geleneksel Appalachian müziğini çağdaş şarkı yazarlığıyla harmanlamasıyla öne çıkmıştır.",
+          "White üç tam uzunlukta albüm yayımladı ve Rounder Records ile sözleşmelidir."
+        ]
+      }
+    }
+  ]
+}

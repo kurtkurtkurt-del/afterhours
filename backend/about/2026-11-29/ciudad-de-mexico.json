@@ -1,0 +1,38 @@
+{
+  "city": "ciudad-de-mexico",
+  "day": "2026-11-29",
+  "nights": [
+    {
+      "id": "ba5169d0-8b77-4325-973e-5d2cc7dea2ad",
+      "slug": "atarashii-gakko-8af4781a",
+      "title": "ATARASHII GAKKO!",
+      "name": "Atarashii Gakko!",
+      "source_url": "https://en.wikipedia.org/wiki/Atarashii_Gakko!",
+      "extract": "Atarashii Gakko!, known in Japan as Atarashii Gakkou no Leaders , is a Japanese girl group formed in 2015. The group is jointly managed with Asobisystem, Twin Planet and TV Asahi Music. They made their Japanese debut in June 2017 under Victor Entertainment with the single \"Dokubana\", and their worldwide debut in January 2021 under 88rising with the single \"Nainainai\".",
+      "en": {
+        "kicker": "japanese girl group · formed 2015",
+        "who": "Atarashii Gakko is a Japanese girl group formed in 2015. The group is jointly managed with Asobisystem, Twin Planet and TV Asahi Music. They made their Japanese debut in June 2017 under Victor Entertainment, and their worldwide debut in January 2021 under 88rising.",
+        "facts": [
+          "Atarashii Gakko, known in Japan as Atarashii Gakkou no Leaders, is a Japanese girl group formed in 2015.",
+          "The group is jointly managed with Asobisystem, Twin Planet and TV Asahi Music."
+        ]
+      },
+      "de": {
+        "kicker": "japanische mädchengruppe · gegründet 2015",
+        "who": "Atarashii Gakko ist eine japanische Mädchengruppe, die 2015 gegründet wurde. Die Gruppe wird gemeinsam mit Asobisystem, Twin Planet und TV Asahi Music geführt. Ihr japanisches Debüt gab sie im Juni 2017 bei Victor Entertainment, ihr weltweites Debüt im Januar 2021 bei 88rising.",
+        "facts": [
+          "Atarashii Gakko, in Japan als Atarashii Gakkou no Leaders bekannt, ist eine japanische Mädchengruppe, die 2015 gegründet wurde.",
+          "Die Gruppe wird gemeinsam mit Asobisystem, Twin Planet und TV Asahi Music geführt."
+        ]
+      },
+      "tr": {
+        "kicker": "japon kız grubu · 2015'te kuruldu",
+        "who": "Atarashii Gakko 2015 yılında kurulmuş bir Japon kız grubudur. Grup, Asobisystem, Twin Planet ve TV Asahi Music ile birlikte yönetilmektedir. Japonya'daki ilk çıkışını Haziran 2017'de Victor Entertainment ile, dünya çapındaki ilk çıkışını ise Ocak 2021'de 88rising ile yaptı.",
+        "facts": [
+          "Japonya'da Atarashii Gakkou no Leaders adıyla bilinen Atarashii Gakko, 2015 yılında kurulmuş bir Japon kız grubudur.",
+          "Grup, Asobisystem, Twin Planet ve TV Asahi Music ile birlikte yönetilmektedir."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "city": "boston",
+  "day": "2026-11-29",
+  "nights": [
+    {
+      "id": "9b643982-9175-4188-99d0-a85203410f4a",
+      "slug": "gallant-dfacf4a2",
+      "title": "Gallant",
+      "name": "Gallant",
+      "source_url": "https://en.wikipedia.org/wiki/Gallant_(singer)",
+      "extract": "Christopher Joseph Gallant III, known professionally as Gallant, is an American singer and songwriter from Columbia, Maryland, signed to Mind of a Genius Records and Warner Bros. Records.",
+      "en": {
+        "kicker": "american singer and songwriter · columbia, maryland",
+        "who": "Christopher Joseph Gallant III, known professionally as Gallant, is an American singer and songwriter from Columbia, Maryland. He is signed to Mind of a Genius Records and Warner Bros. Records.",
+        "facts": [
+          "Gallant is an American singer and songwriter from Columbia, Maryland.",
+          "He is signed to Mind of a Genius Records and Warner Bros. Records."
+        ]
+      },
+      "de": {
+        "kicker": "amerikanischer singer-songwriter · columbia, maryland",
+        "who": "Christopher Joseph Gallant III, unter dem Künstlernamen Gallant bekannt, ist ein amerikanischer Sänger und Songwriter aus Columbia, Maryland. Er ist bei Mind of a Genius Records und Warner Bros. Records unter Vertrag.",
+        "facts": [
+          "Gallant ist ein amerikanischer Sänger und Songwriter aus Columbia, Maryland.",
+          "Er ist bei Mind of a Genius Records und Warner Bros. Records unter Vertrag."
+        ]
+      },
+      "tr": {
+        "kicker": "amerikalı şarkıcı ve söz yazarı · columbia, maryland",
+        "who": "Christopher Joseph Gallant III, sanatçı adıyla Gallant olarak bilinir ve Columbia, Maryland'den Amerikalı bir şarkıcı ve söz yazarıdır. Mind of a Genius Records ve Warner Bros. Records ile sözleşmelidir.",
+        "facts": [
+          "Gallant, Columbia, Maryland'den Amerikalı bir şarkıcı ve söz yazarıdır.",
+          "Mind of a Genius Records ve Warner Bros. Records ile sözleşmesi bulunmaktadır."
+        ]
+      }
+    }
+  ]
+}

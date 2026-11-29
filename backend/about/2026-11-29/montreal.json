@@ -1,0 +1,102 @@
+{
+  "city": "montreal",
+  "day": "2026-11-29",
+  "nights": [
+    {
+      "id": "72c57f21-4f90-40d6-a7c9-533b17873fdc",
+      "slug": "lily-seabird-4c2f7169",
+      "title": "LILY SEABIRD",
+      "name": "Lily Seabird",
+      "source_url": "https://en.wikipedia.org/wiki/Lily_Seabird",
+      "extract": "Lily Seabird is an American indie rock musician based in Burlington, Vermont. Seabird is currently signed to Lame-O Records.",
+      "en": {
+        "kicker": "american indie rock musician · burlington, vermont",
+        "who": "Lily Seabird is an American indie rock musician based in Burlington, Vermont. Seabird is currently signed to Lame-O Records.",
+        "facts": [
+          "Lily Seabird is an American indie rock musician based in Burlington, Vermont.",
+          "Seabird is currently signed to Lame-O Records."
+        ]
+      },
+      "de": {
+        "kicker": "us-amerikanischer indie-rock-musiker · burlington, vermont",
+        "who": "Lily Seabird ist ein US-amerikanischer Indie-Rock-Musiker mit Sitz in Burlington, Vermont. Seabird ist derzeit bei Lame-O Records unter Vertrag.",
+        "facts": [
+          "Lily Seabird ist ein US-amerikanischer Indie-Rock-Musiker mit Sitz in Burlington, Vermont.",
+          "Seabird ist derzeit bei Lame-O Records unter Vertrag."
+        ]
+      },
+      "tr": {
+        "kicker": "amerikalı indie rock müzisyeni · burlington, vermont",
+        "who": "Lily Seabird, Burlington, Vermont merkezli Amerikalı bir indie rock müzisyenidir. Seabird şu anda Lame-O Records ile sözleşmelidir.",
+        "facts": [
+          "Lily Seabird, Burlington, Vermont merkezli Amerikalı bir indie rock müzisyenidir.",
+          "Seabird şu anda Lame-O Records ile sözleşmelidir."
+        ]
+      }
+    },
+    {
+      "id": "2a9997ef-52e1-49de-a36d-f73614a60a49",
+      "slug": "mesto-01c1a528",
+      "title": "MESTO",
+      "name": "Mesto",
+      "source_url": "https://en.wikipedia.org/wiki/Mesto",
+      "extract": "Melle Kiet Stomp, known professionally as Mesto, is a Dutch musician, DJ, record producer and remixer. He rose to fame after working and collaborating with Martin Garrix on the single \"Bouncybob\".",
+      "en": {
+        "kicker": "dutch musician, dj, producer and remixer",
+        "who": "Melle Kiet Stomp, known professionally as Mesto, is a Dutch musician, DJ, record producer and remixer. He rose to fame after working and collaborating with Martin Garrix on the single “Bouncybob”.",
+        "facts": [
+          "Melle Kiet Stomp, known professionally as Mesto, is a Dutch musician, DJ, record producer and remixer.",
+          "He rose to fame after working and collaborating with Martin Garrix on the single “Bouncybob”."
+        ]
+      },
+      "de": {
+        "kicker": "niederländischer musiker, dj, produzent und remixer",
+        "who": "Melle Kiet Stomp, unter dem Künstlernamen Mesto bekannt, ist ein niederländischer Musiker, DJ, Musikproduzent und Remixer. Er wurde durch seine Arbeit und Zusammenarbeit mit Martin Garrix an der Single „Bouncybob“ bekannt.",
+        "facts": [
+          "Melle Kiet Stomp, unter dem Künstlernamen Mesto bekannt, ist ein niederländischer Musiker, DJ, Musikproduzent und Remixer.",
+          "Er wurde durch seine Arbeit und Zusammenarbeit mit Martin Garrix an der Single „Bouncybob“ bekannt."
+        ]
+      },
+      "tr": {
+        "kicker": "hollandalı müzisyen, dj, yapımcı ve remikser",
+        "who": "Melle Kiet Stomp, sahne adıyla Mesto, Hollandalı bir müzisyen, DJ, plak yapımcısı ve remikserdir. Martin Garrix ile çalışıp iş birliği yaptıktan sonra “Bouncybob” single’ı ile ün kazanmıştır.",
+        "facts": [
+          "Melle Kiet Stomp, sahne adıyla Mesto, Hollandalı bir müzisyen, DJ, plak yapımcısı ve remikserdir.",
+          "Martin Garrix ile çalışıp iş birliği yaptıktan sonra “Bouncybob” single’ı ile ün kazanmıştır."
+        ]
+      }
+    },
+    {
+      "id": "a9af390d-5d0d-47cc-8ea2-2f7e1074943b",
+      "slug": "dounia-batma-1c70043e",
+      "title": "Dounia Batma",
+      "name": "Dounia Batma",
+      "source_url": "https://en.wikipedia.org/wiki/Dounia_Batma",
+      "extract": "Dounia Batma is a Moroccan singer and actress who rose to popularity as the runner-up of the first season of Arab Idol on MBC. She lost the title against Egyptian contestant Carmen Suleiman.",
+      "en": {
+        "kicker": "moroccan singer and actress",
+        "who": "Dounia Batma is a Moroccan singer and actress who rose to popularity as the runner-up of the first season of Arab Idol on MBC. She lost the title against Egyptian contestant Carmen Suleiman.",
+        "facts": [
+          "Dounia Batma is a Moroccan singer and actress who rose to popularity as the runner-up of the first season of Arab Idol on MBC.",
+          "She lost the title against Egyptian contestant Carmen Suleiman."
+        ]
+      },
+      "de": {
+        "kicker": "marokkanische sängerin und schauspielerin",
+        "who": "Dounia Batma ist eine marokkanische Sängerin und Schauspielerin, die durch ihren zweiten Platz in der ersten Staffel von Arab Idol auf MBC bekannt wurde. Sie verlor den Titel an die ägyptische Kandidatin Carmen Suleiman.",
+        "facts": [
+          "Dounia Batma ist eine marokkanische Sängerin und Schauspielerin, die als Zweitplatzierte der ersten Staffel von Arab Idol auf MBC an Bekanntheit gewann.",
+          "Sie verlor den Titel an die ägyptische Kandidatin Carmen Suleiman."
+        ]
+      },
+      "tr": {
+        "kicker": "faslı şarkıcı ve oyuncu",
+        "who": "Dounia Batma, MBC kanalındaki Arab Idol’un ilk sezonunda ikinci olmasıyla ün kazanan Faslı bir şarkıcı ve oyuncudur. Unvanı Mısırlı yarışmacı Carmen Suleiman’a kaptırmıştır.",
+        "facts": [
+          "Dounia Batma, MBC kanalındaki Arab Idol’un ilk sezonunda ikinci olarak ün kazanan Faslı bir şarkıcı ve oyuncudur.",
+          "Unvanı Mısırlı yarışmacı Carmen Suleiman’a kaptırmıştır."
+        ]
+      }
+    }
+  ]
+}

@@ -5568,6 +5568,132 @@
    "slug": "prinz-grizzley-1c95160c",
    "city": "zurich",
    "why": "no page"
+  },
+  {
+   "id": "b60283a7-38f9-4b50-9401-99eddc86a2f7",
+   "slug": "mabel-matiz-60d1c3a2",
+   "city": "ankara",
+   "why": "extract too thin: a single sentence that gives no year or place and cannot supply two distinct facts or a 2-3 sentence description without going beyond it"
+  },
+  {
+   "id": "ed9f6af3-103d-4bbd-8d16-f36662890bc1",
+   "slug": "danny-brown-mohawk-20th-anniversary-a9a609f0",
+   "city": "austin",
+   "why": "extract is a single sentence; cannot supply two separate facts (thin)"
+  },
+  {
+   "id": "970fd788-10cf-4aee-951c-6f01d4081d7f",
+   "slug": "del-amitri-past-to-present-four-decades-of-their-d8c279c2",
+   "city": "glasgow",
+   "why": "night title 'Past to Present - Four Decades Of Their Greatest Music' reads as a retrospective or tribute show; the page is the band's, but the act on this night is not confirmed"
+  },
+  {
+   "id": "51bbf37d-7bc1-407b-b069-f87521239929",
+   "slug": "ogun-sanl-soy-99e3779a",
+   "city": "istanbul",
+   "why": "extract too thin: a single sentence, no second fact the extract states"
+  },
+  {
+   "id": "011b837b-f278-4d6e-b715-239fbfc54620",
+   "slug": "dead-poet-society-3605d835",
+   "city": "koln",
+   "why": "extract is a single sentence; cannot supply two distinct facts from it, and the name is close to the 1989 film Dead Poets Society"
+  },
+  {
+   "id": "66a52d72-4af7-45c8-8be7-8dac4fdafc91",
+   "slug": "alicia-villarreal-bendita-locura-tour-2026-07e8856c",
+   "city": "las-vegas",
+   "why": "extract too thin: one sentence giving only nationality and profession, no second fact to support two facts"
+  },
+  {
+   "id": "6120ce3d-2b95-48f9-8f4a-f768717e46a2",
+   "slug": "shakey-graves-fondness-etc-tour-9f494fa6",
+   "city": "montreal",
+   "why": "extract too thin: one sentence, not enough for two facts; no tour or album information in extract"
+  },
+  {
+   "id": "c61bf017-308f-4c5c-93e0-18ca782e9caf",
+   "slug": "almost-monday-thank-god-it-s-almost-monday-tour-8ee0062f",
+   "city": "munchen",
+   "why": "thin extract: only one sentence (American indie pop band based in San Diego, California), not enough for two fact sentences"
+  },
+  {
+   "id": "9be5f8c8-c463-4c16-8030-087292fd270f",
+   "slug": "sleepyhead-fdeccb43",
+   "city": "san-francisco",
+   "why": "extract is a single sentence; cannot support two facts"
+  },
+  {
+   "id": "0720e57a-acc7-4ddc-9332-5ab31f15334a",
+   "slug": "noah-gundersen-rites-of-spring-eu-uk-tour-d61323fe",
+   "city": "warszawa",
+   "why": "extract is a single sentence; thin, not enough for two facts"
+  },
+  {
+   "id": "499de6eb-2a5a-4d12-ad69-c21c036000a5",
+   "slug": "gallant-bdadeda9",
+   "city": "washington",
+   "why": "thin extract: one sentence giving only origin and record labels, not enough for a bio or two facts"
+  },
+  {
+   "id": "e944b62d-005e-4543-ade9-f3338d987744",
+   "slug": "tyla-the-a-pop-world-tour-795e0df5",
+   "city": "austin",
+   "why": "check: tr names a music style the extract does not state"
+  },
+  {
+   "id": "7d3ad200-20b9-4906-aa41-72d96067761e",
+   "slug": "artemas-getting-up-to-no-good-d00a6b85",
+   "city": "birmingham",
+   "why": "check: title names a song the extract never mentions"
+  },
+  {
+   "id": "64a42b26-260e-4f56-a318-b8ce5d5a02db",
+   "slug": "the-blackout-0aa513b2",
+   "city": "birmingham",
+   "why": "check: en who names a different album than de/tr; en and de/tr disagree"
+  },
+  {
+   "id": "15cd31be-9f9e-44fc-9495-c0f80534c1be",
+   "slug": "trans-siberian-orchestra-the-ghosts-of-christmas-374bee77",
+   "city": "dallas",
+   "why": "check: en facts and who claim things the extract does not contain"
+  },
+  {
+   "id": "b7b82cb7-482e-451e-9914-6d2f47f2d27f",
+   "slug": "jonas-brothers-the-burning-up-tour-all-over-agai-088b11ac",
+   "city": "las-vegas",
+   "why": "check: album list in the facts runs past the extract cut"
+  },
+  {
+   "id": "f4f9b0fb-4c13-4862-927e-78e070e072fb",
+   "slug": "elmiene-41672e2f",
+   "city": "manchester",
+   "why": "check: de uses a female noun for an act the extract calls he"
+  },
+  {
+   "id": "e42cb81d-001e-4f5b-a0ef-cbf428b569e2",
+   "slug": "the-mavericks-3b007fc1",
+   "city": "nashville",
+   "why": "check: death and reunion claims are not in the extract"
+  },
+  {
+   "id": "2c11690b-9f6b-402f-b80b-0d3e811e61f2",
+   "slug": "jonas-brothers-the-burning-up-tour-all-over-agai-4dc9c279",
+   "city": "seattle",
+   "why": "check: album list in fact 1 runs past the extract cut"
+  },
+  {
+   "id": "b804cc0d-18d7-4e70-92c1-fd08f8db50d1",
+   "slug": "josie-edwards-ac63cc53",
+   "city": "toronto",
+   "why": "check: en who omits a 2026 release that de/tr state"
+  },
+  {
+   "id": "1bfd6447-a061-440e-8969-4de6453702bf",
+   "slug": "gwar-25c9c5cd",
+   "city": "washington",
+   "why": "check: en who omits the 2014 death that de/tr state"
   }
  ]
 }

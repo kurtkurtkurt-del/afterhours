@@ -1,0 +1,38 @@
+{
+  "city": "vancouver",
+  "day": "2026-11-29",
+  "nights": [
+    {
+      "id": "001d6551-a5c8-43cf-b58c-b122e02472ce",
+      "slug": "victoria-monet-frequency-of-love-tour-e8f1072b",
+      "title": "Victoria Monét: Frequency Of Love Tour",
+      "name": "Victoria Monét",
+      "source_url": "https://en.wikipedia.org/wiki/Victoria_Mon%C3%A9t",
+      "extract": "Victoria Monét McCants is an American singer-songwriter. First gaining recognition for her songwriting work, Monét pursued a recording career with the release of a series of extended plays (EPs); her fifth, Jaguar (2020) was met with critical acclaim. Her debut studio album, Jaguar II (2023), became her commercial breakthrough and was supported by the hit single \"On My Mama\", which peaked within the top 40 of the Billboard Hot 100 and earned a Grammy Award nomination for Record of the Year. The nomination was among seven she received at the 66th Annual Grammy Awards, from which she won Best New Artist, Best R&B Album and Best Engineered Album, Non-Classical.",
+      "en": {
+        "kicker": "american singer-songwriter · debut album, 2023",
+        "who": "Victoria Monét McCants is an American singer-songwriter. She first gained recognition for her songwriting work and then pursued a recording career with a series of extended plays. Her debut studio album, Jaguar II, was released in 2023.",
+        "facts": [
+          "Her debut studio album, Jaguar II (2023), became her commercial breakthrough and was supported by the hit single \"On My Mama\", which peaked within the top 40 of the Billboard Hot 100 and earned a Grammy Award nomination for Record of the Year.",
+          "At the 66th Annual Grammy Awards she received seven nominations, from which she won Best New Artist, Best R&B Album and Best Engineered Album, Non-Classical."
+        ]
+      },
+      "de": {
+        "kicker": "amerikanische songwriterin · debütalbum, 2023",
+        "who": "Victoria Monét McCants ist eine amerikanische Singer-Songwriterin. Sie wurde zunächst für ihre Arbeit als Songwriterin bekannt und verfolgte danach eine Plattenkarriere mit einer Reihe von Extended Plays. Ihr Debütalbum Jaguar II erschien 2023.",
+        "facts": [
+          "Ihr Debütstudioalbum Jaguar II (2023) wurde ihr kommerzieller Durchbruch und wurde von der Single \"On My Mama\" unterstützt, die sich in den Top 40 der Billboard Hot 100 platzierte und eine Grammy-Nominierung für Record of the Year einbrachte.",
+          "Bei den 66. Grammy Awards erhielt sie sieben Nominierungen, von denen sie Best New Artist, Best R&B Album und Best Engineered Album, Non-Classical gewann."
+        ]
+      },
+      "tr": {
+        "kicker": "amerikalı şarkıcı ve söz yazarı · ilk albüm, 2023",
+        "who": "Victoria Monét McCants, Amerikalı bir şarkıcı ve söz yazarıdır. Önce söz yazarlığı çalışmalarıyla tanınmış, ardından bir dizi uzun soluklu EP ile kayıt kariyerine yönelmiştir. Debut stüdyo albümü Jaguar II 2023 yılında yayımlanmıştır.",
+        "facts": [
+          "Debut stüdyo albümü Jaguar II (2023) onun ticari atılımı oldu; albüm, Billboard Hot 100 listesinin ilk 40'ına giren \"On My Mama\" adlı hit single ile desteklendi ve bu şarkı Record of the Year dalında bir Grammy adaylığı kazandı.",
+          "66. Grammy Ödülleri'nde yedi adaylık aldı; bunlardan Best New Artist, Best R&B Album ve Best Engineered Album, Non-Classical kategorilerinde ödül kazandı."
+        ]
+      }
+    }
+  ]
+}

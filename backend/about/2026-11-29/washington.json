@@ -1,0 +1,70 @@
+{
+  "city": "washington",
+  "day": "2026-11-29",
+  "nights": [
+    {
+      "id": "c464ae68-154d-4753-8776-f689d6527ca1",
+      "slug": "shaun-cassidy-unwrapped-songs-and-stories-for-th-c068c20e",
+      "title": "Shaun Cassidy - UNWRAPPED: Songs & Stories For The Holidays",
+      "name": "Shaun Cassidy",
+      "source_url": "https://en.wikipedia.org/wiki/Shaun_Cassidy",
+      "extract": "Shaun Paul Cassidy is an American singer, actor, television producer and screenwriter. He has created or produced a number of television series, including American Gothic, Roar, and Invasion. Cassidy was also an executive producer and writer for NBC's medical drama New Amsterdam.",
+      "en": {
+        "kicker": "american singer, actor and producer",
+        "who": "Shaun Cassidy is an American singer, actor, television producer and screenwriter. He has created or produced a number of television series. He was also an executive producer and writer for NBC's medical drama New Amsterdam.",
+        "facts": [
+          "Shaun Paul Cassidy is an American singer, actor, television producer and screenwriter.",
+          "He has created or produced a number of television series, including American Gothic, Roar, and Invasion."
+        ]
+      },
+      "de": {
+        "kicker": "amerikanischer sänger, schauspieler und produzent",
+        "who": "Shaun Cassidy ist ein amerikanischer Sänger, Schauspieler, Fernsehproduzent und Drehbuchautor. Er hat eine Reihe von Fernsehserien geschaffen oder produziert. Außerdem war er ausführender Produzent und Autor des Medizindramas New Amsterdam beim Sender NBC.",
+        "facts": [
+          "Shaun Paul Cassidy ist ein amerikanischer Sänger, Schauspieler, Fernsehproduzent und Drehbuchautor.",
+          "Er hat eine Reihe von Fernsehserien geschaffen oder produziert, darunter American Gothic, Roar und Invasion."
+        ]
+      },
+      "tr": {
+        "kicker": "amerikalı şarkıcı, oyuncu ve yapımcı",
+        "who": "Shaun Cassidy bir Amerikalı şarkıcı, oyuncu, televizyon yapımcısı ve senaristtir. Pek çok televizyon dizisi yaratmış ya da yapımcılığını üstlenmiştir. Ayrıca NBC'nin tıbbi drama dizisi New Amsterdam'ın yürütücü yapımcısı ve yazarıydı.",
+        "facts": [
+          "Shaun Paul Cassidy, Amerikalı bir şarkıcı, oyuncu, televizyon yapımcısı ve senaristtir.",
+          "American Gothic, Roar ve Invasion dahil olmak üzere pek çok televizyon dizisi yaratmış ya da yapımcılığını üstlenmiştir."
+        ]
+      }
+    },
+    {
+      "id": "ad3cdc68-782c-460e-9340-5b16040459a2",
+      "slug": "montell-fish-the-nest-tour-46475b31",
+      "title": "Montell Fish - The Nest Tour",
+      "name": "Montell Fish",
+      "source_url": "https://en.wikipedia.org/wiki/Montell_Fish",
+      "extract": "Montell James Frazier, also known as Montell Fish, is an American singer-songwriter. Formerly making music under the CCM genre, he switched to alternative R&B and neo soul. He has since signed to Virgin Music Group for distribution and released two albums under the deal: Jamie in 2022 and Charlotte in 2024.",
+      "en": {
+        "kicker": "american singer-songwriter",
+        "who": "Montell James Frazier, also known as Montell Fish, is an American singer-songwriter. He formerly made music in the CCM genre before switching to alternative R&B and neo soul. He has since signed to Virgin Music Group for distribution.",
+        "facts": [
+          "Montell James Frazier, also known as Montell Fish, is an American singer-songwriter.",
+          "He has since signed to Virgin Music Group for distribution and released two albums under the deal: Jamie in 2022 and Charlotte in 2024."
+        ]
+      },
+      "de": {
+        "kicker": "amerikanischer singer-songwriter",
+        "who": "Montell James Frazier, auch bekannt als Montell Fish, ist ein amerikanischer Singer-Songwriter. Früher machte er Musik im CCM-Genre, bevor er zu alternativem R&B und Neo-Soul wechselte. Inzwischen hat er einen Vertrag mit der Virgin Music Group für den Vertrieb seiner Musik.",
+        "facts": [
+          "Montell James Frazier, auch bekannt als Montell Fish, ist ein amerikanischer Singer-Songwriter.",
+          "Er hat einen Vertrag mit Virgin Music Group für den Vertrieb unterzeichnet und im Rahmen dieses Vertrags zwei Alben veröffentlicht: Jamie 2022 und Charlotte 2024."
+        ]
+      },
+      "tr": {
+        "kicker": "amerikalı şarkıcı-söz yazarı",
+        "who": "Montell James Frazier, Montell Fish adıyla da bilinen, Amerikalı bir şarkıcı ve söz yazarıdır. Daha önce CCM türünde müzik yapıyordu, sonra alternatif R&B ve neo soul'a yöneldi. Dağıtım için Virgin Music Group ile anlaşma imzalamıştır.",
+        "facts": [
+          "Montell James Frazier, Montell Fish olarak da bilinen, Amerikalı bir şarkıcı ve söz yazarıdır.",
+          "Bu anlaşma kapsamında dağıtım için Virgin Music Group ile anlaşmış ve Jamie (2022) ile Charlotte (2024) adlı iki albüm yayımlamıştır."
+        ]
+      }
+    }
+  ]
+}

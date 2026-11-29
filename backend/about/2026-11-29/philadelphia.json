@@ -1,0 +1,70 @@
+{
+  "city": "philadelphia",
+  "day": "2026-11-29",
+  "nights": [
+    {
+      "id": "11b2e316-f0ef-4daf-8058-a99229eee9b9",
+      "slug": "blasterjaxx-ages-21-4021422f",
+      "title": "Blasterjaxx - Ages 21+",
+      "name": "Blasterjaxx",
+      "source_url": "https://en.wikipedia.org/wiki/Blasterjaxx",
+      "extract": "Blasterjaxx is a Dutch DJ and record production duo composed of Thom Jongkind and Idir Makhlaf, originated in The Hague and active since 2010. They are mostly known for producing big room house and electro house music, being more active in the first genre.",
+      "en": {
+        "kicker": "dj and record production duo · The Hague, since 2010",
+        "who": "Blasterjaxx is a Dutch DJ and record production duo made up of Thom Jongkind and Idir Makhlaf. The duo originated in The Hague and has been active since 2010. They are mostly known for producing big room house and electro house music, though they are more active in the first genre.",
+        "facts": [
+          "Blasterjaxx is a Dutch DJ and record production duo composed of Thom Jongkind and Idir Makhlaf, originated in The Hague and active since 2010.",
+          "They are mostly known for producing big room house and electro house music, being more active in the first genre."
+        ]
+      },
+      "de": {
+        "kicker": "dj- und produktionsduo · Den Haag, seit 2010",
+        "who": "Blasterjaxx ist ein niederländisches DJ- und Produktionsduo, bestehend aus Thom Jongkind und Idir Makhlaf. Das Duo stammt aus Den Haag und ist seit 2010 aktiv. Bekannt ist es vor allem für die Produktion von Big-Room-House- und Electro-House-Musik, wobei es im erstgenannten Genre aktiver ist.",
+        "facts": [
+          "Blasterjaxx ist ein niederländisches DJ- und Produktionsduo, bestehend aus Thom Jongkind und Idir Makhlaf, das in Den Haag entstand und seit 2010 aktiv ist.",
+          "Sie sind vor allem für die Produktion von Big-Room-House- und Electro-House-Musik bekannt, wobei sie im erstgenannten Genre aktiver sind."
+        ]
+      },
+      "tr": {
+        "kicker": "dj ve müzik yapım ikilisi · Lahey, 2010'dan beri",
+        "who": "Blasterjaxx, Thom Jongkind ve Idir Makhlaf'tan oluşan Hollandalı bir DJ ve müzik yapım ikilisidir. İkili Lahey'de ortaya çıkmış ve 2010'dan beri aktiftir. Çoğunlukla big room house ve electro house müziği üretmeleriyle bilinirler; bu türlerden ilkinde daha aktiftirler.",
+        "facts": [
+          "Blasterjaxx, Thom Jongkind ve Idir Makhlaf'tan oluşan Hollandalı bir DJ ve müzik yapım ikilisidir; Lahey'de ortaya çıkmış ve 2010'dan beri aktiftir.",
+          "Çoğunlukla big room house ve electro house müziği üretmeleriyle bilinirler; bu türlerden ilkinde daha aktiftirler."
+        ]
+      }
+    },
+    {
+      "id": "d6bc8a66-d697-46af-a55c-e7086390940c",
+      "slug": "grayscale-5c406ff6",
+      "title": "Grayscale",
+      "name": "Grayscale",
+      "source_url": "https://en.wikipedia.org/wiki/Grayscale_(band)",
+      "extract": "Grayscale are an American rock band from Philadelphia, Pennsylvania. Formed in 2011, the group features lead vocalist and guitarist Collin Walsh, lead guitarist and backing vocalist Andrew Kyne, rhythm guitarist and backing vocalist Dallas Molster, and drummer Nick Veno.",
+      "en": {
+        "kicker": "american rock band · Philadelphia, 2011",
+        "who": "Grayscale are an American rock band from Philadelphia, Pennsylvania. The group, formed in 2011, features lead vocalist and guitarist Collin Walsh, lead guitarist and backing vocalist Andrew Kyne, rhythm guitarist and backing vocalist Dallas Molster, and drummer Nick Veno.",
+        "facts": [
+          "Grayscale are an American rock band from Philadelphia, Pennsylvania.",
+          "Formed in 2011, the group features lead vocalist and guitarist Collin Walsh, lead guitarist and backing vocalist Andrew Kyne, rhythm guitarist and backing vocalist Dallas Molster, and drummer Nick Veno."
+        ]
+      },
+      "de": {
+        "kicker": "amerikanische rockband · Philadelphia, 2011",
+        "who": "Grayscale sind eine amerikanische Rockband aus Philadelphia, Pennsylvania. Die 2011 gegründete Gruppe umfasst Leadsänger und Gitarrist Collin Walsh, Leadgitarrist und Background-Sänger Andrew Kyne, Rhythmusgitarrist und Background-Sänger Dallas Molster sowie Schlagzeuger Nick Veno.",
+        "facts": [
+          "Grayscale sind eine amerikanische Rockband aus Philadelphia, Pennsylvania.",
+          "Die 2011 gegründete Gruppe umfasst Leadsänger und Gitarrist Collin Walsh, Leadgitarrist und Background-Sänger Andrew Kyne, Rhythmusgitarrist und Background-Sänger Dallas Molster sowie Schlagzeuger Nick Veno."
+        ]
+      },
+      "tr": {
+        "kicker": "amerikalı rock grubu · Philadelphia, 2011",
+        "who": "Grayscale, Pennsylvania eyaletinin Philadelphia kentinden bir Amerikalı rock grubudur. 2011'de kurulan grubun kadrosunda baş vokal ve gitarda Collin Walsh, solo gitarda ve destek vokallerinde Andrew Kyne, ritim gitarda ve destek vokallerinde Dallas Molster ve davulda Nick Veno yer alır.",
+        "facts": [
+          "Grayscale, Pennsylvania eyaletinin Philadelphia kentinden bir Amerikalı rock grubudur.",
+          "2011'de kurulan grubun kadrosunda baş vokal ve gitarda Collin Walsh, solo gitarda ve destek vokallerinde Andrew Kyne, ritim gitarda ve destek vokallerinde Dallas Molster ve davulda Nick Veno yer alır."
+        ]
+      }
+    }
+  ]
+}

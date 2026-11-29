@@ -1,0 +1,70 @@
+{
+  "city": "austin",
+  "day": "2026-11-29",
+  "nights": [
+    {
+      "id": "89f4d105-20ec-48ff-9ee0-ddb2fa36b10c",
+      "slug": "eric-benet-56daed4d",
+      "title": "Eric Benet",
+      "name": "Eric Benét",
+      "source_url": "https://en.wikipedia.org/wiki/Eric_Ben%C3%A9t",
+      "extract": "Eric Benét Jordan is an American R&B singer-songwriter and musician. He has been nominated for four Grammy Awards.",
+      "en": {
+        "kicker": "american r&b singer-songwriter",
+        "who": "Eric Benét Jordan is an American R&B singer-songwriter and musician. He has been nominated for four Grammy Awards.",
+        "facts": [
+          "Eric Benét Jordan is an American R&B singer-songwriter and musician.",
+          "He has been nominated for four Grammy Awards."
+        ]
+      },
+      "de": {
+        "kicker": "amerikanischer r&b-singer-songwriter",
+        "who": "Eric Benét Jordan ist ein amerikanischer R&B-Singer-Songwriter und Musiker. Er wurde für vier Grammy Awards nominiert.",
+        "facts": [
+          "Eric Benét Jordan ist ein amerikanischer R&B-Singer-Songwriter und Musiker.",
+          "Er wurde für vier Grammy Awards nominiert."
+        ]
+      },
+      "tr": {
+        "kicker": "amerikalı r&b şarkıcı ve söz yazarı",
+        "who": "Eric Benét Jordan, amerikalı bir R&B şarkıcı, söz yazarı ve müzisyendir. Dört Grammy Ödülü için aday gösterilmiştir.",
+        "facts": [
+          "Eric Benét Jordan, amerikalı bir R&B şarkıcı, söz yazarı ve müzisyendir.",
+          "Dört Grammy Ödülü için aday gösterilmiştir."
+        ]
+      }
+    },
+    {
+      "id": "0c000488-1369-42bf-9325-a9abb88a8e9c",
+      "slug": "blue-october-c6844c63",
+      "title": "Blue October",
+      "name": "Blue October",
+      "source_url": "https://en.wikipedia.org/wiki/Blue_October",
+      "extract": "Blue October is an American rock band originally from Houston, Texas, formed in 1995. It currently consists of singer/guitarist Justin Furstenfeld, drummer Jeremy Furstenfeld, multi-instrumentalist Ryan Delahoussaye, bassist Matt Noveskey, and lead guitarist Will Knaak.",
+      "en": {
+        "kicker": "american rock band · houston, texas, 1995",
+        "who": "Blue October is an American rock band originally from Houston, Texas, formed in 1995. It currently consists of singer/guitarist Justin Furstenfeld, drummer Jeremy Furstenfeld, multi-instrumentalist Ryan Delahoussaye, bassist Matt Noveskey, and lead guitarist Will Knaak.",
+        "facts": [
+          "Blue October is an American rock band originally from Houston, Texas, formed in 1995.",
+          "It currently consists of singer/guitarist Justin Furstenfeld, drummer Jeremy Furstenfeld, multi-instrumentalist Ryan Delahoussaye, bassist Matt Noveskey, and lead guitarist Will Knaak."
+        ]
+      },
+      "de": {
+        "kicker": "amerikanische rockband · houston, texas, 1995",
+        "who": "Blue October ist eine amerikanische Rockband, ursprünglich aus Houston, Texas, die 1995 gegründet wurde. Sie besteht derzeit aus Sänger und Gitarrist Justin Furstenfeld, Schlagzeuger Jeremy Furstenfeld, Multiinstrumentalist Ryan Delahoussaye, Bassist Matt Noveskey und Leadgitarrist Will Knaak.",
+        "facts": [
+          "Blue October ist eine amerikanische Rockband, ursprünglich aus Houston, Texas, die 1995 gegründet wurde.",
+          "Sie besteht derzeit aus Sänger und Gitarrist Justin Furstenfeld, Schlagzeuger Jeremy Furstenfeld, Multiinstrumentalist Ryan Delahoussaye, Bassist Matt Noveskey und Leadgitarrist Will Knaak."
+        ]
+      },
+      "tr": {
+        "kicker": "amerikalı rock grubu · houston, texas, 1995",
+        "who": "Blue October, 1995 yılında kurulan ve aslen Houston, Texas'tan gelen amerikalı bir rock grubudur. Şu anda şarkıcı ve gitarist Justin Furstenfeld, davulcu Jeremy Furstenfeld, çok enstrümanlı Ryan Delahoussaye, basçı Matt Noveskey ve solo gitarist Will Knaak'tan oluşmaktadır.",
+        "facts": [
+          "Blue October, 1995 yılında kurulan ve aslen Houston, Texas'tan gelen amerikalı bir rock grubudur.",
+          "Şu anda şarkıcı ve gitarist Justin Furstenfeld, davulcu Jeremy Furstenfeld, çok enstrümanlı Ryan Delahoussaye, basçı Matt Noveskey ve solo gitarist Will Knaak'tan oluşmaktadır."
+        ]
+      }
+    }
+  ]
+}

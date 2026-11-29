@@ -1,0 +1,38 @@
+{
+  "city": "izmir",
+  "day": "2026-11-29",
+  "nights": [
+    {
+      "id": "4562cfb2-50c0-4c48-a155-690025aad5aa",
+      "slug": "faz-l-say-2027-beethoven-y-l-konserleri-781a1a44",
+      "title": "Fazıl Say: 2027 Beethoven Yılı Konserleri",
+      "name": "Fazıl Say",
+      "source_url": "https://en.wikipedia.org/wiki/Faz%C4%B1l_Say",
+      "extract": "Fazıl Say is a Turkish classical concert pianist and composer. He is known to often play his own compositions in his concerts, on top of a repertoire that includes Beethoven, Chopin, Bach and Mozart.",
+      "en": {
+        "kicker": "turkish classical concert pianist and composer",
+        "who": "Fazıl Say is a Turkish classical concert pianist and composer. He is known to often play his own compositions in his concerts, on top of a repertoire that includes Beethoven, Chopin, Bach and Mozart.",
+        "facts": [
+          "Fazıl Say is a Turkish classical concert pianist and composer.",
+          "He is known to often play his own compositions in his concerts, on top of a repertoire that includes Beethoven, Chopin, Bach and Mozart."
+        ]
+      },
+      "de": {
+        "kicker": "türkischer klassischer konzertpianist und komponist",
+        "who": "Fazıl Say ist ein türkischer klassischer Konzertpianist und Komponist. Er ist dafür bekannt, in seinen Konzerten häufig eigene Kompositionen zu spielen, neben einem Repertoire, zu dem Beethoven, Chopin, Bach und Mozart gehören.",
+        "facts": [
+          "Fazıl Say ist ein türkischer klassischer Konzertpianist und Komponist.",
+          "Er ist dafür bekannt, in seinen Konzerten häufig seine eigenen Kompositionen zu spielen, neben einem Repertoire, zu dem Beethoven, Chopin, Bach und Mozart gehören."
+        ]
+      },
+      "tr": {
+        "kicker": "türk klasik konser piyanisti ve bestecisi",
+        "who": "Fazıl Say, Türk klasik konser piyanisti ve bestecisidir. Konserlerinde kendi bestelerini sık sık çalmasıyla bilinir; repertuvarında ise Beethoven, Chopin, Bach ve Mozart da yer alır.",
+        "facts": [
+          "Fazıl Say, Türk klasik konser piyanisti ve bestecisidir.",
+          "Konserlerinde kendi bestelerini sık sık çalmasıyla bilinir; repertuvarında ise Beethoven, Chopin, Bach ve Mozart da yer alır."
+        ]
+      }
+    }
+  ]
+}

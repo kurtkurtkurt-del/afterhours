@@ -1,0 +1,70 @@
+{
+  "city": "glasgow",
+  "day": "2026-11-29",
+  "nights": [
+    {
+      "id": "0cdd1340-56c2-419f-845c-2c00434c74a1",
+      "slug": "vistas-d14c6005",
+      "title": "Vistas",
+      "name": "Vistas",
+      "source_url": "https://en.wikipedia.org/wiki/Vistas_(band)",
+      "extract": "Vistas are a Scottish indie rock band from Edinburgh, Scotland. They released their debut studio album Everything Changes in the End in May 2020. The group consists of Prentice Robertson, Dylan Rush and Jamie Law.",
+      "en": {
+        "kicker": "scottish indie rock band · edinburgh, scotland",
+        "who": "Vistas are a Scottish indie rock band from Edinburgh, Scotland. The group consists of Prentice Robertson, Dylan Rush and Jamie Law.",
+        "facts": [
+          "They released their debut studio album Everything Changes in the End in May 2020.",
+          "The group consists of Prentice Robertson, Dylan Rush and Jamie Law."
+        ]
+      },
+      "de": {
+        "kicker": "schottische indie-rockband · edinburgh, schottland",
+        "who": "Vistas sind eine schottische Indie-Rockband aus Edinburgh, Schottland. Die Gruppe besteht aus Prentice Robertson, Dylan Rush und Jamie Law.",
+        "facts": [
+          "Sie veröffentlichten im Mai 2020 ihr Debütalbum Everything Changes in the End.",
+          "Die Gruppe besteht aus Prentice Robertson, Dylan Rush und Jamie Law."
+        ]
+      },
+      "tr": {
+        "kicker": "iskoç indie rock grubu · edinburgh, iskoçya",
+        "who": "Vistas, İskoçya'nın Edinburgh kentinden bir İskoç indie rock grubudur. Grup Prentice Robertson, Dylan Rush ve Jamie Law'dan oluşmaktadır.",
+        "facts": [
+          "Mayıs 2020'de ilk stüdyo albümleri Everything Changes in the End'i yayımladılar.",
+          "Grup Prentice Robertson, Dylan Rush ve Jamie Law'dan oluşmaktadır."
+        ]
+      }
+    },
+    {
+      "id": "f1f4571b-7272-4036-bb2d-bfe118c62099",
+      "slug": "barenaked-ladies-409bca06",
+      "title": "Barenaked Ladies",
+      "name": "Barenaked Ladies",
+      "source_url": "https://en.wikipedia.org/wiki/Barenaked_Ladies",
+      "extract": "Barenaked Ladies are a Canadian rock band formed in Scarborough, Ontario, in 1988. The group began as a duo of singer-guitarists Ed Robertson and Steven Page and expanded to a quintet with bassist Jim Creeggan, percussionist and keyboardist Andy Creeggan, and drummer Tyler Stewart. Multi-instrumentalist Kevin Hearn replaced Andy Creeggan in 1995. Page left the band in 2009; Robertson, Jim Creeggan, Stewart and Hearn have continued as a quartet.",
+      "en": {
+        "kicker": "canadian rock band · scarborough, ontario, 1988",
+        "who": "Barenaked Ladies are a Canadian rock band formed in Scarborough, Ontario, in 1988. The group began as a duo of singer-guitarists Ed Robertson and Steven Page and expanded to a quintet with bassist Jim Creeggan, percussionist and keyboardist Andy Creeggan, and drummer Tyler Stewart.",
+        "facts": [
+          "Multi-instrumentalist Kevin Hearn replaced Andy Creeggan in 1995.",
+          "Page left the band in 2009; Robertson, Jim Creeggan, Stewart and Hearn have continued as a quartet."
+        ]
+      },
+      "de": {
+        "kicker": "kanadische rockband · scarborough, ontario, 1988",
+        "who": "Barenaked Ladies sind eine kanadische Rockband, die 1988 in Scarborough, Ontario, gegründet wurde. Die Gruppe begann als Duo der Sänger und Gitarristen Ed Robertson und Steven Page und wuchs zu einem Quintett mit Bassist Jim Creeggan, Perkussionist und Keyboarder Andy Creeggan und Schlagzeuger Tyler Stewart.",
+        "facts": [
+          "Multiinstrumentalist Kevin Hearn ersetzte 1995 Andy Creeggan.",
+          "Page verließ die Band 2009; Robertson, Jim Creeggan, Stewart und Hearn machen als Quartett weiter."
+        ]
+      },
+      "tr": {
+        "kicker": "kanadalı rock grubu · scarborough, ontario, 1988",
+        "who": "Barenaked Ladies, 1988'de Ontario'nun Scarborough kentinde kurulmuş bir Kanadalı rock grubudur. Grup, şarkıcı-gitaristler Ed Robertson ve Steven Page'in oluşturduğu bir ikili olarak başladı ve bassist Jim Creeggan, perküsyoncu ve klavyeci Andy Creeggan ile davulcu Tyler Stewart'ın katılmasıyla beşli bir gruba dönüştü.",
+        "facts": [
+          "Çok enstrümanlı Kevin Hearn, 1995'te Andy Creeggan'ın yerini aldı.",
+          "Page 2009'da gruptan ayrıldı; Robertson, Jim Creeggan, Stewart ve Hearn dörtlü olarak devam etti."
+        ]
+      }
+    }
+  ]
+}

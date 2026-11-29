@@ -1,0 +1,134 @@
+{
+  "city": "birmingham",
+  "day": "2026-11-29",
+  "nights": [
+    {
+      "id": "24329042-62a5-4738-9660-38bfc7ad5d31",
+      "slug": "hard-fi-3909c72b",
+      "title": "Hard-Fi",
+      "name": "Hard-Fi",
+      "source_url": "https://en.wikipedia.org/wiki/Hard-Fi",
+      "extract": "Hard-Fi are an English indie rock band, formed in 2003 in Staines-upon-Thames, Surrey. The band consists of Richard Archer, Ross Phillips, Kai Stephens and Steve Kemp.",
+      "en": {
+        "kicker": "english indie rock band · staines-upon-thames, 2003",
+        "who": "Hard-Fi are an English indie rock band from Staines-upon-Thames, Surrey, formed in 2003. Richard Archer, Ross Phillips, Kai Stephens and Steve Kemp make up the band.",
+        "facts": [
+          "Hard-Fi are an English indie rock band, formed in 2003 in Staines-upon-Thames, Surrey.",
+          "The band consists of Richard Archer, Ross Phillips, Kai Stephens and Steve Kemp."
+        ]
+      },
+      "de": {
+        "kicker": "englische indie-rock-band · staines-upon-thames, 2003",
+        "who": "Hard-Fi sind eine englische Indie-Rock-Band aus Staines-upon-Thames in Surrey, gegründet 2003. Die Band besteht aus Richard Archer, Ross Phillips, Kai Stephens und Steve Kemp.",
+        "facts": [
+          "Hard-Fi sind eine englische Indie-Rock-Band, die 2003 in Staines-upon-Thames, Surrey, gegründet wurde.",
+          "Die Band besteht aus Richard Archer, Ross Phillips, Kai Stephens und Steve Kemp."
+        ]
+      },
+      "tr": {
+        "kicker": "ingiliz indie rock grubu · staines-upon-thames, 2003",
+        "who": "Hard-Fi, 2003 yılında Surrey'deki Staines-upon-Thames'te kurulmuş bir İngiliz indie rock grubudur. Grubun üyeleri Richard Archer, Ross Phillips, Kai Stephens ve Steve Kemp'tir.",
+        "facts": [
+          "Hard-Fi, 2003 yılında Surrey'deki Staines-upon-Thames'te kurulmuş bir İngiliz indie rock grubudur.",
+          "Grup, Richard Archer, Ross Phillips, Kai Stephens ve Steve Kemp'ten oluşur."
+        ]
+      }
+    },
+    {
+      "id": "f0201667-b3c3-498b-880c-b9f63287cdd0",
+      "slug": "sam-shackleton-67e4824e",
+      "title": "Sam Shackleton",
+      "name": "Sam Shackleton",
+      "source_url": "https://en.wikipedia.org/wiki/Sam_Shackleton",
+      "extract": "Sam Shackleton, also known as Sorley the Bard, is a Scottish folk musician, singer-songwriter, and clawhammer banjoist from Stirling. Based in Edinburgh, he records traditional trans-Atlantic folk music and original tracks.",
+      "en": {
+        "kicker": "scottish folk musician · based in edinburgh",
+        "who": "Sam Shackleton, also known as Sorley the Bard, is a Scottish folk musician, singer-songwriter, and clawhammer banjoist from Stirling. He is based in Edinburgh.",
+        "facts": [
+          "Sam Shackleton, also known as Sorley the Bard, is a Scottish folk musician, singer-songwriter, and clawhammer banjoist from Stirling.",
+          "Based in Edinburgh, he records traditional trans-Atlantic folk music and original tracks."
+        ]
+      },
+      "de": {
+        "kicker": "schottischer folk-musiker · edinburgh",
+        "who": "Sam Shackleton, auch bekannt als Sorley the Bard, ist ein schottischer Folkmusiker, Singer-Songwriter und Clawhammer-Banjospieler aus Stirling. Er lebt in Edinburgh.",
+        "facts": [
+          "Sam Shackleton, auch bekannt als Sorley the Bard, ist ein schottischer Folkmusiker, Singer-Songwriter und Clawhammer-Banjospieler aus Stirling.",
+          "In Edinburgh nimmt er traditionelle transatlantische Folkmusik und eigene Stücke auf."
+        ]
+      },
+      "tr": {
+        "kicker": "iskoç folk müzisyeni · edinburgh merkezli",
+        "who": "Sorley the Bard olarak da bilinen Sam Shackleton, Stirling'den bir İskoç folk müzisyeni, şarkıcı-söz yazarı ve clawhammer banjo çalgıcısıdır. Edinburgh'da yaşamaktadır.",
+        "facts": [
+          "Sorley the Bard olarak da bilinen Sam Shackleton, Stirling'den bir İskoç folk müzisyeni, şarkıcı-söz yazarı ve clawhammer banjo çalgıcısıdır.",
+          "Edinburgh merkezli olarak geleneksel trans-Atlantik folk müziği ve özgün parçalar kaydeder."
+        ]
+      }
+    },
+    {
+      "id": "4f74f6d7-31f7-438b-90b7-f02a7329a777",
+      "slug": "ocean-colour-scene-c9ca7b33",
+      "title": "Ocean Colour Scene",
+      "name": "Ocean Colour Scene",
+      "source_url": "https://en.wikipedia.org/wiki/Ocean_Colour_Scene",
+      "extract": "Ocean Colour Scene are an English rock band formed in Moseley, Birmingham in 1989. They have had five top 10 albums, including a number one in 1997. They have also achieved seventeen top 40 singles and six top 10 singles to date.",
+      "en": {
+        "kicker": "english rock band · moseley, birmingham, 1989",
+        "who": "Ocean Colour Scene are an English rock band formed in Moseley, Birmingham in 1989. They have had five top 10 albums, including a number one in 1997.",
+        "facts": [
+          "They have had five top 10 albums, including a number one in 1997.",
+          "They have also achieved seventeen top 40 singles and six top 10 singles to date."
+        ]
+      },
+      "de": {
+        "kicker": "englische rock-band · moseley, birmingham, 1989",
+        "who": "Ocean Colour Scene sind eine englische Rockband, die 1989 in Moseley in Birmingham gegründet wurde. Die Band hatte fünf Top-10-Alben, darunter ein Album auf Platz eins im Jahr 1997.",
+        "facts": [
+          "Die Band hatte fünf Top-10-Alben, darunter ein Album auf Platz eins im Jahr 1997.",
+          "Außerdem erreichte sie siebzehn Top-40-Singles und bis heute sechs Top-10-Singles."
+        ]
+      },
+      "tr": {
+        "kicker": "ingiliz rock grubu · moseley, birmingham, 1989",
+        "who": "Ocean Colour Scene, 1989 yılında Birmingham'ın Moseley semtinde kurulmuş bir İngiliz rock grubudur. Grubun 1997'de bir numaraya ulaşan albümü de dahil olmak üzere beş ilk 10 albümü vardır.",
+        "facts": [
+          "Grup, aralarında 1997'de bir numaraya ulaşan albümün de bulunduğu beş adet ilk 10 albüme sahiptir.",
+          "Ayrıca bugüne kadar on yedi ilk 40 single'a ve altı ilk 10 single'a ulaşmıştır."
+        ]
+      }
+    },
+    {
+      "id": "698850d2-30b8-4987-9b53-20c27b14ef83",
+      "slug": "ghostface-killah-ed541867",
+      "title": "Ghostface Killah",
+      "name": "Ghostface Killah",
+      "source_url": "https://en.wikipedia.org/wiki/Ghostface_Killah",
+      "extract": "Dennis David Coles, better known by his stage name Ghostface Killah, is an American rapper and a member of the hip-hop group Wu-Tang Clan. After the group achieved breakthrough success in the aftermath of Enter the Wu-Tang , the members went on to pursue solo careers to varying levels of success. Ghostface Killah debuted his solo career with Ironman, which was well received by music critics, in 1996. He has enjoyed continued success in the years that have followed, releasing critically acclaimed albums such as Supreme Clientele (2000) and Fishscale (2006). His stage name was taken from one of the characters in the 1979 kung fu film The Mystery of Chess Boxing. He is the founder of his own re",
+      "en": {
+        "kicker": "american rapper and wu-tang clan member",
+        "who": "Dennis David Coles, better known by his stage name Ghostface Killah, is an American rapper and a member of the hip-hop group Wu-Tang Clan. He has enjoyed continued success in the years that have followed.",
+        "facts": [
+          "Ghostface Killah debuted his solo career with Ironman, which was well received by music critics, in 1996.",
+          "His stage name was taken from one of the characters in the 1979 kung fu film The Mystery of Chess Boxing."
+        ]
+      },
+      "de": {
+        "kicker": "amerikanischer rapper und wu-tang-clan-mitglied",
+        "who": "Dennis David Coles, besser bekannt unter seinem Künstlernamen Ghostface Killah, ist ein amerikanischer Rapper und Mitglied der Hip-Hop-Gruppe Wu-Tang Clan. In den Jahren danach hatte er weiterhin Erfolg.",
+        "facts": [
+          "Ghostface Killah debütierte 1996 mit dem von Musikkritikern gut aufgenommenen Album Ironman als Solokünstler.",
+          "Sein Künstlername stammt von einer Figur aus dem Kung-Fu-Film The Mystery of Chess Boxing von 1979."
+        ]
+      },
+      "tr": {
+        "kicker": "amerikalı rapçi ve wu-tang clan üyesi",
+        "who": "Sahne adı Ghostface Killah ile daha çok tanınan Dennis David Coles, Amerikalı bir rapçi ve hip-hop grubu Wu-Tang Clan’in üyesidir. Sonraki yıllarda da başarısını sürdürdü.",
+        "facts": [
+          "Ghostface Killah, solo kariyerine 1996’da müzik eleştirmenlerince iyi karşılanan Ironman albümüyle başladı.",
+          "Sahne adı, 1979 yapımı kung fu filmi The Mystery of Chess Boxing’deki karakterlerden birinden alındı."
+        ]
+      }
+    }
+  ]
+}

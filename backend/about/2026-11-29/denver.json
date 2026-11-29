@@ -1,0 +1,38 @@
+{
+  "city": "denver",
+  "day": "2026-11-29",
+  "nights": [
+    {
+      "id": "18c6eaab-8205-43c9-a747-368b574641b4",
+      "slug": "suicide-silence-reminders-of-hell-tour-b27c283f",
+      "title": "Suicide Silence: REMINDERS OF HELL TOUR",
+      "name": "Suicide Silence",
+      "source_url": "https://en.wikipedia.org/wiki/Suicide_Silence",
+      "extract": "Suicide Silence is an American deathcore band from Riverside, California. The band was established in 2002, and has released seven studio albums, three EPs, and nineteen music videos. They were awarded the Revolver Golden God award for \"Best New Talent\" in 2009. The group currently consists of guitarist Mark Heylmun, bassist Dan Kenny, vocalist Hernan \"Eddie\" Hermida and drummer Ernie Iniguez.",
+      "en": {
+        "kicker": "american deathcore band · Riverside, California, 2002",
+        "who": "Suicide Silence is an American deathcore band from Riverside, California. The band was established in 2002, and has released seven studio albums, three EPs, and nineteen music videos. The group currently consists of guitarist Mark Heylmun, bassist Dan Kenny, vocalist Hernan \"Eddie\" Hermida and drummer Ernie Iniguez.",
+        "facts": [
+          "The band was established in 2002, and has released seven studio albums, three EPs, and nineteen music videos.",
+          "They were awarded the Revolver Golden God award for \"Best New Talent\" in 2009."
+        ]
+      },
+      "de": {
+        "kicker": "amerikanische deathcore-band · Riverside, Kalifornien, 2002",
+        "who": "Suicide Silence ist eine amerikanische Deathcore-Band aus Riverside, Kalifornien. Die Band wurde 2002 gegründet und hat sieben Studioalben, drei EPs und neunzehn Musikvideos veröffentlicht. Zur Band gehören derzeit Gitarrist Mark Heylmun, Bassist Dan Kenny, Sänger Hernan „Eddie“ Hermida und Schlagzeuger Ernie Iniguez.",
+        "facts": [
+          "Die Band wurde 2002 gegründet und hat sieben Studioalben, drei EPs und neunzehn Musikvideos veröffentlicht.",
+          "Sie wurden 2009 mit dem Revolver Golden God Award in der Kategorie „Best New Talent“ ausgezeichnet."
+        ]
+      },
+      "tr": {
+        "kicker": "amerikalı deathcore grubu · Riverside, California, 2002",
+        "who": "Suicide Silence, Riverside, California'dan gelen Amerikalı bir deathcore grubudur. Grup 2002 yılında kuruldu ve yedi stüdyo albümü, üç EP ve on dokuz müzik videosu yayımladı. Grubun şu anki kadrosunda gitarist Mark Heylmun, basçı Dan Kenny, vokalist Hernan \"Eddie\" Hermida ve davulcu Ernie Iniguez yer alıyor.",
+        "facts": [
+          "Grup 2002 yılında kuruldu ve yedi stüdyo albümü, üç EP ve on dokuz müzik videosu yayımladı.",
+          "2009 yılında Revolver Golden God ödülünün \"En İyi Yeni Yetenek\" kategorisinde ödüllendirildiler."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "city": "toronto",
+  "day": "2026-11-29",
+  "nights": [
+    {
+      "id": "cf44dbde-8111-4f00-a9d0-a26225f0e18c",
+      "slug": "dax-the-anger-management-tour-11a6c7a9",
+      "title": "Dax: The Anger Management Tour",
+      "name": "Dax",
+      "source_url": "https://en.wikipedia.org/wiki/Dax_(rapper)",
+      "extract": "Daniel Nwosu Jr., professionally known by his stage name Dax, is a Nigerian-Canadian and American singer and rapper. He has recorded three albums, Pain Paints Paintings (2021), From a Man's Perspective (2024) and Anger Management (2026). He has achieved certifications in Canada and the United States for his singles \"Dear God\", \"Dear Alcohol\" and \"To Be a Man.\"",
+      "en": {
+        "kicker": "singer and rapper · albums from 2021",
+        "who": "Daniel Nwosu Jr., professionally known by his stage name Dax, is a Nigerian-Canadian and American singer and rapper. His work includes three albums, from Pain Paints Paintings (2021) to Anger Management (2026). Three of his singles have achieved certifications in Canada and the United States.",
+        "facts": [
+          "He has recorded three albums, Pain Paints Paintings (2021), From a Man's Perspective (2024) and Anger Management (2026).",
+          "He has achieved certifications in Canada and the United States for his singles \"Dear God\", \"Dear Alcohol\" and \"To Be a Man.\""
+        ]
+      },
+      "de": {
+        "kicker": "sänger und rapper · alben ab 2021",
+        "who": "Daniel Nwosu Jr., unter seinem Künstlernamen Dax bekannt, ist ein nigerianisch-kanadischer und US-amerikanischer Sänger und Rapper. Sein Werk umfasst drei Alben, von Pain Paints Paintings (2021) bis Anger Management (2026). Drei seiner Singles wurden in Kanada und den Vereinigten Staaten zertifiziert.",
+        "facts": [
+          "Er hat drei Alben aufgenommen: Pain Paints Paintings (2021), From a Man's Perspective (2024) und Anger Management (2026).",
+          "Er hat in Kanada und den Vereinigten Staaten Zertifizierungen für seine Singles \"Dear God\", \"Dear Alcohol\" und \"To Be a Man.\" erreicht."
+        ]
+      },
+      "tr": {
+        "kicker": "şarkıcı ve rapçi · 2021'den beri albümler",
+        "who": "Daniel Nwosu Jr., sahne adı Dax ile tanınır ve Nijeryalı-Kanadalı ve Amerikalı bir şarkıcı ve rapçidir. Pain Paints Paintings (2021), From a Man's Perspective (2024) ve Anger Management (2026) olmak üzere üç albümü vardır. Üç single'ı Kanada ve Amerika Birleşik Devletleri'nde sertifika almıştır.",
+        "facts": [
+          "Üç albüm kaydetmiştir: Pain Paints Paintings (2021), From a Man's Perspective (2024) ve Anger Management (2026).",
+          "Single'ları \"Dear God\", \"Dear Alcohol\" ve \"To Be a Man.\" için Kanada ve Amerika Birleşik Devletleri'nde sertifikalar kazanmıştır."
+        ]
+      }
+    },
+    {
+      "id": "9e9536b8-75aa-48ce-a38c-aa4b111a7bbf",
+      "slug": "dragonforce-inhuman-rampage-20th-anniversary-03941851",
+      "title": "DragonForce: Inhuman Rampage 20th Anniversary",
+      "name": "DragonForce",
+      "source_url": "https://en.wikipedia.org/wiki/DragonForce",
+      "extract": "DragonForce are a British power metal band from London, formed in 1999. They are known for their long and fast guitar solos, fantasy-themed lyrics and retro video game-influenced sound. The band themselves refer to their music as \"extreme power metal\".",
+      "en": {
+        "kicker": "british power metal band · london, 1999",
+        "who": "DragonForce are a British power metal band from London, formed in 1999. They are known for long and fast guitar solos, fantasy-themed lyrics and a sound influenced by retro video games.",
+        "facts": [
+          "They are known for their long and fast guitar solos, fantasy-themed lyrics and retro video game-influenced sound.",
+          "The band themselves refer to their music as \"extreme power metal\"."
+        ]
+      },
+      "de": {
+        "kicker": "britische power-metal-band · london, 1999",
+        "who": "DragonForce sind eine britische Power-Metal-Band aus London, gegründet 1999. Sie sind bekannt für lange und schnelle Gitarrensoli, fantasy-geprägte Texte und einen Sound, der von Retro-Videospielen beeinflusst ist.",
+        "facts": [
+          "Sie sind bekannt für lange und schnelle Gitarrensoli, fantasy-geprägte Texte und einen von Retro-Videospielen beeinflussten Sound.",
+          "Die Band selbst bezeichnet ihre Musik als \"extreme power metal\"."
+        ]
+      },
+      "tr": {
+        "kicker": "ingiliz power metal grubu · londra, 1999",
+        "who": "DragonForce, 1999 yılında kurulmuş, Londra'dan bir İngiliz power metal grubudur. Uzun ve hızlı gitar sololarıyla, fantezi temalı sözleriyle ve retro video oyunlarından etkilenen sesiyle tanınır.",
+        "facts": [
+          "Uzun ve hızlı gitar sololarıyla, fantezi temalı sözleriyle ve retro video oyunlarından etkilenen sesiyle bilinirler.",
+          "Grup, müziğini kendisi \"extreme power metal\" olarak tanımlar."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "city": "berlin",
+  "day": "2026-11-29",
+  "nights": [
+    {
+      "id": "119c0f0a-45fe-40d7-8e0c-b36307db89be",
+      "slug": "ibeyi-6834c6b2",
+      "title": "Ibeyi",
+      "name": "Ibeyi",
+      "source_url": "https://en.wikipedia.org/wiki/Ibeyi",
+      "extract": "Ibeyi is a French musical duo consisting of twin sisters Lisa-Kaindé Diaz and Naomi Diaz. The duo sings in English, French, Spanish and Yoruba, In Yoruba, Ibeyi (Ìbejì) means \"twins\".",
+      "en": {
+        "kicker": "french musical duo",
+        "who": "Ibeyi is a French musical duo made up of twin sisters Lisa-Kaindé Diaz and Naomi Diaz. The duo sings in English, French, Spanish and Yoruba. In Yoruba, the name Ibeyi (Ìbejì) means twins.",
+        "facts": [
+          "Ibeyi is a French musical duo consisting of twin sisters Lisa-Kaindé Diaz and Naomi Diaz.",
+          "The duo sings in English, French, Spanish and Yoruba."
+        ]
+      },
+      "de": {
+        "kicker": "französisches musikduo",
+        "who": "Ibeyi ist ein französisches Musikduo, das aus den Zwillingsschwestern Lisa-Kaindé Diaz und Naomi Diaz besteht. Das Duo singt auf Englisch, Französisch, Spanisch und Yoruba. In der Sprache Yoruba bedeutet Ibeyi (Ìbejì) „Zwillinge“.",
+        "facts": [
+          "Ibeyi ist ein französisches Musikduo, das aus den Zwillingsschwestern Lisa-Kaindé Diaz und Naomi Diaz besteht.",
+          "Das Duo singt auf Englisch, Französisch, Spanisch und Yoruba."
+        ]
+      },
+      "tr": {
+        "kicker": "fransız müzik ikilisi",
+        "who": "Ibeyi, ikiz kardeşler Lisa-Kaindé Diaz ve Naomi Diaz’dan oluşan bir Fransız müzik ikilisidir. İkili İngilizce, Fransızca, İspanyolca ve Yorubaca şarkı söyler. Yorubaca’da Ibeyi (Ìbejì) “ikizler” anlamına gelir.",
+        "facts": [
+          "Ibeyi, ikiz kardeşler Lisa-Kaindé Diaz ve Naomi Diaz’dan oluşan bir Fransız müzik ikilisidir.",
+          "İkili İngilizce, Fransızca, İspanyolca ve Yorubaca şarkı söyler."
+        ]
+      }
+    }
+  ]
+}

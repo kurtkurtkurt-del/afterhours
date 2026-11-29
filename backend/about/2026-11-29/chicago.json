@@ -1,0 +1,70 @@
+{
+  "city": "chicago",
+  "day": "2026-11-29",
+  "nights": [
+    {
+      "id": "50fb29bc-4c0b-4320-8310-4c63550abee5",
+      "slug": "bleood-60c50c54",
+      "title": "bleood",
+      "name": "Bleood",
+      "source_url": "https://en.wikipedia.org/wiki/Bleood",
+      "extract": "Jamari Isiaha Spencer-Brown, known professionally as Bleood, is an American rapper and record producer. He initially emerged as a member of New York City rapper Xaviersobased's collective 1c34.",
+      "en": {
+        "kicker": "american rapper and record producer",
+        "who": "Bleood is the professional name of Jamari Isiaha Spencer-Brown. He is an American rapper and record producer. He initially emerged as a member of New York City rapper Xaviersobased's collective 1c34.",
+        "facts": [
+          "Jamari Isiaha Spencer-Brown, known professionally as Bleood, is an American rapper and record producer.",
+          "He initially emerged as a member of New York City rapper Xaviersobased's collective 1c34."
+        ]
+      },
+      "de": {
+        "kicker": "amerikanischer rapper und musikproduzent",
+        "who": "Bleood ist der Künstlername von Jamari Isiaha Spencer-Brown. Er ist ein amerikanischer Rapper und Musikproduzent. Zunächst trat er als Mitglied des Kollektivs 1c34 des New Yorker Rappers Xaviersobased in Erscheinung.",
+        "facts": [
+          "Jamari Isiaha Spencer-Brown, unter dem Künstlernamen Bleood bekannt, ist ein amerikanischer Rapper und Musikproduzent.",
+          "Er trat zunächst als Mitglied des Kollektivs 1c34 des New Yorker Rappers Xaviersobased in Erscheinung."
+        ]
+      },
+      "tr": {
+        "kicker": "amerikalı rapçi ve plak yapımcısı",
+        "who": "Bleood, Jamari Isiaha Spencer-Brown'ın sahne adıdır. Amerikalı bir rapçi ve plak yapımcısıdır. Başlangıçta New York'lu rapçi Xaviersobased'in 1c34 kolektifinin bir üyesi olarak öne çıktı.",
+        "facts": [
+          "Profesyonel olarak Bleood adıyla bilinen Jamari Isiaha Spencer-Brown, Amerikalı bir rapçi ve plak yapımcısıdır.",
+          "Başlangıçta New York'lu rapçi Xaviersobased'in 1c34 kolektifinin bir üyesi olarak ortaya çıktı."
+        ]
+      }
+    },
+    {
+      "id": "f319ff7c-431e-43ff-a9b8-e30e43747f1d",
+      "slug": "yaelokre-ae03e9fa",
+      "title": "Yaelokre",
+      "name": "Yaelokre",
+      "source_url": "https://en.wikipedia.org/wiki/Yaelokre",
+      "extract": "Christopher Kristjansson, known professionally as Keath Ósk, is a Filipino-Icelandic singer-songwriter and multimedia artist known for their folk music storytelling project under the stage name Yaelokre. Ósk began releasing music under the project name in early 2024, going viral on TikTok in July of the same year for their song \"Harpy Hare\", entering the TikTok Billboard Top 50 and topping Spotify's Global Viral Songs Chart the same year.",
+      "en": {
+        "kicker": "filipino-icelandic singer-songwriter · since early 2024",
+        "who": "Yaelokre is the stage name of Keath Ósk, a Filipino-Icelandic singer-songwriter and multimedia artist. Ósk is known for a folk music storytelling project under the stage name Yaelokre.",
+        "facts": [
+          "Ósk began releasing music under the project name in early 2024.",
+          "Ósk went viral on TikTok in July 2024 for the song \"Harpy Hare\", entering the TikTok Billboard Top 50 and topping Spotify's Global Viral Songs Chart the same year."
+        ]
+      },
+      "de": {
+        "kicker": "filipino-isländischer singer-songwriter · seit anfang 2024",
+        "who": "Yaelokre ist der Künstlername von Keath Ósk, einem filipino-isländischen Singer-Songwriter und multimedialen Künstler. Ósk ist für ein Folk-Musik-Storytelling-Projekt unter diesem Künstlernamen bekannt.",
+        "facts": [
+          "Ósk begann Anfang 2024, unter dem Projektnamen Musik zu veröffentlichen.",
+          "Ósk wurde im Juli 2024 mit dem Song \"Harpy Hare\" auf TikTok viral, zog in die TikTok Billboard Top 50 ein und erreichte im selben Jahr die Spitze von Spotifys Global Viral Songs Chart."
+        ]
+      },
+      "tr": {
+        "kicker": "filipinli-izlandalı şarkıcı-söz yazarı · 2024 başından beri",
+        "who": "Yaelokre, Keath Ósk'ün sahne adıdır. Ósk, Filipinli-İzlandalı bir şarkıcı, söz yazarı ve çoklu ortam sanatçısıdır; bu sahne adı altında yürüttüğü halk müziği hikâye anlatımı projesiyle tanınır.",
+        "facts": [
+          "Ósk, 2024 başında bu proje adıyla müzik yayımlamaya başladı.",
+          "Ósk, 2024'ün Temmuz ayında \"Harpy Hare\" şarkısıyla TikTok'ta viral oldu, aynı yıl TikTok Billboard Top 50 listesine girdi ve Spotify'ın Global Viral Songs listesinin zirvesine çıktı."
+        ]
+      }
+    }
+  ]
+}
