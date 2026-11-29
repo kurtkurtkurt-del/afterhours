@@ -1,0 +1,14 @@
+{
+  "city": "busan",
+  "day": "2026-12-06",
+  "sparks": [
+    {
+      "kind": "walk",
+      "title": { "en": "walk the haeundae light show.", "de": "spaziergang durch die haeundae-lichtshow.", "tr": "haeundae ışık gösterisinde yürüyüş." },
+      "line": { "en": "the haeundae light festival runs until 10 jan. a slow evening walk along the beach with the lights on.", "de": "das lichtfestival in haeundae läuft bis 10. januar. ein langsamer abendspaziergang am strand bei eingeschaltetem licht.", "tr": "haeundae ışık festivali 10 ocak'a kadar sürüyor. ışıklar yanarken sahil boyunca ağır bir akşam yürüyüşü." },
+      "place": { "en": "haeundae beach", "de": "haeundae beach", "tr": "haeundae beach" },
+      "hour": 18, "minute": 0,
+      "why": "The 13th Haeundae Light Festival 2026 runs 28 Nov to 10 Jan per a busan.go.kr city notice; the exact lighting spot is not confirmed."
+    }
+  ]
+}

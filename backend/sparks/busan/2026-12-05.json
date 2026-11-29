@@ -1,0 +1,14 @@
+{
+  "city": "busan",
+  "day": "2026-12-05",
+  "sparks": [
+    {
+      "kind": "festival",
+      "title": { "en": "street festa on gwangbok-ro.", "de": "street festa in der gwangbok-straße.", "tr": "gwangbok-ro'da sokak festası." },
+      "line": { "en": "the december street festa on the pedestrian part of gwangbok-ro: parade, street shows, pop-up acts. the city lists 16:00 to 20:00; some listings run later.", "de": "das dezember-straßenfest auf dem fußgängerabschnitt der gwangbok-straße: umzug, straßenshows, pop-up-auftritte. die stadt nennt 16:00 bis 20:00.", "tr": "gwangbok-ro'nun yaya bölümünde aralık sokak festası: geçit töreni, sokak gösterileri, pop-up sahneler. şehir 16:00 ile 20:00 arası veriyor." },
+      "place": { "en": "gwangbok-ro", "de": "gwangbok-ro", "tr": "gwangbok-ro" },
+      "hour": 16, "minute": 0,
+      "why": "The busan.go.kr city press release and events calendar list the Street Festa for Saturday 5 Dec on Gwangbok-ro, Jung-gu; Visit Busan gives 16:00 to 22:00."
+    }
+  ]
+}

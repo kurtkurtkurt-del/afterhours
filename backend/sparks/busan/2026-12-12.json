@@ -1,0 +1,14 @@
+{
+  "city": "busan",
+  "day": "2026-12-12",
+  "sparks": [
+    {
+      "kind": "festival",
+      "title": { "en": "gwangbok-ro balcony music show.", "de": "balkonkonzert auf der gwangbok-straße.", "tr": "gwangbok-ro balkon müzik gösterisi." },
+      "line": { "en": "live acts on the gwangbok-ro balcony stage in the evening, 18:00 to 21:00. the same show runs again on 19 dec.", "de": "live-acts auf der balkonbühne der gwangbok-straße am abend, 18:00 bis 21:00. die gleiche show läuft am 19. dezember noch einmal.", "tr": "akşam gwangbok-ro balkon sahnesinde canlı performanslar, 18:00 ile 21:00 arası. aynı gösteri 19 aralık'ta tekrar ediyor." },
+      "place": { "en": "gwangbok-ro", "de": "gwangbok-ro", "tr": "gwangbok-ro" },
+      "hour": 18, "minute": 0,
+      "why": "Visit Busan and the busan.go.kr city calendar list the Balcony Music Show on 12 and 19 Dec, 6:00 to 9:00 p.m., on Gwangbok-ro."
+    }
+  ]
+}

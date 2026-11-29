@@ -1,0 +1,14 @@
+{
+  "city": "busan",
+  "day": "2026-12-04",
+  "sparks": [
+    {
+      "kind": "festival",
+      "title": { "en": "christmas village at the cinema center.", "de": "weihnachtsdorf am kino-zentrum.", "tr": "sinema merkezi'nde noel köyü." },
+      "line": { "en": "the christmas village in haeundae, outdoor plaza by the cinema center. paid tickets, book ahead; weekdays open 16:00 to 22:00.", "de": "das weihnachtsdorf in haeundae auf dem freiplatz am kino-zentrum. kostenpflichtige tickets, vorher buchen; wochentags 16:00 bis 22:00 geöffnet.", "tr": "haeundae'deki noel köyü, sinema merkezi'nin açık alanında. ücretli bilet, önceden alın; hafta içi 16:00 ile 22:00 arası açık." },
+      "place": { "en": "busan cinema center", "de": "busan cinema center", "tr": "busan cinema center" },
+      "hour": 17, "minute": 0,
+      "why": "Christmas Village Busan 2026 runs 26 Nov to 25 Dec at the Busan Cinema Center; weekday hours from popga.co.kr, a single listing, so check before going."
+    }
+  ]
+}
