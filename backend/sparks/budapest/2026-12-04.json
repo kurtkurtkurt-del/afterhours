@@ -1,0 +1,14 @@
+{
+  "city": "budapest",
+  "day": "2026-12-04",
+  "sparks": [
+    {
+      "kind": "skate",
+      "title": { "en": "skate on the city park ice rink.", "de": "schlittschuhlaufen auf der stadtpark-eisbahn.", "tr": "városliget'te buz pateni." },
+      "line":  { "en": "the outdoor rink in the city park runs all winter; go after work while it is lit.", "de": "die freiluft-eisbahn im stadtpark läuft den ganzen winter; komm nach der arbeit, solange sie beleuchtet ist.", "tr": "şehir parkı'ndaki açık hava buz pisti kış boyunca açık; iş çıkışı, ışıklar yanarken gel." },
+      "place": { "en": "városligeti műjégpálya", "de": "városligeti műjégpálya", "tr": "városligeti műjégpálya" },
+      "hour": 17, "minute": 0,
+      "why": "InYourPocket's City Park Ice Rink 2027 listing gives the season as 28 Nov 2026 to 28 Feb 2027; hours depend on the weather."
+    }
+  ]
+}

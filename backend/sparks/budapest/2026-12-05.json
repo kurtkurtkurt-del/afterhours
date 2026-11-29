@@ -1,0 +1,14 @@
+{
+  "city": "budapest",
+  "day": "2026-12-05",
+  "sparks": [
+    {
+      "kind": "walk",
+      "title": { "en": "stroll the vörösmarty christmas market.", "de": "bummel über den vörösmarty-weihnachtsmarkt.", "tr": "vörösmarty noel pazarı'nda bir gezinti." },
+      "line":  { "en": "the square market is free to enter and open late; walk the stalls, then on to the basilica market for a second round.", "de": "der platzmarkt ist frei zugänglich und hat lange offen; die stände abgehen, dann zur basilika für eine zweite runde.", "tr": "meydan pazarı ücretsiz ve geç saate kadar açık; tezgahları gez, sonra bir tur daha için bazilika'ya geç." },
+      "place": { "en": "vörösmarty tér", "de": "vörösmarty tér", "tr": "vörösmarty tér" },
+      "hour": 17, "minute": 30,
+      "why": "InYourPocket lists the vörösmarty tér market for 13 Nov to 31 Dec 2026, and Meininger Hotels gives its Friday and Saturday hours as 11:00 to 22:00."
+    }
+  ]
+}
