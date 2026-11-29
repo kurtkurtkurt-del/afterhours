@@ -1,0 +1,657 @@
+{
+  "city": "munchen",
+  "day": "2026-11-29",
+  "sparks": [
+    {
+      "kind": "derby",
+      "title": {
+        "en": "no bayern today, so the pub is quiet.",
+        "de": "heute kein bayern, das kilians ist ruhig.",
+        "tr": "bugün bayern yok, pub sakin."
+      },
+      "line": {
+        "en": "the bayern game was yesterday in hamburg. sunday at kilians is for replays, a pint and a table by the screen.",
+        "de": "das bayern-spiel war gestern in hamburg. sonntags im kilians gibt es zusammenfassungen, ein bier und einen tisch am bildschirm.",
+        "tr": "bayern maçı dün hamburg'daydı. pazar günü kilians'ta özetler, bir bira ve ekran yanında bir masa var."
+      },
+      "place": {
+        "en": "kilians irish pub",
+        "de": "kilians irish pub",
+        "tr": "kilians irish pub"
+      },
+      "hour": 17,
+      "minute": 0,
+      "why": "No Bayern match found for Sun 29.11; the last was HSV – Bayern on 28.11 (fcbayern.com). Generic version, indoors for the cold."
+    },
+    {
+      "kind": "grill",
+      "title": {
+        "en": "a fire in the cold.",
+        "de": "ein feuer in der kälte.",
+        "tr": "soğukta bir ateş."
+      },
+      "line": {
+        "en": "wrap up, bring sausages and a flask. check the isar grill spots are open and the fire is allowed before you carry coal.",
+        "de": "zieh dich warm an, bring würstchen und eine thermoskanne mit. prüf vorher, ob die grillstellen an der isar offen sind.",
+        "tr": "sıkı giyin, sosis ve termos getir. kömür taşımadan önce isar kıyısındaki mangal yerlerinin açık olduğuna bak."
+      },
+      "place": {
+        "en": "flaucher",
+        "de": "flaucher",
+        "tr": "flaucher"
+      },
+      "hour": 15,
+      "minute": 0,
+      "why": "Sunday, first Advent; no Bayern fixture found for 29.11 (fcbayern.com lists HSV away on 28.11). Weather forecast not confirmed, so assumed cold late-November (leinetal24 mentions ~8°C, DWD text forecasts unreadable); kept indoors-leaning."
+    },
+    {
+      "kind": "hike",
+      "title": {
+        "en": "a short walk up a hill.",
+        "de": "ein kurzer weg auf einen hügel.",
+        "tr": "kısa bir tepe yürüyüşü."
+      },
+      "line": {
+        "en": "take the s-bahn south along the isar and walk the high bank. dry boots, hot tea, back before the light goes at half past four.",
+        "de": "mit der s-bahn nach süden und am hochufer der isar entlang. feste schuhe, heißer tee, zurück vor dem licht um halb fünf.",
+        "tr": "güneye banliyö trenine bin, isar'ın yüksek yakasında yürü. sağlam botlar, sıcak çay, saat dört buçukta ışık gitmeden dön."
+      },
+      "place": {
+        "en": "isartal, grünwald",
+        "de": "isartal, grünwald",
+        "tr": "isartal, grünwald"
+      },
+      "hour": 10,
+      "minute": 30,
+      "why": "Sunday, first Advent; no Bayern fixture found for 29.11 (fcbayern.com lists HSV away on 28.11). Weather forecast not confirmed, so assumed cold late-November (leinetal24 mentions ~8°C, DWD text forecasts unreadable); kept indoors-leaning."
+    },
+    {
+      "kind": "sunrise",
+      "title": {
+        "en": "be up before the sun.",
+        "de": "vor der sonne aufstehen.",
+        "tr": "güneşten önce kalk."
+      },
+      "line": {
+        "en": "sunrise is around half past seven in late november. climb the olympiaberg in the dark and wait for the alps, if the haze allows.",
+        "de": "ende november geht die sonne gegen halb acht auf. im dunkeln auf den olympiaberg und auf die alpen warten, wenn der dunst es zulässt.",
+        "tr": "kasım sonunda güneş yediyi çeyrek geçe doğar. karanlıkta olympiaberg'e çık, sis izin verirse alpleri bekle."
+      },
+      "place": {
+        "en": "olympiaberg",
+        "de": "olympiaberg",
+        "tr": "olympiaberg"
+      },
+      "hour": 7,
+      "minute": 10,
+      "why": "Sunrise in Munich on 29.11 is about 07:30 (estimate from the season, not read from a source); start set 20 minutes before. Weather unconfirmed."
+    },
+    {
+      "kind": "breakfast",
+      "title": {
+        "en": "sunday breakfast, no rush.",
+        "de": "sonntagsfrühstück, ohne eile.",
+        "tr": "pazar kahvaltısı, acele yok."
+      },
+      "line": {
+        "en": "shops are shut and the city sleeps in. get a warm schmalznudel by the viktualienmarkt and a coffee, then take your time.",
+        "de": "die läden sind zu und die stadt schläft aus. eine warme schmalznudel am viktualienmarkt, dazu ein kaffee, dann ohne eile.",
+        "tr": "dükkânlar kapalı, şehir geç uyanıyor. viktualienmarkt yanında sıcak bir schmalznudel ve kahve, sonra acele etme."
+      },
+      "place": {
+        "en": "schmalznudel",
+        "de": "schmalznudel",
+        "tr": "schmalznudel"
+      },
+      "hour": 10,
+      "minute": 0,
+      "why": "Sunday, first Advent; no Bayern fixture found for 29.11 (fcbayern.com lists HSV away on 28.11). Weather forecast not confirmed, so assumed cold late-November (leinetal24 mentions ~8°C, DWD text forecasts unreadable); kept indoors-leaning."
+    },
+    {
+      "kind": "rooftop",
+      "title": {
+        "en": "the city from above, wrapped up.",
+        "de": "die stadt von oben, warm eingepackt.",
+        "tr": "şehir yukarıdan, sıkı sarınmış."
+      },
+      "line": {
+        "en": "sunset is just after half past four. go up for the last light over the frauenkirche, with a hot drink and a blanket.",
+        "de": "sonnenuntergang kurz nach halb fünf. fürs letzte licht über der frauenkirche hoch, mit heißem getränk und decke.",
+        "tr": "gün batımı dörtbuçuğu biraz geçe. frauenkirche üzerindeki son ışık için çık, yanında sıcak içecek ve battaniye."
+      },
+      "place": {
+        "en": "hotel bayerischer hof, blue spa terrace",
+        "de": "hotel bayerischer hof, blue spa terrace",
+        "tr": "hotel bayerischer hof, blue spa terrace"
+      },
+      "hour": 16,
+      "minute": 0,
+      "why": "Sunday, first Advent; no Bayern fixture found for 29.11 (fcbayern.com lists HSV away on 28.11). Weather forecast not confirmed, so assumed cold late-November (leinetal24 mentions ~8°C, DWD text forecasts unreadable); kept indoors-leaning."
+    },
+    {
+      "kind": "swim",
+      "title": {
+        "en": "a hot pool on a cold day.",
+        "de": "ein warmes becken an einem kalten tag.",
+        "tr": "soğuk günde sıcak bir havuz."
+      },
+      "line": {
+        "en": "the art nouveau volksbad on the isar, warm water and steam. sunday hours are shorter, so check before you go.",
+        "de": "das jugendstil-volksbad an der isar, warmes wasser und dampf. sonntags sind die zeiten kürzer, vorher nachsehen.",
+        "tr": "isar kıyısındaki art nouveau volksbad, ılık su ve buhar. pazar saatleri kısa, gitmeden bak."
+      },
+      "place": {
+        "en": "müller'sches volksbad",
+        "de": "müller'sches volksbad",
+        "tr": "müller'sches volksbad"
+      },
+      "hour": 14,
+      "minute": 0,
+      "why": "Sunday, first Advent; no Bayern fixture found for 29.11 (fcbayern.com lists HSV away on 28.11). Weather forecast not confirmed, so assumed cold late-November (leinetal24 mentions ~8°C, DWD text forecasts unreadable); kept indoors-leaning."
+    },
+    {
+      "kind": "quiz",
+      "title": {
+        "en": "pub quiz, sunday edition.",
+        "de": "pubquiz, sonntagsausgabe.",
+        "tr": "pub quiz, pazar sürümü."
+      },
+      "line": {
+        "en": "a team of four, a pencil, a table by the window. ask at the pubs around the gärtnerplatz which one runs a sunday quiz.",
+        "de": "ein team aus vieren, ein stift, ein tisch am fenster. frag in den kneipen am gärtnerplatz, wer sonntags ein quiz macht.",
+        "tr": "dört kişilik takım, bir kalem, pencere yanında masa. gärtnerplatz çevresindeki barlara hangisinin pazar quizi olduğunu sor."
+      },
+      "place": {
+        "en": "gärtnerplatz",
+        "de": "gärtnerplatz",
+        "tr": "gärtnerplatz"
+      },
+      "hour": 20,
+      "minute": 0,
+      "why": "Sunday, first Advent; no Bayern fixture found for 29.11 (fcbayern.com lists HSV away on 28.11). Weather forecast not confirmed, so assumed cold late-November (leinetal24 mentions ~8°C, DWD text forecasts unreadable); kept indoors-leaning."
+    },
+    {
+      "kind": "newplace",
+      "title": {
+        "en": "a street you never took.",
+        "de": "eine straße, die du nie genommen hast.",
+        "tr": "hiç girmediğin bir sokak."
+      },
+      "line": {
+        "en": "walk the side streets between the gärtnerplatz and the isar and go into the first café you have never seen.",
+        "de": "geh durch die seitenstraßen zwischen gärtnerplatz und isar und setz dich ins erste café, das du nicht kennst.",
+        "tr": "gärtnerplatz ile isar arasındaki yan sokaklarda yürü, daha önce görmediğin ilk kafeye gir."
+      },
+      "place": {
+        "en": "glockenbachviertel",
+        "de": "glockenbachviertel",
+        "tr": "glockenbachviertel"
+      },
+      "hour": 14,
+      "minute": 0,
+      "why": "Sunday, first Advent; no Bayern fixture found for 29.11 (fcbayern.com lists HSV away on 28.11). Weather forecast not confirmed, so assumed cold late-November (leinetal24 mentions ~8°C, DWD text forecasts unreadable); kept indoors-leaning."
+    },
+    {
+      "kind": "camera",
+      "title": {
+        "en": "shoot the blue hour.",
+        "de": "fotografier die blaue stunde.",
+        "tr": "mavi saati çek."
+      },
+      "line": {
+        "en": "the sun is down by half past four and the christkindlmarkt lights come on. shoot the new rathaus from the corner of the rindermarkt.",
+        "de": "um halb fünf ist die sonne weg und die lichter des christkindlmarkts gehen an. das neue rathaus von der ecke am rindermarkt.",
+        "tr": "dörtbuçukta güneş batar, christkindlmarkt ışıkları yanar. yeni rathaus'u rindermarkt köşesinden çek."
+      },
+      "place": {
+        "en": "marienplatz",
+        "de": "marienplatz",
+        "tr": "marienplatz"
+      },
+      "hour": 16,
+      "minute": 0,
+      "why": "Christkindlmarkt at Marienplatz runs 20.11–24.12 and is open on 1st Advent (muenchen.de); Sunday, shops shut."
+    },
+    {
+      "kind": "festival",
+      "title": {
+        "en": "tollwood, in the tents.",
+        "de": "tollwood, in den zelten.",
+        "tr": "tollwood, çadırların içinde."
+      },
+      "line": {
+        "en": "the winter festival is on until 23 december: food stalls, lights and music in the tents. dress warm, it is open air between them.",
+        "de": "das winterfestival läuft bis 23. dezember: essensstände, lichter und musik in den zelten. warm anziehen, dazwischen ist man draußen.",
+        "tr": "kış festivali 23 aralık'a kadar sürüyor: yemek tezgâhları, ışıklar ve çadırlarda müzik. sıcak giyin, aralar açık hava."
+      },
+      "place": {
+        "en": "tollwood, theresienwiese",
+        "de": "tollwood, theresienwiese",
+        "tr": "tollwood, theresienwiese"
+      },
+      "hour": 16,
+      "minute": 0,
+      "why": "Tollwood winter festival on the Theresienwiese runs 24.11–23.12 (munich.travel); Sunday opening hours not checked."
+    },
+    {
+      "kind": "karaoke",
+      "title": {
+        "en": "a song you shouldn't sing.",
+        "de": "ein lied, das du nicht singen solltest.",
+        "tr": "söylememen gereken bir şarkı."
+      },
+      "line": {
+        "en": "sunday night, a small room and a long list. pick the one everybody knows and sing it badly.",
+        "de": "sonntagabend, ein kleiner raum und eine lange liste. wähl das lied, das jeder kennt, und sing es schlecht.",
+        "tr": "pazar gecesi, küçük bir oda ve uzun bir liste. herkesin bildiği şarkıyı seç ve kötü söyle."
+      },
+      "place": {
+        "en": "karaoke in the glockenbach",
+        "de": "karaoke in the glockenbach",
+        "tr": "karaoke in the glockenbach"
+      },
+      "hour": 21,
+      "minute": 0,
+      "why": "Sunday, first Advent; no Bayern fixture found for 29.11 (fcbayern.com lists HSV away on 28.11). Weather forecast not confirmed, so assumed cold late-November (leinetal24 mentions ~8°C, DWD text forecasts unreadable); kept indoors-leaning."
+    },
+    {
+      "kind": "vinyl",
+      "title": {
+        "en": "flip through the crates.",
+        "de": "blätter durch die kisten.",
+        "tr": "plak kutularını karıştır."
+      },
+      "line": {
+        "en": "a sunday with no shops. check whether the record shops by the gärtnerplatz open; if not, bring your own and play them at home.",
+        "de": "ein sonntag ohne geschäfte. prüf, ob die plattenläden am gärtnerplatz offen sind; wenn nicht, bring deine eigenen mit.",
+        "tr": "dükkânsız bir pazar. gärtnerplatz'daki plakçıların açık olup olmadığına bak; kapalıysa kendi plaklarını getir."
+      },
+      "place": {
+        "en": "optimal records",
+        "de": "optimal records",
+        "tr": "optimal records"
+      },
+      "hour": 15,
+      "minute": 0,
+      "why": "Sunday, first Advent; no Bayern fixture found for 29.11 (fcbayern.com lists HSV away on 28.11). Weather forecast not confirmed, so assumed cold late-November (leinetal24 mentions ~8°C, DWD text forecasts unreadable); kept indoors-leaning."
+    },
+    {
+      "kind": "openair",
+      "title": {
+        "en": "outdoors, only if you dress for it.",
+        "de": "draußen, nur wenn du dich warm anziehst.",
+        "tr": "dışarıda, ama sıcak giyinirsen."
+      },
+      "line": {
+        "en": "stay between the stalls and the fire bowls at tollwood. leave when your fingers stop working.",
+        "de": "bleib zwischen den ständen und feuerschalen am tollwood. geh, wenn die finger nicht mehr mitmachen.",
+        "tr": "tollwood'da tezgâhlar ve ateş kapları arasında kal. parmakların tutmayınca çık."
+      },
+      "place": {
+        "en": "tollwood, theresienwiese",
+        "de": "tollwood, theresienwiese",
+        "tr": "tollwood, theresienwiese"
+      },
+      "hour": 17,
+      "minute": 0,
+      "why": "Tollwood winter festival on the Theresienwiese runs 24.11–23.12 (munich.travel); Sunday opening hours not checked."
+    },
+    {
+      "kind": "bike",
+      "title": {
+        "en": "a cold ride along the isar.",
+        "de": "eine kalte fahrt an der isar.",
+        "tr": "isar boyunca soğuk bir sürüş."
+      },
+      "line": {
+        "en": "gloves and a hat. ride the isar path south to the flaucher and back; the river is clear in november and the path is quiet.",
+        "de": "handschuhe und mütze. am isarradweg südlich zum flaucher und zurück; im november ist der fluss klar und der weg leer.",
+        "tr": "eldiven ve bere. isar yolundan flaucher'e git, geri dön; kasımda nehir berrak, yol sakin."
+      },
+      "place": {
+        "en": "isarradweg, flaucher",
+        "de": "isarradweg, flaucher",
+        "tr": "isarradweg, flaucher"
+      },
+      "hour": 12,
+      "minute": 0,
+      "why": "Sunday, first Advent; no Bayern fixture found for 29.11 (fcbayern.com lists HSV away on 28.11). Weather forecast not confirmed, so assumed cold late-November (leinetal24 mentions ~8°C, DWD text forecasts unreadable); kept indoors-leaning."
+    },
+    {
+      "kind": "cinema",
+      "title": {
+        "en": "sunday night at the movies.",
+        "de": "sonntagabend im kino.",
+        "tr": "pazar akşamı sinemada."
+      },
+      "line": {
+        "en": "a good place for a long film in the original language. check the programme for the sunday evening show.",
+        "de": "ein guter ort für einen langen film im original. schau ins programm für die sonntagabend-vorstellung.",
+        "tr": "orijinal dilde uzun bir film için iyi bir yer. pazar akşamı seansı için programa bak."
+      },
+      "place": {
+        "en": "theatiner film",
+        "de": "theatiner film",
+        "tr": "theatiner film"
+      },
+      "hour": 20,
+      "minute": 0,
+      "why": "Sunday, first Advent; no Bayern fixture found for 29.11 (fcbayern.com lists HSV away on 28.11). Weather forecast not confirmed, so assumed cold late-November (leinetal24 mentions ~8°C, DWD text forecasts unreadable); kept indoors-leaning."
+    },
+    {
+      "kind": "boardgames",
+      "title": {
+        "en": "a table, a box and a few hours.",
+        "de": "ein tisch, eine schachtel und ein paar stunden.",
+        "tr": "bir masa, bir kutu ve birkaç saat."
+      },
+      "line": {
+        "en": "first advent and cold outside. take one long game and a pot of tea and don't look at the clock.",
+        "de": "erster advent und draußen kalt. nimm ein langes spiel und eine kanne tee mit und schau nicht auf die uhr.",
+        "tr": "adventin ilk günü ve dışarısı soğuk. uzun bir oyun ve bir demlik çay al, saate bakma."
+      },
+      "place": {
+        "en": "brettspiel-café in der maxvorstadt",
+        "de": "brettspiel-café in der maxvorstadt",
+        "tr": "brettspiel-café in der maxvorstadt"
+      },
+      "hour": 16,
+      "minute": 30,
+      "why": "Sunday, first Advent; no Bayern fixture found for 29.11 (fcbayern.com lists HSV away on 28.11). Weather forecast not confirmed, so assumed cold late-November (leinetal24 mentions ~8°C, DWD text forecasts unreadable); kept indoors-leaning."
+    },
+    {
+      "kind": "flea",
+      "title": {
+        "en": "old things, new owner.",
+        "de": "alte dinge, neue besitzer.",
+        "tr": "eski şeyler, yeni sahipler."
+      },
+      "line": {
+        "en": "the market at st. michael in perlach is open on both advent days, with an advent wreath blessing at 11:45 and a nativity display. open until 18:00.",
+        "de": "der markt an st. michael in perlach hat an beiden adventstagen offen, um 11:45 gibt es die adventskranzsegnung und eine krippenausstellung. bis 18 uhr.",
+        "tr": "perlach'taki st. michael pazarı iki advent günü de açık, 11:45'te advent çelengi takdisi ve bir doğuş sergisi var. 18:00'e kadar."
+      },
+      "place": {
+        "en": "perlacher christkindlmarkt",
+        "de": "perlacher christkindlmarkt",
+        "tr": "perlacher christkindlmarkt"
+      },
+      "hour": 11,
+      "minute": 0,
+      "why": "Perlacher Christkindlmarkt at St. Michael Perlach is open 28–29.11, Sunday until 18:00, wreath blessing 11:45 (muenchen.de). A Christmas market rather than a flea market."
+    },
+    {
+      "kind": "skate",
+      "title": {
+        "en": "dry pavement or nothing.",
+        "de": "trockener asphalt oder gar nichts.",
+        "tr": "kuru asfalt ya da hiçbir şey."
+      },
+      "line": {
+        "en": "november is a hall month. check that the indoor park is open on sunday and bring a helmet.",
+        "de": "der november gehört der halle. prüf, ob der indoor-park sonntags offen ist, und bring einen helm mit.",
+        "tr": "kasım salon ayıdır. kapalı parkın pazar açık olduğuna bak, kask getir."
+      },
+      "place": {
+        "en": "skatehalle münchen",
+        "de": "skatehalle münchen",
+        "tr": "skatehalle münchen"
+      },
+      "hour": 14,
+      "minute": 0,
+      "why": "Sunday, first Advent; no Bayern fixture found for 29.11 (fcbayern.com lists HSV away on 28.11). Weather forecast not confirmed, so assumed cold late-November (leinetal24 mentions ~8°C, DWD text forecasts unreadable); kept indoors-leaning."
+    },
+    {
+      "kind": "cook",
+      "title": {
+        "en": "cook for four, shop on the way.",
+        "de": "koch für vier, kauf unterwegs ein.",
+        "tr": "dört kişilik pişir, yolda alışveriş yap."
+      },
+      "line": {
+        "en": "the market stalls are shut on sundays, so shop on saturday or use what is in the kitchen. a long, slow stew for the first advent.",
+        "de": "sonntags sind die marktstände zu, also samstags einkaufen oder nehmen, was da ist. ein langer, langsamer eintopf zum ersten advent.",
+        "tr": "pazar günleri pazar tezgâhları kapalı, cumartesi alışveriş yap ya da evdekini kullan. adventin ilk günü için uzun, yavaş bir yahni."
+      },
+      "place": {
+        "en": "viktualienmarkt",
+        "de": "viktualienmarkt",
+        "tr": "viktualienmarkt"
+      },
+      "hour": 16,
+      "minute": 0,
+      "why": "Sunday, first Advent; no Bayern fixture found for 29.11 (fcbayern.com lists HSV away on 28.11). Weather forecast not confirmed, so assumed cold late-November (leinetal24 mentions ~8°C, DWD text forecasts unreadable); kept indoors-leaning."
+    },
+    {
+      "kind": "sauna",
+      "title": {
+        "en": "heat, then a cold plunge.",
+        "de": "hitze, dann ein kaltes tauchbecken.",
+        "tr": "sıcak, sonra soğuk dalış."
+      },
+      "line": {
+        "en": "a sunday evening in the sauna is the best way to end a cold first advent. check the hours before you go.",
+        "de": "ein sonntagabend in der sauna ist das beste ende für einen kalten ersten advent. vorher die öffnungszeiten prüfen.",
+        "tr": "soğuk bir adventin ilk gününü bitirmenin en iyi yolu pazar akşamı sauna. gitmeden saatlere bak."
+      },
+      "place": {
+        "en": "westbad",
+        "de": "westbad",
+        "tr": "westbad"
+      },
+      "hour": 18,
+      "minute": 0,
+      "why": "Sunday, first Advent; no Bayern fixture found for 29.11 (fcbayern.com lists HSV away on 28.11). Weather forecast not confirmed, so assumed cold late-November (leinetal24 mentions ~8°C, DWD text forecasts unreadable); kept indoors-leaning."
+    },
+    {
+      "kind": "openmic",
+      "title": {
+        "en": "take the microphone.",
+        "de": "nimm das mikrofon.",
+        "tr": "mikrofonu eline al."
+      },
+      "line": {
+        "en": "three songs, a poem or a joke. sign up at the bar when you arrive and wait your turn.",
+        "de": "drei lieder, ein gedicht oder ein witz. trag dich an der bar ein und wart, bis du dran bist.",
+        "tr": "üç şarkı, bir şiir ya da bir fıkra. gelince bardan yazıl ve sıranı bekle."
+      },
+      "place": {
+        "en": "open mic in the glockenbach",
+        "de": "open mic in the glockenbach",
+        "tr": "open mic in the glockenbach"
+      },
+      "hour": 20,
+      "minute": 30,
+      "why": "Sunday, first Advent; no Bayern fixture found for 29.11 (fcbayern.com lists HSV away on 28.11). Weather forecast not confirmed, so assumed cold late-November (leinetal24 mentions ~8°C, DWD text forecasts unreadable); kept indoors-leaning."
+    },
+    {
+      "kind": "pingpong",
+      "title": {
+        "en": "a table, a paddle, a bet.",
+        "de": "eine platte, ein schläger, eine wette.",
+        "tr": "bir masa, bir raket, bir bahis."
+      },
+      "line": {
+        "en": "round robin until someone is out of breath. loser buys the first round.",
+        "de": "jeder gegen jeden, bis einer keine luft mehr hat. wer verliert, zahlt die erste runde.",
+        "tr": "biri nefessiz kalana dek herkes herkese karşı. kaybeden ilk turu ısmarlar."
+      },
+      "place": {
+        "en": "pingpong in der maxvorstadt",
+        "de": "pingpong in der maxvorstadt",
+        "tr": "pingpong in der maxvorstadt"
+      },
+      "hour": 19,
+      "minute": 0,
+      "why": "Sunday, first Advent; no Bayern fixture found for 29.11 (fcbayern.com lists HSV away on 28.11). Weather forecast not confirmed, so assumed cold late-November (leinetal24 mentions ~8°C, DWD text forecasts unreadable); kept indoors-leaning."
+    },
+    {
+      "kind": "bouldering",
+      "title": {
+        "en": "climb something before dinner.",
+        "de": "kletter etwas vor dem abendessen.",
+        "tr": "akşam yemeğinden önce bir şeye tırman."
+      },
+      "line": {
+        "en": "an indoor wall for a cold day. check the sunday hours and take chalk.",
+        "de": "eine halle für einen kalten tag. sonntagszeiten prüfen und magnesia mitnehmen.",
+        "tr": "soğuk bir gün için kapalı duvar. pazar saatlerine bak, tebeşir al."
+      },
+      "place": {
+        "en": "boulderwelt münchen ost",
+        "de": "boulderwelt münchen ost",
+        "tr": "boulderwelt münchen ost"
+      },
+      "hour": 16,
+      "minute": 0,
+      "why": "Sunday, first Advent; no Bayern fixture found for 29.11 (fcbayern.com lists HSV away on 28.11). Weather forecast not confirmed, so assumed cold late-November (leinetal24 mentions ~8°C, DWD text forecasts unreadable); kept indoors-leaning."
+    },
+    {
+      "kind": "picnic",
+      "title": {
+        "en": "a blanket, a flask, a bench.",
+        "de": "eine decke, eine thermoskanne, eine bank.",
+        "tr": "bir battaniye, bir termos, bir bank."
+      },
+      "line": {
+        "en": "only for the brave: a flask of mulled wine on the hill, wool blanket, back down before the cold bites.",
+        "de": "nur für mutige: eine thermoskanne glühwein auf dem hügel, wolldecke, wieder runter, bevor die kälte beißt.",
+        "tr": "sadece cesurlar için: tepede termos içinde sıcak şarap, yün battaniye, soğuk ısırmadan in."
+      },
+      "place": {
+        "en": "monopteros, englischer garten",
+        "de": "monopteros, englischer garten",
+        "tr": "monopteros, englischer garten"
+      },
+      "hour": 13,
+      "minute": 0,
+      "why": "Sunday, first Advent; no Bayern fixture found for 29.11 (fcbayern.com lists HSV away on 28.11). Weather forecast not confirmed, so assumed cold late-November (leinetal24 mentions ~8°C, DWD text forecasts unreadable); kept indoors-leaning."
+    },
+    {
+      "kind": "crawl",
+      "title": {
+        "en": "three bars, one sunday.",
+        "de": "drei bars, ein sonntag.",
+        "tr": "üç bar, bir pazar."
+      },
+      "line": {
+        "en": "sunday is quiet, so keep it short: three small bars near the gärtnerplatz, one drink each, home before midnight.",
+        "de": "sonntags ist es ruhig, also kurz: drei kleine bars am gärtnerplatz, je ein getränk, vor mitternacht heim.",
+        "tr": "pazar sakin, kısa tut: gärtnerplatz yakınında üç küçük bar, her birinde bir içki, gece yarısından önce eve."
+      },
+      "place": {
+        "en": "glockenbachviertel",
+        "de": "glockenbachviertel",
+        "tr": "glockenbachviertel"
+      },
+      "hour": 19,
+      "minute": 0,
+      "why": "Sunday, first Advent; no Bayern fixture found for 29.11 (fcbayern.com lists HSV away on 28.11). Weather forecast not confirmed, so assumed cold late-November (leinetal24 mentions ~8°C, DWD text forecasts unreadable); kept indoors-leaning."
+    },
+    {
+      "kind": "stars",
+      "title": {
+        "en": "only if the sky clears.",
+        "de": "nur wenn der himmel aufklart.",
+        "tr": "sadece gök açılırsa."
+      },
+      "line": {
+        "en": "the cloud forecast was not confirmed. look up before you drive south; if it is clear, the lake is dark and still.",
+        "de": "die wolkenvorhersage war nicht bestätigt. schau nach oben, bevor du nach süden fährst; wenn es klar ist, ist der see dunkel und still.",
+        "tr": "bulut tahmini doğrulanamadı. güneye gitmeden gökyüzüne bak; açıksa göl karanlık ve sakin."
+      },
+      "place": {
+        "en": "starnberger see",
+        "de": "starnberger see",
+        "tr": "starnberger see"
+      },
+      "hour": 18,
+      "minute": 30,
+      "why": "Sunday, first Advent; no Bayern fixture found for 29.11 (fcbayern.com lists HSV away on 28.11). Weather forecast not confirmed, so assumed cold late-November (leinetal24 mentions ~8°C, DWD text forecasts unreadable); kept indoors-leaning."
+    },
+    {
+      "kind": "football",
+      "title": {
+        "en": "a kickabout, indoors.",
+        "de": "ein kick, in der halle.",
+        "tr": "salonda bir top oyunu."
+      },
+      "line": {
+        "en": "no match on the telly, so make your own. book a small hall and play five-a-side until it is dark.",
+        "de": "kein spiel im fernsehen, also mach dein eigenes. eine kleine halle buchen und fünf gegen fünf bis es dunkel wird.",
+        "tr": "televizyonda maç yok, kendin oyna. küçük bir salon tut, hava kararana dek beşe beş oyna."
+      },
+      "place": {
+        "en": "olympiapark sports hall",
+        "de": "olympiapark sports hall",
+        "tr": "olympiapark sports hall"
+      },
+      "hour": 16,
+      "minute": 0,
+      "why": "Sunday, first Advent; no Bayern fixture found for 29.11 (fcbayern.com lists HSV away on 28.11). Weather forecast not confirmed, so assumed cold late-November (leinetal24 mentions ~8°C, DWD text forecasts unreadable); kept indoors-leaning."
+    },
+    {
+      "kind": "tram",
+      "title": {
+        "en": "ride the 19 end to end.",
+        "de": "fahr die 19 von ende zu ende.",
+        "tr": "19 numaralı tramvayı uçtan uca bin."
+      },
+      "line": {
+        "en": "a warm seat and the old town sliding past in the early dark. ride from st.-veit-straße to pasing and back.",
+        "de": "ein warmer sitz und die altstadt, die in der frühen dunkelheit vorbeizieht. von der st.-veit-straße bis pasing und zurück.",
+        "tr": "sıcak bir koltuk ve erken karanlıkta akıp giden eski şehir. st.-veit-straße'den pasing'e git, geri dön."
+      },
+      "place": {
+        "en": "tram 19, st.-veit-straße",
+        "de": "tram 19, st.-veit-straße",
+        "tr": "tram 19, st.-veit-straße"
+      },
+      "hour": 15,
+      "minute": 0,
+      "why": "Sunday, first Advent; no Bayern fixture found for 29.11 (fcbayern.com lists HSV away on 28.11). Weather forecast not confirmed, so assumed cold late-November (leinetal24 mentions ~8°C, DWD text forecasts unreadable); kept indoors-leaning."
+    },
+    {
+      "kind": "jazz",
+      "title": {
+        "en": "a jazz night, somewhere warm.",
+        "de": "ein jazzabend, irgendwo warm.",
+        "tr": "bir caz gecesi, sıcak bir yerde."
+      },
+      "line": {
+        "en": "the unterfahrt is the city's jazz cellar. check tonight's programme and book a table near the stage.",
+        "de": "die unterfahrt ist der jazzkeller der stadt. schau ins programm für heute abend und reservier einen tisch nah an der bühne.",
+        "tr": "unterfahrt şehrin caz mahzeni. bu akşamın programına bak, sahneye yakın bir masa ayır."
+      },
+      "place": {
+        "en": "unterfahrt im einstein",
+        "de": "unterfahrt im einstein",
+        "tr": "unterfahrt im einstein"
+      },
+      "hour": 20,
+      "minute": 0,
+      "why": "Sunday, first Advent; no Bayern fixture found for 29.11 (fcbayern.com lists HSV away on 28.11). Weather forecast not confirmed, so assumed cold late-November (leinetal24 mentions ~8°C, DWD text forecasts unreadable); kept indoors-leaning."
+    },
+    {
+      "kind": "walk",
+      "title": {
+        "en": "a walk in the last light.",
+        "de": "ein spaziergang im letzten licht.",
+        "tr": "son ışıkta bir yürüyüş."
+      },
+      "line": {
+        "en": "the sun sets around half past four. walk from the chinese tower to the eisbach and come out for a hot chestnut or a mulled wine.",
+        "de": "die sonne geht gegen halb fünf unter. vom chinesischen turm zum eisbach, dann eine heiße marone oder ein glühwein.",
+        "tr": "güneş dörtbuçukta batar. çin kulesi'nden eisbach'a yürü, sonra sıcak kestane ya da sıcak şarap."
+      },
+      "place": {
+        "en": "englischer garten",
+        "de": "englischer garten",
+        "tr": "englischer garten"
+      },
+      "hour": 15,
+      "minute": 0,
+      "why": "Sunday, first Advent; no Bayern fixture found for 29.11 (fcbayern.com lists HSV away on 28.11). Weather forecast not confirmed, so assumed cold late-November (leinetal24 mentions ~8°C, DWD text forecasts unreadable); kept indoors-leaning."
+    }
+  ]
+}
