@@ -1,0 +1,14 @@
+{
+  "city": "seoul",
+  "day": "2026-12-12",
+  "sparks": [
+    {
+      "kind": "jazz",
+      "title": { "en": "domi and jd beck at gong-gam.", "de": "domi und jd beck im gong-gam.", "tr": "gong-gam'da domi ve jd beck." },
+      "line": { "en": "the duo plays gong-gam on saturday at 19:00. check the listing for tickets before you go.", "de": "das duo spielt am samstag um 19:00 im gong-gam. vor dem losgehen die karten auf der listung prüfen.", "tr": "duo cumartesi günü saat 19:00'da gong-gam'da çalıyor. gitmeden önce biletleri ilandan kontrol et." },
+      "place": { "en": "gong-gam", "de": "gong-gam", "tr": "gong-gam" },
+      "hour": 19, "minute": 0,
+      "why": "DOMi + JD Beck at Gong-gam, Seoul, Sat 12 Dec 2026 19:00, per a jazznearyou.com listing; falls in the days eight to fourteen range."
+    }
+  ]
+}
