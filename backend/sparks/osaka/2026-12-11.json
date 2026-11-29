@@ -1,0 +1,14 @@
+{
+  "city": "osaka",
+  "day": "2026-12-11",
+  "sparks": [
+    {
+      "kind": "festival",
+      "title": { "en": "christmas commons in nakanoshima park, an art market.", "de": "christmas commons im nakanoshima park, ein kunstmarkt.", "tr": "nakanoshima parkında christmas commons, sanat pazarı." },
+      "line": { "en": "free art-led christmas market around the lawn plaza, with a tatzu nishi tree and live music, 17:00 to 22:00.", "de": "kostenloser kunstorientierter weihnachtsmarkt um die rasenfläche, mit einem baum von tatzu nishi und livemusik, 17:00 bis 22:00.", "tr": "çim alanın çevresinde ücretsiz, sanat odaklı noel pazarı; tatzu nishi'nin ağacı ve canlı müzikle, 17:00-22:00." },
+      "place": { "en": "nakanoshima park", "de": "nakanoshima park", "tr": "nakanoshima park" },
+      "hour": 17, "minute": 0,
+      "why": "Christmas Commons opens 11 Dec to 25 Dec at Nakanoshima Park, free, 17:00-22:00 per koubo.jp and Have a Good Holiday, announced by the Osaka prefecture and city."
+    }
+  ]
+}

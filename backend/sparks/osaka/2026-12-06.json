@@ -1,0 +1,14 @@
+{
+  "city": "osaka",
+  "day": "2026-12-06",
+  "sparks": [
+    {
+      "kind": "football",
+      "title": { "en": "gamba osaka vs yokohama f. marinos.", "de": "gamba osaka gegen yokohama f. marinos.", "tr": "gamba osaka – yokohama f. marinos." },
+      "line": { "en": "j1 at the panasonic stadium suita, kickoff 15:00. a sunday afternoon in the stands, better with a group.", "de": "j1 im panasonic stadium suita, anpfiff 15:00. ein sonntagnachmittag auf den rängen, am besten mit einer gruppe.", "tr": "panasonic stadium suita'da j1 maçı, başlama 15:00. pazar öğleden sonra tribünde, bir grupla git." },
+      "place": { "en": "panasonic stadium suita", "de": "panasonic stadium suita", "tr": "panasonic stadium suita" },
+      "hour": 15, "minute": 0,
+      "why": "Gamba home match vs Yokohama F. Marinos, Sun 6 Dec 15:00 JST, per starting11 and Sofascore fixture listings; not yet checked against the J.League site."
+    }
+  ]
+}

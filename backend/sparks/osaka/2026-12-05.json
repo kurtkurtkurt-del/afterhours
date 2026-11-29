@@ -1,0 +1,14 @@
+{
+  "city": "osaka",
+  "day": "2026-12-05",
+  "sparks": [
+    {
+      "kind": "festival",
+      "title": { "en": "christmas market at tenshiba, lit up for the evening.", "de": "weihnachtsmarkt im tenshiba, abends mit licht.", "tr": "tenshiba'da noel pazarı, akşam ışıklarıyla." },
+      "line": { "en": "the tennoji park market runs until late; come for the food stalls and the lights at dusk. free to enter.", "de": "der markt im tennoji park läuft bis spät; komm für die essensstände und das licht in der dämmerung. eintritt frei.", "tr": "tennoji parkındaki pazar geç saatlere kadar açık; yemek standları ve akşam ışıkları için gel. giriş ücretsiz." },
+      "place": { "en": "tenshiba (tennoji park)", "de": "tenshiba (tennoji park)", "tr": "tenshiba (tennoji park)" },
+      "hour": 17, "minute": 0,
+      "why": "Tenshiba Christmas market open daily 20 Nov to 25 Dec, roughly 11:00-21:00 per Time Out and PlanMyJapan; the 17:00 start is a suggested evening time."
+    }
+  ]
+}
