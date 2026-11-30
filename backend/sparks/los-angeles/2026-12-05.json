@@ -1,0 +1,14 @@
+{
+  "city": "los-angeles",
+  "day": "2026-12-05",
+  "sparks": [
+    {
+      "kind": "festival",
+      "title": { "en": "holiday choir at the original farmers market.", "de": "weihnachtschor auf dem original farmers market.", "tr": "original farmers market'te tatil şarkıları." },
+      "line": { "en": "the gay men's chorus of los angeles sings at the market from 12:30 to 2 pm. an easy saturday outing.", "de": "der gay men's chorus of los angeles singt von 12:30 bis 14 uhr auf dem markt. ein lockerer samstagsausflug.", "tr": "los angeles gay men's chorus 12:30 ile 14:00 arasında pazarda şarkı söylüyor. kolay bir cumartesi çıkışı." },
+      "place": { "en": "the original farmers market", "de": "the original farmers market", "tr": "the original farmers market" },
+      "hour": 12, "minute": 30,
+      "why": "Gay Men's Chorus of Los Angeles at the Original Farmers Market, Sat 5 Dec 12:30-2 pm (Original Farmers Market event listings, found by web search)."
+    }
+  ]
+}

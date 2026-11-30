@@ -1,0 +1,27 @@
+{
+  "city": "los-angeles",
+  "day": "2026-12-06",
+  "sparks": [
+    {
+      "kind": "festival",
+      "title": {
+        "en": "chanukah and menorah lighting at the market.",
+        "de": "chanukka und menora-anzünden auf dem markt.",
+        "tr": "pazarda hanuka ve menora yakılışı."
+      },
+      "line": {
+        "en": "music, kids' crafts and the menorah lighting at 5 pm, from 2:30 to 5:30. a sunday afternoon for the whole group.",
+        "de": "musik, bastelangebote für kinder und das menora-anzünden um 17 uhr, von 14:30 bis 17:30 uhr. ein sonntagnachmittag für die ganze gruppe.",
+        "tr": "müzik, çocuklar için el işleri ve saat 17:00'de menora yakılışı, 14:30 ile 17:30 arası. bütün grupla bir pazar öğleden sonrası."
+      },
+      "place": {
+        "en": "the original farmers market",
+        "de": "the original farmers market",
+        "tr": "the original farmers market"
+      },
+      "hour": 14,
+      "minute": 30,
+      "why": "Chanukah celebration at the Original Farmers Market, Sun 6 Dec 2:30-5:30 pm with menorah lighting at 5 pm (farmersmarketla.com event listing)."
+    }
+  ]
+}
