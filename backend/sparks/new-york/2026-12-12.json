@@ -1,0 +1,27 @@
+{
+  "city": "new-york",
+  "day": "2026-12-12",
+  "sparks": [
+    {
+      "kind": "flea",
+      "title": {
+        "en": "oddities flea at the metropolitan pavilion.",
+        "de": "oddities flea im metropolitan pavilion.",
+        "tr": "metropolitan pavilion'da oddities flea."
+      },
+      "line": {
+        "en": "medical curiosities, natural history pieces, taxidermy, jewellery and one-of-a-kind art, all under one roof in manhattan. go before lunch, it gets busy.",
+        "de": "medizinische kuriositäten, naturkundliche stücke, präparate, schmuck und einzelstücke aus der kunst, alles unter einem dach in manhattan. am besten vor dem mittag hingehen.",
+        "tr": "tıbbi meraklar, doğa tarihi parçaları, preparatlar, takılar ve tek parça sanat, manhattan'da tek çatı altında. öğleden önce git, kalabalıklaşıyor."
+      },
+      "place": {
+        "en": "metropolitan pavilion",
+        "de": "metropolitan pavilion",
+        "tr": "metropolitan pavilion"
+      },
+      "hour": 11,
+      "minute": 0,
+      "why": "Oddities Flea Market: New York 2026 at the Metropolitan Pavilion, Sat 12 Dec (organiser event page, odditiesfleamarket.squarespace.com); hour is a suggested start, not a published time."
+    }
+  ]
+}

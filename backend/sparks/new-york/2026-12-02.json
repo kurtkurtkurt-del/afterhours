@@ -1,0 +1,27 @@
+{
+  "city": "new-york",
+  "day": "2026-12-02",
+  "sparks": [
+    {
+      "kind": "walk",
+      "title": {
+        "en": "walk past the rockefeller tree when it lights up.",
+        "de": "am rockefeller-baum vorbeilaufen, wenn er leuchtet.",
+        "tr": "rockefeller ağacı yandığında yürüyüşe çık."
+      },
+      "line": {
+        "en": "the rockefeller center tree lighting is listed for wednesday 2 december. walk past the rink and the tree before the crowd builds.",
+        "de": "die weihnachtsbaum-beleuchtung am rockefeller center ist für mittwoch, 2. dezember angesetzt. geh an eisbahn und baum vorbei, bevor die menge kommt.",
+        "tr": "rockefeller center'daki ağaç ışıklandırması çarşamba 2 aralık için listelenmiş. pisti ve ağacı, kalabalık gelmeden önce yürüyerek geç."
+      },
+      "place": {
+        "en": "rockefeller center",
+        "de": "rockefeller center",
+        "tr": "rockefeller center"
+      },
+      "hour": 18,
+      "minute": 0,
+      "why": "A New York events calendar lists the Rockefeller Center tree lighting for Wed 2 Dec 2026; single listing, start time not confirmed, 18:00 is a suggested start."
+    }
+  ]
+}
