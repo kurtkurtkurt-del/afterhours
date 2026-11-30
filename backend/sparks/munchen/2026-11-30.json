@@ -1,0 +1,657 @@
+{
+  "city": "munchen",
+  "day": "2026-11-30",
+  "sparks": [
+    {
+      "kind": "derby",
+      "title": {
+        "en": "bayern is tomorrow, the pub warms up today.",
+        "de": "bayern ist morgen, das kilians wärmt sich heute auf.",
+        "tr": "bayern yarın, pub bugünden ısınıyor."
+      },
+      "line": {
+        "en": "dfb-pokal against hertha is tuesday at 20:45. tonight is a quiet pint, tomorrow book a table early.",
+        "de": "pokal gegen hertha ist dienstag um 20:45. heute ein ruhiges bier, für morgen früh einen tisch holen.",
+        "tr": "hertha ile pokal maçı salı 20:45'te. bu akşam sakin bir bira, yarın için erkenden masa ayır."
+      },
+      "place": {
+        "en": "kilians irish pub",
+        "de": "kilians irish pub",
+        "tr": "kilians irish pub"
+      },
+      "hour": 19,
+      "minute": 0,
+      "why": "FC Bayern vs Hertha BSC, DFB-Pokal Achtelfinale, Tue 01.12 20:45 (fcbayern.com, Sky); no Bayern match on Mon 30.11. Indoors for the cold."
+    },
+    {
+      "kind": "grill",
+      "title": {
+        "en": "a fire in the cold.",
+        "de": "ein feuer in der kälte.",
+        "tr": "soğukta bir ateş."
+      },
+      "line": {
+        "en": "wrap up, bring sausages and a flask. dark by half past four, so go early and check the grill spots are open.",
+        "de": "zieh dich warm an, bring würstchen und eine thermoskanne mit. um halb fünf ist es dunkel, also früh los und vorher die grillstellen prüfen.",
+        "tr": "sıkı giyin, sosis ve termos getir. dördü yarımda hava kararıyor, erken git ve mangal yerlerinin açık olduğuna bak."
+      },
+      "place": {
+        "en": "flaucher",
+        "de": "flaucher",
+        "tr": "flaucher"
+      },
+      "hour": 16,
+      "minute": 0,
+      "why": "Monday 30.11, cold late-November day; forecast not confirmed (DWD/muenchen.de pages unreadable), assumed ~0-8°C, sunrise ~07:30, sunset ~16:25. Generic, kept short for the early dusk."
+    },
+    {
+      "kind": "hike",
+      "title": {
+        "en": "a short walk up a hill.",
+        "de": "ein kurzer weg auf einen hügel.",
+        "tr": "kısa bir tepe yürüyüşü."
+      },
+      "line": {
+        "en": "the olympiaberg is ten minutes from the u-bahn and has the best view of the alps on a clear day. dry boots, hot tea, back before dusk.",
+        "de": "der olympiaberg liegt zehn minuten von der u-bahn und hat bei klarem wetter den besten alpenblick. feste schuhe, heißer tee, zurück vor der dämmerung.",
+        "tr": "olympiaberg metrodan on dakika uzakta ve açık havada alpler'e en güzel manzarası var. sağlam ayakkabı, sıcak çay, hava kararmadan dön."
+      },
+      "place": {
+        "en": "olympiaberg",
+        "de": "olympiaberg",
+        "tr": "olympiaberg"
+      },
+      "hour": 12,
+      "minute": 30,
+      "why": "Monday 30.11, cold late-November day; forecast not confirmed (DWD/muenchen.de pages unreadable), assumed ~0-8°C, sunrise ~07:30, sunset ~16:25. Short hill walk at midday for the light."
+    },
+    {
+      "kind": "sunrise",
+      "title": {
+        "en": "sunrise over the english garden.",
+        "de": "sonnenaufgang im englischen garten.",
+        "tr": "İngiliz bahçesinde gün doğumu."
+      },
+      "line": {
+        "en": "be at the monopteros by ten past seven, sunrise is around half past. bring a hot drink and gloves.",
+        "de": "um zehn nach sieben am monopteros sein, sonnenaufgang ist gegen halb acht. heißes getränk und handschuhe mitbringen.",
+        "tr": "yediyi on geçe monopteros'ta ol, gün doğumu yedi buçuk civarı. sıcak bir içecek ve eldiven getir."
+      },
+      "place": {
+        "en": "monopteros",
+        "de": "monopteros",
+        "tr": "monopteros"
+      },
+      "hour": 7,
+      "minute": 10,
+      "why": "Sunrise in Munich ~07:30 on 30.11 (estimated from the season; forecast not confirmed), so 07:10 = minus 20 minutes."
+    },
+    {
+      "kind": "breakfast",
+      "title": {
+        "en": "a slow monday breakfast.",
+        "de": "ein langsames frühstück am montag.",
+        "tr": "yavaş bir pazartesi kahvaltısı."
+      },
+      "line": {
+        "en": "monday means the rush is over by half past nine. eggs, coffee, no hurry, then the week can start.",
+        "de": "am montag ist der andrang um halb zehn vorbei. eier, kaffee, keine eile, dann kann die woche anfangen.",
+        "tr": "pazartesi saat dokuz buçukta kalabalık dağılmış olur. yumurta, kahve, acele yok, sonra hafta başlar."
+      },
+      "place": {
+        "en": "cafe kosmos",
+        "de": "cafe kosmos",
+        "tr": "cafe kosmos"
+      },
+      "hour": 9,
+      "minute": 30,
+      "why": "Monday, regular working day in Bavaria; nothing special found. Indoor breakfast for the cold."
+    },
+    {
+      "kind": "rooftop",
+      "title": {
+        "en": "the city from a high floor.",
+        "de": "die stadt von weit oben.",
+        "tr": "şehir yüksek bir kattan."
+      },
+      "line": {
+        "en": "too cold to sit out, but the viewing spots in the werksviertel still show the lights coming on at dusk. stay twenty minutes, then go in.",
+        "de": "zum sitzen zu kalt, aber die aussichtspunkte im werksviertel zeigen in der dämmerung die lichter der stadt. zwanzig minuten bleiben, dann rein.",
+        "tr": "oturmak için çok soğuk ama werksviertel'deki seyir noktaları alacakaranlıkta şehrin ışıklarını gösteriyor. yirmi dakika kal, sonra içeri gir."
+      },
+      "place": {
+        "en": "werksviertel-mitte",
+        "de": "werksviertel-mitte",
+        "tr": "werksviertel-mitte"
+      },
+      "hour": 16,
+      "minute": 0,
+      "why": "Monday 30.11, cold late-November day; forecast not confirmed (DWD/muenchen.de pages unreadable), assumed ~0-8°C, sunrise ~07:30, sunset ~16:25. Brief outdoor viewing around sunset instead of a rooftop bar."
+    },
+    {
+      "kind": "swim",
+      "title": {
+        "en": "a warm pool on a cold night.",
+        "de": "ein warmes becken an einem kalten abend.",
+        "tr": "soğuk akşamda sıcak bir havuz."
+      },
+      "line": {
+        "en": "too cold for the isar, so swim indoors. the jugendstil pool at the müller'sches volksbad is the one to pick. check opening hours first.",
+        "de": "für die isar zu kalt, also drinnen schwimmen. das jugendstilbad im müller'schen volksbad ist die richtige wahl. vorher die öffnungszeiten prüfen.",
+        "tr": "isar için çok soğuk, o yüzden kapalı havuzda yüz. müller'sches volksbad'ın jugendstil havuzu doğru seçim. önce çalışma saatlerine bak."
+      },
+      "place": {
+        "en": "müller'sches volksbad",
+        "de": "müller'sches volksbad",
+        "tr": "müller'sches volksbad"
+      },
+      "hour": 19,
+      "minute": 0,
+      "why": "Monday 30.11, cold late-November day; forecast not confirmed (DWD/muenchen.de pages unreadable), assumed ~0-8°C, sunrise ~07:30, sunset ~16:25. Indoor pool only; opening hours not verified, so the line says to check."
+    },
+    {
+      "kind": "quiz",
+      "title": {
+        "en": "a monday quiz night.",
+        "de": "ein quizabend am montag.",
+        "tr": "pazartesi bilgi yarışması gecesi."
+      },
+      "line": {
+        "en": "find a pub quiz near you, bring three friends and a pen. the loser buys the first round. if none runs tonight, play your own at the table.",
+        "de": "such dir ein pubquiz in deiner nähe, bring drei freunde und einen stift mit. wer verliert, zahlt die erste runde. falls heute keins läuft, spielt am tisch selbst eins.",
+        "tr": "yakınında bir pub quiz bul, üç arkadaş ve bir kalem getir. kaybeden ilk turu ısmarlar. bu akşam yoksa masada kendi yarışmanı kur."
+      },
+      "place": {
+        "en": "hofbräuhaus",
+        "de": "hofbräuhaus",
+        "tr": "hofbräuhaus"
+      },
+      "hour": 20,
+      "minute": 0,
+      "why": "No specific quiz night confirmed for 30.11; generic Monday indoor version. Bayern play Tuesday, not Monday (fcbayern.com)."
+    },
+    {
+      "kind": "newplace",
+      "title": {
+        "en": "one new street, no map.",
+        "de": "eine neue straße, ohne karte.",
+        "tr": "yeni bir sokak, haritasız."
+      },
+      "line": {
+        "en": "pick a street in the glockenbach you have never walked, go in the first door that looks warm. coffee, wine or soup, you decide.",
+        "de": "such dir eine straße im glockenbach aus, in der du noch nie warst, und geh durch die erste warme tür. kaffee, wein oder suppe, du entscheidest.",
+        "tr": "glockenbach'ta hiç yürümediğin bir sokak seç, sıcak görünen ilk kapıdan gir. kahve, şarap ya da çorba, sen karar ver."
+      },
+      "place": {
+        "en": "glockenbachviertel",
+        "de": "glockenbachviertel",
+        "tr": "glockenbachviertel"
+      },
+      "hour": 17,
+      "minute": 30,
+      "why": "Generic indoor-leaning version for a cold Monday evening."
+    },
+    {
+      "kind": "camera",
+      "title": {
+        "en": "shoot the last hour of light.",
+        "de": "die letzte stunde licht fotografieren.",
+        "tr": "günün son ışığını çek."
+      },
+      "line": {
+        "en": "sunset is around twenty past four. the stalls at the viktualienmarkt and the lit christmas tree on the marienplatz make good frames.",
+        "de": "sonnenuntergang ist gegen zwanzig nach vier. die stände am viktualienmarkt und der beleuchtete christbaum am marienplatz geben gute bilder.",
+        "tr": "gün batımı dördü yirmi geçe. viktualienmarkt tezgahları ve marienplatz'daki yanan noel ağacı güzel kareler verir."
+      },
+      "place": {
+        "en": "viktualienmarkt",
+        "de": "viktualienmarkt",
+        "tr": "viktualienmarkt"
+      },
+      "hour": 15,
+      "minute": 45,
+      "why": "Sunset ~16:25 (seasonal estimate); Christkindlmarkt Marienplatz open 20.11-24.12, Mon-Sat 10-21 (muenchen.de)."
+    },
+    {
+      "kind": "festival",
+      "title": {
+        "en": "the christmas market, now in its second week.",
+        "de": "der christkindlmarkt, schon in der zweiten woche.",
+        "tr": "noel pazarı ikinci haftasında."
+      },
+      "line": {
+        "en": "open today from 10 to 21. go at five, when the tree is lit and the stalls glow, and share a mandelbrand and one hot drink.",
+        "de": "heute von 10 bis 21 uhr offen. um fünf hingehen, wenn der baum leuchtet und die buden glimmen, und gebrannte mandeln und einen heißen punsch teilen.",
+        "tr": "bugün 10-21 arası açık. ağacın yandığı ve tezgahların parladığı beşte git, kavrulmuş badem ve bir sıcak içecek paylaş."
+      },
+      "place": {
+        "en": "christkindlmarkt marienplatz",
+        "de": "christkindlmarkt marienplatz",
+        "tr": "christkindlmarkt marienplatz"
+      },
+      "hour": 17,
+      "minute": 0,
+      "why": "Münchner Christkindlmarkt Marienplatz runs 20.11-24.12, Mon-Sat 10-21 (muenchen.de)."
+    },
+    {
+      "kind": "karaoke",
+      "title": {
+        "en": "karaoke, bad voices welcome.",
+        "de": "karaoke, schlechte stimmen willkommen.",
+        "tr": "karaoke, kötü sesler de olur."
+      },
+      "line": {
+        "en": "a monday is when the room is half empty and nobody judges. pick one song everyone knows and sing it badly together. check the bar is open first.",
+        "de": "am montag ist der raum halb leer und niemand urteilt. such ein lied, das alle kennen, und singt es zusammen schlecht. vorher prüfen, ob die bar offen hat.",
+        "tr": "pazartesi mekan yarı boş ve kimse yargılamaz. herkesin bildiği bir şarkı seçin ve birlikte kötü söyleyin. önce barın açık olduğuna bak."
+      },
+      "place": {
+        "en": "sing sing kabarett",
+        "de": "sing sing kabarett",
+        "tr": "sing sing kabarett"
+      },
+      "hour": 21,
+      "minute": 0,
+      "why": "No karaoke night confirmed for 30.11; generic Monday version, venue to be checked."
+    },
+    {
+      "kind": "vinyl",
+      "title": {
+        "en": "an hour in the record bins.",
+        "de": "eine stunde in den plattenkisten.",
+        "tr": "plak kutularında bir saat."
+      },
+      "line": {
+        "en": "a cold evening for digging. pick a record blind from the new arrivals, then take it home and play it start to end.",
+        "de": "ein kalter abend zum stöbern. such blind eine platte aus den neuzugängen und spiel sie zu hause von vorn bis hinten.",
+        "tr": "soğuk bir akşam karıştırmalık. yeni gelenlerden gözü kapalı bir plak seç, eve götür ve baştan sona dinle."
+      },
+      "place": {
+        "en": "optimal records",
+        "de": "optimal records",
+        "tr": "optimal records"
+      },
+      "hour": 18,
+      "minute": 0,
+      "why": "Generic indoor version; shop hours not verified for 30.11."
+    },
+    {
+      "kind": "openair",
+      "title": {
+        "en": "no open air tonight, so go under a roof.",
+        "de": "heute kein open air, also unter ein dach.",
+        "tr": "bu gece açık hava yok, çatı altına gir."
+      },
+      "line": {
+        "en": "it is too cold for a field. look for a concert hall or a club with a dj instead, and keep a warm jacket for the walk home.",
+        "de": "für ein feld ist es zu kalt. such stattdessen eine konzerthalle oder einen club mit dj und lass die warme jacke für den heimweg an.",
+        "tr": "tarla için çok soğuk. onun yerine bir konser salonu ya da dj'li bir kulüp bul, eve dönüş için sıcak ceketini yanında tut."
+      },
+      "place": {
+        "en": "tollwood winter",
+        "de": "tollwood winter",
+        "tr": "tollwood winter"
+      },
+      "hour": 16,
+      "minute": 30,
+      "why": "Monday 30.11, cold late-November day; forecast not confirmed (DWD/muenchen.de pages unreadable), assumed ~0-8°C, sunrise ~07:30, sunset ~16:25. No open-air event confirmed; Tollwood winter dates not verified, so no venue claim beyond the name as a pointer."
+    },
+    {
+      "kind": "bike",
+      "title": {
+        "en": "a slow ride along the isar.",
+        "de": "eine gemütliche fahrt an der isar.",
+        "tr": "isar boyunca sakin bir pedal."
+      },
+      "line": {
+        "en": "the isar path from the deutsches museum to the flaucher is flat and quiet on a weekday. gloves, lights on, back before dark.",
+        "de": "der isarweg vom deutschen museum zum flaucher ist flach und werktags ruhig. handschuhe an, licht an, vor der dunkelheit zurück.",
+        "tr": "deutsches museum'dan flaucher'e isar yolu düz ve hafta içi sakin. eldiven tak, ışıkları aç, hava kararmadan dön."
+      },
+      "place": {
+        "en": "isar radweg",
+        "de": "isar radweg",
+        "tr": "isar radweg"
+      },
+      "hour": 13,
+      "minute": 0,
+      "why": "Monday 30.11, cold late-November day; forecast not confirmed (DWD/muenchen.de pages unreadable), assumed ~0-8°C, sunrise ~07:30, sunset ~16:25. Midday ride because of the early dusk."
+    },
+    {
+      "kind": "cinema",
+      "title": {
+        "en": "a film in a small hall.",
+        "de": "ein film in einem kleinen saal.",
+        "tr": "küçük bir salonda film."
+      },
+      "line": {
+        "en": "the theatiner shows films in the original language. pick the one nobody has seen, then talk about it over a drink after.",
+        "de": "das theatiner zeigt filme im original. such den aus, den keiner gesehen hat, und rede danach bei einem getränk darüber.",
+        "tr": "theatiner filmleri orijinal dilde gösteriyor. kimsenin görmediğini seç, sonra bir içkiyle konuşun."
+      },
+      "place": {
+        "en": "theatiner film",
+        "de": "theatiner film",
+        "tr": "theatiner film"
+      },
+      "hour": 20,
+      "minute": 30,
+      "why": "Generic indoor Monday cinema; programme not verified for 30.11."
+    },
+    {
+      "kind": "boardgames",
+      "title": {
+        "en": "a table, a game, three hours.",
+        "de": "ein tisch, ein spiel, drei stunden.",
+        "tr": "bir masa, bir oyun, üç saat."
+      },
+      "line": {
+        "en": "monday evening in the cold is made for a long game. bring a favourite or learn a new one together.",
+        "de": "ein kalter montagabend ist für ein langes spiel gemacht. bring ein lieblingsspiel mit oder lernt zusammen ein neues.",
+        "tr": "soğuk bir pazartesi akşamı uzun bir oyun için biçilmiş kaftan. en sevdiğini getir ya da birlikte yenisini öğrenin."
+      },
+      "place": {
+        "en": "spielwiese",
+        "de": "spielwiese",
+        "tr": "spielwiese"
+      },
+      "hour": 19,
+      "minute": 30,
+      "why": "Generic indoor version; venue hours not verified."
+    },
+    {
+      "kind": "flea",
+      "title": {
+        "en": "no flea market, so hunt the stalls.",
+        "de": "kein flohmarkt, also die stände abgrasen.",
+        "tr": "bit pazarı yok, tezgahları dolaş."
+      },
+      "line": {
+        "en": "flea markets are mostly weekends. today the christmas stalls have handmade things, wood, wool and old toys. pick one gift for someone.",
+        "de": "flohmärkte sind meist am wochenende. heute haben die weihnachtsstände handgemachtes, holz, wolle und altes spielzeug. such ein geschenk für jemanden aus.",
+        "tr": "bit pazarları çoğunlukla hafta sonu. bugün noel tezgahlarında el yapımı, ahşap, yün ve eski oyuncaklar var. biri için bir hediye seç."
+      },
+      "place": {
+        "en": "christkindlmarkt marienplatz",
+        "de": "christkindlmarkt marienplatz",
+        "tr": "christkindlmarkt marienplatz"
+      },
+      "hour": 11,
+      "minute": 0,
+      "why": "No flea market confirmed for Monday 30.11; Christkindlmarkt Marienplatz is open 10-21 (muenchen.de)."
+    },
+    {
+      "kind": "skate",
+      "title": {
+        "en": "skate while the ground is dry.",
+        "de": "skaten, solange der boden trocken ist.",
+        "tr": "zemin kuruyken kay."
+      },
+      "line": {
+        "en": "only if the ground is dry and not icy. a flat plaza at midday is better than any park in this cold. wear gloves and watch for black ice.",
+        "de": "nur wenn der boden trocken und nicht vereist ist. ein ebener platz am mittag ist bei dieser kälte besser als jeder park. handschuhe an und auf glatteis achten.",
+        "tr": "yalnızca zemin kuru ve buzsuzsa. bu soğukta öğlen düz bir meydan her parktan iyi. eldiven tak ve buzlanmaya dikkat et."
+      },
+      "place": {
+        "en": "theresienwiese",
+        "de": "theresienwiese",
+        "tr": "theresienwiese"
+      },
+      "hour": 14,
+      "minute": 0,
+      "why": "Monday 30.11, cold late-November day; forecast not confirmed (DWD/muenchen.de pages unreadable), assumed ~0-8°C, sunrise ~07:30, sunset ~16:25. Conditional on dry ground; icy ground means skip."
+    },
+    {
+      "kind": "cook",
+      "title": {
+        "en": "a pot of something warm.",
+        "de": "ein topf mit etwas warmem.",
+        "tr": "bir tencere sıcak yemek."
+      },
+      "line": {
+        "en": "cook together for four. a soup or a stew, bread from the bakery on the way, and a long table. everyone brings one thing.",
+        "de": "zu viert kochen. eine suppe oder ein eintopf, brot von der bäckerei auf dem weg und ein langer tisch. jeder bringt eine sache mit.",
+        "tr": "dört kişi birlikte pişirin. çorba ya da güveç, yoldan fırından ekmek ve uzun bir masa. herkes bir şey getirsin."
+      },
+      "place": {
+        "en": "zu hause",
+        "de": "zu hause",
+        "tr": "zu hause"
+      },
+      "hour": 18,
+      "minute": 30,
+      "why": "Cold Monday evening; generic cook-at-home."
+    },
+    {
+      "kind": "sauna",
+      "title": {
+        "en": "a sauna on a cold night.",
+        "de": "sauna an einem kalten abend.",
+        "tr": "soğuk akşamda sauna."
+      },
+      "line": {
+        "en": "therme erding is the big one outside the city, but take the s2 and check the last train. closer: the müller'sches volksbad has a sauna.",
+        "de": "die therme erding ist die große vor der stadt, aber mit der s2 fahren und die letzte bahn prüfen. näher dran: das müller'sche volksbad hat eine sauna.",
+        "tr": "therme erding şehir dışındaki büyük olanı, ama s2 ile git ve son treni kontrol et. daha yakın: müller'sches volksbad'ın da saunası var."
+      },
+      "place": {
+        "en": "therme erding",
+        "de": "therme erding",
+        "tr": "therme erding"
+      },
+      "hour": 19,
+      "minute": 0,
+      "why": "Generic indoor sauna; opening hours not verified for 30.11."
+    },
+    {
+      "kind": "openmic",
+      "title": {
+        "en": "take the mic for five minutes.",
+        "de": "fünf minuten ans mikro.",
+        "tr": "beş dakika mikrofon sende."
+      },
+      "line": {
+        "en": "a monday open mic is where the new songs get tried. bring one poem or one song, or just listen. check the programme before you go.",
+        "de": "am montag werden beim open mic die neuen lieder ausprobiert. bring ein gedicht oder ein lied mit oder hör einfach zu. vorher das programm prüfen.",
+        "tr": "pazartesi open mic'te yeni şarkılar denenir. bir şiir ya da şarkı getir ya da sadece dinle. gitmeden programa bak."
+      },
+      "place": {
+        "en": "substanz",
+        "de": "substanz",
+        "tr": "substanz"
+      },
+      "hour": 20,
+      "minute": 0,
+      "why": "No specific open mic confirmed for 30.11; generic Monday version, programme to be checked."
+    },
+    {
+      "kind": "pingpong",
+      "title": {
+        "en": "a quick match, then soup.",
+        "de": "ein schnelles spiel, dann suppe.",
+        "tr": "hızlı bir maç, sonra çorba."
+      },
+      "line": {
+        "en": "find a table, an indoor club or a bar with one, and play first to eleven. loser pays for the soup afterwards.",
+        "de": "such einen tisch, einen verein drinnen oder eine bar mit einem, und spielt bis elf. wer verliert, zahlt danach die suppe.",
+        "tr": "bir masa bul, kapalı bir kulüp ya da masası olan bir bar, ve ona kadar oynayın. kaybeden sonra çorbayı ısmarlar."
+      },
+      "place": {
+        "en": "olympiapark",
+        "de": "olympiapark",
+        "tr": "olympiapark"
+      },
+      "hour": 18,
+      "minute": 0,
+      "why": "Generic indoor; outdoor tables too cold in late November."
+    },
+    {
+      "kind": "bouldering",
+      "title": {
+        "en": "climb the wall, then the stairs.",
+        "de": "die wand hoch, dann die treppe.",
+        "tr": "duvara tırman, sonra merdivene."
+      },
+      "line": {
+        "en": "an indoor gym is the right call on a cold monday. problem set by colour, shoes to rent, two hours is plenty.",
+        "de": "eine halle ist an einem kalten montag die richtige wahl. probleme nach farbe, schuhe zum leihen, zwei stunden reichen.",
+        "tr": "soğuk bir pazartesi kapalı salon doğru seçim. rotalar renkle ayrılmış, ayakkabı kiralanır, iki saat yeter."
+      },
+      "place": {
+        "en": "boulderwelt",
+        "de": "boulderwelt",
+        "tr": "boulderwelt"
+      },
+      "hour": 18,
+      "minute": 30,
+      "why": "Generic indoor; Boulderwelt hours not verified for 30.11."
+    },
+    {
+      "kind": "picnic",
+      "title": {
+        "en": "a picnic, but indoors.",
+        "de": "ein picknick, aber drinnen.",
+        "tr": "bir piknik, ama içeride."
+      },
+      "line": {
+        "en": "too cold for a blanket in the park. bring a thermos and bread, or buy lunch and eat it in a warm hall. dessert is the park walk after.",
+        "de": "für eine decke im park zu kalt. thermoskanne und brot mitbringen oder mittagessen holen und in einem warmen raum essen. nachtisch ist der spaziergang durch den park.",
+        "tr": "parkta battaniye için çok soğuk. termos ve ekmek getir ya da öğle yemeği alıp sıcak bir salonda ye. tatlı da sonrasında park yürüyüşü."
+      },
+      "place": {
+        "en": "café im schloss nymphenburg",
+        "de": "café im schloss nymphenburg",
+        "tr": "café im schloss nymphenburg"
+      },
+      "hour": 12,
+      "minute": 30,
+      "why": "Monday 30.11, cold late-November day; forecast not confirmed (DWD/muenchen.de pages unreadable), assumed ~0-8°C, sunrise ~07:30, sunset ~16:25. Indoor picnic swap."
+    },
+    {
+      "kind": "crawl",
+      "title": {
+        "en": "three bars, one monday.",
+        "de": "drei bars, ein montag.",
+        "tr": "üç bar, bir pazartesi."
+      },
+      "line": {
+        "en": "start where it is warm, one drink each, move on after forty minutes. monday is calm, so you will find seats at all three.",
+        "de": "fang da an, wo es warm ist, ein getränk pro bar, nach vierzig minuten weiter. am montag ist es ruhig, du findest in allen dreien einen platz.",
+        "tr": "sıcak bir yerde başla, her barda bir içki, kırk dakika sonra ilerle. pazartesi sakin, üçünde de yer bulursun."
+      },
+      "place": {
+        "en": "glockenbachviertel",
+        "de": "glockenbachviertel",
+        "tr": "glockenbachviertel"
+      },
+      "hour": 20,
+      "minute": 0,
+      "why": "Monday, no match or event confirmed; Bayern's cup match is tomorrow (fcbayern.com). Generic version."
+    },
+    {
+      "kind": "stars",
+      "title": {
+        "en": "stars, if the sky allows.",
+        "de": "sterne, wenn der himmel es zulässt.",
+        "tr": "gökyüzü izin verirse yıldızlar."
+      },
+      "line": {
+        "en": "dark after five, so the hill at the olympiapark works. check the sky on a weather app first, cloud means go home.",
+        "de": "nach fünf ist es dunkel, also geht der hügel im olympiapark. vorher den himmel in der wetter-app prüfen, bei wolken geht es heim.",
+        "tr": "beşten sonra karanlık, olympiapark'taki tepe uygun. önce hava durumu uygulamasından göğe bak, bulutluysa eve dön."
+      },
+      "place": {
+        "en": "olympiaberg",
+        "de": "olympiaberg",
+        "tr": "olympiaberg"
+      },
+      "hour": 18,
+      "minute": 0,
+      "why": "Monday 30.11, cold late-November day; forecast not confirmed (DWD/muenchen.de pages unreadable), assumed ~0-8°C, sunrise ~07:30, sunset ~16:25. Cloud cover not confirmed."
+    },
+    {
+      "kind": "football",
+      "title": {
+        "en": "a kickabout, then the pub.",
+        "de": "ein bolzen, dann die kneipe.",
+        "tr": "kısa bir maç, sonra pub."
+      },
+      "line": {
+        "en": "an hour on a dry pitch under floodlights, then a table in a pub. bayern play tomorrow, so the talk writes itself.",
+        "de": "eine stunde auf trockenem platz unter flutlicht, dann ein tisch in der kneipe. bayern spielt morgen, also gibt es genug zu reden.",
+        "tr": "kuru sahada projektör altında bir saat, sonra bir pub masası. bayern yarın oynuyor, konu hazır."
+      },
+      "place": {
+        "en": "olympiapark",
+        "de": "olympiapark",
+        "tr": "olympiapark"
+      },
+      "hour": 18,
+      "minute": 30,
+      "why": "Bayern - Hertha, DFB-Pokal, Tue 01.12 20:45 (fcbayern.com, Sky). Pitch dry-ness unconfirmed."
+    },
+    {
+      "kind": "tram",
+      "title": {
+        "en": "tram 19 across the old town.",
+        "de": "tram 19 durch die altstadt.",
+        "tr": "eski şehirde tram 19."
+      },
+      "line": {
+        "en": "the 19 runs from pasing past the hauptbahnhof and the maxmonument. stay on past dusk to see the christmas lights.",
+        "de": "die 19 fährt von pasing am hauptbahnhof und am maxmonument vorbei. bleib über die dämmerung hinaus drin, um die weihnachtsbeleuchtung zu sehen.",
+        "tr": "19 pasing'den hauptbahnhof ve maxmonument önünden geçiyor. noel ışıklarını görmek için akşam karanlığına kadar kal."
+      },
+      "place": {
+        "en": "tram 19",
+        "de": "tram 19",
+        "tr": "tram 19"
+      },
+      "hour": 16,
+      "minute": 45,
+      "why": "Generic; tram line route from general knowledge, not checked against current MVG timetable."
+    },
+    {
+      "kind": "jazz",
+      "title": {
+        "en": "jazz in a basement.",
+        "de": "jazz in einem keller.",
+        "tr": "bodrumda caz."
+      },
+      "line": {
+        "en": "the unterfahrt in haidhausen is the town's jazz club. monday often has the jam session, check the programme before you go.",
+        "de": "die unterfahrt in haidhausen ist der jazzclub der stadt. am montag ist oft jamsession, vorher das programm prüfen.",
+        "tr": "haidhausen'daki unterfahrt şehrin caz kulübü. pazartesileri sık sık jam session olur, gitmeden programa bak."
+      },
+      "place": {
+        "en": "unterfahrt",
+        "de": "unterfahrt",
+        "tr": "unterfahrt"
+      },
+      "hour": 21,
+      "minute": 0,
+      "why": "Unterfahrt jam session on Mondays is from general knowledge; programme not verified for 30.11."
+    },
+    {
+      "kind": "walk",
+      "title": {
+        "en": "a walk before the light goes.",
+        "de": "ein spaziergang, bevor das licht geht.",
+        "tr": "ışık gitmeden bir yürüyüş."
+      },
+      "line": {
+        "en": "two laps of the kleinhesseloher see in the last light, then a hot drink. you will be warm by the second lap.",
+        "de": "zwei runden um den kleinhesseloher see im letzten licht, dann ein heißes getränk. bei der zweiten runde ist dir warm.",
+        "tr": "kleinhesseloher see çevresinde son ışıkta iki tur, sonra sıcak bir içecek. ikinci turda ısınırsın."
+      },
+      "place": {
+        "en": "englischer garten",
+        "de": "englischer garten",
+        "tr": "englischer garten"
+      },
+      "hour": 16,
+      "minute": 0,
+      "why": "Monday 30.11, cold late-November day; forecast not confirmed (DWD/muenchen.de pages unreadable), assumed ~0-8°C, sunrise ~07:30, sunset ~16:25. Walk timed for the last light."
+    }
+  ]
+}
