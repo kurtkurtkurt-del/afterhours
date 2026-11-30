@@ -1,0 +1,14 @@
+{
+  "city": "dubai",
+  "day": "2026-12-11",
+  "sparks": [
+    {
+      "kind": "flea",
+      "title": { "en": "souk al freej, nad al sheba rose garden.", "de": "souk al freej im nad al sheba rosengarten.", "tr": "souk al freej, nad al sheba gül bahçesi'nde." },
+      "line": { "en": "the fifth season: local makers, free stalls for small businesses, a gen z zone and an asian village. daily 16:30 to 22:00, here until 20 dec.", "de": "die fünfte saison: lokale macher, kostenlose stände für kleine betriebe, eine gen-z-zone und ein asiatisches dorf. täglich 16:30 bis 22:00, hier bis 20. dezember.", "tr": "beşinci sezon: yerel üreticiler, küçük işletmeler için ücretsiz standlar, bir gen z alanı ve asya köyü. her gün 16:30 - 22:00, burada 20 aralık'a kadar." },
+      "place": { "en": "nad al sheba rose garden", "de": "nad al sheba rosengarten", "tr": "nad al sheba gül bahçesi" },
+      "hour": 17, "minute": 0,
+      "why": "Dubai Municipality's fifth Souk Al Freej runs 11 to 20 dec at Nad Al Sheba Rose Garden, daily 16:30 to 22:00 (The National; Khaleej Times, Nov 2026). It falls on day 11, so it is in the second week."
+    }
+  ]
+}

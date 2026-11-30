@@ -1,0 +1,14 @@
+{
+  "city": "dubai",
+  "day": "2026-12-04",
+  "sparks": [
+    {
+      "kind": "festival",
+      "title": { "en": "madinat jumeirah festive market, fort island.", "de": "madinat jumeirah festive market auf fort island.", "tr": "madinat jumeirah festive market, fort island'da." },
+      "line": { "en": "free entry, stalls on fort island until 27 dec. the first friday of the market; go before dinner and walk the stalls by the water.", "de": "freier eintritt, stände auf fort island bis 27. dezember. der erste freitag des marktes; vor dem abendessen hingehen und am wasser entlang bummeln.", "tr": "giriş ücretsiz, fort island'da 27 aralık'a kadar standlar. pazarın ilk cuması; akşam yemeğinden önce gidip suyun kenarında gezin." },
+      "place": { "en": "madinat jumeirah, fort island", "de": "madinat jumeirah, fort island", "tr": "madinat jumeirah, fort island" },
+      "hour": 17, "minute": 0,
+      "why": "The Madinat Jumeirah Festive Market returns to Fort Island with free entry from Fri 4 dec to Sun 27 dec (Fact Magazines; Curlytales)."
+    }
+  ]
+}
