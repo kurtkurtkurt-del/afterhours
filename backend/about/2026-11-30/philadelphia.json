@@ -1,0 +1,102 @@
+{
+ "city": "philadelphia",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "b3034b09-ace1-473d-820e-cb2b20cbdea4",
+   "slug": "jalen-ngonda-doctrine-of-love-tour-94db0983",
+   "title": "Jalen Ngonda: Doctrine of Love Tour",
+   "name": "Jalen Ngonda",
+   "source_url": "https://en.wikipedia.org/wiki/Jalen_Ngonda",
+   "extract": "Jalen N'Gonda is an American musician based in England. He came to prominence with the release of his debut studio album Come Around and Love Me (2023), and is known for his Motown-inspired soul music. N'Gonda is primarily a singer, but also plays various instruments during live performances.",
+   "en": {
+    "kicker": "american soul musician · based in England",
+    "who": "Jalen N'Gonda is an American musician based in England. He is primarily a singer, but also plays various instruments during live performances.",
+    "facts": [
+     "He came to prominence with the release of his debut studio album Come Around and Love Me (2023).",
+     "He is known for his Motown-inspired soul music."
+    ]
+   },
+   "de": {
+    "kicker": "amerikanischer soul-musiker · lebt in England",
+    "who": "Jalen N'Gonda ist ein amerikanischer musiker, der in England lebt. Er ist vor allem sänger, spielt bei seinen live-auftritten aber auch verschiedene instrumente.",
+    "facts": [
+     "er wurde mit der veröffentlichung seines debütstudioalbums Come Around and Love Me (2023) bekannt.",
+     "er ist bekannt für seine vom Motown inspirierte soulmusik."
+    ]
+   },
+   "tr": {
+    "kicker": "amerikalı soul müzisyeni · İngiltere",
+    "who": "Jalen N'Gonda, İngiltere'de yaşayan amerikalı bir müzisyendir. Esas olarak şarkıcı olan N'Gonda, canlı performanslarında çeşitli enstrümanlar da çalar.",
+    "facts": [
+     "debüt stüdyo albümü Come Around and Love Me (2023) ile ön plana çıktı.",
+     "Motown esintili soul müziğiyle bilinir."
+    ]
+   }
+  },
+  {
+   "id": "753d07d3-d378-492d-a932-5c57ae598ff2",
+   "slug": "hunxho-4f5c37a4",
+   "title": "Hunxho",
+   "name": "Hunxho",
+   "source_url": "https://en.wikipedia.org/wiki/Hunxho",
+   "extract": "Ibrahim Muhammad Dodo, known professionally as Hunxho is an American rapper, singer and songwriter. He is signed to 300 Entertainment. Hunxho initially rose to fame with the song \"Let's Get It\" in 2021, which spawned a remix with rapper 21 Savage. Later that year, he released the mixtape Street Poet 2.",
+   "en": {
+    "kicker": "american rapper, singer and songwriter",
+    "who": "Ibrahim Muhammad Dodo, known professionally as Hunxho, is an American rapper, singer and songwriter. He is signed to 300 Entertainment.",
+    "facts": [
+     "Hunxho initially rose to fame with the song \"Let's Get It\" in 2021, which spawned a remix with rapper 21 Savage.",
+     "Later that year, he released the mixtape Street Poet 2."
+    ]
+   },
+   "de": {
+    "kicker": "amerikanischer rapper, sänger und songwriter",
+    "who": "Ibrahim Muhammad Dodo, bekannt als Hunxho, ist ein amerikanischer rapper, sänger und songwriter. Er ist bei 300 Entertainment unter vertrag.",
+    "facts": [
+     "Hunxho wurde 2021 mit dem song \"Let's Get It\" bekannt, zu dem ein remix mit dem rapper 21 Savage entstand.",
+     "später im selben jahr veröffentlichte er das mixtape Street Poet 2."
+    ]
+   },
+   "tr": {
+    "kicker": "amerikalı rapçi, şarkıcı ve söz yazarı",
+    "who": "Ibrahim Muhammad Dodo, sahne adıyla Hunxho, amerikalı bir rapçi, şarkıcı ve söz yazarıdır. 300 Entertainment ile sözleşmelidir.",
+    "facts": [
+     "Hunxho, \"Let's Get It\" şarkısıyla 2021'de ün kazandı; şarkının 21 Savage'ın katıldığı bir remix'i yapıldı.",
+     "aynı yıl içinde Street Poet 2 mixtape'ini yayımladı."
+    ]
+   }
+  },
+  {
+   "id": "77c17ac9-d300-4340-9b39-63beb1aa6686",
+   "slug": "jeff-dean-e47da893",
+   "title": "Jeff Dean",
+   "name": "Jeff Dean",
+   "source_url": "https://en.wikipedia.org/wiki/Jeff_Dean_(musician)",
+   "extract": "Jeff Dean is a punk rock musician and recording engineer based in Chicago, Illinois. He is best known for playing guitar in The Bomb with Jeff Pezzati of Naked Raygun, and Noise By Numbers with Dan Vapid of The Methadones. He currently plays in Deep Tunnel Project.",
+   "en": {
+    "kicker": "punk rock musician and recording engineer · Chicago, Illinois",
+    "who": "Jeff Dean is a punk rock musician and recording engineer based in Chicago, Illinois. He currently plays in Deep Tunnel Project.",
+    "facts": [
+     "He is best known for playing guitar in The Bomb with Jeff Pezzati of Naked Raygun, and Noise By Numbers with Dan Vapid of The Methadones.",
+     "He currently plays in Deep Tunnel Project."
+    ]
+   },
+   "de": {
+    "kicker": "punk-rock-musiker und tonaufnahmeingenieur · Chicago, Illinois",
+    "who": "Jeff Dean ist ein punk-rock-musiker und tonaufnahmeingenieur aus Chicago, Illinois. Derzeit spielt er bei Deep Tunnel Project.",
+    "facts": [
+     "er ist vor allem dafür bekannt, gitarre bei The Bomb mit Jeff Pezzati von Naked Raygun sowie bei Noise By Numbers mit Dan Vapid von The Methadones zu spielen.",
+     "derzeit spielt er bei Deep Tunnel Project."
+    ]
+   },
+   "tr": {
+    "kicker": "punk rock müzisyeni ve kayıt mühendisi · Chicago, Illinois",
+    "who": "Jeff Dean, Chicago, Illinois merkezli bir punk rock müzisyeni ve kayıt mühendisidir. Şu anda Deep Tunnel Project'te çalıyor.",
+    "facts": [
+     "en çok The Bomb grubunda Naked Raygun'dan Jeff Pezzati ile, ayrıca Noise By Numbers grubunda The Methadones'tan Dan Vapid ile gitar çalmasıyla tanınır.",
+     "şu anda Deep Tunnel Project'te çalıyor."
+    ]
+   }
+  }
+ ]
+}

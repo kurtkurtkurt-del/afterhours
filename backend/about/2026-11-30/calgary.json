@@ -1,0 +1,32 @@
+{ "city": "calgary", "day": "2026-11-30", "nights": [
+  { "id": "de18e885-4f64-4173-9c61-f955ad9e8ec4",
+    "slug": "renforshort-meet-me-in-the-lobby-tour-8b1252a6",
+    "title": "renforshort - Meet Me In The Lobby Tour",
+    "name": "Renforshort",
+    "source_url": "https://en.wikipedia.org/wiki/Renforshort",
+    "extract": "Lauren Isenberg, known professionally as Renforshort is a Canadian singer and songwriter from Toronto. Debuting independently in 2019 with the singles \"Waves\" and \"Mind Games\", Isenberg released her debut extended play, the Teenage Angst EP, in March 2020.",
+    "en": {
+      "kicker": "canadian singer and songwriter · toronto, 2019",
+      "who": "Renforshort is the professional name of Lauren Isenberg, a singer and songwriter from toronto. She is a canadian singer whose work began independently in 2019.",
+      "facts": [
+        "Debuting independently in 2019 with the singles \"Waves\" and \"Mind Games\", Isenberg released her debut extended play, the Teenage Angst EP, in March 2020.",
+        "Lauren Isenberg, known professionally as Renforshort is a Canadian singer and songwriter from Toronto."
+      ]
+    },
+    "de": {
+      "kicker": "kanadische sängerin und songwriterin · toronto, 2019",
+      "who": "Renforshort ist der künstlerische name von Lauren Isenberg, einer sängerin und songwriterin aus toronto. Sie begann 2019 unabhängig mit ersten singles.",
+      "facts": [
+        "2019 veröffentlichte sie unabhängig die singles „waves“ und „mind games“, und im märz 2020 folgte ihre debüt-ep teenage angst.",
+        "Lauren Isenberg ist als Renforshort bekannt und stammt aus toronto in kanada."
+      ]
+    },
+    "tr": {
+      "kicker": "kanadalı şarkıcı ve söz yazarı · toronto, 2019",
+      "who": "Renforshort, lauren isenberg'in sahne adıdır; toronto'dan kanadalı bir şarkıcı ve söz yazarıdır. Çalışmalarına 2019'da bağımsız olarak başladı.",
+      "facts": [
+        "2019'da bağımsız olarak „waves“ ve „mind games“ single'larıyla çıkış yaptı, mart 2020'de ise ilk genişletilmiş plağı teenage angst ep'yi yayımladı.",
+        "Lauren Isenberg, sahne adıyla renforshort, toronto'dan kanadalı bir şarkıcı ve söz yazarıdır."
+      ]
+    }
+  } ] }

@@ -1,0 +1,38 @@
+{
+ "city": "stockholm",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "7f206fe8-7c52-43a1-bed5-53e39d82c9ff",
+   "slug": "u2-the-greatest-show-on-earth-world-tour-fac89bac",
+   "title": "U2: The Greatest Show On Earth World Tour",
+   "name": "U2",
+   "source_url": "https://en.wikipedia.org/wiki/U2",
+   "extract": "U2 are an Irish rock band formed in Dublin in 1976. They comprise Bono, the Edge, Adam Clayton, and Larry Mullen Jr.. Initially rooted in post-punk, U2's musical style has evolved throughout their career, yet has maintained an anthemic quality built on Bono's expressive vocals and the Edge's chiming, effects-based guitar sounds. Bono's lyrics, often embellished with spiritual imagery, focus on personal and sociopolitical themes. Popular for their live performances, the group have staged several elaborate tours.",
+   "en": {
+    "kicker": "irish rock band · dublin, 1976",
+    "who": "U2 are an Irish rock band formed in Dublin in 1976. They comprise Bono, the Edge, Adam Clayton, and Larry Mullen Jr. Popular for their live performances, the group have staged several elaborate tours.",
+    "facts": [
+     "U2 are an Irish rock band formed in Dublin in 1976.",
+     "Popular for their live performances, the group have staged several elaborate tours."
+    ]
+   },
+   "de": {
+    "kicker": "irische rockband · dublin, 1976",
+    "who": "U2 sind eine irische rockband, die 1976 in dublin gegründet wurde. zu ihr gehören bono, the edge, adam clayton und larry mullen jr. bekannt für ihre livauftritte hat die gruppe mehrere aufwendige tourneen veranstaltet.",
+    "facts": [
+     "U2 sind eine irische rockband, die 1976 in dublin gegründet wurde.",
+     "bekannt für ihre livauftritte hat die gruppe mehrere aufwendige tourneen veranstaltet."
+    ]
+   },
+   "tr": {
+    "kicker": "irlandalı rock grubu · dublin, 1976",
+    "who": "U2, 1976 yılında dublin'de kurulan bir irlanda rock grubudur. grubun üyeleri bono, the edge, adam clayton ve larry mullen jr.'dır. canlı performanslarıyla tanınan grup, birkaç görkemli tur düzenlemiştir.",
+    "facts": [
+     "U2, 1976 yılında dublin'de kurulan bir irlanda rock grubudur.",
+     "canlı performanslarıyla tanınan grup, birkaç görkemli tur düzenlemiştir."
+    ]
+   }
+  }
+ ]
+}

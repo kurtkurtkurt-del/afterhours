@@ -1,0 +1,70 @@
+{
+ "city": "milano",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "1e26730c-7447-4d36-a147-2744da621d6b",
+   "slug": "ayra-starr-starrgirl-world-tour-ed4ddb07",
+   "title": "Ayra Starr: Starrgirl World Tour",
+   "name": "Ayra Starr",
+   "source_url": "https://en.wikipedia.org/wiki/Ayra_Starr",
+   "extract": "Oyinkansola Sarah Aderibigbe, known professionally as Ayra Starr, is a Beninese-born Nigerian singer-songwriter and producer.",
+   "en": {
+    "kicker": "nigerian singer-songwriter and producer · benin-born",
+    "who": "Oyinkansola Sarah Aderibigbe is known professionally as Ayra Starr. Ayra Starr is a Beninese-born Nigerian singer-songwriter and producer.",
+    "facts": [
+     "Ayra Starr is the professional name of Oyinkansola Sarah Aderibigbe.",
+     "Ayra Starr is a Beninese-born Nigerian singer-songwriter and producer."
+    ]
+   },
+   "de": {
+    "kicker": "singer-songwriter und produzent · benin und nigeria",
+    "who": "Oyinkansola Sarah Aderibigbe ist beruflich als Ayra Starr bekannt. Ayra Starr ist ein in Benin geborener nigerianischer singer-songwriter und produzent.",
+    "facts": [
+     "Ayra Starr ist der berufliche name von Oyinkansola Sarah Aderibigbe.",
+     "Ayra Starr ist ein in Benin geborener nigerianischer singer-songwriter und produzent."
+    ]
+   },
+   "tr": {
+    "kicker": "şarkıcı-söz yazarı ve yapımcı · benin doğumlu",
+    "who": "Oyinkansola Sarah Aderibigbe, mesleki olarak Ayra Starr adıyla tanınır. Ayra Starr, Benin doğumlu bir nijeryalı şarkıcı, söz yazarı ve yapımcıdır.",
+    "facts": [
+     "Ayra Starr, Oyinkansola Sarah Aderibigbe'nin mesleki adıdır.",
+     "Ayra Starr, Benin doğumlu bir nijeryalı şarkıcı-söz yazarı ve yapımcıdır."
+    ]
+   }
+  },
+  {
+   "id": "52814d1f-84b9-4a96-bfdf-ad7078ffc9ee",
+   "slug": "gabry-ponte-circotron-the-dance-show-8791bb3f",
+   "title": "Gabry Ponte - CIRCOTRON - The dance show",
+   "name": "Gabry Ponte",
+   "source_url": "https://en.wikipedia.org/wiki/Gabry_Ponte",
+   "extract": "Gabriele \"Gabry\" Ponte is an Italian musician, DJ and producer, best known as a member of Eiffel 65.",
+   "en": {
+    "kicker": "italian musician, dj and producer · eiffel 65 member",
+    "who": "Gabriele \"Gabry\" Ponte is an italian musician, dj and producer. Gabry Ponte is best known as a member of Eiffel 65.",
+    "facts": [
+     "Gabriele \"Gabry\" Ponte is an Italian musician, DJ and producer.",
+     "Gabry Ponte is best known as a member of Eiffel 65."
+    ]
+   },
+   "de": {
+    "kicker": "italienischer musiker, dj und produzent · mitglied von eiffel 65",
+    "who": "Gabriele „Gabry“ Ponte ist ein italienischer musiker, dj und produzent. Vor allem ist Gabry Ponte als mitglied von Eiffel 65 bekannt.",
+    "facts": [
+     "Gabriele „Gabry“ Ponte ist ein italienischer musiker, dj und produzent.",
+     "Gabry Ponte ist vor allem als mitglied von Eiffel 65 bekannt."
+    ]
+   },
+   "tr": {
+    "kicker": "italyan müzisyen, dj ve yapımcı · eiffel 65 üyesi",
+    "who": "Gabriele „Gabry“ Ponte bir italyan müzisyen, dj ve yapımcıdır. Daha çok Eiffel 65'in üyesi olarak tanınır.",
+    "facts": [
+     "Gabriele „Gabry“ Ponte bir italyan müzisyen, dj ve yapımcıdır.",
+     "Gabry Ponte, daha çok Eiffel 65'in üyesi olarak tanınır."
+    ]
+   }
+  }
+ ]
+}

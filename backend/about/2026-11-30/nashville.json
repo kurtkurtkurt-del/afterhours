@@ -1,0 +1,70 @@
+{
+ "city": "nashville",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "72c80fb3-f7b0-48b8-b996-1741c79d0d94",
+   "slug": "the-texas-tenors-28aad823",
+   "title": "The Texas Tenors",
+   "name": "The Texas Tenors",
+   "source_url": "https://en.wikipedia.org/wiki/The_Texas_Tenors",
+   "extract": "The Texas Tenors are a three-time Emmy Award-winning classical crossover, trio vocal group formed in 2009 by country singer JC Fisher, pop singer Marcus Collins and opera singer John Hagen. They were a top four finalist in the fourth season of America's Got Talent, making them the highest ranking vocal group in the show's history.",
+   "en": {
+    "kicker": "trio vocal group · formed 2009",
+    "who": "The Texas Tenors are a three-time Emmy Award-winning classical crossover, trio vocal group formed in 2009 by country singer JC Fisher, pop singer Marcus Collins and opera singer John Hagen. They were a top four finalist in the fourth season of America's Got Talent, making them the highest ranking vocal group in the show's history.",
+    "facts": [
+     "The Texas Tenors are a three-time Emmy Award-winning classical crossover, trio vocal group formed in 2009 by country singer JC Fisher, pop singer Marcus Collins and opera singer John Hagen.",
+     "They were a top four finalist in the fourth season of America's Got Talent, making them the highest ranking vocal group in the show's history."
+    ]
+   },
+   "de": {
+    "kicker": "trio-gesangsgruppe · gegründet 2009",
+    "who": "Die Texas Tenors sind eine dreifach mit dem Emmy Award ausgezeichnete Crossover-Gesangsgruppe für Klassik, ein Trio, das 2009 vom Country-Sänger JC Fisher, dem Popsänger Marcus Collins und dem Opernsänger John Hagen gegründet wurde. Sie waren Top-Vier-Finalisten in der vierten Staffel von America's Got Talent und damit die bestplatzierte Vokalgruppe in der Geschichte der Show.",
+    "facts": [
+     "Die Texas Tenors sind eine dreifach mit dem Emmy Award ausgezeichnete Crossover-Gesangsgruppe für Klassik, ein Trio, das 2009 vom Country-Sänger JC Fisher, dem Popsänger Marcus Collins und dem Opernsänger John Hagen gegründet wurde.",
+     "Sie waren Top-Vier-Finalisten in der vierten Staffel von America's Got Talent, und damit die bestplatzierte Vokalgruppe in der Geschichte der Show."
+    ]
+   },
+   "tr": {
+    "kicker": "üçlü vokal grup · 2009'da kuruldu",
+    "who": "Texas Tenors, üç kez Emmy Ödülü kazanmış klasik crossover bir üçlü vokal gruptur; 2009 yılında country şarkıcısı JC Fisher, pop şarkıcısı Marcus Collins ve opera şarkıcısı John Hagen tarafından kuruldu. America's Got Talent'in dördüncü sezonunda ilk dört finalistten biriydiler; bu da onları programın tarihindeki en yüksek dereceli vokal grubu yaptı.",
+    "facts": [
+     "Texas Tenors, üç kez Emmy Ödülü kazanmış klasik crossover bir üçlü vokal gruptur; 2009 yılında country şarkıcısı JC Fisher, pop şarkıcısı Marcus Collins ve opera şarkıcısı John Hagen tarafından kuruldu.",
+     "America's Got Talent'in dördüncü sezonunda ilk dört finalistten biriydiler; bu da onları programın tarihindeki en yüksek dereceli vokal grubu yaptı."
+    ]
+   }
+  },
+  {
+   "id": "80fa8dc3-3235-4cd5-be66-fcf6d4bea593",
+   "slug": "emma-ruth-rundle-58a224e3",
+   "title": "Emma Ruth Rundle",
+   "name": "Emma Ruth Rundle",
+   "source_url": "https://en.wikipedia.org/wiki/Emma_Ruth_Rundle",
+   "extract": "Emma Ruth Rundle is an American singer-songwriter, guitarist, visual artist and poet based in Portland, Oregon. Formerly of the Nocturnes and Marriages, she has released five solo albums and is a member of Red Sparowes.",
+   "en": {
+    "kicker": "american singer-songwriter · portland, oregon",
+    "who": "Emma Ruth Rundle is an american singer-songwriter, guitarist, visual artist and poet based in Portland, Oregon. Formerly of the Nocturnes and Marriages, she has released five solo albums and is a member of Red Sparowes.",
+    "facts": [
+     "Emma Ruth Rundle is an american singer-songwriter, guitarist, visual artist and poet based in Portland, Oregon.",
+     "Formerly of the Nocturnes and Marriages, she has released five solo albums and is a member of Red Sparowes."
+    ]
+   },
+   "de": {
+    "kicker": "amerikanische singer-songwriterin · portland, oregon",
+    "who": "Emma Ruth Rundle ist eine amerikanische Singer-Songwriterin, Gitarristin, bildende Künstlerin und Dichterin mit Sitz in Portland, Oregon. Früher bei den Nocturnes and Marriages, hat sie fünf Soloalben veröffentlicht und ist Mitglied von Red Sparowes.",
+    "facts": [
+     "Emma Ruth Rundle ist eine amerikanische Singer-Songwriterin, Gitarristin, bildende Künstlerin und Dichterin mit Sitz in Portland, Oregon.",
+     "Früher bei den Nocturnes and Marriages, hat sie fünf Soloalben veröffentlicht und ist Mitglied von Red Sparowes."
+    ]
+   },
+   "tr": {
+    "kicker": "amerikalı şarkıcı-söz yazarı · portland, oregon",
+    "who": "Emma Ruth Rundle, Portland, Oregon merkezli bir Amerikalı şarkıcı-söz yazarı, gitarist, görsel sanatçı ve şairdir. Eskiden Nocturnes and Marriages grubunda yer aldı; beş solo albüm yayımladı ve Red Sparowes'in üyesidir.",
+    "facts": [
+     "Emma Ruth Rundle, Portland, Oregon merkezli bir Amerikalı şarkıcı-söz yazarı, gitarist, görsel sanatçı ve şairdir.",
+     "Eskiden Nocturnes and Marriages grubunda yer aldı; beş solo albüm yayımladı ve Red Sparowes'in üyesidir."
+    ]
+   }
+  }
+ ]
+}

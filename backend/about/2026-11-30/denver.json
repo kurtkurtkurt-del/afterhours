@@ -1,0 +1,70 @@
+{
+ "city": "denver",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "8e762082-3f70-40e5-81c8-0f32fd258ef1",
+   "slug": "trey-lewis-3d614810",
+   "title": "TREY LEWIS",
+   "name": "Trey Lewis",
+   "source_url": "https://en.wikipedia.org/wiki/Trey_Lewis_(singer)",
+   "extract": "Trey Lewis is an American country music singer. Lewis first gained attention in 2020 for his self-released single \"Dicked Down in Dallas\".",
+   "en": {
+    "kicker": "american country music singer · 2020",
+    "who": "trey lewis is an american country music singer. lewis first gained attention in 2020 for his self-released single \"Dicked Down in Dallas\".",
+    "facts": [
+     "lewis first gained attention in 2020 for his self-released single \"Dicked Down in Dallas\".",
+     "trey lewis is an american country music singer."
+    ]
+   },
+   "de": {
+    "kicker": "amerikanischer country-sänger · 2020",
+    "who": "trey lewis ist ein amerikanischer country-musiker. er erregte 2020 mit seiner selbst veröffentlichten single erstmals aufmerksamkeit.",
+    "facts": [
+     "lewis erregte 2020 erstmals aufmerksamkeit mit seiner selbst veröffentlichten single \"Dicked Down in Dallas\".",
+     "trey lewis ist ein amerikanischer country-musiker."
+    ]
+   },
+   "tr": {
+    "kicker": "amerikalı country müzik şarkıcısı · 2020",
+    "who": "trey lewis amerikalı bir country müzik şarkıcısıdır. 2020 yılında kendi yayımladığı bir single ile ilk kez dikkat çekti.",
+    "facts": [
+     "lewis, 2020 yılında kendi yayımladığı \"Dicked Down in Dallas\" single'ı ile ilk kez dikkat çekti.",
+     "trey lewis amerikalı bir country müzik şarkıcısıdır."
+    ]
+   }
+  },
+  {
+   "id": "a2ec6699-ecad-4a62-9721-2ad607d59eaa",
+   "slug": "chelsea-handler-the-high-and-mighty-tour-40fef506",
+   "title": "CHELSEA HANDLER: THE HIGH AND MIGHTY TOUR",
+   "name": "Chelsea Handler",
+   "source_url": "https://en.wikipedia.org/wiki/Chelsea_Handler",
+   "extract": "Chelsea Joy Handler is an American stand-up comedian, actress, writer, television host, and producer. She hosted the late-night talk show Chelsea Lately on the E! network from 2007 to 2014 and released a documentary series, Chelsea Does, on Netflix in January 2016. From 2016 to 2017, Handler hosted the talk show Chelsea on Netflix.",
+   "en": {
+    "kicker": "american comedian and talk show host · 2007",
+    "who": "chelsea joy handler is an american stand-up comedian, actress, writer, television host, and producer. she hosted the late-night talk show chelsea lately from 2007 to 2014.",
+    "facts": [
+     "from 2016 to 2017, handler hosted the talk show chelsea on netflix.",
+     "chelsea joy handler is an american stand-up comedian, actress, writer, television host, and producer."
+    ]
+   },
+   "de": {
+    "kicker": "amerikanische comedian und talkshow-moderatorin · 2007",
+    "who": "chelsea joy handler ist eine amerikanische stand-up-comedian, schauspielerin, autorin, fernsehmoderatorin und produzentin. sie moderierte von 2007 bis 2014 die late-night-talkshow chelsea lately.",
+    "facts": [
+     "von 2016 bis 2017 moderierte handler die talkshow chelsea bei netflix.",
+     "chelsea joy handler ist eine amerikanische stand-up-comedian, schauspielerin, autorin, fernsehmoderatorin und produzentin."
+    ]
+   },
+   "tr": {
+    "kicker": "amerikalı komedyen ve talk show sunucusu · 2007",
+    "who": "chelsea joy handler amerikalı bir stand-up komedyen, oyuncu, yazar, televizyon sunucusu ve yapımcıdır. 2007 ile 2014 arasında chelsea lately adlı gece talk show programını sundu.",
+    "facts": [
+     "2016 ile 2017 arasında handler, netflix'te chelsea adlı talk show programını sundu.",
+     "chelsea joy handler amerikalı bir stand-up komedyen, oyuncu, yazar, televizyon sunucusu ve yapımcıdır."
+    ]
+   }
+  }
+ ]
+}

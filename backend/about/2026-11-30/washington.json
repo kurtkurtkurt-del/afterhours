@@ -1,0 +1,38 @@
+{
+ "city": "washington",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "71eb038b-08a5-4fe9-a398-353d8a31284c",
+   "slug": "tall-heights-neptune-10-year-anniversary-tour-d739091f",
+   "title": "Tall Heights - Neptune 10 Year Anniversary Tour",
+   "name": "Tall Heights",
+   "source_url": "https://en.wikipedia.org/wiki/Tall_Heights",
+   "extract": "Tall Heights is an electrofolk duo based in Boston, Massachusetts. The group was formed in 2009 and consists of the singer/guitarist Tim Harrington and the singer/cellist Paul Wright. Tours have also featured the percussionist/singer Paul Dumas. Their albums are Man of Stone, Neptune, Pretty Colors For Your Actions, Juniors, and Softly Softly.",
+   "en": {
+    "kicker": "electrofolk duo · boston, 2009",
+    "who": "Tall Heights is an electrofolk duo based in Boston, Massachusetts. Tours have also featured the percussionist and singer Paul Dumas.",
+    "facts": [
+     "The group was formed in 2009 and consists of the singer/guitarist Tim Harrington and the singer/cellist Paul Wright.",
+     "Their albums are Man of Stone, Neptune, Pretty Colors For Your Actions, Juniors, and Softly Softly."
+    ]
+   },
+   "de": {
+    "kicker": "elektrofolk-duo · boston, 2009",
+    "who": "Tall Heights ist ein Elektrofolk-Duo aus Boston, Massachusetts. Auf Tourneen ist auch der Perkussionist und Sänger Paul Dumas aufgetreten.",
+    "facts": [
+     "Die Gruppe wurde 2009 gegründet und besteht aus dem Sänger und Gitarristen Tim Harrington sowie dem Sänger und Cellisten Paul Wright.",
+     "Ihre Alben sind Man of Stone, Neptune, Pretty Colors For Your Actions, Juniors und Softly Softly."
+    ]
+   },
+   "tr": {
+    "kicker": "elektrofolk duo · boston, 2009",
+    "who": "Tall Heights, Boston, Massachusetts merkezli bir elektrofolk duosudur. Turnelerde perküsyoncu ve şarkıcı Paul Dumas da yer aldı.",
+    "facts": [
+     "Grup 2009 yılında kuruldu ve şarkıcı ve gitarist Tim Harrington ile şarkıcı ve çellist Paul Wright'tan oluşuyor.",
+     "Albümleri Man of Stone, Neptune, Pretty Colors For Your Actions, Juniors ve Softly Softly'dir."
+    ]
+   }
+  }
+ ]
+}

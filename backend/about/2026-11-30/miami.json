@@ -1,0 +1,38 @@
+{
+ "city": "miami",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "3d23dba7-680a-4d67-bf1f-abea4e2bb56e",
+   "slug": "chromeo-ages-18-644b8443",
+   "title": "Chromeo - Ages 18+",
+   "name": "Chromeo",
+   "source_url": "https://en.wikipedia.org/wiki/Chromeo",
+   "extract": "Chromeo is a Canadian electro-funk duo from Montreal, formed in 2002 by musicians David \"Dave 1\" Macklovitch and Patrick \"P-Thugg\" Gemayel. Their sound draws from soul music, dance music, rock, synth-pop, disco and funk.",
+   "en": {
+    "kicker": "canadian electro-funk duo · montreal, 2002",
+    "who": "chromeo is a canadian electro-funk duo from montreal. the duo was formed in 2002 by david \"dave 1\" macklovitch and patrick \"p-thugg\" gemayel. their sound draws from soul music, dance music, rock, synth-pop, disco and funk.",
+    "facts": [
+     "Chromeo is a Canadian electro-funk duo from Montreal, formed in 2002 by musicians David \"Dave 1\" Macklovitch and Patrick \"P-Thugg\" Gemayel.",
+     "Their sound draws from soul music, dance music, rock, synth-pop, disco and funk."
+    ]
+   },
+   "de": {
+    "kicker": "kanadisches electro-funk-duo · montreal, 2002",
+    "who": "chromeo ist ein kanadisches electro-funk-duo aus montreal. das duo wurde 2002 von den musikern david \"dave 1\" macklovitch und patrick \"p-thugg\" gemayel gegründet. ihr sound speist sich aus soul, dance music, rock, synth-pop, disco und funk.",
+    "facts": [
+     "chromeo ist ein kanadisches electro-funk-duo aus montreal, das 2002 von den musikern david \"dave 1\" macklovitch und patrick \"p-thugg\" gemayel gegründet wurde.",
+     "ihr sound speist sich aus soul music, dance music, rock, synth-pop, disco und funk."
+    ]
+   },
+   "tr": {
+    "kicker": "kanadalı electro-funk ikilisi · montreal, 2002",
+    "who": "chromeo, montreal'den kanadalı bir electro-funk ikilisidir. ikili 2002'de müzisyenler david \"dave 1\" macklovitch ve patrick \"p-thugg\" gemayel tarafından kuruldu. sesleri soul music, dance music, rock, synth-pop, disco ve funk'tan beslenir.",
+    "facts": [
+     "chromeo, montreal'den kanadalı bir electro-funk ikilisidir ve 2002'de david \"dave 1\" macklovitch ile patrick \"p-thugg\" gemayel tarafından kuruldu.",
+     "sesleri soul music, dance music, rock, synth-pop, disco ve funk'tan beslenir."
+    ]
+   }
+  }
+ ]
+}

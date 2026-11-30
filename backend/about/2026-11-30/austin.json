@@ -1,0 +1,70 @@
+{
+ "city": "austin",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "baa443bc-a35a-4e4d-adcc-55c6900f428d",
+   "slug": "white-denim-f56a75b8",
+   "title": "White Denim",
+   "name": "White Denim",
+   "source_url": "https://en.wikipedia.org/wiki/White_Denim",
+   "extract": "White Denim is an American rock band from Austin, Texas, United States. Their music is influenced by dub, psychedelic rock, blues, punk rock, progressive rock, soul, jazz, experimental rock with home-based recording, jamming approach, intense looping work and unusual song structures.",
+   "en": {
+    "kicker": "american rock band · austin, texas",
+    "who": "white denim is an american rock band from austin, texas, united states. their music is influenced by dub, psychedelic rock, blues, punk rock, progressive rock, soul, jazz, experimental rock with home-based recording, jamming approach, intense looping work and unusual song structures.",
+    "facts": [
+     "White Denim is an American rock band from Austin, Texas, United States.",
+     "Their music is influenced by dub, psychedelic rock, blues, punk rock, progressive rock, soul, jazz, experimental rock with home-based recording, jamming approach, intense looping work and unusual song structures."
+    ]
+   },
+   "de": {
+    "kicker": "amerikanische rockband · austin, texas",
+    "who": "white denim ist eine amerikanische rockband aus austin, texas, vereinigte staaten. ihre musik ist beeinflusst von dub, psychedelic rock, blues, punk rock, progressive rock, soul, jazz, experimentellem rock mit heimischer aufnahme, jamming-ansatz, intensiver loop-arbeit und ungewöhnlichen songstrukturen.",
+    "facts": [
+     "White Denim ist eine amerikanische Rockband aus Austin, Texas, Vereinigte Staaten.",
+     "Ihre Musik ist beeinflusst von Dub, Psychedelic Rock, Blues, Punk Rock, Progressive Rock, Soul, Jazz, experimentellem Rock mit heimischer Aufnahme, Jamming-Ansatz, intensiver Loop-Arbeit und ungewöhnlichen Songstrukturen."
+    ]
+   },
+   "tr": {
+    "kicker": "amerikalı rock grubu · austin, texas",
+    "who": "white denim, teksas'ın austin kentinden amerikalı bir rock grubudur. müzikleri dub, psychedelic rock, blues, punk rock, progressive rock, soul, jazz, evde kayıtla deneysel rock, jam yaklaşımı, yoğun döngü çalışması ve alışılmadık şarkı yapılarından etkilenmiştir.",
+    "facts": [
+     "White Denim, Teksas'ın Austin kentinden amerikalı bir rock grubudur.",
+     "Müzikleri dub, psychedelic rock, blues, punk rock, progressive rock, soul, jazz, evde kayıtla deneysel rock, jam yaklaşımı, yoğun döngü çalışması ve alışılmadık şarkı yapılarından etkilenmiştir."
+    ]
+   }
+  },
+  {
+   "id": "815e91c0-52b8-4671-a704-446d44e36569",
+   "slug": "billy-strings-ec0b5196",
+   "title": "Billy Strings",
+   "name": "Billy Strings",
+   "source_url": "https://en.wikipedia.org/wiki/Billy_Strings",
+   "extract": "William Lee Apostol, known by the stage name Billy Strings, is an American guitarist, singer, songwriter, and bluegrass musician. Three of his albums, Home, Live Vol. 1, and Highway Prayers, won the Grammy Award for Best Bluegrass Album, in 2021, 2025, and 2026 respectively.",
+   "en": {
+    "kicker": "american bluegrass musician",
+    "who": "billy strings is the stage name of william lee apostol. he is an american guitarist, singer, songwriter, and bluegrass musician.",
+    "facts": [
+     "William Lee Apostol, known by the stage name Billy Strings, is an American guitarist, singer, songwriter, and bluegrass musician.",
+     "Three of his albums, Home, Live Vol. 1, and Highway Prayers, won the Grammy Award for Best Bluegrass Album, in 2021, 2025, and 2026 respectively."
+    ]
+   },
+   "de": {
+    "kicker": "amerikanischer bluegrass-musiker",
+    "who": "billy strings ist das bühnenpseudonym von william lee apostol. er ist ein amerikanischer gitarrist, sänger, songwriter und bluegrass-musiker.",
+    "facts": [
+     "William Lee Apostol, bekannt unter dem künstlernamen Billy Strings, ist ein amerikanischer Gitarrist, Sänger, Songwriter und Bluegrass-Musiker.",
+     "Drei seiner Alben, Home, Live Vol. 1 und Highway Prayers, gewannen den Grammy Award für das beste Bluegrass-Album, in den Jahren 2021, 2025 bzw. 2026."
+    ]
+   },
+   "tr": {
+    "kicker": "amerikalı bluegrass müzisyeni",
+    "who": "billy strings, william lee apostol'un sahne adıdır. amerikalı bir gitarist, şarkıcı, söz yazarı ve bluegrass müzisyenidir.",
+    "facts": [
+     "Sahne adı Billy Strings olarak bilinen William Lee Apostol, amerikalı bir gitarist, şarkıcı, söz yazarı ve bluegrass müzisyenidir.",
+     "Home, Live Vol. 1 ve Highway Prayers adlı albümlerinden üçü, sırasıyla 2021, 2025 ve 2026 yıllarında en iyi bluegrass albümü dalında Grammy Ödülü'nü kazanmıştır."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "city": "cork",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "953d7305-b09e-4053-b4f0-72ef8a890856",
+   "slug": "the-human-league-generations-2027-14ce9278",
+   "title": "The Human League - Generations 2027",
+   "name": "The Human League",
+   "source_url": "https://en.wikipedia.org/wiki/The_Human_League",
+   "extract": "The Human League are an English synth-pop band formed in Sheffield in 1977. Initially an experimental electronic outfit, the group signed to Virgin Records in 1979 and later attained widespread commercial success with their third album Dare in 1981 after restructuring their lineup. The album produced the hit singles \"The Sound of the Crowd\", \"Love Action \", \"Open Your Heart\" and the UK and US number one \"Don't You Want Me\". The band received the Brit Award for Best British Breakthrough Act in 1982. Further hits followed throughout the 1980s and into the 1990s, including the non-album singles \"Mirror Man\" (1982) and \"(Keep Feeling) Fascination\" (1983), \"The Lebanon\" from the album Hysteria (1",
+   "en": {
+    "kicker": "english synth-pop band · sheffield, 1977",
+    "who": "The Human League are an English synth-pop band formed in Sheffield in 1977. Initially an experimental electronic outfit, the group signed to Virgin Records in 1979 and later reached widespread commercial success with their third album Dare in 1981 after restructuring their lineup. Further hits followed through the 1980s and into the 1990s.",
+    "facts": [
+     "The band received the Brit Award for Best British Breakthrough Act in 1982.",
+     "The album produced the hit singles \"The Sound of the Crowd\", \"Love Action \", \"Open Your Heart\" and the UK and US number one \"Don't You Want Me\"."
+    ]
+   },
+   "de": {
+    "kicker": "englische synth-pop-band · sheffield, 1977",
+    "who": "The Human League sind eine englische synth-pop-band, die 1977 in sheffield gegründet wurde. anfangs ein experimentelles elektronisches projekt, unterschrieb die gruppe 1979 bei Virgin Records und erzielte später mit ihrem dritten album Dare 1981 nach einer umbesetzung großen kommerziellen erfolg. in den 1980er- und 1990er-jahren folgten weitere hits.",
+    "facts": [
+     "die band erhielt 1982 den brit award für best british breakthrough act.",
+     "das album brachte die hits \"The Sound of the Crowd\", \"Love Action \", \"Open Your Heart\" sowie die nummer eins in großbritannien und den usa, \"Don't You Want Me\", hervor."
+    ]
+   },
+   "tr": {
+    "kicker": "ingiliz synth-pop grubu · sheffield, 1977",
+    "who": "The Human League, 1977'de sheffield'de kurulmuş bir ingiliz synth-pop grubudur. başlangıçta deneysel bir elektronik oluşum olan grup, 1979'da Virgin Records ile anlaşma imzaladı ve kadrosunu yeniden yapılandırdıktan sonra 1981'de üçüncü albümü Dare ile geniş çaplı ticari başarı elde etti. 1980'ler boyunca ve 1990'larda da yeni hitler geldi.",
+    "facts": [
+     "grup, brit award'ın best british breakthrough act ödülünü 1982'de kazandı.",
+     "albüm \"The Sound of the Crowd\", \"Love Action \", \"Open Your Heart\" ve birleşik krallık ile abd'de bir numaraya çıkan \"Don't You Want Me\" gibi hit single'ları üretti."
+    ]
+   }
+  }
+ ]
+}

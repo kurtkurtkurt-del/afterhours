@@ -1,0 +1,70 @@
+{
+ "city": "koln",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "afede22a-bb3b-4f32-8e46-32e74ab952e1",
+   "slug": "malcolm-todd-do-that-again-tour-db8a1a4b",
+   "title": "Malcolm Todd: Do That Again Tour",
+   "name": "Malcolm Todd",
+   "source_url": "https://en.wikipedia.org/wiki/Malcolm_Todd",
+   "extract": "Malcolm Todd Hobert is an American singer-songwriter and record producer. He signed with Columbia Records after he went viral on TikTok for his 2023 singles \"Art House\" and \"Roommates\"—both of which were included on his mixtape Sweet Boy (2024). His self-titled debut studio album (2025) peaked at number 49 on the Billboard 200 and spawned the single \"Chest Pain \", which became his first entry on the Billboard Hot 100. In 2026, his 2024 track \"Earrings\" became a global sleeper hit, reaching the top 40 of the music charts in several countries, including the US, the UK, and Canada. That year, he also released his second studio album, Do That Again, which peaked at number five on the Billboard 2",
+   "en": {
+    "kicker": "american singer-songwriter and record producer",
+    "who": "malcolm todd hobert is an american singer-songwriter and record producer. todd's music is noted for its blend of indie pop and alternative r&b. he signed with columbia records after he went viral on tiktok.",
+    "facts": [
+     "his second studio album, do that again, peaked at number five on the billboard 200.",
+     "his self-titled debut studio album peaked at number 49 on the billboard 200."
+    ]
+   },
+   "de": {
+    "kicker": "amerikanischer singer-songwriter und musikproduzent",
+    "who": "malcolm todd hobert ist ein amerikanischer singer-songwriter und musikproduzent. seine musik ist für ihre mischung aus indie-pop und alternative r&b bekannt. nachdem er auf tiktok viral gegangen war, unterschrieb er bei columbia records.",
+    "facts": [
+     "sein zweites studioalbum, do that again, erreichte platz fünf der billboard 200.",
+     "sein selbstbetiteltes debütalbum erreichte platz 49 der billboard 200."
+    ]
+   },
+   "tr": {
+    "kicker": "amerikalı şarkıcı-söz yazarı ve plak yapımcısı",
+    "who": "malcolm todd hobert amerikalı bir şarkıcı, söz yazarı ve plak yapımcısıdır. müziği indie pop ile alternatif r&b karışımıyla öne çıkar. tiktok'ta viral olduktan sonra columbia records ile sözleşme imzaladı.",
+    "facts": [
+     "ikinci stüdyo albümü do that again, billboard 200'de beşinci sıraya yükseldi.",
+     "kendi adını taşıyan ilk stüdyo albümü billboard 200'de 49. sıraya ulaştı."
+    ]
+   }
+  },
+  {
+   "id": "f66dc2ed-c204-43fa-b7bb-ddb6273e4653",
+   "slug": "young-eman-the-bine-tour-de10ca15",
+   "title": "Young Eman - THE BINE TOUR",
+   "name": "Young Eman",
+   "source_url": "https://en.wikipedia.org/wiki/Young_Eman",
+   "extract": "Emmanuel Manunure, known professionally as Young Eman, is a British rapper and music producer from Manor, Sheffield. Dazed has highlighted his role within the UK Underground movement following his single \"Popstar in da Bits\". In late 2026, he released his debut mixtape Bine under September Recordings, with NME noting elements of electronica, trance and trap.",
+   "en": {
+    "kicker": "british rapper and music producer · manor, sheffield",
+    "who": "emmanuel manunure, known professionally as young eman, is a british rapper and music producer from manor, sheffield. dazed has highlighted his role within the uk underground movement following his single \"popstar in da bits\".",
+    "facts": [
+     "in late 2026, he released his debut mixtape bine under september recordings.",
+     "nme noted elements of electronica, trance and trap."
+    ]
+   },
+   "de": {
+    "kicker": "britischer rapper und musikproduzent · manor, sheffield",
+    "who": "emmanuel manunure, bekannt als young eman, ist ein britischer rapper und musikproduzent aus manor, sheffield. dazed hat seine rolle in der UK-underground-bewegung hervorgehoben, nachdem er die single „popstar in da bits“ veröffentlicht hatte.",
+    "facts": [
+     "ende 2026 veröffentlichte er sein debütmixtape bine bei september recordings.",
+     "nme bemerkte elemente von electronica, trance und trap."
+    ]
+   },
+   "tr": {
+    "kicker": "britanyalı rapçi ve müzik yapımcısı · manor, sheffield",
+    "who": "emmanuel manunure, sahne adıyla young eman, sheffield'ın manor semtinden çıkan britanyalı bir rapçi ve müzik yapımcısıdır. dazed, onun uk underground hareketi içindeki rolünü \"popstar in da bits\" single'ının ardından öne çıkardı.",
+    "facts": [
+     "2026 sonunda september recordings etiketiyle ilk mixtape'i bine'ı yayımladı.",
+     "nme, elektronika, trance ve trap unsurlarına dikkat çekti."
+    ]
+   }
+  }
+ ]
+}

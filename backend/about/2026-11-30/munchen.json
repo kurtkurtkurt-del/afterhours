@@ -1,0 +1,38 @@
+{
+ "city": "munchen",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "ed8f8cd5-3328-40ed-8e33-2ebeb8eabfa1",
+   "slug": "jacob-banks-b59f2a4f",
+   "title": "Jacob Banks",
+   "name": "Jacob Banks",
+   "source_url": "https://en.wikipedia.org/wiki/Jacob_Banks",
+   "extract": "Jacob Banks is a Nigerian-born English singer and songwriter from Birmingham. Banks won the 2012 MOBO UnSung regional competition in Birmingham and the Adidas \"Are You In\" music competition. His music is influenced by a range of genres including soul, R&B and hip hop. Banks is currently signed with American label Interscope Records.",
+   "en": {
+    "kicker": "nigerian-born english singer and songwriter · birmingham",
+    "who": "jacob banks is a nigerian-born english singer and songwriter from birmingham. his music is influenced by a range of genres including soul, R&B and hip hop. he is currently signed with the american label Interscope Records.",
+    "facts": [
+     "Banks won the 2012 MOBO UnSung regional competition in Birmingham and the Adidas \"Are You In\" music competition.",
+     "Banks is currently signed with American label Interscope Records."
+    ]
+   },
+   "de": {
+    "kicker": "nigerianisch geborener sänger und songwriter · birmingham",
+    "who": "jacob banks ist ein in nigeria geborener englischer sänger und songwriter aus birmingham. seine musik ist von einer reihe von genres beeinflusst, darunter soul, R&B und hip hop. er ist derzeit beim amerikanischen label Interscope Records unter vertrag.",
+    "facts": [
+     "banks gewann 2012 den regionalen MOBO-UnSung-wettbewerb in birmingham sowie den musikwettbewerb „Are You In“ von adidas.",
+     "banks steht derzeit beim amerikanischen label Interscope Records unter vertrag."
+    ]
+   },
+   "tr": {
+    "kicker": "nijerya doğumlu ingiliz şarkıcı ve söz yazarı · birmingham",
+    "who": "jacob banks, birmingham'dan çıkan, nijerya doğumlu bir ingiliz şarkıcı ve söz yazarıdır. müziği soul, R&B ve hip hop dahil çeşitli türlerden etkilenmektedir. şu anda amerikan plak şirketi Interscope Records ile sözleşmelidir.",
+    "facts": [
+     "banks, 2012'de birmingham'daki MOBO UnSung bölgesel yarışmasını ve adidas'ın \"Are You In\" müzik yarışmasını kazandı.",
+     "banks şu anda amerikan plak şirketi Interscope Records ile sözleşmelidir."
+    ]
+   }
+  }
+ ]
+}

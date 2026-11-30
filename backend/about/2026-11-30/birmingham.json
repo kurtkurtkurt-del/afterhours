@@ -1,0 +1,102 @@
+{
+ "city": "birmingham",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "88c1e897-69f1-45d0-8a88-82d1754dd133",
+   "slug": "the-bootleg-beatles-455a2ab6",
+   "title": "The Bootleg Beatles",
+   "name": "The Bootleg Beatles",
+   "source_url": "https://en.wikipedia.org/wiki/The_Bootleg_Beatles",
+   "extract": "The Bootleg Beatles are a Beatles tribute band. They have performed over 4,000 times since their establishment in March 1980.",
+   "en": {
+    "kicker": "beatles tribute band · established march 1980",
+    "who": "the bootleg beatles are a beatles tribute band. they have performed over 4,000 times since their establishment in March 1980.",
+    "facts": [
+     "they have performed over 4,000 times since their establishment in March 1980.",
+     "the bootleg beatles are a beatles tribute band."
+    ]
+   },
+   "de": {
+    "kicker": "beatles-tributeband · seit märz 1980",
+    "who": "the bootleg beatles sind eine beatles-tributeband. sie sind seit ihrer gründung im märz 1980 über 4.000 mal aufgetreten.",
+    "facts": [
+     "sie sind seit ihrer gründung im märz 1980 über 4.000 mal aufgetreten.",
+     "the bootleg beatles sind eine beatles-tributeband."
+    ]
+   },
+   "tr": {
+    "kicker": "beatles tribute grubu · mart 1980'den beri",
+    "who": "the bootleg beatles bir beatles tribute grubudur. mart 1980'deki kuruluşlarından bu yana 4.000'den fazla kez sahne almışlardır.",
+    "facts": [
+     "mart 1980'deki kuruluşlarından bu yana 4.000'den fazla kez sahne almışlardır.",
+     "the bootleg beatles bir beatles tribute grubudur."
+    ]
+   }
+  },
+  {
+   "id": "0341752c-fe0a-4e79-9b6e-571c971b4fa7",
+   "slug": "trevor-horn-0f42e579",
+   "title": "Trevor Horn",
+   "name": "Trevor Horn",
+   "source_url": "https://en.wikipedia.org/wiki/Trevor_Horn",
+   "extract": "Trevor Charles Horn is an English record producer and musician. His influence on pop and electronic music in the 1980s was such that he has been called \"the man who invented the eighties\".",
+   "en": {
+    "kicker": "english record producer and musician",
+    "who": "trevor charles horn is an english record producer and musician. his influence on pop and electronic music in the 1980s was such that he has been called \"the man who invented the eighties\".",
+    "facts": [
+     "his influence on pop and electronic music in the 1980s was such that he has been called \"the man who invented the eighties\".",
+     "trevor charles horn is an english record producer and musician."
+    ]
+   },
+   "de": {
+    "kicker": "englischer musikproduzent und musiker",
+    "who": "trevor charles horn ist ein englischer musikproduzent und musiker. sein einfluss auf pop- und elektronische musik in den 1980er-jahren war so groß, dass er als \"the man who invented the eighties\" bezeichnet wurde.",
+    "facts": [
+     "sein einfluss auf pop- und elektronische musik in den 1980er-jahren war so groß, dass er als \"the man who invented the eighties\" bezeichnet wurde.",
+     "trevor charles horn ist ein englischer musikproduzent und musiker."
+    ]
+   },
+   "tr": {
+    "kicker": "ingiliz plak yapımcısı ve müzisyen",
+    "who": "trevor charles horn bir ingiliz plak yapımcısı ve müzisyendir. 1980'lerde pop ve elektronik müzik üzerindeki etkisi öyle büyüktü ki \"the man who invented the eighties\" olarak anıldı.",
+    "facts": [
+     "1980'lerde pop ve elektronik müzik üzerindeki etkisi öyle büyüktü ki \"the man who invented the eighties\" olarak anıldı.",
+     "trevor charles horn bir ingiliz plak yapımcısı ve müzisyendir."
+    ]
+   }
+  },
+  {
+   "id": "5d893fda-d5f2-46ac-b64b-7801c1e99e10",
+   "slug": "culture-club-the-singles-tour-969b8ed4",
+   "title": "Culture Club: The Singles Tour",
+   "name": "Culture Club",
+   "source_url": "https://en.wikipedia.org/wiki/Culture_Club",
+   "extract": "Culture Club are an English pop band formed in London in 1981. The band comprises Boy George, Roy Hay, and Mikey Craig, and formerly included Jon Moss. Emerging in the New Romantic scene, they are considered one of the most representative and influential groups of the 1980s.",
+   "en": {
+    "kicker": "english pop band · london, 1981",
+    "who": "culture club are an english pop band formed in london in 1981. the band comprises boy george, roy hay, and mikey craig, and formerly included jon moss. emerging in the new romantic scene, they are considered one of the most representative and influential groups of the 1980s.",
+    "facts": [
+     "culture club are an english pop band formed in london in 1981.",
+     "they are considered one of the most representative and influential groups of the 1980s."
+    ]
+   },
+   "de": {
+    "kicker": "englische popband · london, 1981",
+    "who": "culture club sind eine englische popband, die 1981 in london gegründet wurde. zur band gehören boy george, roy hay und mikey craig, früher gehörte auch jon moss dazu. sie entstand in der new-romantic-szene und gilt als eine der repräsentativsten und einflussreichsten gruppen der 1980er-jahre.",
+    "facts": [
+     "culture club sind eine englische popband, die 1981 in london gegründet wurde.",
+     "sie gilt als eine der repräsentativsten und einflussreichsten gruppen der 1980er-jahre."
+    ]
+   },
+   "tr": {
+    "kicker": "ingiliz pop grubu · londra, 1981",
+    "who": "culture club, 1981'de londra'da kurulmuş bir ingiliz pop grubudur. grupta boy george, roy hay ve mikey craig yer alır, daha önce jon moss de grubun üyesiydi. new romantic sahnesinde ortaya çıkan grup, 1980'lerin en temsilci ve etkili gruplarından biri sayılır.",
+    "facts": [
+     "culture club, 1981'de londra'da kurulmuş bir ingiliz pop grubudur.",
+     "1980'lerin en temsilci ve etkili gruplarından biri sayılır."
+    ]
+   }
+  }
+ ]
+}

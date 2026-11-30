@@ -1,0 +1,134 @@
+{
+ "city": "atlanta",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "6afe17fd-4881-4d8c-8205-0c927ab87091",
+   "slug": "turnover-down-on-earth-tour-ed59d5e6",
+   "title": "Turnover - Down On Earth Tour",
+   "name": "Turnover",
+   "source_url": "https://en.wikipedia.org/wiki/Turnover_(band)",
+   "extract": "Turnover is an American rock band from Virginia Beach, Virginia. The band were formed in 2009 by brothers Austin and Casey (drums) Getz alongside longtime friend Danny Dempsey (bass); the three have gone on to oversee every iteration of the band to date. The three are currently joined in the band by lead guitarist Nick Rayfield, who began touring with the band in 2017 and was later officially inducted as a full-time member in 2022. Turnover have released six studio albums and four EPs across their career. Their most recent album, Down on Earth, was released on May 29th 2026.",
+   "en": {
+    "kicker": "american rock band · virginia beach, 2009",
+    "who": "Turnover are an American rock band from Virginia Beach, Virginia. The band was formed in 2009 by brothers Austin and Casey Getz alongside longtime friend Danny Dempsey. Lead guitarist Nick Rayfield began touring with the band in 2017 and was later officially inducted as a full-time member in 2022.",
+    "facts": [
+     "Turnover have released six studio albums and four EPs across their career.",
+     "Their most recent album, Down on Earth, was released on May 29th 2026."
+    ]
+   },
+   "de": {
+    "kicker": "amerikanische rockband · virginia beach, 2009",
+    "who": "Turnover sind eine amerikanische Rockband aus Virginia Beach, Virginia. Die Band wurde 2009 von den Brüdern Austin und Casey Getz zusammen mit dem langjährigen Freund Danny Dempsey gegründet. Leadgitarrist Nick Rayfield tourt seit 2017 mit der Band und wurde 2022 offiziell als vollwertiges Mitglied aufgenommen.",
+    "facts": [
+     "Turnover haben sechs Studioalben und vier EPs veröffentlicht.",
+     "Ihr neuestes Album, Down on Earth, erschien am 29. Mai 2026."
+    ]
+   },
+   "tr": {
+    "kicker": "amerikalı rock grubu · virginia beach, 2009",
+    "who": "Turnover, Virginia Beach, Virginia'dan gelen bir amerikan rock grubu. Grup 2009'da kardeşler Austin ve Casey Getz ile uzun yıllardır arkadaş olan Danny Dempsey tarafından kuruldu. Lead gitarist Nick Rayfield 2017'de grupla tura çıkmaya başladı ve 2022'de tam zamanlı üye olarak resmen katıldı.",
+    "facts": [
+     "Turnover kariyeri boyunca altı stüdyo albümü ve dört EP yayımladı.",
+     "En son albümleri Down on Earth, 29 Mayıs 2026'da yayımlandı."
+    ]
+   }
+  },
+  {
+   "id": "ec1b51b0-877c-4042-bb2b-47271c98c9bd",
+   "slug": "the-lemon-twigs-385380f3",
+   "title": "The Lemon Twigs",
+   "name": "The Lemon Twigs",
+   "source_url": "https://en.wikipedia.org/wiki/The_Lemon_Twigs",
+   "extract": "The Lemon Twigs are an American rock band from Hicksville, Long Island, New York. The duo consists of brothers Brian and Michael D'Addario. Both brothers are vocalists, songwriters and multi-instrumentalists, and during live performances they are joined by Danny Ayala and Reza Matin.",
+   "en": {
+    "kicker": "american rock band · hicksville, new york",
+    "who": "The Lemon Twigs are an American rock band from Hicksville, Long Island, New York. The duo is made up of brothers Brian and Michael D'Addario. In live performances they are joined by Danny Ayala and Reza Matin.",
+    "facts": [
+     "The duo consists of brothers Brian and Michael D'Addario.",
+     "Both brothers are vocalists, songwriters and multi-instrumentalists, and during live performances they are joined by Danny Ayala and Reza Matin."
+    ]
+   },
+   "de": {
+    "kicker": "amerikanische rockband · hicksville, new york",
+    "who": "The Lemon Twigs sind eine amerikanische Rockband aus Hicksville, Long Island, New York. Das Duo besteht aus den Brüdern Brian und Michael D'Addario. Bei Live-Auftritten werden sie von Danny Ayala und Reza Matin begleitet.",
+    "facts": [
+     "Das Duo besteht aus den Brüdern Brian und Michael D'Addario.",
+     "Beide Brüder sind Sänger, Songwriter und Multiinstrumentalisten, und bei Live-Auftritten werden sie von Danny Ayala und Reza Matin begleitet."
+    ]
+   },
+   "tr": {
+    "kicker": "amerikalı rock grubu · hicksville, new york",
+    "who": "The Lemon Twigs, New York'un Long Island bölgesindeki Hicksville'den gelen bir amerikan rock grubu. Grup, kardeşler Brian ve Michael D'Addario'dan oluşan bir ikili. Canlı performanslarda ikiliye Danny Ayala ve Reza Matin eşlik eder.",
+    "facts": [
+     "İkili, kardeşler Brian ve Michael D'Addario'dan oluşur.",
+     "İki kardeş de vokalist, söz yazarı ve çok enstrümanlıdır; canlı performanslarda ise Danny Ayala ve Reza Matin onlara katılır."
+    ]
+   }
+  },
+  {
+   "id": "767fe8e3-1cc0-4372-a603-18e4408adbfb",
+   "slug": "kingdom-of-giants-548944c3",
+   "title": "Kingdom of Giants",
+   "name": "Kingdom of Giants",
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Giants",
+   "extract": "Kingdom of Giants is an American metalcore band from Sacramento, California. It was formed in 2010 from the remnants of other bands by Julian Perez, Max Bremer, Levi Norris, Dana Willax, Red Martin, and Stephen Rezza.",
+   "en": {
+    "kicker": "american metalcore band · sacramento, 2010",
+    "who": "Kingdom of Giants are an American metalcore band from Sacramento, California. The band was formed in 2010 from the remnants of other bands. Its founders are Julian Perez, Max Bremer, Levi Norris, Dana Willax, Red Martin, and Stephen Rezza.",
+    "facts": [
+     "Kingdom of Giants is an American metalcore band from Sacramento, California.",
+     "It was formed in 2010 from the remnants of other bands by Julian Perez, Max Bremer, Levi Norris, Dana Willax, Red Martin, and Stephen Rezza."
+    ]
+   },
+   "de": {
+    "kicker": "amerikanische metalcore-band · sacramento, 2010",
+    "who": "Kingdom of Giants sind eine amerikanische Metalcore-Band aus Sacramento, Kalifornien. Die Band entstand 2010 aus den Überresten anderer Bands. Zu den Gründern gehören Julian Perez, Max Bremer, Levi Norris, Dana Willax, Red Martin und Stephen Rezza.",
+    "facts": [
+     "Kingdom of Giants ist eine amerikanische Metalcore-Band aus Sacramento, Kalifornien.",
+     "Sie wurde 2010 aus den Überresten anderer Bands von Julian Perez, Max Bremer, Levi Norris, Dana Willax, Red Martin und Stephen Rezza gegründet."
+    ]
+   },
+   "tr": {
+    "kicker": "amerikan metalcore grubu · sacramento, 2010",
+    "who": "Kingdom of Giants, Kaliforniya'nın Sacramento kentinden bir amerikan metalcore grubu. Grup 2010'da diğer grupların kalıntılarından oluştu. Kurucuları Julian Perez, Max Bremer, Levi Norris, Dana Willax, Red Martin ve Stephen Rezza.",
+    "facts": [
+     "Kingdom of Giants, Kaliforniya'nın Sacramento kentinden bir amerikan metalcore grubudur.",
+     "Grup 2010'da diğer grupların kalıntılarından Julian Perez, Max Bremer, Levi Norris, Dana Willax, Red Martin ve Stephen Rezza tarafından kuruldu."
+    ]
+   }
+  },
+  {
+   "id": "5db8174d-7bd6-4deb-a73a-2c9738033ba8",
+   "slug": "samantha-fish-a0b2e29f",
+   "title": "Samantha Fish",
+   "name": "Samantha Fish",
+   "source_url": "https://en.wikipedia.org/wiki/Samantha_Fish",
+   "extract": "Samantha Fish is an American guitarist and singer-songwriter from Kansas City, Missouri. While she is often cited as a blues artist, Fish's work features and draws from multiple genres, including rock, country, funk, bluegrass, and ballads.",
+   "en": {
+    "kicker": "american guitarist, singer-songwriter · Kansas City",
+    "who": "Samantha Fish is an American guitarist and singer-songwriter from Kansas City, Missouri. Fish is often cited as a blues artist, but the work draws from multiple genres.",
+    "facts": [
+     "Samantha Fish is an American guitarist and singer-songwriter from Kansas City, Missouri.",
+     "While she is often cited as a blues artist, Fish's work features and draws from multiple genres, including rock, country, funk, bluegrass, and ballads."
+    ]
+   },
+   "de": {
+    "kicker": "amerikanische gitarristin, songwriterin · Kansas City",
+    "who": "Samantha Fish ist eine amerikanische Gitarristin und Singer-Songwriterin aus Kansas City, Missouri. Obwohl sie oft als Bluesmusikerin bezeichnet wird, greift ihre Arbeit auf viele Genres zurück.",
+    "facts": [
+     "Samantha Fish ist eine amerikanische Gitarristin und Singer-Songwriterin aus Kansas City, Missouri.",
+     "Obwohl sie oft als Bluesmusikerin bezeichnet wird, vereint ihre Arbeit mehrere Genres, darunter Rock, Country, Funk, Bluegrass und Balladen."
+    ]
+   },
+   "tr": {
+    "kicker": "amerikalı gitarist, söz yazarı · Kansas City",
+    "who": "Samantha Fish, Missouri eyaletinin Kansas City kentinden bir amerikan gitaristi ve söz yazarı. Sıklıkla blues sanatçısı olarak anılsa da işleri birçok türden beslenir.",
+    "facts": [
+     "Samantha Fish, Missouri eyaletinin Kansas City kentinden bir amerikan gitaristi ve söz yazarıdır.",
+     "Sıklıkla blues sanatçısı olarak anılsa da işleri rock, country, funk, bluegrass ve baladlar dahil birçok türü bir araya getirir."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+  "city": "dallas",
+  "day": "2026-11-30",
+  "nights": [
+    {
+      "id": "2b07ea05-910d-4256-a620-c7133280ae59",
+      "slug": "rl-grime-ages-18-a9b044aa",
+      "title": "RL GRIME - Ages 18+",
+      "name": "RL Grime",
+      "source_url": "https://en.wikipedia.org/wiki/RL_Grime",
+      "extract": "Henry Alfred Steinway, better known by his stage name RL Grime, is an American record producer and DJ. RL Grime specializes in trap and bass music and is a member of the Los Angeles electronic music collective WeDidIt. His debut Grapes EP was released in April 2012 on WeDidIt. RL Grime premiered a popular Halloween mix in October 2012, which have continued to be released annually through 2023. His follow-up EP High Beams was released in July 2013 on Fool's Gold Records, which debuted at No. 8 on Billboard's Dance/Electronic Albums chart, and No. 1 on the iTunes Electronic Chart. RL Grime has produced remixes for Benny Benassi, Chief Keef, Jamie Lidell, and Shlohmo. His second studio album, N",
+      "en": {
+        "kicker": "american record producer and dj · trap and bass",
+        "who": "RL Grime is an American record producer and DJ. RL Grime specializes in trap and bass music and is a member of the Los Angeles electronic music collective WeDidIt.",
+        "facts": [
+          "His debut Grapes EP was released in April 2012 on WeDidIt.",
+          "His second studio album, Nova, was released in 2018."
+        ]
+      },
+      "de": {
+        "kicker": "amerikanischer musikproduzent und dj · trap und bass",
+        "who": "RL Grime ist ein amerikanischer musikproduzent und dj. RL Grime spezialisiert sich auf trap- und bass-musik und ist mitglied des elektronischen musikkollektivs WeDidIt aus Los Angeles.",
+        "facts": [
+          "Seine debüt-ep Grapes erschien im april 2012 bei WeDidIt.",
+          "Das zweite studioalbum Nova erschien 2018."
+        ]
+      },
+      "tr": {
+        "kicker": "amerikalı plakçı ve dj · trap ve bass",
+        "who": "RL Grime amerikalı bir plakçı ve dj. RL Grime trap ve bass müziğinde uzmanlaşmış durumda ve Los Angeles merkezli elektronik müzik kolektifi WeDidIt'in üyesi.",
+        "facts": [
+          "Debüt EP'si Grapes, nisan 2012'de WeDidIt etiketiyle yayımlandı.",
+          "İkinci stüdyo albümü Nova, 2018'de yayımlandı."
+        ]
+      }
+    },
+    {
+      "id": "d5fcad5c-b4ac-42c5-8252-14f88c739fd3",
+      "slug": "upon-a-burning-body-05703541",
+      "title": "Upon a Burning Body",
+      "name": "Upon a Burning Body",
+      "source_url": "https://en.wikipedia.org/wiki/Upon_a_Burning_Body",
+      "extract": "Upon a Burning Body is an American metalcore band from San Antonio, Texas, formed in 2005. It currently consists of vocalist Danny Leal, guitarist Ruben Alvarez and bassist Thomas Alvarez.",
+      "en": {
+        "kicker": "american metalcore band · san antonio, texas, 2005",
+        "who": "Upon a Burning Body is an American metalcore band from San Antonio, Texas. The band was formed in 2005 and its vocalist is Danny Leal.",
+        "facts": [
+          "Upon a Burning Body is an American metalcore band from San Antonio, Texas, formed in 2005.",
+          "It currently consists of vocalist Danny Leal, guitarist Ruben Alvarez and bassist Thomas Alvarez."
+        ]
+      },
+      "de": {
+        "kicker": "amerikanische metalcore-band · san antonio, texas, 2005",
+        "who": "Upon a Burning Body ist eine amerikanische metalcore-band aus san antonio, texas. Die band wurde 2005 gegründet, Sänger ist danny leal.",
+        "facts": [
+          "Upon a Burning Body ist eine amerikanische metalcore-band aus san antonio, texas, gegründet 2005.",
+          "Derzeit besteht die band aus sänger danny leal, gitarrist ruben alvarez und bassist thomas alvarez."
+        ]
+      },
+      "tr": {
+        "kicker": "amerikalı metalcore grubu · san antonio, texas, 2005",
+        "who": "Upon a Burning Body, Texas'ın San Antonio kentinden bir amerikan metalcore grubudur. Grup 2005'te kuruldu ve vokalisti Danny Leal.",
+        "facts": [
+          "Upon a Burning Body, San Antonio, Texas'tan bir amerikan metalcore grubudur ve 2005'te kuruldu.",
+          "Grup şu anda vokalist Danny Leal, gitarist Ruben Alvarez ve basçı Thomas Alvarez'den oluşuyor."
+        ]
+      }
+    },
+    {
+      "id": "0c2c4bae-fd49-425c-82d1-23aa7a8f1450",
+      "slug": "miniature-tigers-55d55763",
+      "title": "Miniature Tigers",
+      "name": "Miniature Tigers",
+      "source_url": "https://en.wikipedia.org/wiki/Miniature_Tigers",
+      "extract": "Miniature Tigers is an American indie pop band based in Brooklyn that combines elements of indie rock, synth-pop, and dream pop. The band is led by songwriter Charlie Brand. The band's current lineup also includes Rick Schaier and Brandon Lee.",
+      "en": {
+        "kicker": "american indie pop band · brooklyn",
+        "who": "Miniature Tigers is an American indie pop band based in Brooklyn. It combines elements of indie rock, synth-pop, and dream pop.",
+        "facts": [
+          "The band is led by songwriter Charlie Brand.",
+          "The band's current lineup also includes Rick Schaier and Brandon Lee."
+        ]
+      },
+      "de": {
+        "kicker": "amerikanische indie-pop-band · brooklyn",
+        "who": "Miniature Tigers ist eine amerikanische indie-pop-band aus Brooklyn. Sie verbindet elemente von indie-rock, synth-pop und dream-pop.",
+        "facts": [
+          "Die band wird von songwriter Charlie Brand angeführt.",
+          "Zur aktuellen besetzung gehören außerdem Rick Schaier und Brandon Lee."
+        ]
+      },
+      "tr": {
+        "kicker": "amerikan indie pop grubu · brooklyn",
+        "who": "Miniature Tigers, Brooklyn merkezli bir amerikan indie pop grubu. Indie rock, synth-pop ve dream pop öğelerini birleştiriyor.",
+        "facts": [
+          "Grup, söz yazarı Charlie Brand tarafından yönetiliyor.",
+          "Grubun mevcut kadrosunda ayrıca Rick Schaier ve Brandon Lee yer alıyor."
+        ]
+      }
+    },
+    {
+      "id": "97f48eed-619b-43dc-bfc9-c9de39c926d6",
+      "slug": "dallas-symphony-orchestra-913f3f5a",
+      "title": "Dallas Symphony Orchestra",
+      "name": "Dallas Symphony Orchestra",
+      "source_url": "https://en.wikipedia.org/wiki/Dallas_Symphony_Orchestra",
+      "extract": "The Dallas Symphony Orchestra (DSO) is an American orchestra based in Dallas, Texas. Its principal performing venue is the Morton H. Meyerson Symphony Center in the Arts District of downtown Dallas.",
+      "en": {
+        "kicker": "american orchestra · dallas, texas",
+        "who": "The Dallas Symphony Orchestra is an American orchestra from Dallas, Texas. Its home stage is the Morton H. Meyerson Symphony Center in downtown Dallas' Arts District.",
+        "facts": [
+          "The Dallas Symphony Orchestra (DSO) is an American orchestra based in Dallas, Texas.",
+          "Its principal performing venue is the Morton H. Meyerson Symphony Center in the Arts District of downtown Dallas."
+        ]
+      },
+      "de": {
+        "kicker": "amerikanisches orchester · dallas, texas",
+        "who": "Das Dallas Symphony Orchestra ist ein amerikanisches orchester aus Dallas, Texas. Seine hauptspielstätte ist das Morton H. Meyerson Symphony Center im Arts District der dallasser innenstadt.",
+        "facts": [
+          "Das Dallas Symphony Orchestra (DSO) ist ein amerikanisches orchester mit sitz in Dallas, Texas.",
+          "Seine wichtigste aufführungsstätte ist das Morton H. Meyerson Symphony Center im Arts District von downtown Dallas."
+        ]
+      },
+      "tr": {
+        "kicker": "amerikan orkestrası · dallas, texas",
+        "who": "Dallas Symphony Orchestra, Dallas, Texas merkezli bir amerikan orkestrasıdır. Başlıca konser mekânı, Dallas şehir merkezinin Arts District bölgesindeki Morton H. Meyerson Symphony Center'dır.",
+        "facts": [
+          "Dallas Symphony Orchestra (DSO), Dallas, Texas merkezli bir amerikan orkestrasıdır.",
+          "Başlıca konser mekânı, Dallas şehir merkezindeki Arts District'te yer alan Morton H. Meyerson Symphony Center'dır."
+        ]
+      }
+    }
+  ]
+}

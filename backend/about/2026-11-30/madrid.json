@@ -1,0 +1,38 @@
+{
+ "city": "madrid",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "eded8925-aba8-4940-b209-89b08c571081",
+   "slug": "the-sheepdogs-out-all-night-tour-c1b9af85",
+   "title": "THE SHEEPDOGS - Out All Night Tour",
+   "name": "The Sheepdogs",
+   "source_url": "https://en.wikipedia.org/wiki/The_Sheepdogs",
+   "extract": "The Sheepdogs are a Canadian rock band formed in Saskatoon, Saskatchewan, in 2004. The Sheepdogs were the first unsigned band to make the cover of Rolling Stone and have gone on to a career featuring multi-platinum album sales and four Juno Awards.",
+   "en": {
+    "kicker": "Canadian rock band · Saskatoon, 2004",
+    "who": "The Sheepdogs are a Canadian rock band formed in Saskatoon, Saskatchewan, in 2004. They were the first unsigned band to make the cover of Rolling Stone and have gone on to a career featuring multi-platinum album sales and four Juno Awards.",
+    "facts": [
+     "The Sheepdogs are a Canadian rock band formed in Saskatoon, Saskatchewan, in 2004.",
+     "The Sheepdogs were the first unsigned band to make the cover of Rolling Stone and have gone on to a career featuring multi-platinum album sales and four Juno Awards."
+    ]
+   },
+   "de": {
+    "kicker": "kanadische rockband · saskatoon, 2004",
+    "who": "The Sheepdogs sind eine kanadische Rockband, die 2004 in Saskatoon, Saskatchewan, gegründet wurde. Sie war die erste unsignierte Band auf dem Cover des Rolling Stone und hat danach eine Karriere mit Multi-Platin-Albumverkäufen und vier Juno Awards aufgebaut.",
+    "facts": [
+     "The Sheepdogs sind eine kanadische Rockband, die 2004 in Saskatoon, Saskatchewan, gegründet wurde.",
+     "Die Sheepdogs waren die erste unsignierte Band auf dem Cover des Rolling Stone und haben danach eine Karriere mit Multi-Platin-Albumverkäufen und vier Juno Awards aufgebaut."
+    ]
+   },
+   "tr": {
+    "kicker": "kanadalı rock grubu · saskatoon, 2004",
+    "who": "The Sheepdogs, 2004 yılında Saskatoon, Saskatchewan'da kurulmuş bir kanadalı rock grubudur. Rolling Stone dergisinin kapağına çıkan ilk imzasız grup oldu ve ardından çoklu platin albüm satışları ile dört Juno Ödülü içeren bir kariyer kurdu.",
+    "facts": [
+     "The Sheepdogs, 2004 yılında Saskatoon, Saskatchewan'da kurulmuş bir kanadalı rock grubudur.",
+     "The Sheepdogs, Rolling Stone dergisinin kapağına çıkan ilk imzasız grup oldu ve ardından çoklu platin albüm satışları ile dört Juno Ödülü'ne sahip bir kariyer kurdu."
+    ]
+   }
+  }
+ ]
+}

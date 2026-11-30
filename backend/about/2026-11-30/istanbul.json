@@ -1,0 +1,198 @@
+{
+ "city": "istanbul",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "3fea431e-ccea-4e2c-b172-cf757778c18e",
+   "slug": "simge-berkay-6dc1f6c2",
+   "title": "Simge - Berkay",
+   "name": "Simge",
+   "source_url": "https://en.wikipedia.org/wiki/Simge_(singer)",
+   "extract": "Simge Sağın, known mononymously as Simge, is a Turkish singer. From early 2010s, she started to make Turkish pop songs, and with the release of her single \"Miş Miş\" in 2015 she became one of the most famous artists in Turkey.",
+   "en": {
+    "kicker": "turkish singer · turkey",
+    "who": "Simge Sağın, known mononymously as Simge, is a Turkish singer. From early 2010s, she started to make Turkish pop songs, and with the release of her single \"Miş Miş\" in 2015 she became one of the most famous artists in Turkey.",
+    "facts": [
+     "Simge Sağın, known mononymously as Simge, is a Turkish singer.",
+     "With the release of her single \"Miş Miş\" in 2015 she became one of the most famous artists in Turkey."
+    ]
+   },
+   "de": {
+    "kicker": "türkische sängerin · türkei",
+    "who": "Simge Sağın, unter dem Namen Simge bekannt, ist eine türkische Sängerin. Seit Anfang der 2010er-Jahre macht sie türkische Popsongs, und mit der Veröffentlichung ihrer Single \"Miş Miş\" im Jahr 2015 wurde sie eine der bekanntesten Künstlerinnen der Türkei.",
+    "facts": [
+     "Simge Sağın, unter dem Namen Simge bekannt, ist eine türkische Sängerin.",
+     "Mit der Veröffentlichung ihrer Single \"Miş Miş\" im Jahr 2015 wurde sie eine der bekanntesten Künstlerinnen der Türkei."
+    ]
+   },
+   "tr": {
+    "kicker": "türk şarkıcı · türkiye",
+    "who": "Simge Sağın, Simge adıyla tanınan bir Türk şarkıcıdır. 2010'ların başından itibaren Türk pop şarkıları yapmaya başladı; 2015'te yayımladığı \"Miş Miş\" single'ıyla Türkiye'nin en ünlü sanatçılarından biri oldu.",
+    "facts": [
+     "Simge Sağın, Simge adıyla tanınan bir Türk şarkıcıdır.",
+     "2015'te yayımladığı \"Miş Miş\" single'ıyla Türkiye'nin en ünlü sanatçılarından biri oldu."
+    ]
+   }
+  },
+  {
+   "id": "f8ff79bc-d0fe-4cfc-b134-a1c3b42b4c89",
+   "slug": "ersay-uner-0f0ba43f",
+   "title": "Ersay Üner",
+   "name": "Ersay Üner",
+   "source_url": "https://en.wikipedia.org/wiki/Ersay_%C3%9Cner",
+   "extract": "Ersay Üner, is a Turkish pop music singer-songwriter. He became known in Turkey in 2000s by writing and composing songs for Demet Akalın.",
+   "en": {
+    "kicker": "turkish pop music singer-songwriter · turkey",
+    "who": "Ersay Üner is a Turkish pop music singer-songwriter. He became known in Turkey in 2000s by writing and composing songs for Demet Akalın.",
+    "facts": [
+     "Ersay Üner is a Turkish pop music singer-songwriter.",
+     "He became known in Turkey in 2000s by writing and composing songs for Demet Akalın."
+    ]
+   },
+   "de": {
+    "kicker": "türkischer popmusik-songwriter · türkei",
+    "who": "Ersay Üner ist ein türkischer Popmusik-Singer-Songwriter. In der Türkei wurde er in den 2000er-Jahren bekannt, indem er Lieder für Demet Akalın schrieb und komponierte.",
+    "facts": [
+     "Ersay Üner ist ein türkischer Popmusik-Singer-Songwriter.",
+     "In der Türkei wurde er in den 2000er-Jahren bekannt, indem er Lieder für Demet Akalın schrieb und komponierte."
+    ]
+   },
+   "tr": {
+    "kicker": "türk pop müziği şarkıcısı · türkiye",
+    "who": "Ersay Üner, Türk pop müziği şarkıcısı ve söz yazarıdır. 2000'li yıllarda Demet Akalın için şarkı yazıp besteleyerek Türkiye'de tanınmaya başladı.",
+    "facts": [
+     "Ersay Üner, Türk pop müziği şarkıcısı ve söz yazarıdır.",
+     "2000'li yıllarda Demet Akalın için şarkı yazıp besteleyerek Türkiye'de tanınmaya başladı."
+    ]
+   }
+  },
+  {
+   "id": "b721691a-50f1-496c-b1a0-de72d6b8734c",
+   "slug": "demet-akal-n-eaaa4f7e",
+   "title": "Demet Akalın",
+   "name": "Demet Akalın",
+   "source_url": "https://en.wikipedia.org/wiki/Demet_Akal%C4%B1n",
+   "extract": "Demet Akalın is a Turkish singer and former model. Due to the popular songs she has released since the middle of the 2000s, she has become a prominent figure in Turkish pop music.",
+   "en": {
+    "kicker": "turkish singer and former model",
+    "who": "Demet Akalın is a Turkish singer and former model. Due to the popular songs she has released since the middle of the 2000s, she has become a prominent figure in Turkish pop music.",
+    "facts": [
+     "Demet Akalın is a Turkish singer and former model.",
+     "Due to the popular songs she has released since the middle of the 2000s, she has become a prominent figure in Turkish pop music."
+    ]
+   },
+   "de": {
+    "kicker": "türkische sängerin und ehemaliges model",
+    "who": "Demet Akalın ist eine türkische Sängerin und ehemaliges Model. Durch die beliebten Lieder, die sie seit der Mitte der 2000er-Jahre veröffentlicht hat, ist sie zu einer prominenten Figur des türkischen Pop geworden.",
+    "facts": [
+     "Demet Akalın ist eine türkische Sängerin und ehemaliges Model.",
+     "Durch die beliebten Lieder, die sie seit der Mitte der 2000er-Jahre veröffentlicht hat, ist sie zu einer prominenten Figur des türkischen Pop geworden."
+    ]
+   },
+   "tr": {
+    "kicker": "türk şarkıcı ve eski manken",
+    "who": "Demet Akalın, Türk şarkıcı ve eski mankendir. 2000'lerin ortasından beri yayımladığı popüler şarkılarla Türk pop müziğinin öne çıkan isimlerinden biri haline geldi.",
+    "facts": [
+     "Demet Akalın, Türk şarkıcı ve eski mankendir.",
+     "2000'lerin ortasından beri yayımladığı popüler şarkılarla Türk pop müziğinin öne çıkan isimlerinden biri haline geldi."
+    ]
+   }
+  },
+  {
+   "id": "9e902926-2ea4-40f9-afe6-3dce0fb5ed2d",
+   "slug": "levent-yuksel-3c9a4a0d",
+   "title": "Levent Yüksel",
+   "name": "Levent Yüksel",
+   "source_url": "https://en.wikipedia.org/wiki/Levent_Y%C3%BCksel",
+   "extract": "Levent Uğur Yüksel is a Turkish pop singer and multi instrumentalist. He has been active in live music industry since 1993.",
+   "en": {
+    "kicker": "turkish pop singer and multi instrumentalist",
+    "who": "Levent Uğur Yüksel is a Turkish pop singer and multi instrumentalist. He has been active in live music industry since 1993.",
+    "facts": [
+     "Levent Uğur Yüksel is a Turkish pop singer and multi instrumentalist.",
+     "He has been active in live music industry since 1993."
+    ]
+   },
+   "de": {
+    "kicker": "türkischer popsänger und multiinstrumentalist",
+    "who": "Levent Uğur Yüksel ist ein türkischer Popsänger und Multiinstrumentalist. Seit 1993 ist er in der Live-Musikbranche aktiv.",
+    "facts": [
+     "Levent Uğur Yüksel ist ein türkischer Popsänger und Multiinstrumentalist.",
+     "Seit 1993 ist er in der Live-Musikbranche aktiv."
+    ]
+   },
+   "tr": {
+    "kicker": "türk pop şarkıcısı ve çok enstrümanlı müzisyen",
+    "who": "Levent Uğur Yüksel, Türk pop şarkıcısı ve çok enstrümanlı bir müzisyendir. 1993'ten beri canlı müzik endüstrisinde aktif.",
+    "facts": [
+     "Levent Uğur Yüksel, Türk pop şarkıcısı ve çok enstrümanlı bir müzisyendir.",
+     "1993'ten beri canlı müzik endüstrisinde aktif."
+    ]
+   }
+  },
+  {
+   "id": "57051c84-be25-4180-b017-14bd76ee5c44",
+   "slug": "merve-ozbey-83a26270",
+   "title": "Merve Özbey",
+   "name": "Merve Özbey",
+   "source_url": "https://en.wikipedia.org/wiki/Merve_%C3%96zbey",
+   "extract": "Merve Özbey is a Turkish singer and songwriter. Due to her collaborations with Erdem Kınay in the songs \"Duman\" and \"Helal Ettim\", she became famous in Turkey.",
+   "en": {
+    "kicker": "turkish singer and songwriter",
+    "who": "Merve Özbey is a Turkish singer and songwriter. Due to her collaborations with Erdem Kınay in the songs \"Duman\" and \"Helal Ettim\", she became famous in Turkey.",
+    "facts": [
+     "Merve Özbey is a Turkish singer and songwriter.",
+     "Due to her collaborations with Erdem Kınay in the songs \"Duman\" and \"Helal Ettim\", she became famous in Turkey."
+    ]
+   },
+   "de": {
+    "kicker": "türkische sängerin und songwriterin",
+    "who": "Merve Özbey ist eine türkische Sängerin und Songwriterin. Durch ihre Zusammenarbeit mit Erdem Kınay bei den Liedern \"Duman\" und \"Helal Ettim\" wurde sie in der Türkei bekannt.",
+    "facts": [
+     "Merve Özbey ist eine türkische Sängerin und Songwriterin.",
+     "Durch ihre Zusammenarbeit mit Erdem Kınay bei den Liedern \"Duman\" und \"Helal Ettim\" wurde sie in der Türkei bekannt."
+    ]
+   },
+   "tr": {
+    "kicker": "türk şarkıcı ve söz yazarı",
+    "who": "Merve Özbey, Türk bir şarkıcı ve söz yazarıdır. Erdem Kınay ile \"Duman\" ve \"Helal Ettim\" şarkılarındaki işbirlikleriyle Türkiye'de ünlendi.",
+    "facts": [
+     "Merve Özbey, Türk bir şarkıcı ve söz yazarıdır.",
+     "Erdem Kınay ile \"Duman\" ve \"Helal Ettim\" şarkılarındaki işbirlikleriyle Türkiye'de ünlendi."
+    ]
+   }
+  },
+  {
+   "id": "c6bb1890-7133-430e-8af6-a0e75854a105",
+   "slug": "yuzyuzeyken-konusuruz-6d7cbe67",
+   "title": "Yüzyüzeyken Konuşuruz",
+   "name": "Yüzyüzeyken Konuşuruz",
+   "source_url": "https://en.wikipedia.org/wiki/Y%C3%BCzy%C3%BCzeyken_Konu%C5%9Furuz",
+   "extract": "Yüzyüzeyken Konuşuruz is a Turkish independent alternative rock band founded in May 2011 in Ankara, Turkey by Engin Sevik and S. Kaan Boşnak.",
+   "en": {
+    "kicker": "turkish alternative rock band · ankara, 2011",
+    "who": "Yüzyüzeyken Konuşuruz is a Turkish independent alternative rock band. It was founded in May 2011 in Ankara, Turkey by Engin Sevik and S. Kaan Boşnak.",
+    "facts": [
+     "Yüzyüzeyken Konuşuruz is a Turkish independent alternative rock band founded in May 2011 in Ankara, Turkey by Engin Sevik and S. Kaan Boşnak.",
+     "Engin Sevik and S. Kaan Boşnak founded the band in May 2011."
+    ]
+   },
+   "de": {
+    "kicker": "türkische alternative-rockband · ankara, 2011",
+    "who": "Yüzyüzeyken Konuşuruz ist eine türkische unabhängige Alternative-Rockband. Sie wurde im Mai 2011 in Ankara, Türkei, von Engin Sevik und S. Kaan Boşnak gegründet.",
+    "facts": [
+     "Yüzyüzeyken Konuşuruz ist eine türkische unabhängige Alternative-Rockband, die im Mai 2011 in Ankara, Türkei, von Engin Sevik und S. Kaan Boşnak gegründet wurde.",
+     "Engin Sevik und S. Kaan Boşnak gründeten die Band im Mai 2011."
+    ]
+   },
+   "tr": {
+    "kicker": "türk bağımsız alternatif rock grubu · ankara, 2011",
+    "who": "Yüzyüzeyken Konuşuruz, Türk bağımsız bir alternatif rock grubudur. Grup, Mayıs 2011'de Ankara'da Engin Sevik ve S. Kaan Boşnak tarafından kuruldu.",
+    "facts": [
+     "Yüzyüzeyken Konuşuruz, Mayıs 2011'de Ankara, Türkiye'de Engin Sevik ve S. Kaan Boşnak tarafından kurulmuş bir Türk bağımsız alternatif rock grubudur.",
+     "Grubu Engin Sevik ve S. Kaan Boşnak kurdu."
+    ]
+   }
+  }
+ ]
+}

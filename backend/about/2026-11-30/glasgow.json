@@ -1,0 +1,70 @@
+{
+ "city": "glasgow",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "97113010-91e7-49ad-b167-12d37d2489fc",
+   "slug": "esdeekid-council-house-rat-tour-0ce0057a",
+   "title": "EsDeeKid - Council House Rat Tour",
+   "name": "EsDeeKid",
+   "source_url": "https://en.wikipedia.org/wiki/EsDeeKid",
+   "extract": "EsDeeKid is a British rapper from Liverpool, England. He released his debut mixtape, Rebel, in June 2025. He has been noted as a prominent figure in the UK underground rap scene. His music is characterised by his thick Scouse accent and draws inspiration from cloud rap. He covers his face with a balaclava, and keeps his name, appearance, and age private. He still lives in his council house.\nAs of May 2026, EsDeeKid's single \"Phantom\" has accumulated more than 300 million streams. His mixtape Rebel has charted in multiple European countries, as well as peaked at number 23 on the US Billboard 200, despite being released nearly five months before its debut on the chart.",
+   "en": {
+    "kicker": "british rapper · liverpool, England",
+    "who": "EsDeeKid is a British rapper from Liverpool, England. His music is characterised by his thick Scouse accent and draws inspiration from cloud rap. He covers his face with a balaclava, and keeps his name, appearance, and age private.",
+    "facts": [
+     "he released his debut mixtape, Rebel, in June 2025.",
+     "as of May 2026, EsDeeKid's single \"Phantom\" has accumulated more than 300 million streams."
+    ]
+   },
+   "de": {
+    "kicker": "britischer rapper · liverpool, England",
+    "who": "EsDeeKid ist ein britischer rapper aus Liverpool, England. Seine musik ist vom starken Scouse-Akzent geprägt und lässt sich von cloud rap inspirieren. Er verdeckt sein gesicht mit einer sturmhaube und hält name, aussehen und alter privat.",
+    "facts": [
+     "er hat sein debütmixtape Rebel im juni 2025 veröffentlicht.",
+     "laut stand mai 2026 hat die single \"Phantom\" von EsDeeKid mehr als 300 millionen streams erreicht."
+    ]
+   },
+   "tr": {
+    "kicker": "ingiliz rapçi · Liverpool, England",
+    "who": "EsDeeKid, England'ın Liverpool kentinden bir İngiliz rapçi. müziği kalın Scouse aksanıyla öne çıkıyor ve cloud rap'ten ilham alıyor. yüzünü bir balaklavayla kapatıyor; adını, görünüşünü ve yaşını gizli tutuyor.",
+    "facts": [
+     "debut mixtape'i Rebel'i haziran 2025'te yayımladı.",
+     "mayıs 2026 itibarıyla \"Phantom\" single'ı 300 milyondan fazla stream topladı."
+    ]
+   }
+  },
+  {
+   "id": "929f3d11-8570-4cd9-b1a2-fa88fe2fb4f6",
+   "slug": "tiffany-day-27f0d047",
+   "title": "Tiffany Day",
+   "name": "Tiffany Day",
+   "source_url": "https://en.wikipedia.org/wiki/Tiffany_Day_(musician)",
+   "extract": "Tiffany Day Ruan, is a Canadian-American singer, songwriter, and record producer. Raised in Wichita, Kansas, she began independently releasing music after a 2017 video of her singing into a well in Italy went viral on Twitter. She released her debut studio album, Lover Tofu Fruit, in 2024. She signed to Broke Records the following year, through which she released her second studio album, Halo, in 2026.",
+   "en": {
+    "kicker": "canadian-american singer and songwriter · wichita, Kansas",
+    "who": "Tiffany Day Ruan is a Canadian-American singer, songwriter, and record producer. She began independently releasing music after a 2017 video of her singing into a well in Italy went viral on Twitter. She was raised in Wichita, Kansas.",
+    "facts": [
+     "she released her debut studio album, Lover Tofu Fruit, in 2024.",
+     "she signed to Broke Records the following year, through which she released her second studio album, Halo, in 2026."
+    ]
+   },
+   "de": {
+    "kicker": "kanadisch-amerikanische sängerin · Wichita, Kansas",
+    "who": "Tiffany Day Ruan ist eine kanadisch-amerikanische sängerin, songwriterin und musikproduzentin. Sie veröffentlicht eigenständig musik, seit ein video von ihr aus dem jahr 2017, in dem sie in Italien in einen brunnen singt, auf Twitter viral ging. Sie wuchs in Wichita, Kansas auf.",
+    "facts": [
+     "sie veröffentlichte ihr debütalbum Lover Tofu Fruit im jahr 2024.",
+     "im folgejahr unterschrieb sie bei Broke Records und veröffentlichte dort ihr zweites studioalbum Halo im jahr 2026."
+    ]
+   },
+   "tr": {
+    "kicker": "kanadalı-amerikalı şarkıcı · Wichita, Kansas",
+    "who": "Tiffany Day Ruan kanadalı-amerikalı bir şarkıcı, söz yazarı ve yapımcı. 2017'de İtalya'da bir kuyuya şarkı söylediği bir videosu Twitter'da viral olunca bağımsız olarak müzik yayımlamaya başladı. Wichita, Kansas'ta büyüdü.",
+    "facts": [
+     "debut stüdyo albümü Lover Tofu Fruit'i 2024'te yayımladı.",
+     "ertesi yıl Broke Records ile anlaştı ve bu şirketle ikinci stüdyo albümü Halo'yu 2026'da yayımladı."
+    ]
+   }
+  }
+ ]
+}

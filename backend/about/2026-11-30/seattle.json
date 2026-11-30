@@ -1,0 +1,38 @@
+{
+ "city": "seattle",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "0df37cfd-794d-490f-9acc-96573d8e175f",
+   "slug": "trans-siberian-orchestra-the-ghosts-of-christmas-10fc556b",
+   "title": "Trans-Siberian Orchestra - The Ghosts Of Christmas Eve",
+   "name": "Trans-Siberian Orchestra",
+   "source_url": "https://en.wikipedia.org/wiki/Trans-Siberian_Orchestra",
+   "extract": "Trans-Siberian Orchestra (TSO) is an American neoclassical metal band founded in 1996 by producer, composer, and lyricist Paul O'Neill, who brought together Jon Oliva and Al Pitrelli and keyboardist and co-producer Robert Kinkel to form the core of the creative team. The band gained in popularity when they began touring in 1999 after completing their second album, The Christmas Attic, the year previous. In 2007, The Washington Post referred to them as \"an arena-rock juggernaut\" and described their music as \"Pink Floyd meets Yes and the Who at Radio City Music Hall\". TSO has sold more than ten million concert tickets and over ten million albums. The band has released a series of rock operas: ",
+   "en": {
+    "kicker": "american neoclassical metal band · founded 1996",
+    "who": "Trans-Siberian Orchestra is an American neoclassical metal band founded in 1996 by producer, composer, and lyricist Paul O'Neill. The band has released a series of rock operas, including The Christmas Attic. The band is also known for its charity work and for elaborate concerts with a string section, a light show, lasers, and video screens.",
+    "facts": [
+     "the band was founded in 1996 by producer, composer, and lyricist Paul O'Neill.",
+     "TSO has sold more than ten million concert tickets and over ten million albums."
+    ]
+   },
+   "de": {
+    "kicker": "amerikanische neoklassik-metal-band · gegründet 1996",
+    "who": "Trans-Siberian Orchestra ist eine amerikanische neoklassik-metal-band, die 1996 vom produzenten, komponisten und texter Paul O'Neill gegründet wurde. Die band hat eine reihe von rockopern veröffentlicht, darunter The Christmas Attic. Sie ist außerdem für ihre karitative arbeit und für aufwendige konzerte mit einer streichersektion, einer lichtshow, lasern und videowänden bekannt.",
+    "facts": [
+     "die band wurde 1996 vom produzenten, komponisten und texter Paul O'Neill gegründet.",
+     "TSO hat mehr als zehn millionen konzertkarten und über zehn millionen alben verkauft."
+    ]
+   },
+   "tr": {
+    "kicker": "amerikan neoklasik metal grubu · 1996'da kuruldu",
+    "who": "Trans-Siberian Orchestra, 1996 yılında yapımcı, besteci ve söz yazarı Paul O'Neill tarafından kurulan bir amerikan neoklasik metal grubudur. Grup, The Christmas Attic dahil bir dizi rock opera yayımlamıştır. Grup ayrıca hayır çalışmaları ile yaylı çalgılar bölümü, ışık gösterisi, lazerler ve video ekranlarıyla donatılmış özenli konserleriyle bilinir.",
+    "facts": [
+     "grup 1996 yılında yapımcı, besteci ve söz yazarı Paul O'Neill tarafından kuruldu.",
+     "TSO on milyondan fazla konser bileti ve on milyondan fazla albüm sattı."
+    ]
+   }
+  }
+ ]
+}
