@@ -1,0 +1,16 @@
+{
+ "city": "oslo",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "d18b4f3e-a0de-4c03-b198-6ae7fa9a7296",
+   "slug": "two-door-cinema-club-180fbd72",
+   "title": "Two Door Cinema Club",
+   "act": "Two Door Cinema Club",
+   "name": "Two Door Cinema Club",
+   "description": "Northern Irish rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Two_Door_Cinema_Club",
+   "extract": "Two Door Cinema Club are a Northern Irish rock band formed in Bangor, County Down, in 2007. The band consists of Alex Trimble, Sam Halliday, and Kevin Baird."
+  }
+ ]
+}

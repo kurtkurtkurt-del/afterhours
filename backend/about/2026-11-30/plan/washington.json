@@ -1,0 +1,16 @@
+{
+ "city": "washington",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "71eb038b-08a5-4fe9-a398-353d8a31284c",
+   "slug": "tall-heights-neptune-10-year-anniversary-tour-d739091f",
+   "title": "Tall Heights - Neptune 10 Year Anniversary Tour",
+   "act": "Tall Heights",
+   "name": "Tall Heights",
+   "description": "American electrofolk band",
+   "source_url": "https://en.wikipedia.org/wiki/Tall_Heights",
+   "extract": "Tall Heights is an electrofolk duo based in Boston, Massachusetts. The group was formed in 2009 and consists of the singer/guitarist Tim Harrington and the singer/cellist Paul Wright. Tours have also featured the percussionist/singer Paul Dumas. Their albums are Man of Stone, Neptune, Pretty Colors For Your Actions, Juniors, and Softly Softly."
+  }
+ ]
+}

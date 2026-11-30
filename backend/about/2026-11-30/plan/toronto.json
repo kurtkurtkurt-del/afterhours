@@ -1,0 +1,56 @@
+{
+ "city": "toronto",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "57050238-cb7d-4506-9566-901bc4be75e8",
+   "slug": "dr-feelgood-motley-crue-tribute-every-rose-tribu-efa784b1",
+   "title": "Dr Feelgood - Motley Crue Tribute, Every Rose-Tribute To Poison",
+   "act": "Dr Feelgood",
+   "name": "Dr. Feelgood",
+   "description": "British rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Dr._Feelgood_(band)",
+   "extract": "Dr. Feelgood are an English pub rock band formed in 1971. Hailing from Canvey Island, Essex, they are best known for early singles such as \"She Does It Right\", \"Roxette\", \"Back in the Night\" and \"Milk and Alcohol\". Their original and distinctively British R&B sound was centred on Wilko Johnson's choppy guitar style. Along with Johnson, the initial band line-up included singer Lee Brilleaux and the rhythm section of John B. Sparks, known as \"Sparko\", on bass guitar and John Martin, known as \"The Big Figure\", on drums. Although their most commercially productive years were the mid to late-1970s, and in spite of Brilleaux's death in 1994, a version of the band continues to tour and record."
+  },
+  {
+   "id": "d102d095-a7b9-433c-8b6c-92eb2f70f886",
+   "slug": "lucy-bedroque-b9cc95e5",
+   "title": "Lucy Bedroque",
+   "act": "Lucy Bedroque",
+   "name": "Lucy Bedroque",
+   "description": "American rapper and producer (born 2006)",
+   "source_url": "https://en.wikipedia.org/wiki/Lucy_Bedroque",
+   "extract": "Jeremiah Jabulani Mark, known professionally as Lucy Bedroque, is an American rapper, singer and record producer based in Los Angeles. In 2025, they released their debut mixtape Unmusique."
+  },
+  {
+   "id": "27d9072c-de29-411b-a640-c9d8b5876658",
+   "slug": "matt-dusk-a-very-sinatra-christmas-c325e7ba",
+   "title": "Matt Dusk - A Very Sinatra Christmas",
+   "act": "Matt Dusk",
+   "name": "Matt Dusk",
+   "description": "Canadian jazz vocalist",
+   "source_url": "https://en.wikipedia.org/wiki/Matt_Dusk",
+   "extract": "Matthew-Aaron Dusk is a Canadian jazz vocalist. He has four certified gold albums: Two Shots, Good News, Old School Yule! and JetSetJazz, and two certified platinum albums; My Funny Valentine: The Chet Baker Songbook and Just the Two of Us."
+  },
+  {
+   "id": "a7da446e-c058-45e1-b5f4-4ea646a2bebf",
+   "slug": "matt-dusk-a-very-sinatra-christmas-moved-to-elgi-3c321e71",
+   "title": "Matt Dusk - A Very Sinatra Christmas - MOVED TO ELGIN THEATRE",
+   "act": "Matt Dusk",
+   "name": "Matt Dusk",
+   "description": "Canadian jazz vocalist",
+   "source_url": "https://en.wikipedia.org/wiki/Matt_Dusk",
+   "extract": "Matthew-Aaron Dusk is a Canadian jazz vocalist. He has four certified gold albums: Two Shots, Good News, Old School Yule! and JetSetJazz, and two certified platinum albums; My Funny Valentine: The Chet Baker Songbook and Just the Two of Us."
+  },
+  {
+   "id": "26b78b75-9440-46e7-a412-936d07a23193",
+   "slug": "seven-lions-56d78ee5",
+   "title": "SEVEN LIONS",
+   "act": "SEVEN LIONS",
+   "name": "Seven Lions",
+   "description": "American DJ (born 1987)",
+   "source_url": "https://en.wikipedia.org/wiki/Seven_Lions",
+   "extract": "Jeffrey Allen \"Jeff\" Montalvo, known professionally as Seven Lions, is an American DJ, record producer, instrumentalist and remixer from Santa Barbara, California. Active musically since 2010, his music combines styles as diverse as trance, melodic dubstep, drum and bass, glitch hop, and electro house. He has released eight EPs, multiple singles, and official remixes for record labels such as Casablanca Records, Owsla, Viper Recordings, Anjunabeats, Republic Records and Monstercat."
+  }
+ ]
+}

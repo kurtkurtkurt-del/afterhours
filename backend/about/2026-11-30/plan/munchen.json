@@ -1,0 +1,16 @@
+{
+ "city": "munchen",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "ed8f8cd5-3328-40ed-8e33-2ebeb8eabfa1",
+   "slug": "jacob-banks-b59f2a4f",
+   "title": "Jacob Banks",
+   "act": "Jacob Banks",
+   "name": "Jacob Banks",
+   "description": "English singer-songwriter (born 1991)",
+   "source_url": "https://en.wikipedia.org/wiki/Jacob_Banks",
+   "extract": "Jacob Banks is a Nigerian-born English singer and songwriter from Birmingham. Banks won the 2012 MOBO UnSung regional competition in Birmingham and the Adidas \"Are You In\" music competition. His music is influenced by a range of genres including soul, R&B and hip hop. Banks is currently signed with American label Interscope Records."
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "city": "madrid",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "eded8925-aba8-4940-b209-89b08c571081",
+   "slug": "the-sheepdogs-out-all-night-tour-c1b9af85",
+   "title": "THE SHEEPDOGS - Out All Night Tour",
+   "act": "THE SHEEPDOGS",
+   "name": "The Sheepdogs",
+   "description": "Canadian rock band",
+   "source_url": "https://en.wikipedia.org/wiki/The_Sheepdogs",
+   "extract": "The Sheepdogs are a Canadian rock band formed in Saskatoon, Saskatchewan, in 2004. The Sheepdogs were the first unsigned band to make the cover of Rolling Stone and have gone on to a career featuring multi-platinum album sales and four Juno Awards."
+  }
+ ]
+}

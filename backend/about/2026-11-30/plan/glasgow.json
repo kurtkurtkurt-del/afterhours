@@ -1,0 +1,36 @@
+{
+ "city": "glasgow",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "97113010-91e7-49ad-b167-12d37d2489fc",
+   "slug": "esdeekid-council-house-rat-tour-0ce0057a",
+   "title": "EsDeeKid - Council House Rat Tour",
+   "act": "EsDeeKid",
+   "name": "EsDeeKid",
+   "description": "British rapper",
+   "source_url": "https://en.wikipedia.org/wiki/EsDeeKid",
+   "extract": "EsDeeKid is a British rapper from Liverpool, England. He released his debut mixtape, Rebel, in June 2025. He has been noted as a prominent figure in the UK underground rap scene. His music is characterised by his thick Scouse accent and draws inspiration from cloud rap. He covers his face with a balaclava, and keeps his name, appearance, and age private. He still lives in his council house.\nAs of May 2026, EsDeeKid's single \"Phantom\" has accumulated more than 300 million streams. His mixtape Rebel has charted in multiple European countries, as well as peaked at number 23 on the US Billboard 200, despite being released nearly five months before its debut on the chart."
+  },
+  {
+   "id": "c02a1eab-dacb-4898-b0b4-c44bb6bff052",
+   "slug": "the-darkness-94018f40",
+   "title": "The Darkness",
+   "act": "The Darkness",
+   "name": "The Darkness",
+   "description": "British rock band",
+   "source_url": "https://en.wikipedia.org/wiki/The_Darkness_(band)",
+   "extract": "The Darkness are a British hard rock band formed in Lowestoft in 2000. The band consists of the brothers Justin and Dan Hawkins (guitar), as well as Frankie Poullain (bass) and Rufus Tiger Taylor (drums)."
+  },
+  {
+   "id": "929f3d11-8570-4cd9-b1a2-fa88fe2fb4f6",
+   "slug": "tiffany-day-27f0d047",
+   "title": "Tiffany Day",
+   "act": "Tiffany Day",
+   "name": "Tiffany Day",
+   "description": "American singer and songwriter",
+   "source_url": "https://en.wikipedia.org/wiki/Tiffany_Day_(musician)",
+   "extract": "Tiffany Day Ruan, is a Canadian-American singer, songwriter, and record producer. Raised in Wichita, Kansas, she began independently releasing music after a 2017 video of her singing into a well in Italy went viral on Twitter. She released her debut studio album, Lover Tofu Fruit, in 2024. She signed to Broke Records the following year, through which she released her second studio album, Halo, in 2026."
+  }
+ ]
+}

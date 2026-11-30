@@ -1,0 +1,26 @@
+{
+ "city": "stockholm",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "3c8d943a-664f-4211-9685-ea745f43f188",
+   "slug": "shout-out-louds-cff67edd",
+   "title": "Shout Out Louds",
+   "act": "Shout Out Louds",
+   "name": "Shout Out Louds",
+   "description": "Swedish indie pop/rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Shout_Out_Louds",
+   "extract": "Shout Out Louds is a Swedish indie pop band from Stockholm."
+  },
+  {
+   "id": "7f206fe8-7c52-43a1-bed5-53e39d82c9ff",
+   "slug": "u2-the-greatest-show-on-earth-world-tour-fac89bac",
+   "title": "U2: The Greatest Show On Earth World Tour",
+   "act": "U2",
+   "name": "U2",
+   "description": "Irish rock band",
+   "source_url": "https://en.wikipedia.org/wiki/U2",
+   "extract": "U2 are an Irish rock band formed in Dublin in 1976. They comprise Bono, the Edge, Adam Clayton, and Larry Mullen Jr.. Initially rooted in post-punk, U2's musical style has evolved throughout their career, yet has maintained an anthemic quality built on Bono's expressive vocals and the Edge's chiming, effects-based guitar sounds. Bono's lyrics, often embellished with spiritual imagery, focus on personal and sociopolitical themes. Popular for their live performances, the group have staged several elaborate tours."
+  }
+ ]
+}

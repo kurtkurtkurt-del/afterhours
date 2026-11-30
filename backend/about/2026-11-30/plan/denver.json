@@ -1,0 +1,26 @@
+{
+ "city": "denver",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "8e762082-3f70-40e5-81c8-0f32fd258ef1",
+   "slug": "trey-lewis-3d614810",
+   "title": "TREY LEWIS",
+   "act": "TREY LEWIS",
+   "name": "Trey Lewis",
+   "description": "American singer-songwriter",
+   "source_url": "https://en.wikipedia.org/wiki/Trey_Lewis_(singer)",
+   "extract": "Trey Lewis is an American country music singer. Lewis first gained attention in 2020 for his self-released single \"Dicked Down in Dallas\"."
+  },
+  {
+   "id": "a2ec6699-ecad-4a62-9721-2ad607d59eaa",
+   "slug": "chelsea-handler-the-high-and-mighty-tour-40fef506",
+   "title": "CHELSEA HANDLER: THE HIGH AND MIGHTY TOUR",
+   "act": "CHELSEA HANDLER",
+   "name": "Chelsea Handler",
+   "description": "American comedian, actress, writer, and producer (born 1975)",
+   "source_url": "https://en.wikipedia.org/wiki/Chelsea_Handler",
+   "extract": "Chelsea Joy Handler is an American stand-up comedian, actress, writer, television host, and producer. She hosted the late-night talk show Chelsea Lately on the E! network from 2007 to 2014 and released a documentary series, Chelsea Does, on Netflix in January 2016. From 2016 to 2017, Handler hosted the talk show Chelsea on Netflix."
+  }
+ ]
+}

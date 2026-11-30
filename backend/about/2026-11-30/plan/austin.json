@@ -1,0 +1,36 @@
+{
+ "city": "austin",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "809e8739-d09a-49dc-bbff-7a2616fe872c",
+   "slug": "cory-morrow-a6c3d8fb",
+   "title": "Cory Morrow",
+   "act": "Cory Morrow",
+   "name": "Cory Morrow",
+   "description": "American singer-songwriter",
+   "source_url": "https://en.wikipedia.org/wiki/Cory_Morrow",
+   "extract": "Cory Morrow is a Texas Country singer-songwriter."
+  },
+  {
+   "id": "baa443bc-a35a-4e4d-adcc-55c6900f428d",
+   "slug": "white-denim-f56a75b8",
+   "title": "White Denim",
+   "act": "White Denim",
+   "name": "White Denim",
+   "description": "American rock band",
+   "source_url": "https://en.wikipedia.org/wiki/White_Denim",
+   "extract": "White Denim is an American rock band from Austin, Texas, United States. Their music is influenced by dub, psychedelic rock, blues, punk rock, progressive rock, soul, jazz, experimental rock with home-based recording, jamming approach, intense looping work and unusual song structures."
+  },
+  {
+   "id": "815e91c0-52b8-4671-a704-446d44e36569",
+   "slug": "billy-strings-ec0b5196",
+   "title": "Billy Strings",
+   "act": "Billy Strings",
+   "name": "Billy Strings",
+   "description": "American bluegrass musician (born 1992)",
+   "source_url": "https://en.wikipedia.org/wiki/Billy_Strings",
+   "extract": "William Lee Apostol, known by the stage name Billy Strings, is an American guitarist, singer, songwriter, and bluegrass musician. Three of his albums, Home, Live Vol. 1, and Highway Prayers, won the Grammy Award for Best Bluegrass Album, in 2021, 2025, and 2026 respectively."
+  }
+ ]
+}

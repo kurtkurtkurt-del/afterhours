@@ -1,0 +1,46 @@
+{
+ "city": "montreal",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "88da3258-8dcd-446c-93f8-e33085dd2495",
+   "slug": "wild-pink-a3f891f8",
+   "title": "WILD PINK",
+   "act": "WILD PINK",
+   "name": "Wild Pink",
+   "description": "American indie rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Wild_Pink",
+   "extract": "Wild Pink is an American indie rock band from the boroughs of Brooklyn and Queens in New York City."
+  },
+  {
+   "id": "ea78dbd9-05fe-4ea7-9b25-becdefbf9fc2",
+   "slug": "imminence-axis-mundi-tour-north-america-2026-64ee6141",
+   "title": "Imminence - Axis Mundi Tour: North America 2026",
+   "act": "Imminence",
+   "name": "Imminence",
+   "description": "Swedish metalcore band",
+   "source_url": "https://en.wikipedia.org/wiki/Imminence_(band)",
+   "extract": "Imminence is a Swedish metalcore band formed in Trelleborg. The group consists of vocalist Eddie Berg, rhythm guitarist Harald Barrett, lead guitarist Alex Arnoldsson, and bassist Christian Höijer."
+  },
+  {
+   "id": "54807280-e8cf-423c-bc12-a4458249d514",
+   "slug": "kyle-gordon-8b3df957",
+   "title": "KYLE GORDON",
+   "act": "KYLE GORDON",
+   "name": "Kyle Gordon",
+   "description": "American comedy musician (born 1992)",
+   "source_url": "https://en.wikipedia.org/wiki/Kyle_Gordon",
+   "extract": "Kyle Harris Gordon is an American comedian, actor, musician, singer-songwriter and YouTuber. Gordon gained popularity through his music in which he portrays satirical characters and parodies popular music from various eras."
+  },
+  {
+   "id": "6f7e11c5-5dd3-4614-82a5-fa7ca5806f54",
+   "slug": "unkle-eefdc4ac",
+   "title": "UNKLE",
+   "act": "UNKLE",
+   "name": "Unkle",
+   "description": "British electronica band",
+   "source_url": "https://en.wikipedia.org/wiki/Unkle",
+   "extract": "Unkle is a British musical act founded in 1992 by James Lavelle. Originally categorised as trip hop, the group once included producer DJ Shadow and have employed a variety of guest artists and producers."
+  }
+ ]
+}

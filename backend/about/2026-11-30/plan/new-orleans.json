@@ -1,0 +1,36 @@
+{
+ "city": "new-orleans",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "339bf890-25dc-4254-8e59-bfb46f0be410",
+   "slug": "shakey-graves-d120d001",
+   "title": "Shakey Graves",
+   "act": "Shakey Graves",
+   "name": "Shakey Graves",
+   "description": "American Americana musician",
+   "source_url": "https://en.wikipedia.org/wiki/Shakey_Graves",
+   "extract": "Shakey Graves is an American musician and actor from Austin, Texas."
+  },
+  {
+   "id": "da6b75e0-ffe0-4978-9968-1fe29860aca7",
+   "slug": "kendall-street-company-yodeling-astroman-tour-031b050e",
+   "title": "Kendall Street Company: Yodeling Astroman Tour",
+   "act": "Kendall Street Company",
+   "name": "Kendall Street Company",
+   "description": "American rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Kendall_Street_Company",
+   "extract": "Kendall Street Company is an American alternative rock band from Charlottesville, Virginia. The band is known for their energetic and spontaneous live performances as well as their eclectic, irreverent catalog of songs inspired by psychedelia, funk, prog, jam rock, heavy metal, jazz, and folk music."
+  },
+  {
+   "id": "47c0aded-4a42-482e-89d0-51cf0b6e2a5c",
+   "slug": "futurebirds-ae569499",
+   "title": "Futurebirds",
+   "act": "Futurebirds",
+   "name": "Futurebirds",
+   "description": "US musical group",
+   "source_url": "https://en.wikipedia.org/wiki/Futurebirds",
+   "extract": "Futurebirds are an American Rock and Roll band formed in 2008 from Athens, Georgia, United States. Founded by University of Georgia students Daniel Womack, Carter King, Thomas Johnson, Brannen Miles and Payton Bradford, the group emerged from Athens' longstanding independent music scene and developed a style that blends rock and roll, Americana, country rock, folk rock, and neo-psychedelia."
+  }
+ ]
+}

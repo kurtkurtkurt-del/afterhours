@@ -1,0 +1,46 @@
+{
+ "city": "dallas",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "2b07ea05-910d-4256-a620-c7133280ae59",
+   "slug": "rl-grime-ages-18-a9b044aa",
+   "title": "RL GRIME - Ages 18+",
+   "act": "RL GRIME",
+   "name": "RL Grime",
+   "description": "American DJ and producer (born 1991)",
+   "source_url": "https://en.wikipedia.org/wiki/RL_Grime",
+   "extract": "Henry Alfred Steinway, better known by his stage name RL Grime, is an American record producer and DJ. RL Grime specializes in trap and bass music and is a member of the Los Angeles electronic music collective WeDidIt. His debut Grapes EP was released in April 2012 on WeDidIt. RL Grime premiered a popular Halloween mix in October 2012, which have continued to be released annually through 2023. His follow-up EP High Beams was released in July 2013 on Fool's Gold Records, which debuted at No. 8 on Billboard's Dance/Electronic Albums chart, and No. 1 on the iTunes Electronic Chart. RL Grime has produced remixes for Benny Benassi, Chief Keef, Jamie Lidell, and Shlohmo. His second studio album, Nova, was released in 2018. In February 2019, RL Grime announced the founding of his record label Sable Valley."
+  },
+  {
+   "id": "d5fcad5c-b4ac-42c5-8252-14f88c739fd3",
+   "slug": "upon-a-burning-body-05703541",
+   "title": "Upon a Burning Body",
+   "act": "Upon a Burning Body",
+   "name": "Upon a Burning Body",
+   "description": "American metalcore band",
+   "source_url": "https://en.wikipedia.org/wiki/Upon_a_Burning_Body",
+   "extract": "Upon a Burning Body is an American metalcore band from San Antonio, Texas, formed in 2005. It currently consists of vocalist Danny Leal, guitarist Ruben Alvarez and bassist Thomas Alvarez."
+  },
+  {
+   "id": "0c2c4bae-fd49-425c-82d1-23aa7a8f1450",
+   "slug": "miniature-tigers-55d55763",
+   "title": "Miniature Tigers",
+   "act": "Miniature Tigers",
+   "name": "Miniature Tigers",
+   "description": "American indie pop band",
+   "source_url": "https://en.wikipedia.org/wiki/Miniature_Tigers",
+   "extract": "Miniature Tigers is an American indie pop band based in Brooklyn that combines elements of indie rock, synth-pop, and dream pop. The band is led by songwriter Charlie Brand. The band's current lineup also includes Rick Schaier and Brandon Lee."
+  },
+  {
+   "id": "97f48eed-619b-43dc-bfc9-c9de39c926d6",
+   "slug": "dallas-symphony-orchestra-913f3f5a",
+   "title": "Dallas Symphony Orchestra",
+   "act": "Dallas Symphony Orchestra",
+   "name": "Dallas Symphony Orchestra",
+   "description": "Orchestra",
+   "source_url": "https://en.wikipedia.org/wiki/Dallas_Symphony_Orchestra",
+   "extract": "The Dallas Symphony Orchestra (DSO) is an American orchestra based in Dallas, Texas. Its principal performing venue is the Morton H. Meyerson Symphony Center in the Arts District of downtown Dallas."
+  }
+ ]
+}

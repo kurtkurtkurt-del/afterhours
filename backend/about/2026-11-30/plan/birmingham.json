@@ -1,0 +1,46 @@
+{
+ "city": "birmingham",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "88c1e897-69f1-45d0-8a88-82d1754dd133",
+   "slug": "the-bootleg-beatles-455a2ab6",
+   "title": "The Bootleg Beatles",
+   "act": "The Bootleg Beatles",
+   "name": "The Bootleg Beatles",
+   "description": "Beatles tribute band",
+   "source_url": "https://en.wikipedia.org/wiki/The_Bootleg_Beatles",
+   "extract": "The Bootleg Beatles are a Beatles tribute band. They have performed over 4,000 times since their establishment in March 1980."
+  },
+  {
+   "id": "0341752c-fe0a-4e79-9b6e-571c971b4fa7",
+   "slug": "trevor-horn-0f42e579",
+   "title": "Trevor Horn",
+   "act": "Trevor Horn",
+   "name": "Trevor Horn",
+   "description": "English musician and producer (born 1949)",
+   "source_url": "https://en.wikipedia.org/wiki/Trevor_Horn",
+   "extract": "Trevor Charles Horn is an English record producer and musician. His influence on pop and electronic music in the 1980s was such that he has been called \"the man who invented the eighties\"."
+  },
+  {
+   "id": "5d893fda-d5f2-46ac-b64b-7801c1e99e10",
+   "slug": "culture-club-the-singles-tour-969b8ed4",
+   "title": "Culture Club: The Singles Tour",
+   "act": "Culture Club",
+   "name": "Culture Club",
+   "description": "English pop band",
+   "source_url": "https://en.wikipedia.org/wiki/Culture_Club",
+   "extract": "Culture Club are an English pop band formed in London in 1981. The band comprises Boy George, Roy Hay, and Mikey Craig, and formerly included Jon Moss. Emerging in the New Romantic scene, they are considered one of the most representative and influential groups of the 1980s."
+  },
+  {
+   "id": "c9b7ff3d-1441-419f-a589-f29e6f30b3d9",
+   "slug": "professor-green-still-at-your-inconvenience-d6a0a467",
+   "title": "PROFESSOR GREEN - STILL AT YOUR INCONVENIENCE",
+   "act": "PROFESSOR GREEN",
+   "name": "Professor Green",
+   "description": "English rapper and songwriter (born 1983)",
+   "source_url": "https://en.wikipedia.org/wiki/Professor_Green",
+   "extract": "Stephen Paul Manderson, better known by his stage name Professor Green or simply Pro Green, is an English rapper, singer, songwriter, actor, television personality and mental health activist from London."
+  }
+ ]
+}

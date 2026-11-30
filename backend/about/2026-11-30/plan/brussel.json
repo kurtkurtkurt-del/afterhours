@@ -1,0 +1,26 @@
+{
+ "city": "brussel",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "2435a7bf-a449-41ed-904c-15b29f1596d3",
+   "slug": "thomas-fersen-d9e44b7c",
+   "title": "Thomas Fersen",
+   "act": "Thomas Fersen",
+   "name": "Thomas Fersen",
+   "description": "French singer-songwriter",
+   "source_url": "https://en.wikipedia.org/wiki/Thomas_Fersen",
+   "extract": "Thomas Fersen is a French singer-songwriter."
+  },
+  {
+   "id": "e4d071b2-759b-47f6-9d2c-f7e5972d7910",
+   "slug": "angele-instinct-tour-0515f770",
+   "title": "Angèle - Instinct Tour",
+   "act": "Angèle",
+   "name": "Angèle",
+   "description": "Belgian singer-songwriter (born 1995)",
+   "source_url": "https://en.wikipedia.org/wiki/Ang%C3%A8le_(singer)",
+   "extract": "Angèle Joséphine Aimée Van Laeken, known simply as Angèle, is a Belgian singer and songwriter. She was one of 2018's biggest breakout acts in French and Belgian pop music, breaking Stromae's record for weeks at the top of the Belgian singles charts with her 2018 single \"Tout oublier\" which features her brother, Roméo Elvis."
+  }
+ ]
+}

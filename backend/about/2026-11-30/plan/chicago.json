@@ -1,0 +1,46 @@
+{
+ "city": "chicago",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "93caae86-62f6-4b0c-8dbc-b5642df900cd",
+   "slug": "suicide-silence-reminders-of-hell-tour-7a950401",
+   "title": "Suicide Silence: REMINDERS OF HELL TOUR",
+   "act": "Suicide Silence",
+   "name": "Suicide Silence",
+   "description": "American deathcore band",
+   "source_url": "https://en.wikipedia.org/wiki/Suicide_Silence",
+   "extract": "Suicide Silence is an American deathcore band from Riverside, California. The band was established in 2002, and has released seven studio albums, three EPs, and nineteen music videos. They were awarded the Revolver Golden God award for \"Best New Talent\" in 2009. The group currently consists of guitarist Mark Heylmun, bassist Dan Kenny, vocalist Hernan \"Eddie\" Hermida and drummer Ernie Iniguez."
+  },
+  {
+   "id": "2cef53dc-e52e-4d97-b878-0b7c93bef6ce",
+   "slug": "lucy-bedroque-3447dfaf",
+   "title": "Lucy Bedroque",
+   "act": "Lucy Bedroque",
+   "name": "Lucy Bedroque",
+   "description": "American rapper and producer (born 2006)",
+   "source_url": "https://en.wikipedia.org/wiki/Lucy_Bedroque",
+   "extract": "Jeremiah Jabulani Mark, known professionally as Lucy Bedroque, is an American rapper, singer and record producer based in Los Angeles. In 2025, they released their debut mixtape Unmusique."
+  },
+  {
+   "id": "79c7cdfd-cf03-4c34-8769-7b5f1b0a9653",
+   "slug": "pat-mccurdy-a72fb41a",
+   "title": "Pat McCurdy",
+   "act": "Pat McCurdy",
+   "name": "Pat McCurdy",
+   "description": "American musician",
+   "source_url": "https://en.wikipedia.org/wiki/Pat_McCurdy",
+   "extract": "Pat McCurdy is an American singer-songwriter from Milwaukee, Wisconsin."
+  },
+  {
+   "id": "c74011ef-c734-4779-831d-872aad8b0587",
+   "slug": "demetri-martin-9fb3428a",
+   "title": "Demetri Martin",
+   "act": "Demetri Martin",
+   "name": "Demetri Martin",
+   "description": "American comedian, actor, artist, musician, writer, and humorist (born 1973)",
+   "source_url": "https://en.wikipedia.org/wiki/Demetri_Martin",
+   "extract": "Demetri Evan Martin is an American comedian, actor, writer, director, cartoonist, filmmaker, and musician. He was a contributor on The Daily Show, where he was the Senior Youth Correspondent from 2005 to 2008. In stand-up, he is known for his deadpan delivery, playing his guitar for jokes, and his satirical cartoons. He hosted and starred in Comedy Central sketch series Important Things With Demetri Martin (2009–2010). Martin has appeared in several films such as Taking Woodstock (2009) and made his directorial debut in Dean, which he also starred in. He starred as Ice Bear in Cartoon Network's We Bare Bears and is currently the narrator of its prequel spinoff We Baby Bears."
+  }
+ ]
+}

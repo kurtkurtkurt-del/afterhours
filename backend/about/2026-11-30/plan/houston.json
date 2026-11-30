@@ -1,0 +1,66 @@
+{
+ "city": "houston",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "8e95acb8-6244-47c6-bd66-e994bc481248",
+   "slug": "trapt-63882018",
+   "title": "Trapt",
+   "act": "Trapt",
+   "name": "Trapt",
+   "description": "American rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Trapt",
+   "extract": "Trapt is an American rock band formed in Los Gatos, California. Since 2021, their lineup has consisted of Chris Taylor Brown, Pete Charell (bass), Shawn Sonnenschein (guitar), and Mitch Moore (drums). Nine studio albums have been recorded to date: Trapt (2002), Someone in Control (2005), Only Through the Pain (2008), No Apologies (2010), Reborn (2013), DNA (2016), Shadow Work (2020), The Fall (2024), and Resurrection (2026)."
+  },
+  {
+   "id": "e1044058-183d-4d50-8483-e5980d78d768",
+   "slug": "boney-james-d0f1ac4a",
+   "title": "Boney James",
+   "act": "Boney James",
+   "name": "Boney James",
+   "description": "American saxophonist and songwriter",
+   "source_url": "https://en.wikipedia.org/wiki/Boney_James",
+   "extract": "Boney James is an American saxophonist, recording artist, songwriter and record producer."
+  },
+  {
+   "id": "4a46a2b6-29b7-409e-8947-566dee6f0700",
+   "slug": "pi-erre-bourne-made-in-paris-b863c514",
+   "title": "Pi'erre Bourne: Made In Paris",
+   "act": "Pi'erre Bourne",
+   "name": "Pi'erre Bourne",
+   "description": "American record producer and rapper (born 1993)",
+   "source_url": "https://en.wikipedia.org/wiki/Pi'erre_Bourne",
+   "extract": "Jordan Timothy Jenks, known professionally as Pi'erre Bourne, is an American record producer, rapper, singer, songwriter, and audio engineer. He is known for producing the 2017 singles \"Magnolia\" for Playboi Carti and \"Gummo\" for 6ix9ine, both of which entered the top 30 of the U.S. Billboard Hot 100. He has worked extensively with artists including Playboi Carti, Lil Uzi Vert, Lil Yachty, Young Thug, Juice Wrld, Young Nudy, Trippie Redd, Kanye West, Drake, Nav, 6ix9ine, Duwap Kaine, and 21 Savage."
+  },
+  {
+   "id": "5fb5434a-52e3-44ed-aade-9fba8c5f80fb",
+   "slug": "yung-gravy-the-joyrider-tour-8bffc82d",
+   "title": "Yung Gravy: The Joyrider Tour",
+   "act": "Yung Gravy",
+   "name": "Yung Gravy",
+   "description": "American rapper (born 1996)",
+   "source_url": "https://en.wikipedia.org/wiki/Yung_Gravy",
+   "extract": "Matthew Raymond Hauri, better known by his stage name Yung Gravy, is an American rapper."
+  },
+  {
+   "id": "bfd01db7-9b75-4fe9-ae73-de463985f743",
+   "slug": "belly-gang-kushington-762e0409",
+   "title": "Belly Gang Kushington",
+   "act": "Belly Gang Kushington",
+   "name": "Belly Gang Kushington",
+   "description": "American rapper",
+   "source_url": "https://en.wikipedia.org/wiki/Belly_Gang_Kushington",
+   "extract": "Victor Thomas, known professionally as Belly Gang Kushington, an American rapper. Hailing from Atlanta, Georgia, he began his recording career in 2016 and signed with Love Renaissance in 2024."
+  },
+  {
+   "id": "b34a66a3-b3a8-4617-bfc5-46cb0c9a840c",
+   "slug": "key-glock-big5-live-3e4f1789",
+   "title": "Key Glock - Big5 Live!",
+   "act": "Key Glock",
+   "name": "Key Glock",
+   "description": "American rapper (born 1997)",
+   "source_url": "https://en.wikipedia.org/wiki/Key_Glock",
+   "extract": "Markeyvius LaShun Cathey, known professionally as Key Glock, is an American rapper, songwriter, and record producer. The cousin of late Memphis rapper Young Dolph, Cathey signed with his record label, Paper Route Empire, to release his commercial mixtape, Glock Season (2017). His debut studio album, Yellow Tape (2020), peaked at number 14 on the Billboard 200 and received gold certification by the Recording Industry Association of America (RIAA). His second album, Yellow Tape 2 (2021), peaked at number seven on the chart and spawned the multi-platinum-certified single \"Ambition for Cash\", as well as \"Proud\", which was released in the wake of Dolph's death and marked his first entry on the Billboard Hot 100. His third album, Glockoma 2 (2023), spawned the sleeper hit single \"Let's Go\"—his second entry on the chart."
+  }
+ ]
+}

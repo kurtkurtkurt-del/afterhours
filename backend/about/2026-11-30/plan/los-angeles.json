@@ -1,0 +1,36 @@
+{
+ "city": "los-angeles",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "33dfa296-89fd-40cc-b8ea-13be45566bf0",
+   "slug": "cupcakke-f8ee9952",
+   "title": "CupcakKe",
+   "act": "CupcakKe",
+   "name": "Cupcakke",
+   "description": "American rapper (born 1997)",
+   "source_url": "https://en.wikipedia.org/wiki/Cupcakke",
+   "extract": "Elizabeth Eden Harris, known professionally as Cupcakke, is an American rapper and singer-songwriter known for her hypersexualized, brazen, and often comical persona and music."
+  },
+  {
+   "id": "08b29586-bb57-4fd8-8ee5-18d4a0f19ad9",
+   "slug": "khantrast-a2c7935b",
+   "title": "Khantrast",
+   "act": "Khantrast",
+   "name": "Khantrast",
+   "description": "Chinese-American rapper and singer from New York (born 2003)",
+   "source_url": "https://en.wikipedia.org/wiki/Khantrast",
+   "extract": "Anthony Zhang, known professionally as Khantrast is a Chinese-American rapper from Brooklyn, New York City, USA. With his first releases being posted on Soundcloud in 2017 after graduating valedictorian in high school, Khantrast has since grown to be a prominent figure in the Asian-American rap scene."
+  },
+  {
+   "id": "ea8f8a13-ce0e-44fa-9655-62888a462716",
+   "slug": "angine-de-poitrine-63199e78",
+   "title": "Angine de Poitrine",
+   "act": "Angine de Poitrine",
+   "name": "Angine de Poitrine",
+   "description": "Canadian rock duo",
+   "source_url": "https://en.wikipedia.org/wiki/Angine_de_Poitrine",
+   "extract": "Angine de Poitrine is a Canadian rock duo formed in Saguenay, Quebec, in 2019. The members are anonymous and perform under the pseudonyms Khn de Poitrine and Klek de Poitrine (drums). They perform complex microtonal compositions in the style of math rock and experimental rock, with an absurdist image involving oversized papier-mâché masks and black-and-white polka-dotted costumes."
+  }
+ ]
+}

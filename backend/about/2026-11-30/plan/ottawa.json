@@ -1,0 +1,16 @@
+{
+ "city": "ottawa",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "780be152-6b6a-4522-aad3-7acdfb2c2f27",
+   "slug": "renforshort-47de0ff3",
+   "title": "renforshort",
+   "act": "renforshort",
+   "name": "Renforshort",
+   "description": "Canadian singer",
+   "source_url": "https://en.wikipedia.org/wiki/Renforshort",
+   "extract": "Lauren Isenberg, known professionally as Renforshort is a Canadian singer and songwriter from Toronto. Debuting independently in 2019 with the singles \"Waves\" and \"Mind Games\", Isenberg released her debut extended play, the Teenage Angst EP, in March 2020."
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "city": "koln",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "00f96664-b51c-4158-8730-96f60edde9e3",
+   "slug": "almost-monday-thank-god-it-s-almost-monday-tour-2d6e2c50",
+   "title": "Almost Monday - Thank God It´s Almost Monday Tour UK / Europe 2027",
+   "act": "Almost Monday",
+   "name": "Almost Monday",
+   "description": "American indie pop band",
+   "source_url": "https://en.wikipedia.org/wiki/Almost_Monday",
+   "extract": "Almost Monday is an American indie pop band based in San Diego, California."
+  },
+  {
+   "id": "afede22a-bb3b-4f32-8e46-32e74ab952e1",
+   "slug": "malcolm-todd-do-that-again-tour-db8a1a4b",
+   "title": "Malcolm Todd: Do That Again Tour",
+   "act": "Malcolm Todd",
+   "name": "Malcolm Todd",
+   "description": "American musician (born 2003)",
+   "source_url": "https://en.wikipedia.org/wiki/Malcolm_Todd",
+   "extract": "Malcolm Todd Hobert is an American singer-songwriter and record producer. He signed with Columbia Records after he went viral on TikTok for his 2023 singles \"Art House\" and \"Roommates\"—both of which were included on his mixtape Sweet Boy (2024). His self-titled debut studio album (2025) peaked at number 49 on the Billboard 200 and spawned the single \"Chest Pain \", which became his first entry on the Billboard Hot 100. In 2026, his 2024 track \"Earrings\" became a global sleeper hit, reaching the top 40 of the music charts in several countries, including the US, the UK, and Canada. That year, he also released his second studio album, Do That Again, which peaked at number five on the Billboard 200. Todd's music is noted for its blend of indie pop and alternative R&B."
+  },
+  {
+   "id": "f66dc2ed-c204-43fa-b7bb-ddb6273e4653",
+   "slug": "young-eman-the-bine-tour-de10ca15",
+   "title": "Young Eman - THE BINE TOUR",
+   "act": "Young Eman",
+   "name": "Young Eman",
+   "description": "British rapper and record producer",
+   "source_url": "https://en.wikipedia.org/wiki/Young_Eman",
+   "extract": "Emmanuel Manunure, known professionally as Young Eman, is a British rapper and music producer from Manor, Sheffield. Dazed has highlighted his role within the UK Underground movement following his single \"Popstar in da Bits\". In late 2026, he released his debut mixtape Bine under September Recordings, with NME noting elements of electronica, trance and trap."
+  }
+ ]
+}

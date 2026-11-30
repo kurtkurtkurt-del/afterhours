@@ -1,0 +1,36 @@
+{
+ "city": "milano",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "1e26730c-7447-4d36-a147-2744da621d6b",
+   "slug": "ayra-starr-starrgirl-world-tour-ed4ddb07",
+   "title": "Ayra Starr: Starrgirl World Tour",
+   "act": "Ayra Starr",
+   "name": "Ayra Starr",
+   "description": "Beninese-born Nigerian singer (born 2002)",
+   "source_url": "https://en.wikipedia.org/wiki/Ayra_Starr",
+   "extract": "Oyinkansola Sarah Aderibigbe, known professionally as Ayra Starr, is a Beninese-born Nigerian singer-songwriter and producer."
+  },
+  {
+   "id": "9c297b7d-2c1e-4b18-9e52-48287be4f54a",
+   "slug": "ghinzu-wowa-euro-tour-2027-55ffd361",
+   "title": "Ghinzu - WOWA EURO TOUR 2027",
+   "act": "Ghinzu",
+   "name": "Ghinzu",
+   "description": "Belgian alternative rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Ghinzu",
+   "extract": "Ghinzu is a Belgian alternative rock band founded in 1999 in Brussels."
+  },
+  {
+   "id": "52814d1f-84b9-4a96-bfdf-ad7078ffc9ee",
+   "slug": "gabry-ponte-circotron-the-dance-show-8791bb3f",
+   "title": "Gabry Ponte - CIRCOTRON - The dance show",
+   "act": "Gabry Ponte",
+   "name": "Gabry Ponte",
+   "description": "Italian musician, DJ and producer (born 1973)",
+   "source_url": "https://en.wikipedia.org/wiki/Gabry_Ponte",
+   "extract": "Gabriele \"Gabry\" Ponte is an Italian musician, DJ and producer, best known as a member of Eiffel 65."
+  }
+ ]
+}

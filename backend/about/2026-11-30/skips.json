@@ -1,0 +1,2807 @@
+{
+ "day": "2026-11-30",
+ "skips": [
+  {
+   "id": "66fb46d5-aaa7-451f-ad5b-04b437835363",
+   "slug": "motn-festival-al-dhafra-895bea64",
+   "city": "abu-dhabi",
+   "why": "no page"
+  },
+  {
+   "id": "6362a380-7eb5-4107-bfbc-984a554fe2ac",
+   "slug": "f1-etihad-airways-abu-dhabi-grand-prix-main-gran-b98c9ccd",
+   "city": "abu-dhabi",
+   "why": "no page"
+  },
+  {
+   "id": "a2a47f31-7f28-4d09-b587-f52be6ccb5d4",
+   "slug": "this-is-michael-1524c6f4",
+   "city": "abu-dhabi",
+   "why": "no page of that name (nearest: Michael Thevis)"
+  },
+  {
+   "id": "0521dbde-3b09-4523-84ed-bfface7539ff",
+   "slug": "miss-bashful-official-after-99ef6ea6",
+   "city": "amsterdam",
+   "why": "no page"
+  },
+  {
+   "id": "c822fb5d-9e4a-48d1-94bb-408c6d1baffa",
+   "slug": "maite-hontele-and-la-novia-la-novia-2026-movie-s-9a3161e7",
+   "city": "amsterdam",
+   "why": "no page"
+  },
+  {
+   "id": "fdb39ff0-0177-4f14-ad6c-b79aa13cffe0",
+   "slug": "jimmy-carr-laughs-funny-17da7f43",
+   "city": "amsterdam",
+   "why": "not a music act (British and Irish comedian (born 1972))"
+  },
+  {
+   "id": "def0ba62-1587-4fc4-9277-acfc984b401a",
+   "slug": "ethan-regan-d5ad372c",
+   "city": "amsterdam",
+   "why": "no page of that name (nearest: Ethan Juan)"
+  },
+  {
+   "id": "148efa6a-9bce-4fe6-9240-4246769438a9",
+   "slug": "cheeky-monday-badlokk-44631767",
+   "city": "amsterdam",
+   "why": "no page of that name (nearest: Britain's Got Talent series 2)"
+  },
+  {
+   "id": "7fd6b1bf-20a2-4529-84a2-c407b5847872",
+   "slug": "jagged-edge-premium-seats-35a0c7c1",
+   "city": "amsterdam",
+   "why": "disambiguation or no summary"
+  },
+  {
+   "id": "0efeb288-4666-4598-81d8-401883b8c41f",
+   "slug": "stomp-queer-line-dance-3991cc7b",
+   "city": "amsterdam",
+   "why": "no page"
+  },
+  {
+   "id": "1e2a7fc8-7384-4db5-a3e3-20e024c82d3f",
+   "slug": "ahududu-veda-turnesi-0a1cb463",
+   "city": "ankara",
+   "why": "no page of that name (nearest: Arisen Ahubudu)"
+  },
+  {
+   "id": "17c0e1fb-f0bb-4ebf-8de7-5e366191c1e2",
+   "slug": "emel-say-n-film-muzikleri-be68dcf5",
+   "city": "ankara",
+   "why": "no page"
+  },
+  {
+   "id": "749c2f58-ad55-460f-9d2e-e702735db617",
+   "slug": "murda-18c26e02",
+   "city": "ankara",
+   "why": "disambiguation or no summary"
+  },
+  {
+   "id": "0f62dc08-c834-4889-8c3a-b5128299132b",
+   "slug": "olun-bizi-ay-rana-dek-561a8579",
+   "city": "ankara",
+   "why": "no page"
+  },
+  {
+   "id": "83191695-2765-4cb3-a947-47b7127b5a47",
+   "slug": "sefa-doganay-tek-mi-sand-n-z-d5a90179",
+   "city": "ankara",
+   "why": "no page"
+  },
+  {
+   "id": "ec379e6d-425e-44bd-b491-5880d97d15e0",
+   "slug": "ayna-942eb8e0",
+   "city": "ankara",
+   "why": "not a music act (Genus of gastropods)"
+  },
+  {
+   "id": "23f356a6-3f79-4cc9-8726-83bd0e96bc8f",
+   "slug": "ustun-dokmen-ile-kucuk-seyler-1288e9ca",
+   "city": "ankara",
+   "why": "no page"
+  },
+  {
+   "id": "2c512c54-8830-43d2-b04b-42c479a939b1",
+   "slug": "7-kocal-hurmuz-226b38d7",
+   "city": "ankara",
+   "why": "no page"
+  },
+  {
+   "id": "bf28ce84-adcd-4927-8f2e-235360737b84",
+   "slug": "yusuf-bilal-alt-ntas-entel-maganda-stand-up-619b62cf",
+   "city": "ankara",
+   "why": "no page"
+  },
+  {
+   "id": "e1dd30a9-d927-4730-99e9-b3d4221fcb99",
+   "slug": "tuluyhan-ugurlu-ankara-da-yedi-antik-kentin-anah-515f2140",
+   "city": "ankara",
+   "why": "no page"
+  },
+  {
+   "id": "8d03fa20-9668-45f7-90b6-4eeafed5f77c",
+   "slug": "william-shakespeare-s-romeo-juliet-film-in-conce-2a858f3c",
+   "city": "antwerpen",
+   "why": "no page"
+  },
+  {
+   "id": "555c929f-1b66-4049-a6b5-ef4e426aa1bc",
+   "slug": "the-elvis-concert-usa-special-50th-anniversary-c-6d7639f8",
+   "city": "antwerpen",
+   "why": "no page"
+  },
+  {
+   "id": "6b0cff24-2d04-4e63-8fe1-0fc55fe1228e",
+   "slug": "panagiotis-margaris-mediterranean-special-guest-c558f4c0",
+   "city": "athina",
+   "why": "no page"
+  },
+  {
+   "id": "a5fc22ba-b5ca-42a5-bc18-52385520fda6",
+   "slug": "venna-dc74a7ed",
+   "city": "atlanta",
+   "why": "no page of that name (nearest: Mike Vennart)"
+  },
+  {
+   "id": "d6ee1226-24c0-467a-8a33-220287084c99",
+   "slug": "cherry-orchard-festival-presents-formidable-azna-68da4151",
+   "city": "atlanta",
+   "why": "no page"
+  },
+  {
+   "id": "09210f9d-889c-480b-8b4c-252329bf9ab3",
+   "slug": "rene-vaca-ages-18-ede60634",
+   "city": "atlanta",
+   "why": "no page of that name (nearest: René Descartes)"
+  },
+  {
+   "id": "c49c0486-13a9-4c55-a7ec-8dcbe150107a",
+   "slug": "tommy-emmanuel-w-trey-hensley-3b7d2ed6",
+   "city": "atlanta",
+   "why": "no page"
+  },
+  {
+   "id": "9e7b75ee-1356-46a8-b34b-0b3f75ecedbb",
+   "slug": "a-charlie-brown-christmas-live-on-stage-0d2d7586",
+   "city": "atlanta",
+   "why": "not a music act (1965 Peanuts animated television special)"
+  },
+  {
+   "id": "df0a392c-c107-43b2-84d9-9d11b11eb864",
+   "slug": "garage-1180-peachtree-st-a-charlie-brown-christm-d0c29d5f",
+   "city": "atlanta",
+   "why": "disambiguation or no summary"
+  },
+  {
+   "id": "e18f7457-e828-4ab2-9dc3-8c9e85d88206",
+   "slug": "thunderstruck-ac-dc-tribute-a23a6112",
+   "city": "atlanta",
+   "why": "not a music act (1990 single by AC/DC)"
+  },
+  {
+   "id": "6c6bc201-a8e9-4317-831f-2e809d1eae7d",
+   "slug": "franky-rizardo-presents-flow-extended-set-austin-d9d29388",
+   "city": "austin",
+   "why": "no page"
+  },
+  {
+   "id": "3de5668d-a797-4eaf-9eb6-4e7a403dbf09",
+   "slug": "john-r-miller-f4142b2c",
+   "city": "austin",
+   "why": "no page of that name (nearest: John Miller (Washington politician))"
+  },
+  {
+   "id": "b2e3f18c-a1b6-45d0-a8fe-fb8036e8ade4",
+   "slug": "kansas-4785ffdc",
+   "city": "austin",
+   "why": "not a music act (U.S. state)"
+  },
+  {
+   "id": "5e2baed1-00bc-42af-b055-351242d07044",
+   "slug": "black-angels-49fad3b8",
+   "city": "austin",
+   "why": "disambiguation or no summary"
+  },
+  {
+   "id": "c641b759-f342-412f-a880-273070f93f62",
+   "slug": "disney-descendants-zombies-and-camp-rock-worlds-3adb05af",
+   "city": "austin",
+   "why": "no page"
+  },
+  {
+   "id": "6aef5624-ff41-4553-acd9-6e7ebfb6d608",
+   "slug": "the-impossibles-mohawk-20th-anniversary-b558636c",
+   "city": "austin",
+   "why": "no page of that name (nearest: Impossible)"
+  },
+  {
+   "id": "c0543c84-1a2d-49b4-b53c-2cf5987fd9b8",
+   "slug": "ben-schwartz-25059d76",
+   "city": "austin",
+   "why": "not a music act (American actor and comedian (born 1981))"
+  },
+  {
+   "id": "549bf0af-2c60-4599-ad35-2b3a2291ca3b",
+   "slug": "distant-worlds-music-from-final-fantasy-8416a77a",
+   "city": "austin",
+   "why": "disambiguation or no summary"
+  },
+  {
+   "id": "6441b646-49a2-470f-8904-c4c919315d34",
+   "slug": "flight-by-nothing-4a27a978",
+   "city": "austin",
+   "why": "no page"
+  },
+  {
+   "id": "38ee14e6-1438-40ed-a73e-812e1d6356e6",
+   "slug": "molly-tuttle-x-marty-stuart-guitars-on-fire-49ef23c1",
+   "city": "austin",
+   "why": "no page"
+  },
+  {
+   "id": "079ae908-94f3-4590-ba2d-7c92dbeab98f",
+   "slug": "grieves-w-mouse-powell-8bc53ae6",
+   "city": "austin",
+   "why": "no page"
+  },
+  {
+   "id": "8876eff8-2057-4081-8c97-0ae81c7d6b7b",
+   "slug": "el-monologo-de-los-80s-y-90s-rie-y-canta-14a3f8f7",
+   "city": "barcelona",
+   "why": "no page"
+  },
+  {
+   "id": "3813310a-25e1-4071-91d6-2b1a3e103c8e",
+   "slug": "rikas-bdc85499",
+   "city": "barcelona",
+   "why": "no page of that name (nearest: Rikas tyttö)"
+  },
+  {
+   "id": "132f4135-cb65-490b-91ab-4d8eadea86bc",
+   "slug": "cirque-du-soleil-alize-a61937cb",
+   "city": "berlin",
+   "why": "no page"
+  },
+  {
+   "id": "a026e1be-9a20-4aab-b853-8af914af115b",
+   "slug": "laughs-pizza-and-shots-english-comedy-night-in-t-2ae801ed",
+   "city": "berlin",
+   "why": "no page"
+  },
+  {
+   "id": "7fbc7615-0743-4451-9365-91c5bb37f421",
+   "slug": "sinatra-night-berlin-d76666dc",
+   "city": "berlin",
+   "why": "no page"
+  },
+  {
+   "id": "6144e075-75c6-4475-a163-65e9386acb3c",
+   "slug": "berlin-old-but-gold-u30-hip-hop-party-metropol-o-122559f1",
+   "city": "berlin",
+   "why": "no page"
+  },
+  {
+   "id": "d78caaec-ec9c-4d1d-b10d-7e30860505f8",
+   "slug": "the-sinners-saloon-burlesque-and-cabaret-show-dde52bc0",
+   "city": "berlin",
+   "why": "no page"
+  },
+  {
+   "id": "7613d5cb-cff9-4e3d-9ca4-979aa8ba1417",
+   "slug": "brad-williams-tall-tales-tour-1bc3fd1f",
+   "city": "berlin",
+   "why": "disambiguation or no summary"
+  },
+  {
+   "id": "e1691e75-c617-4797-9eff-651258edc575",
+   "slug": "ultra-night-depeche-mode-party-berlin-c028d443",
+   "city": "berlin",
+   "why": "no page of that name (nearest: Doom (2016 video game))"
+  },
+  {
+   "id": "ac8d889b-17bf-4cfa-b646-d1f7c24b3aab",
+   "slug": "ub40-feat-ali-campbell-the-big-love-tour-dd9d373c",
+   "city": "birmingham",
+   "why": "no page"
+  },
+  {
+   "id": "4bd17ead-1daa-4cc6-a424-2e0072b0ba5a",
+   "slug": "ultimate-coldplay-6ccb31b6",
+   "city": "birmingham",
+   "why": "no page"
+  },
+  {
+   "id": "3aa8ee66-2bc8-42ec-8ef2-b2e0d007343c",
+   "slug": "something-like-sleep-42afe2f7",
+   "city": "birmingham",
+   "why": "no page"
+  },
+  {
+   "id": "d11caeba-1ac0-4170-8fd4-090ca01ce765",
+   "slug": "the-tumbling-paddies-3a5e7283",
+   "city": "birmingham",
+   "why": "no page of that name (nearest: List of one-hit wonders in Ireland)"
+  },
+  {
+   "id": "70bf38f9-c2f2-48d3-8a1b-9d521cc8f8fd",
+   "slug": "the-holiday-film-with-live-orchestra-a51f64d5",
+   "city": "birmingham",
+   "why": "not a music act (2006 film by Nancy Meyers)"
+  },
+  {
+   "id": "95fc56dc-1096-4a78-aa44-525f1ebc4767",
+   "slug": "ash-2561f4ce",
+   "city": "birmingham",
+   "why": "not a music act (Waste product of fires)"
+  },
+  {
+   "id": "a1fe284f-d85c-426f-8a03-c72f4e22fd05",
+   "slug": "the-big-christmas-sing-a-long-with-aled-jones-an-0132f93e",
+   "city": "birmingham",
+   "why": "no page"
+  },
+  {
+   "id": "b116483d-da83-4e47-b47d-a09e0682a2c1",
+   "slug": "cruel-season-92c05426",
+   "city": "birmingham",
+   "why": "no page of that name (nearest: The Cruel Sea (song))"
+  },
+  {
+   "id": "d47f1bcd-6be6-4db6-a5f5-866086db21e6",
+   "slug": "kurupt-fm-d0ff00a5",
+   "city": "birmingham",
+   "why": "no page of that name (nearest: People Just Do Nothing)"
+  },
+  {
+   "id": "18dcf5c3-a0c0-4213-85c6-495f336349ba",
+   "slug": "peg-leg-1e1e687c",
+   "city": "birmingham",
+   "why": "not a music act (Leg prosthesis)"
+  },
+  {
+   "id": "926ebefc-0570-4189-87db-09ee3c3553f0",
+   "slug": "sisters-christmas-catechism-f4c48588",
+   "city": "boston",
+   "why": "no page"
+  },
+  {
+   "id": "e2e42f38-698e-4769-91fc-58db7e955065",
+   "slug": "dresden-dolls-47c3ebf0",
+   "city": "boston",
+   "why": "no page of that name (nearest: The Dresden Dolls)"
+  },
+  {
+   "id": "c815a37d-d442-403c-839c-ae0b1b212297",
+   "slug": "franky-rizardo-21-and-over-dd1b6586",
+   "city": "boston",
+   "why": "no page"
+  },
+  {
+   "id": "037348fa-82d1-480e-86fc-5d685b451055",
+   "slug": "caspian-18-dee09a15",
+   "city": "boston",
+   "why": "no page of that name (nearest: Caspian Sea)"
+  },
+  {
+   "id": "c6fd3db8-7a97-4e0c-b7ee-a996bf284e37",
+   "slug": "mike-tucker-tucker-antell-friendly-fire-3b22882c",
+   "city": "boston",
+   "why": "no page"
+  },
+  {
+   "id": "c30fc205-cd54-47d7-ae43-e706dd0ad322",
+   "slug": "thee-sinseers-love-stories-tour-18-81738ab8",
+   "city": "boston",
+   "why": "no page"
+  },
+  {
+   "id": "ca618580-c6c1-41af-b3a3-594c4ee452be",
+   "slug": "cirque-dreams-holidaze-fb053e5b",
+   "city": "boston",
+   "why": "no page"
+  },
+  {
+   "id": "27faeeab-6b58-4042-ba9b-0b0513104221",
+   "slug": "marten-lou-db0ff567",
+   "city": "boston",
+   "why": "no page of that name (nearest: Martin Luther King Jr.)"
+  },
+  {
+   "id": "8e5763f3-26ad-4108-94b3-8ac45f9b763f",
+   "slug": "eric-prydz-21-02254d78",
+   "city": "boston",
+   "why": "no page of that name (nearest: Eric Prydz discography)"
+  },
+  {
+   "id": "2f1db6ff-db92-4cd3-9195-89d2b187b710",
+   "slug": "franky-rizardo-1178b3e6",
+   "city": "boston",
+   "why": "no page"
+  },
+  {
+   "id": "de0b0ff2-e05d-40e1-8121-e752fc5b5779",
+   "slug": "shakey-graves-w-jobi-riccio-5c8404e8",
+   "city": "boston",
+   "why": "no page"
+  },
+  {
+   "id": "1983c043-7e7a-4549-88cd-02c740f4f2c8",
+   "slug": "andrea-bocelli-romanza-30th-anniversary-world-to-c3d565d8",
+   "city": "boston",
+   "why": "no page"
+  },
+  {
+   "id": "7ff9e548-d684-4932-9eb0-fcaefe295ee5",
+   "slug": "a-christmas-carol-595527f3",
+   "city": "boston",
+   "why": "not a music act (1843 novella by Charles Dickens)"
+  },
+  {
+   "id": "bd5c7a75-2793-4e89-bf2c-f428573bf056",
+   "slug": "sparks-the-rescue-18-307e39e9",
+   "city": "boston",
+   "why": "no page"
+  },
+  {
+   "id": "da5a22fc-d656-4d6e-9780-c80bc1a490e8",
+   "slug": "nutcracker-magical-christmas-ballet-ab02e6f2",
+   "city": "boston",
+   "why": "no page"
+  },
+  {
+   "id": "6b2e7f33-f77b-429b-a4c2-d46fc057a354",
+   "slug": "duane-eubanks-quintet-celebrating-the-music-and-8169c8f7",
+   "city": "boston",
+   "why": "no page"
+  },
+  {
+   "id": "954fed25-f197-499a-ba64-b252c8ed6eda",
+   "slug": "an-evening-with-marcin-aab00ea5",
+   "city": "brussel",
+   "why": "no page of that name (nearest: An Evening with Marlene Dietrich)"
+  },
+  {
+   "id": "6ad8c1d4-b8d2-494a-8eec-5df9fb120ea1",
+   "slug": "fabien-olicard-985b44e1",
+   "city": "brussel",
+   "why": "not a music act (French mentalist)"
+  },
+  {
+   "id": "e772ef17-068f-46c7-b1c3-73c933d15f55",
+   "slug": "marlene-schaff-a-queen-is-born-96e4b4f8",
+   "city": "brussel",
+   "why": "no page"
+  },
+  {
+   "id": "ccc1b965-e43f-44f1-8247-c173fb8ab9ae",
+   "slug": "emo-orchestra-w-the-spill-canvas-2a8bdd7d",
+   "city": "calgary",
+   "why": "no page"
+  },
+  {
+   "id": "9eb87328-2d69-4915-aabe-11e09b893a12",
+   "slug": "kryple-sounds-made-up-3-album-release-party-5c9d5efa",
+   "city": "calgary",
+   "why": "no page of that name (nearest: Krypton (TV series))"
+  },
+  {
+   "id": "4dbd06c4-166a-4cf0-848a-064e403e2add",
+   "slug": "world-famous-fridays-rap-night-free-rsvp-c913f035",
+   "city": "calgary",
+   "why": "no page"
+  },
+  {
+   "id": "ee273ccc-bc1c-4af5-aa7c-a9ba1edd18dc",
+   "slug": "charlie-shell-bd44f980",
+   "city": "calgary",
+   "why": "no page of that name (nearest: Charlie Sheen)"
+  },
+  {
+   "id": "ad70703f-c339-4596-9fa5-b46dc648fcea",
+   "slug": "mrs-doubtfire-touring-4316eeb0",
+   "city": "calgary",
+   "why": "no page"
+  },
+  {
+   "id": "f2c857e7-1067-4b94-b04f-aa8ba99dbc26",
+   "slug": "jacques-greene-18-event-39d7afc4",
+   "city": "calgary",
+   "why": "no page"
+  },
+  {
+   "id": "4423991c-0d8e-4700-910e-6efb39b56237",
+   "slug": "stacked-pres-taiki-nulight-full-circle-tour-685af16e",
+   "city": "calgary",
+   "why": "no page"
+  },
+  {
+   "id": "14ee684c-00c9-49ec-b26c-a93c0eba5a96",
+   "slug": "nu-family-values-nu-metal-calgary-at-dickens-jan-ce2ca4f7",
+   "city": "calgary",
+   "why": "no page"
+  },
+  {
+   "id": "9f6a7c7a-dc28-4512-9f0a-000ffbf06581",
+   "slug": "alberta-ballet-s-60th-anniversary-gala-450390b4",
+   "city": "calgary",
+   "why": "no page"
+  },
+  {
+   "id": "211ecdfb-060a-4ff2-945b-5670b97e6253",
+   "slug": "ashley-gavin-a50a9fbc",
+   "city": "calgary",
+   "why": "not a music act (American comedian)"
+  },
+  {
+   "id": "2744d9e5-d2bd-462d-9f84-95273ee44433",
+   "slug": "the-simon-and-garfunkel-story-2c3a1c0d",
+   "city": "calgary",
+   "why": "no page"
+  },
+  {
+   "id": "9e1ed96b-c574-44e9-abd3-767f9fd90ede",
+   "slug": "zorza-s-internet-niche-fame-tour-8cac162a",
+   "city": "calgary",
+   "why": "no page"
+  },
+  {
+   "id": "3f94e148-b873-465f-914a-b699a06d8336",
+   "slug": "balloon-museum-emotionair-art-you-can-feel-chica-8bd18f69",
+   "city": "chicago",
+   "why": "not a music act (Travelling visual arts exhibition)"
+  },
+  {
+   "id": "cfa0790e-ae7b-4584-a2f7-56f18d26e6b6",
+   "slug": "the-chicago-theatre-tour-experience-2784080c",
+   "city": "chicago",
+   "why": "no page of that name (nearest: Chicago Theatre)"
+  },
+  {
+   "id": "ae26dbe8-f2c8-4991-b7c2-81d7de4e6305",
+   "slug": "rico-mcfarland-blues-band-joanna-connor-blues-ba-9c28d8d3",
+   "city": "chicago",
+   "why": "no page"
+  },
+  {
+   "id": "bc07bd2e-b78c-48c7-bc30-28caea13090c",
+   "slug": "kim-petras-all-ages-to-enter-21-and-over-to-drin-d48fad1d",
+   "city": "chicago",
+   "why": "no page"
+  },
+  {
+   "id": "a4f87220-2133-4d37-b328-88d9087dc314",
+   "slug": "a-midsummer-night-s-dream-6106d21d",
+   "city": "chicago",
+   "why": "not a music act (Play by William Shakespeare)"
+  },
+  {
+   "id": "3b60d199-94e4-4af0-89e4-0a7b734d6675",
+   "slug": "lucy-bedroque-w-pinponpanpon-6d3a8ed1",
+   "city": "chicago",
+   "why": "no page"
+  },
+  {
+   "id": "fa8330b5-eeea-4ef4-9cec-f96acf018648",
+   "slug": "jim-james-solo-acoustic-wowed-out-tour-ages-18-5c5ce2be",
+   "city": "chicago",
+   "why": "no page"
+  },
+  {
+   "id": "6b66cd08-3867-4450-9641-0b54dfa99ef5",
+   "slug": "mike-wheeler-blues-band-nicholas-alexander-blues-32dd33e1",
+   "city": "chicago",
+   "why": "no page"
+  },
+  {
+   "id": "2ca5e423-59a5-4091-b25a-db19f48135a0",
+   "slug": "sold-out-michael-meyers-stand-up-comedy-special-f785d4d4",
+   "city": "chicago",
+   "why": "no page"
+  },
+  {
+   "id": "553be09c-2c42-443f-a768-f66a07c77eb9",
+   "slug": "genevieve-artadi-ft-louis-cole-and-chiquita-magi-9a3a9979",
+   "city": "chicago",
+   "why": "no page"
+  },
+  {
+   "id": "2ddf5511-fe46-405d-9eb9-20753cc36f5b",
+   "slug": "sold-out-michael-meyers-stand-up-comedy-special-cb5d16d5",
+   "city": "chicago",
+   "why": "no page"
+  },
+  {
+   "id": "7a5241b9-b614-4638-91e8-303a40896c97",
+   "slug": "a-christmas-carol-children-under-5-are-not-permi-75a85fbb",
+   "city": "chicago",
+   "why": "no page"
+  },
+  {
+   "id": "f8bf4a48-7bb0-4dc1-b27e-f4d690c976ea",
+   "slug": "the-winter-s-tale-6ab2e87f",
+   "city": "chicago",
+   "why": "not a music act (Play by Shakespeare)"
+  },
+  {
+   "id": "4f1e9a19-595f-4dd3-a025-e67c7829cc38",
+   "slug": "vape-the-grease-parody-a3cd721b",
+   "city": "chicago",
+   "why": "no page"
+  },
+  {
+   "id": "b6ec237d-d760-4e28-907d-66cd29607646",
+   "slug": "weird-era-how-pitchfork-changed-music-forever-bo-2e9f82ac",
+   "city": "chicago",
+   "why": "no page of that name (nearest: Weird Era Cont.)"
+  },
+  {
+   "id": "ee20e90b-eb45-465e-82ec-a4af0bb4fe6c",
+   "slug": "mayn-groove-bridj-williams-tribal-invaders-24be7e07",
+   "city": "chicago",
+   "why": "no page"
+  },
+  {
+   "id": "9c84df97-5a06-46a8-a325-4a5e58edf989",
+   "slug": "bttrfly-f1ec3bdd",
+   "city": "chicago",
+   "why": "no page of that name (nearest: Butterfly)"
+  },
+  {
+   "id": "9af86c3d-4c68-4b8f-9221-c58e83ae0302",
+   "slug": "shintaro-sakamoto-with-rudy-de-anda-76fd83c6",
+   "city": "chicago",
+   "why": "no page"
+  },
+  {
+   "id": "d5826f9b-a610-4b9b-b7b2-3f2a5b2b273b",
+   "slug": "citric-dummies-lost-legion-lavender-the-alices-a494ba19",
+   "city": "chicago",
+   "why": "no page"
+  },
+  {
+   "id": "5426e4f4-4bf3-4e15-a069-15090b2d6786",
+   "slug": "nicholas-alexander-blues-band-joanna-connor-blue-2917429c",
+   "city": "chicago",
+   "why": "no page"
+  },
+  {
+   "id": "5cc30e93-26bb-4973-8fdf-ff2bc1d8b0f5",
+   "slug": "lady-radiator-helen-55-upon-your-dead-body-cf5aeacc",
+   "city": "chicago",
+   "why": "no page"
+  },
+  {
+   "id": "7f534284-475a-49ba-8eae-6eccd7ce8a59",
+   "slug": "born-in-amerika-4f605f2a",
+   "city": "ciudad-de-mexico",
+   "why": "no page of that name (nearest: Born in America)"
+  },
+  {
+   "id": "87aec14e-3c0d-442e-925f-7acea21eac49",
+   "slug": "esquizofrenia-733c0cc0",
+   "city": "ciudad-de-mexico",
+   "why": "no page"
+  },
+  {
+   "id": "8b133cbd-bc36-471b-8f5a-10464fb84445",
+   "slug": "infierno-75b9ec57",
+   "city": "ciudad-de-mexico",
+   "why": "no page of that name (nearest: Infierno en el Ring)"
+  },
+  {
+   "id": "250e2a05-73bc-4415-b078-9f6272f238fa",
+   "slug": "el-lamento-de-tonantzin-si-teatro-a57c6255",
+   "city": "ciudad-de-mexico",
+   "why": "no page"
+  },
+  {
+   "id": "edcf8a87-83c0-44f2-9e82-c80ec7c4c616",
+   "slug": "leyendas-3ae73b6d",
+   "city": "ciudad-de-mexico",
+   "why": "disambiguation or no summary"
+  },
+  {
+   "id": "7119a1b8-569a-446b-9f90-de44a5335a9a",
+   "slug": "maria-jose-dfd8bd50",
+   "city": "ciudad-de-mexico",
+   "why": "not a music act (Name list)"
+  },
+  {
+   "id": "85d767d1-deb2-45af-ad92-5cdd683aa6f9",
+   "slug": "dr-seuss-how-the-grinch-stole-christmas-the-musi-0f777eed",
+   "city": "dallas",
+   "why": "no page of that name (nearest: Dr. Seuss' How the Grinch Stole Christmas! The Musical)"
+  },
+  {
+   "id": "75ed975d-87f4-42cf-8e62-58b982d87ad8",
+   "slug": "specialized-karaoke-night-with-ruen-f3463c8f",
+   "city": "dallas",
+   "why": "no page"
+  },
+  {
+   "id": "c9be0457-6e25-41b8-86bc-4423b35ef2f1",
+   "slug": "a-christmas-carol-90d91f7c",
+   "city": "dallas",
+   "why": "not a music act (1843 novella by Charles Dickens)"
+  },
+  {
+   "id": "ddc8091f-27d1-4b14-9640-716e0a85b2ca",
+   "slug": "the-nutcracker-w-texas-ballet-theater-76215f27",
+   "city": "dallas",
+   "why": "no page"
+  },
+  {
+   "id": "23b407fc-c7f6-4625-9c48-c5b2fc696f8e",
+   "slug": "samplifire-18-and-over-af2e65e8",
+   "city": "dallas",
+   "why": "no page"
+  },
+  {
+   "id": "5e4b084d-e48c-414e-b617-3c1a759b3850",
+   "slug": "catch-your-breath-16-and-under-with-parent-or-le-80fc5f42",
+   "city": "dallas",
+   "why": "no page"
+  },
+  {
+   "id": "a39969ec-74f2-4e94-874e-503f010fd836",
+   "slug": "dallas-symphony-orchestra-presents-disney-s-the-af512685",
+   "city": "dallas",
+   "why": "no page"
+  },
+  {
+   "id": "d71bcd8c-e6fc-4686-9435-087b9444ae04",
+   "slug": "letdown-fc166cba",
+   "city": "dallas",
+   "why": "no page of that name (nearest: The Letdown)"
+  },
+  {
+   "id": "0b62dc87-924f-4951-afe7-106c9919ab8c",
+   "slug": "shane-smith-and-the-saints-16-and-under-with-par-69e5dc75",
+   "city": "dallas",
+   "why": "no page"
+  },
+  {
+   "id": "1c99320d-6adc-403c-aeb9-75560b87ae59",
+   "slug": "poets-n-jazz-1-c8f82240",
+   "city": "dallas",
+   "why": "no page"
+  },
+  {
+   "id": "50009f3e-ef99-4e12-bb01-9ccaf3670430",
+   "slug": "dallas-symphony-orchestra-presets-brassy-holiday-dda0fb25",
+   "city": "dallas",
+   "why": "no page"
+  },
+  {
+   "id": "5779135d-e751-425c-a3f6-4d464798aed2",
+   "slug": "temptations-6229e5f8",
+   "city": "dallas",
+   "why": "no page of that name (nearest: The Temptations)"
+  },
+  {
+   "id": "d0b9c84f-1c1b-4e99-bf9c-87390e3e3844",
+   "slug": "alt-103-7-presents-smith-and-myers-a2980892",
+   "city": "dallas",
+   "why": "no page"
+  },
+  {
+   "id": "1101180f-43d2-459f-ad77-ae8b4c25987a",
+   "slug": "the-phantom-of-the-opera-touring-67f45cd5",
+   "city": "dallas",
+   "why": "no page"
+  },
+  {
+   "id": "181f20b4-cc4b-4a8b-87dd-e96668a73fb7",
+   "slug": "william-beckmann-las-posadas-tour-d1acfd99",
+   "city": "dallas",
+   "why": "not a music act (Musical artist)"
+  },
+  {
+   "id": "97d77046-59f9-4724-9dbb-0763ecc729b4",
+   "slug": "a-jazzy-christmas-concert-86dc666e",
+   "city": "dallas",
+   "why": "no page"
+  },
+  {
+   "id": "0b6b34e5-b789-4b96-991f-342621a2fe62",
+   "slug": "the-olllam-eb60f4d0",
+   "city": "denver",
+   "why": "no page of that name (nearest: The All-American Rejects)"
+  },
+  {
+   "id": "648e748b-c3b4-4c2a-9926-e2e625567a57",
+   "slug": "mark-o-connor-s-appalachian-christmas-a60092f5",
+   "city": "denver",
+   "why": "no page"
+  },
+  {
+   "id": "b21d9109-3e03-41d2-8bf9-a5513f7e4f6a",
+   "slug": "jai-wolf-16-and-over-b0ec3c94",
+   "city": "denver",
+   "why": "no page"
+  },
+  {
+   "id": "83303ef9-b4a7-436a-8d59-7689973dc9b8",
+   "slug": "ladies-night-and-noche-sonidera-541b0567",
+   "city": "denver",
+   "why": "no page"
+  },
+  {
+   "id": "740f8f91-a8bb-4e4f-b04d-243ada24d3d4",
+   "slug": "decibel-metal-and-beer-festival-2-day-pass-d2b63f49",
+   "city": "denver",
+   "why": "not a music act (Logarithmic unit expressing the ratio of physical quantities)"
+  },
+  {
+   "id": "04d76ea4-5554-4b2f-9f85-c5b36e0f60c2",
+   "slug": "boyacoman-en-espanol-bdb5a881",
+   "city": "denver",
+   "why": "no page"
+  },
+  {
+   "id": "07cc4f71-e872-4efe-a134-84d522be7e4d",
+   "slug": "longstoryshort-5f51aecd",
+   "city": "denver",
+   "why": "no page of that name (nearest: Long Story Short (TV series))"
+  },
+  {
+   "id": "38cc55b7-8b49-42ac-add8-632841433a56",
+   "slug": "oden-and-fatzo-8dc70cd2",
+   "city": "denver",
+   "why": "no page"
+  },
+  {
+   "id": "603b7435-53fe-4db6-9078-1de2d2cdccfc",
+   "slug": "samplifire-356e787a",
+   "city": "denver",
+   "why": "no page of that name (nearest: List of Monstercat artists)"
+  },
+  {
+   "id": "8b6287b0-d453-4920-b84c-0ba26fc23788",
+   "slug": "magoo-16-and-over-45d76f07",
+   "city": "denver",
+   "why": "no page"
+  },
+  {
+   "id": "b34086a2-bb51-495f-b7d9-a8fd83705b7e",
+   "slug": "colorado-symphony-orchestra-presents-a-classical-c7c6f658",
+   "city": "denver",
+   "why": "no page"
+  },
+  {
+   "id": "3801ee9d-0436-480d-b8d4-eace774161e9",
+   "slug": "boogie-t-s-360-spectacula-ages-16-61f115ea",
+   "city": "denver",
+   "why": "no page"
+  },
+  {
+   "id": "6ba8f67e-f4fb-46c5-8fce-bc9a1ae518fb",
+   "slug": "bertha-grateful-drag-ages-16-b03890d3",
+   "city": "denver",
+   "why": "no page of that name (nearest: Bertha von Suttner)"
+  },
+  {
+   "id": "97cdd30a-d35f-4b68-9a80-f70642076a64",
+   "slug": "omnom-18-event-a6f7aa77",
+   "city": "denver",
+   "why": "no page"
+  },
+  {
+   "id": "90f68193-593b-40c9-bbeb-1faa91a3a8fd",
+   "slug": "decibel-metal-and-beer-festival-day-2-pass-12-05-75860f59",
+   "city": "denver",
+   "why": "not a music act (Logarithmic unit expressing the ratio of physical quantities)"
+  },
+  {
+   "id": "f6a72123-d55b-4aa5-9712-b7d52f7fbd73",
+   "slug": "colorado-hardcore-toy-drive-feat-all-out-war-95d39e2b",
+   "city": "denver",
+   "why": "no page"
+  },
+  {
+   "id": "3fb4a2d4-2899-4f27-b3aa-aaa3979f0601",
+   "slug": "bresh-18-eac30119",
+   "city": "denver",
+   "why": "no page of that name (nearest: Breshad Perriman)"
+  },
+  {
+   "id": "baf4de5d-7835-4a7b-9ad4-9be292874dd1",
+   "slug": "ex-adolescentes-armando-davalillo-y-su-orquesta-816b3a74",
+   "city": "denver",
+   "why": "no page"
+  },
+  {
+   "id": "e572d992-31a8-4648-802f-901dda79015e",
+   "slug": "paramount-theatre-club-seating-chelsea-handler-554e1358",
+   "city": "denver",
+   "why": "no page"
+  },
+  {
+   "id": "b887181a-bc03-423d-9831-8fa047212b61",
+   "slug": "distant-heavy-hitter-torn-open-katywentmissing-s-78de3854",
+   "city": "detroit",
+   "why": "no page"
+  },
+  {
+   "id": "29aa6718-22c7-43ed-af9c-5b314f13377d",
+   "slug": "i-am-the-avalanche-matt-embree-bad-luck-no-visio-ed49fc22",
+   "city": "detroit",
+   "why": "no page"
+  },
+  {
+   "id": "00195750-f87c-4a0d-9779-a822f47d68fa",
+   "slug": "godhandusa-call-to-worship-66c783d1",
+   "city": "detroit",
+   "why": "no page of that name (nearest: God and Satan (song))"
+  },
+  {
+   "id": "c80dd0d3-852a-4375-bc49-6f9700af4482",
+   "slug": "channel-95-5-s-jingle-ball-presented-by-capital-2393bdd2",
+   "city": "detroit",
+   "why": "no page"
+  },
+  {
+   "id": "2f8baa13-3c79-4c4d-94ce-650a1b899aad",
+   "slug": "joey-cash-253363c7",
+   "city": "detroit",
+   "why": "no page of that name (nearest: Joey Chestnut)"
+  },
+  {
+   "id": "2d461e2f-2b9e-4b9e-b838-b3655228d586",
+   "slug": "nutcracker-magical-christmas-ballet-suite-rental-a56947d7",
+   "city": "detroit",
+   "why": "no page"
+  },
+  {
+   "id": "6edf3476-bc00-472a-ab24-7c5d654f64b9",
+   "slug": "nutcracker-magical-christmas-ballet-fa7e4717",
+   "city": "detroit",
+   "why": "no page"
+  },
+  {
+   "id": "653b2929-3507-4fe5-8f0e-258d52ad2d1e",
+   "slug": "max-amini-6ebf7910",
+   "city": "dubai",
+   "why": "not a music act (Iranian-American comedian (born 1981))"
+  },
+  {
+   "id": "71468f47-9eb9-46fa-80a3-99e22fc894a4",
+   "slug": "marco-carola-presents-music-on-pacha-icons-807bbd99",
+   "city": "dubai",
+   "why": "no page"
+  },
+  {
+   "id": "4c0a093f-86b6-4a51-a151-ebceae8a819c",
+   "slug": "mero-legacy-tour-2027-512fb4ce",
+   "city": "dusseldorf",
+   "why": "no page of that name (nearest: Merovingian dynasty)"
+  },
+  {
+   "id": "9d68f003-1f40-4b6e-830c-2bc590d513d9",
+   "slug": "thirty-seconds-to-mars-presents-a-beautiful-lie-6844458e",
+   "city": "frankfurt",
+   "why": "no page"
+  },
+  {
+   "id": "bb2b068c-67fb-4efd-8e52-073f0615c50a",
+   "slug": "cave-tour-de-porz-c1c56781",
+   "city": "frankfurt",
+   "why": "not a music act (Natural void under a planetary surface)"
+  },
+  {
+   "id": "6e6bf812-4b24-47a6-801f-8714966b2866",
+   "slug": "yorick-thiede-polygon-76b4b8c2",
+   "city": "frankfurt",
+   "why": "no page"
+  },
+  {
+   "id": "0b7adf79-eb70-4394-af26-9f817bf28785",
+   "slug": "han-solo-psycho-solo-lof-der-zotheid-dd25ee29",
+   "city": "gent",
+   "why": "no page"
+  },
+  {
+   "id": "5f447c0c-1b60-43fa-9687-3a3f87894963",
+   "slug": "daan-crooner-9a48ef8a",
+   "city": "gent",
+   "why": "disambiguation or no summary"
+  },
+  {
+   "id": "ecb07194-d7b4-40e6-aa13-66f8d671abe8",
+   "slug": "daniel-arends-high-class-bitch-8331f9b5",
+   "city": "gent",
+   "why": "no page"
+  },
+  {
+   "id": "606d3f2c-66eb-46f7-9563-f1a5165d8495",
+   "slug": "venue-premium-esdeekid-council-house-rat-tour-6268ed82",
+   "city": "glasgow",
+   "why": "no page of that name (nearest: Value premium)"
+  },
+  {
+   "id": "c560dd60-cdc2-49c6-abd7-59f7b6d3a30c",
+   "slug": "old-empire-and-wild-card-promotions-present-warn-d9c8aade",
+   "city": "glasgow",
+   "why": "no page"
+  },
+  {
+   "id": "207e4499-9041-415e-b29a-537cd7e3ca97",
+   "slug": "leap-dfff0124",
+   "city": "glasgow",
+   "why": "disambiguation or no summary"
+  },
+  {
+   "id": "bdbea4c5-4c0f-471a-9daf-cdb7c54e0583",
+   "slug": "venue-premium-the-darkness-80e1470f",
+   "city": "glasgow",
+   "why": "no page of that name (nearest: Value premium)"
+  },
+  {
+   "id": "5b1fc11f-dcef-4e64-b63d-3c3b9dbf7dd7",
+   "slug": "the-very-best-of-the-pogues-e1ad4e3b",
+   "city": "glasgow",
+   "why": "not a music act (2001 greatest hits album by The Pogues)"
+  },
+  {
+   "id": "f941ce5c-560d-4340-b99e-0c9109ad5a69",
+   "slug": "goteborg-brinner-1373172f",
+   "city": "goteborg",
+   "why": "no page"
+  },
+  {
+   "id": "71d33d38-7be9-44ce-921c-36419e9a6a6e",
+   "slug": "gurriers-nobody-s-coming-to-save-you-tour-2026-84e32700",
+   "city": "hamburg",
+   "why": "no page of that name (nearest: Chav)"
+  },
+  {
+   "id": "4522cc48-8d2c-4899-9590-2108530e02fd",
+   "slug": "holy-shit-shopping-hamburg-messe-hamburg-halle-b-ecc4c6bd",
+   "city": "hamburg",
+   "why": "no page"
+  },
+  {
+   "id": "1af01506-723a-4355-90c6-c4aa8ab17089",
+   "slug": "yungpalo-the-neon-tour-09f37a67",
+   "city": "hamburg",
+   "why": "no page of that name (nearest: Yungblud)"
+  },
+  {
+   "id": "b0825e04-f465-461a-9e27-e809846eb499",
+   "slug": "bond-night-mit-dennis-durant-and-band-im-hotel-a-23fc889a",
+   "city": "hamburg",
+   "why": "no page"
+  },
+  {
+   "id": "714e00db-9867-4ad5-aade-9e76b595b52f",
+   "slug": "hayden-thorpe-performing-the-songs-of-wild-beast-8c2a273c",
+   "city": "hamburg",
+   "why": "no page"
+  },
+  {
+   "id": "e78db48c-0fe9-48cd-bba1-5073cbfc7357",
+   "slug": "amble-europe-2027-74d53caf",
+   "city": "hamburg",
+   "why": "not a music act (Town and civil parish in Northumberland, England)"
+  },
+  {
+   "id": "f3a70349-6c5b-4293-89d4-7ae2757f0239",
+   "slug": "comedy-tragedy-parody-dominic-fike-in-europe-7b206ea5",
+   "city": "hamburg",
+   "why": "no page"
+  },
+  {
+   "id": "960d35b5-911c-4cbc-9712-8e971986fff5",
+   "slug": "bingo-for-singles-dc9fe4c7",
+   "city": "hamburg",
+   "why": "no page"
+  },
+  {
+   "id": "52c092c8-5b9f-432a-9561-fcb24270d27c",
+   "slug": "laulu-miehet-pyha-yo-christmas-concert-3b28144c",
+   "city": "helsinki",
+   "why": "no page"
+  },
+  {
+   "id": "cc9ec8c0-1fcc-4633-95c0-263313ad49c7",
+   "slug": "ron-taylor-b6f3e0fb",
+   "city": "houston",
+   "why": "disambiguation or no summary"
+  },
+  {
+   "id": "63acef67-40bc-4ba7-ac89-d077803a03da",
+   "slug": "michael-blackson-e8ec71cb",
+   "city": "houston",
+   "why": "not a music act (Ghanaian actor and comedian (born 1972))"
+  },
+  {
+   "id": "9fd203e3-2b6b-42d5-a250-c82f26c987b0",
+   "slug": "calimar-white-the-separation-tour-85bd8604",
+   "city": "houston",
+   "why": "no page"
+  },
+  {
+   "id": "2058f878-9050-4c4b-a9ab-abda1366638f",
+   "slug": "rexv2-baby-houston-tour-w-devstacks-and-luhpray-1820c439",
+   "city": "houston",
+   "why": "no page of that name (nearest: REXO2)"
+  },
+  {
+   "id": "94f520fa-a579-49df-81d0-a41b7907e2ea",
+   "slug": "jokes-and-justice-5f580a3d",
+   "city": "houston",
+   "why": "no page of that name (nearest: Justine Jones)"
+  },
+  {
+   "id": "e009a8e5-2617-49e3-87d3-ec128e04eebd",
+   "slug": "dj-meredith-marks-you-can-dance-tour-season-7-wa-38094788",
+   "city": "houston",
+   "why": "no page"
+  },
+  {
+   "id": "333f39b8-ae9c-4675-aab1-6575b891d671",
+   "slug": "f-rat-devecioglu-ile-psikofelsefe-k-r-lganl-k-ce-6886e410",
+   "city": "istanbul",
+   "why": "no page"
+  },
+  {
+   "id": "17ae6143-5aa1-4983-a5a6-75b7704a7642",
+   "slug": "eglenceli-cinayetler-kumpanyas-metres-gazino-gec-30eaba5c",
+   "city": "istanbul",
+   "why": "no page"
+  },
+  {
+   "id": "ab33dc14-9ed4-454f-bb4a-0a2c4d5dcabe",
+   "slug": "penceredeki-atlar-1c31dd4d",
+   "city": "istanbul",
+   "why": "no page"
+  },
+  {
+   "id": "dbc6168a-9498-45a4-9fa6-eab368b3baaf",
+   "slug": "f-rat-devecioglu-ile-psikofelsefe-k-r-lganl-k-ce-fde7bf66",
+   "city": "istanbul",
+   "why": "no page"
+  },
+  {
+   "id": "6d999a4d-b753-480d-b929-c669d0e2651f",
+   "slug": "neseli-gazino-20b232dc",
+   "city": "istanbul",
+   "why": "no page"
+  },
+  {
+   "id": "42ff6512-1179-46fc-86a3-1f9cfd3268d7",
+   "slug": "okan-reis-akustik-sahne-aral-k-etkinlikleri-330d1a63",
+   "city": "istanbul",
+   "why": "no page of that name (nearest: Okan Ersoy)"
+  },
+  {
+   "id": "466a02ba-e025-4189-b1de-dc69003e9e52",
+   "slug": "hayal-sat-c-s-ea2f00c9",
+   "city": "istanbul",
+   "why": "no page"
+  },
+  {
+   "id": "cfbda51c-9489-4d71-bdf6-46b468e4433d",
+   "slug": "ask-hikayen-dusmus-d2d94c27",
+   "city": "istanbul",
+   "why": "no page"
+  },
+  {
+   "id": "48cfa9d7-3099-4254-96ae-6286885493dd",
+   "slug": "derya-bedavac-d4fcf56e",
+   "city": "istanbul",
+   "why": "no page"
+  },
+  {
+   "id": "c5736c6e-90c4-416d-912c-321be7df7b17",
+   "slug": "pozitif-yerli-yerinde-adamlar-3604bae0",
+   "city": "istanbul",
+   "why": "no page"
+  },
+  {
+   "id": "074a091f-6cf3-4406-b63b-be53f1257ca9",
+   "slug": "kerimcan-durmaz-de536fb0",
+   "city": "istanbul",
+   "why": "not a music act (Turkish Internet celebrity (born 1994))"
+  },
+  {
+   "id": "4955d5d6-6369-4274-9c5a-a2c38aae30cd",
+   "slug": "can-gungor-elektrikli-tam-kadro-edb3bb75",
+   "city": "istanbul",
+   "why": "no page of that name (nearest: Canungra, Queensland)"
+  },
+  {
+   "id": "4ae9e287-d000-415f-bc65-65ba2176bdc5",
+   "slug": "soft-analog-b12f91fe",
+   "city": "istanbul",
+   "why": "no page of that name (nearest: Functional analysis)"
+  },
+  {
+   "id": "a50820fc-a6f5-4eb1-8495-2e406a753d05",
+   "slug": "cihan-murtezaoglu-e5655c0a",
+   "city": "istanbul",
+   "why": "no page"
+  },
+  {
+   "id": "ff9f123e-8515-470b-b0d7-65407b2a13a4",
+   "slug": "dj-samet-kurtulus-ile-balkan-partisi-caffb83f",
+   "city": "istanbul",
+   "why": "no page"
+  },
+  {
+   "id": "ad4f4fbd-8486-4a96-9f41-3a1485bc7fae",
+   "slug": "yasar-ne-yasar-ne-yasamaz-bcdcdb21",
+   "city": "istanbul",
+   "why": "no page"
+  },
+  {
+   "id": "f3a6c95d-5b4c-443c-91e2-4e95b6c3a3aa",
+   "slug": "cimri-886daaea",
+   "city": "istanbul",
+   "why": "no page of that name (nearest: Michael Cimino)"
+  },
+  {
+   "id": "ca447e1c-4ab9-4e0b-bf46-dd18c11f8cd7",
+   "slug": "berkay-e87677dd",
+   "city": "istanbul",
+   "why": "not a music act (Name list)"
+  },
+  {
+   "id": "6aea32bf-7afe-46e5-8acd-fb92adcfb722",
+   "slug": "her-sey-biraz-yalan-88fef67f",
+   "city": "izmir",
+   "why": "no page"
+  },
+  {
+   "id": "49927f42-5197-41e1-89b1-ce85715e9c94",
+   "slug": "evgeny-grinko-8c671664",
+   "city": "izmir",
+   "why": "no page of that name (nearest: Evgeny Grigorenko)"
+  },
+  {
+   "id": "3a132699-2aa2-44d6-9eaa-c3e347e89175",
+   "slug": "mechul-pasa-909f67d7",
+   "city": "izmir",
+   "why": "no page"
+  },
+  {
+   "id": "cff18059-c719-425a-a396-825f358a6339",
+   "slug": "lachkater-die-stand-up-comedy-show-53149d42",
+   "city": "koln",
+   "why": "no page"
+  },
+  {
+   "id": "441bceba-29a6-4876-b5d1-cd651dc15614",
+   "slug": "cristina-mariani-live-ce9af280",
+   "city": "koln",
+   "why": "no page"
+  },
+  {
+   "id": "77b02731-da78-4896-bcd8-44a2231bb710",
+   "slug": "amble-europe-2027-d3e83fa7",
+   "city": "koln",
+   "why": "not a music act (Town and civil parish in Northumberland, England)"
+  },
+  {
+   "id": "f5002f5d-6fc6-4d8f-a287-38cde9d0eadb",
+   "slug": "perceval-8a814686",
+   "city": "koln",
+   "why": "not a music act (One of King Arthur's legendary Knights)"
+  },
+  {
+   "id": "56578fa0-bbaa-4fe5-ae33-4c5bbcc57bb0",
+   "slug": "koncert-przy-swiecach-muzyka-filmowa-f6f3a67a",
+   "city": "krakow",
+   "why": "no page"
+  },
+  {
+   "id": "67072614-9063-46f9-b3a2-ce6d66831c9e",
+   "slug": "jozef-van-wissem-this-is-my-blood-tour-2026-f112f797",
+   "city": "krakow",
+   "why": "no page"
+  },
+  {
+   "id": "43e0654f-e54e-49c1-9394-5e815837ef9d",
+   "slug": "jeremi-sikorski-wracam-on-tour-c3be1aa9",
+   "city": "krakow",
+   "why": "no page"
+  },
+  {
+   "id": "fb987843-f7ea-4552-b14b-5d42fdb2ffc5",
+   "slug": "tyr-twilight-force-support-dragonland-vanaheim-787569ff",
+   "city": "krakow",
+   "why": "no page"
+  },
+  {
+   "id": "334eecd4-411f-4349-9cc1-3e83f1008892",
+   "slug": "tournament-of-kings-28162973",
+   "city": "las-vegas",
+   "why": "not a music act (Medieval-themed dinner show)"
+  },
+  {
+   "id": "d1c77354-0c33-407a-a093-d9efa192092f",
+   "slug": "the-australian-bee-gees-vegas-c4becc2d",
+   "city": "las-vegas",
+   "why": "no page"
+  },
+  {
+   "id": "8a763465-b58c-4a8b-9b5e-b4c7cfb516e8",
+   "slug": "mj-live-michael-jackson-tribute-concert-a2775c46",
+   "city": "las-vegas",
+   "why": "no page of that name (nearest: MJ Lenderman)"
+  },
+  {
+   "id": "dde67e53-eb51-45e2-a378-8d7e44fb0d04",
+   "slug": "mat-nham-mat-mo-hieuthuhai-live-concert-040cc91a",
+   "city": "las-vegas",
+   "why": "no page"
+  },
+  {
+   "id": "529e3453-5b81-46f2-adf5-c92c083ceb9f",
+   "slug": "mat-nham-mat-mo-official-caesars-ticket-hotel-pa-96de127c",
+   "city": "las-vegas",
+   "why": "no page"
+  },
+  {
+   "id": "3bb0f515-9d9d-44c1-ae91-4c4210a658e1",
+   "slug": "alice-cooper-and-criss-angel-official-caesars-ti-f24df9d1",
+   "city": "las-vegas",
+   "why": "no page"
+  },
+  {
+   "id": "4d21c658-a81b-4495-9828-f2998ff6d8be",
+   "slug": "mat-franco-1ff9a455",
+   "city": "las-vegas",
+   "why": "not a music act (American magician (born 1988))"
+  },
+  {
+   "id": "7095bdd9-0151-4a26-8548-9b707b39c85b",
+   "slug": "alice-cooper-and-criss-angel-welcome-to-our-nigh-d02a5f21",
+   "city": "las-vegas",
+   "why": "no page"
+  },
+  {
+   "id": "7ee8ae45-59d9-49fe-b43f-b38d4afc34f4",
+   "slug": "fantasy-49b9c1f4",
+   "city": "las-vegas",
+   "why": "not a music act (Literary genre)"
+  },
+  {
+   "id": "b3793d30-6d48-4bda-a7fb-8b0912ad080c",
+   "slug": "shin-lim-e3a51149",
+   "city": "las-vegas",
+   "why": "not a music act (Canadian-American magician (born 1991))"
+  },
+  {
+   "id": "fc82c8c6-28bf-4862-a8f1-23f8d8c274bc",
+   "slug": "tape-face-33606f83",
+   "city": "las-vegas",
+   "why": "no page of that name (nearest: Sam Wills)"
+  },
+  {
+   "id": "f4f80050-b67a-46eb-9acb-eb04bcb84d6f",
+   "slug": "josh-wolf-at-jimmy-kimmel-s-comedy-club-f1d53a4b",
+   "city": "las-vegas",
+   "why": "no page"
+  },
+  {
+   "id": "2f5a8d15-d22f-4242-9c14-0bf1d85f4a22",
+   "slug": "fly-linq-zipline-at-the-linq-bbd21df6",
+   "city": "las-vegas",
+   "why": "no page"
+  },
+  {
+   "id": "b6c9bdaf-3793-40a0-b5ca-8a0912500aeb",
+   "slug": "thunder-from-down-under-111fe672",
+   "city": "las-vegas",
+   "why": "not a music act (1990 studio album by Frank Gambale)"
+  },
+  {
+   "id": "cc17c766-da92-4280-b8ff-a452c6c68cb9",
+   "slug": "viva-la-lisa-8c1ae49b",
+   "city": "las-vegas",
+   "why": "not a music act (Concert residency by Lisa)"
+  },
+  {
+   "id": "b80e17f3-4c39-4aca-beb9-ea9390351655",
+   "slug": "bgcc-trixx-with-darrin-rose-and-kristeen-von-hag-9e031999",
+   "city": "las-vegas",
+   "why": "disambiguation or no summary"
+  },
+  {
+   "id": "f389027b-c536-4d9a-b804-d8410902e301",
+   "slug": "allegiant-stadium-tours-a9cc5db7",
+   "city": "las-vegas",
+   "why": "not a music act (Multi-purpose indoor stadium in Paradise, Nevada, U.S.)"
+  },
+  {
+   "id": "ce1dfef4-49b2-46f4-ab80-7d2ca1f797fe",
+   "slug": "high-roller-wheel-at-the-linq-ce1c23ad",
+   "city": "las-vegas",
+   "why": "no page"
+  },
+  {
+   "id": "70d203f9-9418-4817-90bb-71d722f6ab10",
+   "slug": "real-bodies-14f92f85",
+   "city": "las-vegas",
+   "why": "no page"
+  },
+  {
+   "id": "8ba4443e-2b43-4297-a46b-d8011ab85a0c",
+   "slug": "eiffel-tower-viewing-deck-6e44cc6f",
+   "city": "las-vegas",
+   "why": "no page"
+  },
+  {
+   "id": "d135c1cd-b9ca-4241-9072-2619cb30ba1b",
+   "slug": "late-night-magic-at-the-magicians-room-d5f4bfdf",
+   "city": "las-vegas",
+   "why": "no page"
+  },
+  {
+   "id": "d5a0bda4-fbef-40c8-aa10-f655a834bb59",
+   "slug": "bret-ernst-at-laugh-factory-las-vegas-d5d5b78b",
+   "city": "las-vegas",
+   "why": "no page"
+  },
+  {
+   "id": "0aa31991-145a-4bcd-8999-0a16310abd54",
+   "slug": "kill-bomb-open-mic-47cd1d66",
+   "city": "las-vegas",
+   "why": "no page of that name (nearest: Kill, Baby, Kill)"
+  },
+  {
+   "id": "ee5d33c0-ba24-4531-93af-836397481ad8",
+   "slug": "luenell-at-jimmy-kimmel-s-comedy-club-9ba69874",
+   "city": "las-vegas",
+   "why": "no page"
+  },
+  {
+   "id": "22b51bff-473f-4c2d-a2b3-8df2deff577a",
+   "slug": "steve-falcon-4bdf5318",
+   "city": "las-vegas",
+   "why": "no page of that name (nearest: Steve Almond)"
+  },
+  {
+   "id": "7147e79e-5e6d-489c-8882-e6822a887de1",
+   "slug": "rupaul-s-drag-race-live-las-vegas-0600c87a",
+   "city": "las-vegas",
+   "why": "no page"
+  },
+  {
+   "id": "f512e0a9-ffb7-43e9-a48e-db9e025129dd",
+   "slug": "x-country-ab40998a",
+   "city": "las-vegas",
+   "why": "no page of that name (nearest: Cross country)"
+  },
+  {
+   "id": "b86aeb7a-9900-419b-b452-03c041e02194",
+   "slug": "x-burlesque-5cbe6555",
+   "city": "las-vegas",
+   "why": "no page"
+  },
+  {
+   "id": "932424e3-f43a-42aa-8b2b-601e1447cc4e",
+   "slug": "comedy-show-stand-up-comedy-in-leipzig-178fd54d",
+   "city": "leipzig",
+   "why": "no page of that name (nearest: Comedy Showcase)"
+  },
+  {
+   "id": "2a074289-5690-4abd-a578-e0a05cb5f99e",
+   "slug": "restraining-order-702f2762",
+   "city": "london",
+   "why": "not a music act (Legal order prohibiting certain entities from specified actions)"
+  },
+  {
+   "id": "f429ca3e-2614-41bd-8fca-fbdd847470e5",
+   "slug": "an-evening-of-unnecessary-detail-704f7d9b",
+   "city": "london",
+   "why": "no page"
+  },
+  {
+   "id": "e7937d03-28ca-4ded-ba9a-e18a12f22282",
+   "slug": "a-christmas-carol-bc2e5cd5",
+   "city": "london",
+   "why": "not a music act (1843 novella by Charles Dickens)"
+  },
+  {
+   "id": "125adeb7-c768-4487-9570-ddd19d414be7",
+   "slug": "the-standard-of-living-b39a226f",
+   "city": "london",
+   "why": "not a music act (Play by James Graham)"
+  },
+  {
+   "id": "211d521e-10c4-42d0-8e9e-cca400aa6367",
+   "slug": "jackie-evans-ccedc382",
+   "city": "london",
+   "why": "no page of that name (nearest: Jackie Evancho)"
+  },
+  {
+   "id": "f9dc9f14-e54e-450a-bfd4-8dc79fbcccdf",
+   "slug": "big-belly-comedy-club-voted-london-s-best-comedy-444df71c",
+   "city": "london",
+   "why": "no page"
+  },
+  {
+   "id": "428a112a-caba-4282-92f2-05f6d4e06ef2",
+   "slug": "hay-fever-750fcb61",
+   "city": "london",
+   "why": "no page of that name (nearest: Allergic rhinitis)"
+  },
+  {
+   "id": "bcc29c02-1c0c-4192-b45c-e0df34c1f965",
+   "slug": "rent-e6f4bfe1",
+   "city": "london",
+   "why": "no page of that name (nearest: Rent (musical))"
+  },
+  {
+   "id": "b4aa57e5-55e4-4d08-badc-d8e511b68d2c",
+   "slug": "florian-henckel-von-donnersmarck-s-the-lives-of-d6904213",
+   "city": "london",
+   "why": "no page"
+  },
+  {
+   "id": "659b1fe7-8ddf-4fee-b1cb-af3932ab683c",
+   "slug": "into-the-woods-4404ebec",
+   "city": "london",
+   "why": "not a music act (1986 musical by Stephen Sondheim and James Lapine)"
+  },
+  {
+   "id": "fb5c515a-8424-4bdb-afd3-1d967e6c228f",
+   "slug": "paranormal-activity-73f1efe3",
+   "city": "london",
+   "why": "not a music act (2007 film by Oren Peli)"
+  },
+  {
+   "id": "76388bbe-3fed-4723-9233-aee97db80b75",
+   "slug": "avenue-q-4377ffc9",
+   "city": "london",
+   "why": "not a music act (Musical comedy by Robert Lopez, Jeff Marx, and Jeff Whitty)"
+  },
+  {
+   "id": "1c857cba-0e71-4504-9882-ee4454f2779c",
+   "slug": "the-phantom-of-the-opera-9f9e68f3",
+   "city": "london",
+   "why": "disambiguation or no summary"
+  },
+  {
+   "id": "e7b61e55-0423-47b4-ae01-ee71d2d136fe",
+   "slug": "les-miserables-96a8827f",
+   "city": "london",
+   "why": "not a music act (1862 novel by Victor Hugo)"
+  },
+  {
+   "id": "25f810da-b71b-4709-9c6b-d8d62e1eb2a2",
+   "slug": "hamilton-9ec04dc2",
+   "city": "london",
+   "why": "disambiguation or no summary"
+  },
+  {
+   "id": "e2356c05-0fe5-4876-9a4e-e4eb6ce54483",
+   "slug": "beetlejuice-dbe418b6",
+   "city": "london",
+   "why": "not a music act (1988 film by Tim Burton)"
+  },
+  {
+   "id": "638cf80e-324f-4593-8c37-4961613dbfa5",
+   "slug": "oh-mary-c952a2aa",
+   "city": "london",
+   "why": "not a music act (2024 play by Cole Escola)"
+  },
+  {
+   "id": "88724a5a-9917-4ff3-9b2b-8ff31f6c0bd7",
+   "slug": "jesus-christ-superstar-b1dfc90a",
+   "city": "london",
+   "why": "not a music act (Rock opera by Andrew Lloyd Webber and Tim Rice)"
+  },
+  {
+   "id": "6a9abdde-2922-4c34-80b5-855a712d2eb5",
+   "slug": "chrissi-one-night-only-9a2729c9",
+   "city": "london",
+   "why": "no page of that name (nearest: Chrysi)"
+  },
+  {
+   "id": "96f87267-68ce-432f-a979-e479343c3d0b",
+   "slug": "king-gong-world-famous-open-mic-night-monday-30t-d2768ac1",
+   "city": "london",
+   "why": "no page"
+  },
+  {
+   "id": "48a973ed-6004-41d5-b3cd-f95c8496e5c6",
+   "slug": "moulin-rouge-the-musical-9842db92",
+   "city": "london",
+   "why": "no page of that name (nearest: Moulin Rouge! (musical))"
+  },
+  {
+   "id": "2929791f-5313-4cb0-873f-a78796050ddb",
+   "slug": "cabaret-at-the-kit-kat-club-7259081b",
+   "city": "london",
+   "why": "no page of that name (nearest: Cabaret (musical))"
+  },
+  {
+   "id": "5b447fab-4736-496e-b179-50681180bcd2",
+   "slug": "the-mousetrap-93a778ba",
+   "city": "london",
+   "why": "not a music act (Murder mystery play by Agatha Christie)"
+  },
+  {
+   "id": "2bd9dd48-ddb6-46fd-bec9-5c1682cfa553",
+   "slug": "the-book-of-mormon-0a855af8",
+   "city": "london",
+   "why": "no page of that name (nearest: Book of Mormon)"
+  },
+  {
+   "id": "b6c529a3-8db4-4261-bcc3-4e9c9cd376e4",
+   "slug": "mon-30th-nov-stand-up-comedy-show-big-belly-come-a21caf55",
+   "city": "london",
+   "why": "no page of that name (nearest: November)"
+  },
+  {
+   "id": "1974678c-692f-4410-8d8b-a8008111f404",
+   "slug": "mamma-mia-e4c407cf",
+   "city": "london",
+   "why": "disambiguation or no summary"
+  },
+  {
+   "id": "2a886207-0285-4d26-8006-9a16f5f1a734",
+   "slug": "the-devil-wears-prada-1c563fc2",
+   "city": "london",
+   "why": "disambiguation or no summary"
+  },
+  {
+   "id": "861d9d88-400a-40a2-862c-8fe95735f90b",
+   "slug": "magic-queen-magic-tour-40th-anniversary-tour-c8234c07",
+   "city": "london",
+   "why": "no page of that name (nearest: Mafia Queens of Mumbai)"
+  },
+  {
+   "id": "f4efd07d-8d52-472d-951b-4a31b74d06ca",
+   "slug": "hamlet-hail-to-the-thief-d01a5b2e",
+   "city": "london",
+   "why": "not a music act (2025 Hamlet production with Radiohead)"
+  },
+  {
+   "id": "0e54a2fb-b13c-42f0-957b-5e984d47c3cc",
+   "slug": "the-fashion-awards-2026-ed6bacdf",
+   "city": "london",
+   "why": "no page"
+  },
+  {
+   "id": "e36c82f8-17a2-4902-9380-7b33d9f5a0eb",
+   "slug": "jalen-n-gonda-w-brooke-combe-bf8351c3",
+   "city": "los-angeles",
+   "why": "no page"
+  },
+  {
+   "id": "8107f524-b09a-4943-9a71-ec7356021ace",
+   "slug": "frosty-s-christmas-bar-los-angeles-f8026bd4",
+   "city": "los-angeles",
+   "why": "no page"
+  },
+  {
+   "id": "7520b1b6-be39-4c55-a7d1-fd6cf4ea4a9b",
+   "slug": "kroq-presents-reel-big-fish-turn-the-radio-off-3-1a1f1261",
+   "city": "los-angeles",
+   "why": "no page"
+  },
+  {
+   "id": "f4267b5e-1571-43e0-b6e4-aea02082c7dc",
+   "slug": "the-james-hunter-six-off-the-fence-tour-c8c473b5",
+   "city": "los-angeles",
+   "why": "no page of that name (nearest: James Hunter (singer))"
+  },
+  {
+   "id": "b18effe1-3eb8-49de-bf3b-557021269771",
+   "slug": "sunday-cruise-and-appleseed-42dcfc67",
+   "city": "los-angeles",
+   "why": "no page"
+  },
+  {
+   "id": "0a084e6b-8b3f-49fb-b9fb-312d7927aa9f",
+   "slug": "an-evening-w-christina-perri-celebrating-15-year-6650c173",
+   "city": "los-angeles",
+   "why": "no page"
+  },
+  {
+   "id": "1a1a237a-92eb-4087-bd8a-e24ea766e4c7",
+   "slug": "mr-cutts-c3af0ab3",
+   "city": "los-angeles",
+   "why": "no page of that name (nearest: List of The Adventures of Tintin characters)"
+  },
+  {
+   "id": "fde894be-d67e-4bda-9d38-665d993079e7",
+   "slug": "eloise-the-drama-queen-tour-d097b37f",
+   "city": "los-angeles",
+   "why": "disambiguation or no summary"
+  },
+  {
+   "id": "c3e7bb46-d47d-4d26-ad49-835a53c29295",
+   "slug": "squirrel-nut-zippers-christmas-caravan-46795b3e",
+   "city": "los-angeles",
+   "why": "no page"
+  },
+  {
+   "id": "7158feb7-d9a8-40de-bbd9-ad377734a819",
+   "slug": "gorilla-glue-and-lil-nakur-90a2a875",
+   "city": "los-angeles",
+   "why": "no page"
+  },
+  {
+   "id": "c14a71ae-9cb8-4180-9826-b0384a2ae512",
+   "slug": "azra-9e53a9ef",
+   "city": "los-angeles",
+   "why": "no page of that name (nearest: Azrael (DC Comics))"
+  },
+  {
+   "id": "94a21b34-1e03-47ab-9301-95f4dc6fc4ce",
+   "slug": "gena-aka-liv-e-and-karriem-riggins-with-special-0bd16561",
+   "city": "los-angeles",
+   "why": "no page"
+  },
+  {
+   "id": "4a5de8e7-f80f-45d4-a9e9-a8663c140785",
+   "slug": "pretty-but-wicked-presents-alison-s-halo-1bb2c5c1",
+   "city": "los-angeles",
+   "why": "no page"
+  },
+  {
+   "id": "82c91209-be03-4f62-ba35-8e8d17d803d8",
+   "slug": "el-monologo-de-los-80s-y-90s-rie-y-canta-4265dad7",
+   "city": "madrid",
+   "why": "no page"
+  },
+  {
+   "id": "f3fc8796-1c07-4d56-858e-9d19d91c3a6a",
+   "slug": "el-show-de-los-90s-para-reir-cantar-y-bailar-36f1dc40",
+   "city": "madrid",
+   "why": "no page"
+  },
+  {
+   "id": "f60dc548-5581-4c7b-a26d-b980e1a6a883",
+   "slug": "funzo-0b45086d",
+   "city": "madrid",
+   "why": "no page of that name (nearest: Grift of the Magi)"
+  },
+  {
+   "id": "42f3d416-fcc9-45f6-8414-6fa00e8eaa3e",
+   "slug": "the-muppet-christmas-carol-the-film-with-live-or-079978b3",
+   "city": "manchester",
+   "why": "not a music act (1992 film directed by Brian Henson)"
+  },
+  {
+   "id": "a2c8e16b-4799-494a-9cdc-dfbf94f4a8f0",
+   "slug": "ash-f7d0fe3a",
+   "city": "manchester",
+   "why": "not a music act (Waste product of fires)"
+  },
+  {
+   "id": "7618a6fb-9ae3-4f66-9e43-27a23b5b2045",
+   "slug": "eluveitie-anv-rising-europe-pt-iii-86233bcf",
+   "city": "manchester",
+   "why": "no page"
+  },
+  {
+   "id": "e2e83497-dec4-48cc-a3a1-043418d106e6",
+   "slug": "the-holiday-film-with-live-orchestra-a9f5c88f",
+   "city": "manchester",
+   "why": "not a music act (2006 film by Nancy Meyers)"
+  },
+  {
+   "id": "e721281a-8358-4e8b-9ef8-87f60302ebc3",
+   "slug": "the-kehlani-world-tour-eu-and-uk-49d66734",
+   "city": "manchester",
+   "why": "no page"
+  },
+  {
+   "id": "3b07ffae-32ad-4f57-8d3c-17379a0c0218",
+   "slug": "friday-night-live-improv-comedy-miami-show-c118f153",
+   "city": "miami",
+   "why": "disambiguation or no summary"
+  },
+  {
+   "id": "3b7136e3-2f2f-41d3-b811-4730dad0800b",
+   "slug": "dale-impro-impro-en-espanol-2474efa1",
+   "city": "miami",
+   "why": "no page of that name (nearest: Dali Mpofu)"
+  },
+  {
+   "id": "910c5502-e93a-4c72-9e81-485b978d7f72",
+   "slug": "helen-55-sana-and-foureyes-in-miami-ceb2288b",
+   "city": "miami",
+   "why": "no page"
+  },
+  {
+   "id": "3bc3de8e-d7b3-46cb-a347-36ef762bee92",
+   "slug": "ryan-castro-presents-los-chorros-con-richy-tour-a238a5a7",
+   "city": "miami",
+   "why": "no page"
+  },
+  {
+   "id": "95b24fe5-b331-4fad-ae6f-a30d676b4f18",
+   "slug": "friday-first-admission-for-the-2027-tamiami-inte-f0576e05",
+   "city": "miami",
+   "why": "no page"
+  },
+  {
+   "id": "02ab018b-e03e-4813-a9a7-4ffd97b82a69",
+   "slug": "2027-tamiami-international-orchid-festival-8e756991",
+   "city": "miami",
+   "why": "no page"
+  },
+  {
+   "id": "c38615ca-79fe-4e39-94b9-482c44b5557a",
+   "slug": "giggly-squad-podcast-fb358edc",
+   "city": "miami",
+   "why": "no page"
+  },
+  {
+   "id": "75cc8ef6-ce66-49a0-ab75-87df80729b38",
+   "slug": "big-d-and-the-kids-table-w-omnigone-in-miami-9e675f71",
+   "city": "miami",
+   "why": "no page"
+  },
+  {
+   "id": "f31c3c08-37c4-4853-af69-f4a5803442bf",
+   "slug": "moni-ovadia-con-le-musiche-dal-vivo-di-stefano-a-54e3ad1a",
+   "city": "milano",
+   "why": "no page"
+  },
+  {
+   "id": "5428519e-ca61-4990-b605-5deb6e59259a",
+   "slug": "erykah-badu-imeho-an-intimate-experience-with-er-bcc18283",
+   "city": "milano",
+   "why": "no page"
+  },
+  {
+   "id": "70a857e9-62ca-4b20-8d6e-9fc6016fb309",
+   "slug": "aespa-live-tour-synk-compl-xity-in-milan-edbe8b0e",
+   "city": "milano",
+   "why": "no page of that name (nearest: Aespa)"
+  },
+  {
+   "id": "f13a4173-3579-4972-ab05-124cea054131",
+   "slug": "fake-names-guests-6c31ca0f",
+   "city": "milano",
+   "why": "no page"
+  },
+  {
+   "id": "7201229a-3ea3-4e86-9935-eb6c35ba1167",
+   "slug": "anastasia-el-musical-d7c39645",
+   "city": "monterrey",
+   "why": "no page of that name (nearest: Anastasia (musical))"
+  },
+  {
+   "id": "78659c03-b89e-4c30-baaf-93c8eaba9fce",
+   "slug": "hermanos-de-leche-97899c71",
+   "city": "monterrey",
+   "why": "no page"
+  },
+  {
+   "id": "b4884286-ce89-47b6-acc6-56a573df98e5",
+   "slug": "noel-une-tradition-en-chanson-76e1514e",
+   "city": "montreal",
+   "why": "no page"
+  },
+  {
+   "id": "72ead78b-6c5f-4e11-b051-969a36db39cd",
+   "slug": "bleood-kill-your-idols-tour-394a5b19",
+   "city": "montreal",
+   "why": "no page"
+  },
+  {
+   "id": "71ea6a3c-3b2d-4f1a-8733-c3f6cd21ab23",
+   "slug": "celebration-le-meilleur-party-dansant-motown-pop-bafb430b",
+   "city": "montreal",
+   "why": "no page"
+  },
+  {
+   "id": "a122ed0f-2d92-4adc-bba6-cbff98360143",
+   "slug": "under-the-lights-a-tribute-to-the-music-of-a-cha-5734655d",
+   "city": "montreal",
+   "why": "not a music act (1978 studio album by Moxy)"
+  },
+  {
+   "id": "0edb6df6-9404-4879-8a0d-a38d4bcca7a5",
+   "slug": "spoons-and-rough-trade-2e27e6eb",
+   "city": "montreal",
+   "why": "no page"
+  },
+  {
+   "id": "801a7d16-95e5-47fa-be77-51d20b5aa38f",
+   "slug": "l-empire-musical-la-suite-de-britishow-90d55926",
+   "city": "montreal",
+   "why": "no page"
+  },
+  {
+   "id": "fd0b4fa1-f010-43d0-bbd0-69fa0e7f80c5",
+   "slug": "sam-quealy-4f0c45dc",
+   "city": "montreal",
+   "why": "no page of that name (nearest: Sam Qualiana)"
+  },
+  {
+   "id": "fe010001-3ea2-479b-82cd-d21023ec2673",
+   "slug": "jimbo-ruins-xxxmas-08a6fdc9",
+   "city": "montreal",
+   "why": "no page"
+  },
+  {
+   "id": "99c95cff-ad07-4b0d-b7ce-72c04891a222",
+   "slug": "senses-fail-presents-still-searching-274cf949",
+   "city": "montreal",
+   "why": "no page"
+  },
+  {
+   "id": "d979fe3b-027d-49d0-b8ff-ade98439b71e",
+   "slug": "centre-bell-repas-restaurant-canti-andrea-bocell-f40eb906",
+   "city": "montreal",
+   "why": "no page of that name (nearest: Bell Centre)"
+  },
+  {
+   "id": "bd9faf76-2256-47b4-94b5-8e654f54b319",
+   "slug": "centre-bell-repas-restaurant-9-4-10-steakhouse-a-281c8d0b",
+   "city": "montreal",
+   "why": "no page of that name (nearest: Bell Centre)"
+  },
+  {
+   "id": "2d493c40-3123-4dd6-8654-5ab3f4144df3",
+   "slug": "centre-bell-repas-restaurant-mythik-andrea-bocel-bb8e38da",
+   "city": "montreal",
+   "why": "no page of that name (nearest: Bell Centre)"
+  },
+  {
+   "id": "fdafe0d8-9e5e-4a11-92c8-1adb39415ef1",
+   "slug": "andrea-bocelli-romanza-30th-anniversary-world-to-f0d9aec4",
+   "city": "montreal",
+   "why": "no page"
+  },
+  {
+   "id": "028814b6-a928-40bb-987c-f0c65db59bac",
+   "slug": "meltt-fa9b13df",
+   "city": "munchen",
+   "why": "no page of that name (nearest: Väinö Meltti)"
+  },
+  {
+   "id": "0bf3e17a-456d-4238-9a27-9003d75b7c54",
+   "slug": "grand-ole-opry-opry-100-a3f42df7",
+   "city": "nashville",
+   "why": "not a music act (Radio and television broadcast from Nashville, Tennessee)"
+  },
+  {
+   "id": "547e9739-380e-4077-85c5-a7ab95da4f67",
+   "slug": "shiners-18-event-63656d33",
+   "city": "nashville",
+   "why": "no page"
+  },
+  {
+   "id": "020689f7-7898-4acc-a07e-e6698c629fb1",
+   "slug": "a-gabe-dixon-holiday-show-eb3c634d",
+   "city": "nashville",
+   "why": "no page"
+  },
+  {
+   "id": "5b12477d-7bb6-4ce6-8fb1-916aaf45096c",
+   "slug": "knifey-album-release-party-feat-ouija-13-and-ol-566f3e03",
+   "city": "nashville",
+   "why": "no page"
+  },
+  {
+   "id": "8667f8e6-77e7-47c5-abb3-aa9580d667f0",
+   "slug": "the-emo-night-tour-30bc9279",
+   "city": "nashville",
+   "why": "no page of that name (nearest: E2 nightclub stampede)"
+  },
+  {
+   "id": "1875158d-fb99-49c9-bed8-89b19e88ca1d",
+   "slug": "two-friends-presents-big-boots-land-8f49bd68",
+   "city": "nashville",
+   "why": "no page"
+  },
+  {
+   "id": "b69d58eb-8f4a-4052-a115-d11dff8955bd",
+   "slug": "john-r-miller-lou-hazel-6c80f709",
+   "city": "new-orleans",
+   "why": "no page"
+  },
+  {
+   "id": "be4e8cb8-0184-4aa9-9812-259f4bf4032b",
+   "slug": "outlander-in-concert-8a52c5f0",
+   "city": "new-orleans",
+   "why": "no page"
+  },
+  {
+   "id": "93acac65-34ce-4609-b943-fa434e80d629",
+   "slug": "delfeayo-marsalis-and-the-uptown-jazz-orchestra-4b39aa09",
+   "city": "new-orleans",
+   "why": "no page"
+  },
+  {
+   "id": "a411924f-7e8b-4538-9309-393595657ea7",
+   "slug": "bewles-w-natasha-sanchez-c92b4c14",
+   "city": "new-orleans",
+   "why": "no page"
+  },
+  {
+   "id": "00fa1cd9-920c-4cc5-9fdd-af6fece54dfa",
+   "slug": "american-aquarium-david-wimbish-and-the-collecti-77b6bb24",
+   "city": "new-orleans",
+   "why": "no page"
+  },
+  {
+   "id": "8dbc6e40-9986-4564-94f2-04a16ff344c1",
+   "slug": "the-dewdrops-with-nikaness-and-penelope-shriver-66754a8d",
+   "city": "new-orleans",
+   "why": "no page"
+  },
+  {
+   "id": "4de4ff39-0936-4ecb-8117-bfa0ec9b969d",
+   "slug": "venna-khal-l-f957610b",
+   "city": "new-orleans",
+   "why": "no page of that name (nearest: Venna Vallabha Rao)"
+  },
+  {
+   "id": "82d563e6-cc66-4eac-9291-12eb594d40b9",
+   "slug": "chris-mitchell-0f5a5233",
+   "city": "new-orleans",
+   "why": "disambiguation or no summary"
+  },
+  {
+   "id": "04a9f08b-28ef-4693-825d-e2a88947d4b1",
+   "slug": "yusa-and-world-of-rhythms-a3f795ef",
+   "city": "new-orleans",
+   "why": "no page"
+  },
+  {
+   "id": "350064f7-015a-413e-bf8f-615c09fb5c49",
+   "slug": "harry-allen-quartet-bb9e43da",
+   "city": "new-york",
+   "why": "no page"
+  },
+  {
+   "id": "687902d4-bfcf-438b-9550-e83c11861169",
+   "slug": "myra-lee-shearing-kaley-honeycutt-6efd5078",
+   "city": "new-york",
+   "why": "no page"
+  },
+  {
+   "id": "922ad5de-3d63-4234-9759-e753e4d9ec37",
+   "slug": "critter-a-curation-situation-dbb7eb52",
+   "city": "new-york",
+   "why": "disambiguation or no summary"
+  },
+  {
+   "id": "51af0da9-6d13-45f8-a274-b37ed4fb67fc",
+   "slug": "slam-frank-00d96edb",
+   "city": "new-york",
+   "why": "not a music act (2025 satire musical)"
+  },
+  {
+   "id": "9d306f68-8fda-493e-9d2c-6ecf123652cd",
+   "slug": "vonoff1700-bfcc812d",
+   "city": "new-york",
+   "why": "no page"
+  },
+  {
+   "id": "3f5fabb8-39a3-4eb8-96d1-e3fc6ae9ab41",
+   "slug": "geoffrey-keezer-trio-with-yasushi-nakamura-and-b-4fc3af2d",
+   "city": "new-york",
+   "why": "no page"
+  },
+  {
+   "id": "1c0f3afb-c547-40b0-a605-d47bcceeb685",
+   "slug": "2-step-sunday-with-whippoorwill-f7bad0f6",
+   "city": "new-york",
+   "why": "no page"
+  },
+  {
+   "id": "78b44d1f-2a7f-453e-ab5a-95f2fddfb47c",
+   "slug": "midnight-77246cb4",
+   "city": "new-york",
+   "why": "not a music act (Transition time from one day to the next)"
+  },
+  {
+   "id": "d6bbb786-fd21-4a2e-9adf-5545dbaa6729",
+   "slug": "madison-square-garden-tour-experience-0ba71b41",
+   "city": "new-york",
+   "why": "not a music act (Multi-purpose indoor arena in New York City, U.S.)"
+  },
+  {
+   "id": "36e6654b-09bb-40d7-b395-97ad5942471a",
+   "slug": "electric-bug-the-problem-with-kids-today-8c343865",
+   "city": "new-york",
+   "why": "no page of that name (nearest: Electric boogaloo)"
+  },
+  {
+   "id": "637b3136-4513-4d9e-9230-ef7446a87f4a",
+   "slug": "radio-city-music-hall-tour-experience-0a71a3b0",
+   "city": "new-york",
+   "why": "not a music act (Venue and theater in New York City)"
+  },
+  {
+   "id": "6c2f1e0d-d57c-4128-882d-72db656dbcfc",
+   "slug": "p-h-0-c744e8d4",
+   "city": "new-york",
+   "why": "no page of that name (nearest: P.N.03)"
+  },
+  {
+   "id": "ba111aaf-a15e-4a37-a828-42b7e99da4b3",
+   "slug": "grateful-dead-night-never-miss-a-sunday-show-8e70cfb4",
+   "city": "new-york",
+   "why": "no page"
+  },
+  {
+   "id": "105f9fcf-c566-4349-8d60-639c4cdbc092",
+   "slug": "the-birdland-latin-jazz-orchestra-10d032c5",
+   "city": "new-york",
+   "why": "no page"
+  },
+  {
+   "id": "ab1ce512-14f2-4f36-80fe-aba259d39ed6",
+   "slug": "brian-simontacchi-sextet-8db1bc99",
+   "city": "new-york",
+   "why": "no page"
+  },
+  {
+   "id": "2cdaa368-a6c3-4339-b00a-bb28390ff4de",
+   "slug": "grand-street-hot-club-84c18c3f",
+   "city": "new-york",
+   "why": "no page"
+  },
+  {
+   "id": "4ceefc38-5e16-42bb-b5c4-ad056ad87618",
+   "slug": "jamile-ayres-quartet-2d14c1f4",
+   "city": "new-york",
+   "why": "no page"
+  },
+  {
+   "id": "ac0ec900-e205-406a-a063-540991ff0080",
+   "slug": "lomelda-early-worm-tyty-a050892c",
+   "city": "new-york",
+   "why": "no page"
+  },
+  {
+   "id": "4e553c45-38db-4d5e-865c-95e2ba076b5b",
+   "slug": "andrew-kushnir-trio-0940ee1d",
+   "city": "new-york",
+   "why": "no page"
+  },
+  {
+   "id": "47efc6fd-3d5c-4551-b181-ca768897127e",
+   "slug": "the-midnight-special-936f99c9",
+   "city": "new-york",
+   "why": "no page of that name (nearest: Midnight Special)"
+  },
+  {
+   "id": "2fc538d1-2545-48db-ad62-84542935c6f7",
+   "slug": "burnett-thompson-trio-b5e744d4",
+   "city": "new-york",
+   "why": "no page"
+  },
+  {
+   "id": "d66216e2-19f8-4186-9797-4d5a2685e64d",
+   "slug": "banksy-museum-ny-monday-movie-day-and-nights-721be632",
+   "city": "new-york",
+   "why": "no page of that name (nearest: Banksy Museum)"
+  },
+  {
+   "id": "3f59b749-e741-49cb-ad3e-910724f35bc8",
+   "slug": "joe-farnsworth-quartet-7e8cecd7",
+   "city": "new-york",
+   "why": "no page"
+  },
+  {
+   "id": "4e38cedc-3126-4e18-b05c-d6beb8351d4c",
+   "slug": "nora-conlon-jane-doe-cat-crash-f533aaf4",
+   "city": "new-york",
+   "why": "no page"
+  },
+  {
+   "id": "39544e35-8dc1-4724-aa4b-cb00181c96dc",
+   "slug": "laura-cantrell-s-states-of-country-and-creator-h-258743c1",
+   "city": "new-york",
+   "why": "no page"
+  },
+  {
+   "id": "8ac12772-a21e-487c-945b-8e77f41b4ba7",
+   "slug": "six-new-york-ny-6eafe78d",
+   "city": "new-york",
+   "why": "no page"
+  },
+  {
+   "id": "b44790f6-c60c-49f7-8287-1adfb3cfec4c",
+   "slug": "the-great-gatsby-e79d4e50",
+   "city": "new-york",
+   "why": "not a music act (1925 novel by F. Scott Fitzgerald)"
+  },
+  {
+   "id": "7d5ab9e8-46fc-4a87-bc7e-db317e6a2ff9",
+   "slug": "nyttarspunk-1e5cf5bf",
+   "city": "oslo",
+   "why": "no page"
+  },
+  {
+   "id": "872cf098-f1d5-472a-9484-1781c742fa0b",
+   "slug": "runway-rock-fest-kick-off-5146daee",
+   "city": "oslo",
+   "why": "no page"
+  },
+  {
+   "id": "90ac3c46-2318-428b-8818-6b6026a9c704",
+   "slug": "zemaitukai-cc2bcfbb",
+   "city": "oslo",
+   "why": "no page of that name (nearest: Žemaitukas)"
+  },
+  {
+   "id": "825e81ad-1ef5-4df0-ba61-3408ca64a367",
+   "slug": "shades-of-dire-straits-52aeb0d5",
+   "city": "oslo",
+   "why": "no page"
+  },
+  {
+   "id": "aaa2eb39-6eee-426b-8267-02025b39a447",
+   "slug": "dirty-bingo-december-2026-a001c248",
+   "city": "ottawa",
+   "why": "no page of that name (nearest: Dirty Dingus Magee)"
+  },
+  {
+   "id": "ac7bdb40-209b-406f-9cdb-6d58dcb06b73",
+   "slug": "nye27-disco-fever-dance-with-alter-ego-fbcde0e3",
+   "city": "ottawa",
+   "why": "no page"
+  },
+  {
+   "id": "7e243057-8b5e-417a-be40-675239aea5e0",
+   "slug": "gerry-dee-the-new-stuff-tour-b5dc7872",
+   "city": "ottawa",
+   "why": "not a music act (Canadian actor and stand-up comedian (born 1968))"
+  },
+  {
+   "id": "4dda250b-fc49-44fa-8af8-3dd664e88d34",
+   "slug": "valley-do-you-need-to-be-entertained-the-tour-6f3856db",
+   "city": "ottawa",
+   "why": "not a music act (Low area between hills, often with a river running through it)"
+  },
+  {
+   "id": "73c1401d-82e5-4b72-9b50-7885a9262f6f",
+   "slug": "the-harbour-tour-jon-bryant-4d453c84",
+   "city": "ottawa",
+   "why": "no page of that name (nearest: Harbor (disambiguation))"
+  },
+  {
+   "id": "05ac3417-8e28-4f0d-b068-f4ce19f0986b",
+   "slug": "shaun-majumder-born-again-new-canadian-ff16fc8c",
+   "city": "ottawa",
+   "why": "not a music act (Canadian actor and comedian (born 1972))"
+  },
+  {
+   "id": "75c588df-27b0-44a7-a52d-ec4431c3449f",
+   "slug": "walnut-street-theatre-s-disney-s-frozen-the-broa-9e992738",
+   "city": "philadelphia",
+   "why": "no page"
+  },
+  {
+   "id": "092503c1-ce8e-4512-ae97-f8dcd12d7753",
+   "slug": "suites-doja-cat-tour-ma-vie-world-tour-dfe60e6f",
+   "city": "philadelphia",
+   "why": "no page of that name (nearest: Suite)"
+  },
+  {
+   "id": "2cda6953-d50d-4aed-8ca6-3899baf532d5",
+   "slug": "tour-ma-vie-world-tour-concert-afterparty-hosted-b9f1afe7",
+   "city": "philadelphia",
+   "why": "no page of that name (nearest: Tour Ma Vie World Tour)"
+  },
+  {
+   "id": "ea2fc9c3-847d-473c-9431-a76833022ea1",
+   "slug": "too-many-strikers-w-jaeychino-a1fd56a1",
+   "city": "philadelphia",
+   "why": "no page"
+  },
+  {
+   "id": "ce5124d7-0a11-4092-a7c7-18ff9bc482f4",
+   "slug": "the-moth-storyslam-anything-goes-fb8d9798",
+   "city": "philadelphia",
+   "why": "no page"
+  },
+  {
+   "id": "deee8320-bccd-40e4-a087-3a3dacd88b15",
+   "slug": "comedy-allstars-f27a8c2b",
+   "city": "philadelphia",
+   "why": "no page"
+  },
+  {
+   "id": "852ef92d-3527-4a3d-983d-aab6c8a2ac73",
+   "slug": "kesha-and-rihanna-dance-party-ages-21-99e7ac3b",
+   "city": "philadelphia",
+   "why": "no page"
+  },
+  {
+   "id": "7b4de8f2-3e4b-4a27-ab19-8a782f344a25",
+   "slug": "metal-night-philly-35b8b38f",
+   "city": "philadelphia",
+   "why": "no page"
+  },
+  {
+   "id": "69c1033a-f5ee-4f81-9441-5ee562bb290c",
+   "slug": "koffin-kats-voodoo-glow-skulls-ages-21-fa942c47",
+   "city": "philadelphia",
+   "why": "no page"
+  },
+  {
+   "id": "acd88130-c1df-4063-bdce-cdd943411852",
+   "slug": "genevieve-artadi-21-and-over-with-valid-photo-id-4a67de80",
+   "city": "philadelphia",
+   "why": "no page"
+  },
+  {
+   "id": "c19269bd-2682-46ec-bb1c-009a89786172",
+   "slug": "angelo-colina-en-espanol-c713fe8c",
+   "city": "philadelphia",
+   "why": "no page"
+  },
+  {
+   "id": "9767982a-a6ad-4e0f-9db5-ff12beedbb99",
+   "slug": "eloise-the-drama-queen-tour-6d3c5971",
+   "city": "philadelphia",
+   "why": "disambiguation or no summary"
+  },
+  {
+   "id": "9ffb822f-0468-464d-9117-d09d5a61b2a5",
+   "slug": "punch-line-philly-open-mic-night-f06bea74",
+   "city": "philadelphia",
+   "why": "no page"
+  },
+  {
+   "id": "2d6179ac-4771-49a4-a95c-7ff33eef3184",
+   "slug": "2dead-boyz-x-the-underachievers-0e12a167",
+   "city": "philadelphia",
+   "why": "no page"
+  },
+  {
+   "id": "d5739a66-feed-4d24-bc61-b16b05691b06",
+   "slug": "afloat-21-and-over-with-valid-photo-id-required-160a897f",
+   "city": "philadelphia",
+   "why": "no page"
+  },
+  {
+   "id": "567705de-6d18-4f50-888a-8a3fa0fce164",
+   "slug": "jim-gaffigan-34f0c7c9",
+   "city": "philadelphia",
+   "why": "not a music act (American comedian and actor (born 1966))"
+  },
+  {
+   "id": "45bfc584-0b06-4f66-acb3-73da9c00aa46",
+   "slug": "jim-gaffigan-everything-is-wonderful-5e817f91",
+   "city": "philadelphia",
+   "why": "not a music act (American comedian and actor (born 1966))"
+  },
+  {
+   "id": "898e83b7-4c3c-4593-81b1-2f88860e5c4d",
+   "slug": "comedy-unleashed-saturday-rotterdam-nl-2260385f",
+   "city": "rotterdam",
+   "why": "no page"
+  },
+  {
+   "id": "8aa18288-537c-4964-9610-7f0827d661cd",
+   "slug": "sonic-the-hedgehog-live-in-concert-353e4b81",
+   "city": "rotterdam",
+   "why": "not a music act (Video game and media franchise)"
+  },
+  {
+   "id": "e08e8920-bda7-48b1-adb4-2d82d6575558",
+   "slug": "cobb-s-comedy-showcase-89c2ac9b",
+   "city": "san-francisco",
+   "why": "no page"
+  },
+  {
+   "id": "49513910-29ce-4d32-98ba-b5b72d15fcb4",
+   "slug": "zingara-21-event-469ebe76",
+   "city": "san-francisco",
+   "why": "no page"
+  },
+  {
+   "id": "5f89ca76-8f58-460f-83d0-75603253338e",
+   "slug": "midnight-tyrannosaurus-ages-21-5e61c14f",
+   "city": "san-francisco",
+   "why": "no page of that name (nearest: Never Say Die Records)"
+  },
+  {
+   "id": "6a0a6906-dff3-4590-af50-1f0b81de1416",
+   "slug": "slow-joy-awannabe-tba-5c3036bc",
+   "city": "san-francisco",
+   "why": "no page"
+  },
+  {
+   "id": "620dd291-556f-4d3c-9511-80882ddb45fb",
+   "slug": "broadway-barbara-s-holiday-spectacular-fad47599",
+   "city": "san-francisco",
+   "why": "no page"
+  },
+  {
+   "id": "088a0e93-b711-4bc4-8102-880710ca8da6",
+   "slug": "it-s-murph-18-71e17355",
+   "city": "san-francisco",
+   "why": "no page"
+  },
+  {
+   "id": "e74bf0f4-be09-41f1-bdf6-5f82f2459ea9",
+   "slug": "dragon-smoke-9879b614",
+   "city": "san-francisco",
+   "why": "no page of that name (nearest: Dragon in the Smoke)"
+  },
+  {
+   "id": "91aa5056-da58-4eda-bf66-c5e53950419b",
+   "slug": "tommy-fleece-reserv-eeafd4b2",
+   "city": "san-francisco",
+   "why": "no page"
+  },
+  {
+   "id": "a0320d21-6cdf-425c-84bd-f79b53731e68",
+   "slug": "marc-maron-yammering-into-the-void-tour-live-spe-eee0083e",
+   "city": "san-francisco",
+   "why": "not a music act (American comedian, actor and media personality (born 1963))"
+  },
+  {
+   "id": "5554794c-5017-490c-a159-579c7eb8c6e2",
+   "slug": "the-tammy-l-hall-trio-presents-here-s-to-shirley-d74c996d",
+   "city": "san-francisco",
+   "why": "no page"
+  },
+  {
+   "id": "cdfdc73b-3962-4b3d-a1b8-e818007b14f0",
+   "slug": "kev-adams-16-with-parental-supervision-1766f954",
+   "city": "san-francisco",
+   "why": "not a music act (French humorist and actor (born 1991))"
+  },
+  {
+   "id": "838873b7-49fc-4354-bc7b-d6db75c21b90",
+   "slug": "circle-jerks-x-repo-man-415902af",
+   "city": "san-francisco",
+   "why": "no page"
+  },
+  {
+   "id": "a17fa7ad-7040-47da-ac87-b8f876327175",
+   "slug": "the-outsiders-touring-ea6ababc",
+   "city": "seattle",
+   "why": "no page"
+  },
+  {
+   "id": "cc89b42a-b096-4a97-8b77-7c580400cdb7",
+   "slug": "magic-theater-presents-punch-drunk-love-51bf6fa0",
+   "city": "seattle",
+   "why": "no page"
+  },
+  {
+   "id": "de66734f-db1d-4259-bf32-9b0334af8986",
+   "slug": "tuesdays-with-kev-down-by-law-free-movie-night-18ee0f6e",
+   "city": "seattle",
+   "why": "no page"
+  },
+  {
+   "id": "fbabf0a4-e5f1-4639-8c83-1be11f65d74e",
+   "slug": "the-rewatchables-live-16006319",
+   "city": "seattle",
+   "why": "no page"
+  },
+  {
+   "id": "2a7a8165-e3c6-4946-b577-e4506aaddf26",
+   "slug": "dweezil-zappa-dz20-like-father-like-son-5c7e2e8e",
+   "city": "seattle",
+   "why": "no page"
+  },
+  {
+   "id": "661bb76b-07f6-42c2-8b51-ee1a50ce55ac",
+   "slug": "george-balanchine-s-the-nutcracker-2317bc97",
+   "city": "seattle",
+   "why": "no page"
+  },
+  {
+   "id": "5ed60b2b-dad2-4bc4-9866-a0bcc6fbb8f2",
+   "slug": "dr-gabba-1c0156ed",
+   "city": "seattle",
+   "why": "no page of that name (nearest: Dr. Alban)"
+  },
+  {
+   "id": "5491fb84-2816-41e1-b370-2622f98557ee",
+   "slug": "rock-n-roll-fantasy-camp-performance-plus-all-st-e73ecf52",
+   "city": "seattle",
+   "why": "no page"
+  },
+  {
+   "id": "9f18b2a9-4d49-408e-b157-a1271df69cc7",
+   "slug": "milkshake-2000-s-club-and-pop-hits-53b8def6",
+   "city": "seattle",
+   "why": "no page"
+  },
+  {
+   "id": "be508468-a26f-4e91-b410-f4b1300ea4e0",
+   "slug": "i-90-fiasco-ages-21-4211278b",
+   "city": "seattle",
+   "why": "no page"
+  },
+  {
+   "id": "7b601dcf-e2e6-4752-8971-f1e5ce59b2e8",
+   "slug": "raised-by-tv-events-presents-all-ages-buffy-triv-d562b2b7",
+   "city": "seattle",
+   "why": "no page"
+  },
+  {
+   "id": "2a01ea97-1077-408c-abf0-e2163c7615d8",
+   "slug": "kexp-presents-sera-cahoone-w-chris-pureka-night-405f5f0a",
+   "city": "seattle",
+   "why": "no page"
+  },
+  {
+   "id": "28431f1c-c2ed-4155-8e4e-b08b6da1db4a",
+   "slug": "john-craigie-with-special-guest-marley-hale-keep-2ca88544",
+   "city": "seattle",
+   "why": "no page"
+  },
+  {
+   "id": "d616171e-0869-4f91-bd38-1e96426279bb",
+   "slug": "tractor-presents-two-runner-w-guests-at-the-suns-5131ca2d",
+   "city": "seattle",
+   "why": "no page"
+  },
+  {
+   "id": "e83cfaa7-d76b-4d2f-be9c-a78dfb627795",
+   "slug": "mamma-mia-the-party-83761b6d",
+   "city": "stockholm",
+   "why": "no page of that name (nearest: The O2)"
+  },
+  {
+   "id": "f41f46b9-0265-4aed-a5c1-554387f0c2bb",
+   "slug": "mero-legacy-tour-2027-b96353e3",
+   "city": "stuttgart",
+   "why": "no page of that name (nearest: Merovingian dynasty)"
+  },
+  {
+   "id": "4b524cff-de90-481c-a5f3-f9db60e4eff0",
+   "slug": "celestia-toronto-948ee1e9",
+   "city": "toronto",
+   "why": "no page"
+  },
+  {
+   "id": "c4f4bdb4-b6de-4f07-a769-9b8998686327",
+   "slug": "rogers-centre-ballpark-tours-0ea89e4c",
+   "city": "toronto",
+   "why": "no page"
+  },
+  {
+   "id": "7ac9e1f8-7b24-4ba5-86fc-1fbd719065f7",
+   "slug": "emo-night-karaoke-at-sneaky-dee-s-cbad3584",
+   "city": "toronto",
+   "why": "no page"
+  },
+  {
+   "id": "560aa36a-9603-4aba-a4a0-9e36fcfef7ff",
+   "slug": "stars-of-the-stage-dance-recital-b666601a",
+   "city": "toronto",
+   "why": "no page"
+  },
+  {
+   "id": "50c56beb-f299-49a9-ae50-1a28bc6a08ab",
+   "slug": "sam-quealy-north-america-tour-7a24f6f4",
+   "city": "toronto",
+   "why": "no page of that name (nearest: Sam Qualiana)"
+  },
+  {
+   "id": "38eb305b-d7fe-4ae0-a5f0-fa186692cdf0",
+   "slug": "constantinople-oum-kalthoum-and-the-quatrains-of-5a3d4866",
+   "city": "toronto",
+   "why": "not a music act (Capital of the Byzantine and Ottoman Empires)"
+  },
+  {
+   "id": "7915a2e2-4e9d-485f-9926-12f4ac0ff6a3",
+   "slug": "starjunk-95-7732b19d",
+   "city": "toronto",
+   "why": "no page"
+  },
+  {
+   "id": "7e7b5992-58bc-4689-bae6-a75cbdf1f15a",
+   "slug": "baby-jane-s-winter-forever-tour-8d3a3e64",
+   "city": "toronto",
+   "why": "no page"
+  },
+  {
+   "id": "997279d2-5706-4523-bde0-4ec69cf460dc",
+   "slug": "hello-oasis-with-crisis-ctrl-club-176960eb",
+   "city": "toronto",
+   "why": "no page"
+  },
+  {
+   "id": "bf32c359-e34b-46ee-9c3b-6c22d29b4812",
+   "slug": "tommy-phillips-cam-stockman-4am-license-ef23e86c",
+   "city": "toronto",
+   "why": "no page"
+  },
+  {
+   "id": "8ffd8231-c460-416d-ae30-a302c919924a",
+   "slug": "lens-north-american-tour-ec798c3d",
+   "city": "toronto",
+   "why": "not a music act (Optical device which transmits and refracts light)"
+  },
+  {
+   "id": "38533043-0f48-4d42-8a16-507026498735",
+   "slug": "cirque-du-soleil-luzia-86fb5613",
+   "city": "vancouver",
+   "why": "not a music act (Canadian contemporary circus company)"
+  },
+  {
+   "id": "57fc1533-3ec8-4ebb-83ac-d781f7b87280",
+   "slug": "for-real-fridays-9a379ddd",
+   "city": "vancouver",
+   "why": "no page"
+  },
+  {
+   "id": "d5293c00-e4ea-41ca-88ef-af2ffcae1d49",
+   "slug": "why-with-kitty-ray-28269991",
+   "city": "vancouver",
+   "why": "no page"
+  },
+  {
+   "id": "bf02fc03-5cb8-4c11-aa60-968a9e09bdb1",
+   "slug": "among-friends-vol-10-ft-karsten-sollors-111f930d",
+   "city": "vancouver",
+   "why": "no page"
+  },
+  {
+   "id": "054de8ba-a71b-4e10-8393-1c6d232daacf",
+   "slug": "playhouse-pres-andrew-bayer-e3b60c65",
+   "city": "vancouver",
+   "why": "no page of that name (nearest: Playhouse Presents)"
+  },
+  {
+   "id": "ed050438-4f91-4081-a91a-1173f466f774",
+   "slug": "afterlife-afterparty-frost-children-dj-syzy-dj-t-b0f39b76",
+   "city": "vancouver",
+   "why": "no page"
+  },
+  {
+   "id": "1c5521a2-1a4d-460c-99ea-0969cbf5f8c9",
+   "slug": "obsession-ii-two-years-of-desire-e6d6392d",
+   "city": "vancouver",
+   "why": "no page of that name (nearest: Obsession (2025 film))"
+  },
+  {
+   "id": "8a3ae6b0-6774-4f8b-b250-5ed8bb4367e8",
+   "slug": "bp-holiday-mixer-2026-guests-951d11d1",
+   "city": "vancouver",
+   "why": "no page"
+  },
+  {
+   "id": "8b7ca877-68d2-4334-8ba2-91346a10523e",
+   "slug": "bp-holiday-mixer-2026-team-8c5770b4",
+   "city": "vancouver",
+   "why": "no page"
+  },
+  {
+   "id": "f9ce0a63-0ed3-49b3-992c-79be9a741e4b",
+   "slug": "jann-arden-and-her-holiday-orchestra-0472d17b",
+   "city": "vancouver",
+   "why": "no page"
+  },
+  {
+   "id": "619a18c7-26fe-4941-a9c8-458c76049902",
+   "slug": "mobb-deep-with-havoc-big-noyd-dj-l-e-s-and-junk-c218c5d0",
+   "city": "vancouver",
+   "why": "no page"
+  },
+  {
+   "id": "59ed4f33-63af-46c4-bee0-1f4cbc0be2d1",
+   "slug": "zulan-e692a1ed",
+   "city": "vancouver",
+   "why": "no page of that name (nearest: List of craters on Mars: O–Z)"
+  },
+  {
+   "id": "9b056824-a321-4135-abca-a4a4ad4924a2",
+   "slug": "polish-metal-alliance-goscie-aquilla-f567199f",
+   "city": "warszawa",
+   "why": "no page"
+  },
+  {
+   "id": "dea7c40e-b0d4-49bb-8e46-d77aa6d8e5a4",
+   "slug": "terrestrial-hospice-omnicide-five-nights-of-ruin-c955b54f",
+   "city": "warszawa",
+   "why": "no page"
+  },
+  {
+   "id": "22216700-6708-41d2-8d4a-f9d7069ebbef",
+   "slug": "spite-emmure-eu-uk-tour-d7a95c79",
+   "city": "warszawa",
+   "why": "no page"
+  },
+  {
+   "id": "f7d8795b-d365-44b6-954d-a662627dca66",
+   "slug": "satarial-chimera-cult-8557b69e",
+   "city": "warszawa",
+   "why": "no page"
+  },
+  {
+   "id": "55be3929-9b6c-4c0b-aba5-0828835b3fd8",
+   "slug": "motocultor-across-europe-tour-2027-rhapsody-of-f-2f2a59e5",
+   "city": "warszawa",
+   "why": "no page"
+  },
+  {
+   "id": "9647da51-7ea8-4907-9b26-c352a22b9cb1",
+   "slug": "the-mary-wallopers-f6d9141b",
+   "city": "warszawa",
+   "why": "not a music act (Irish folk group)"
+  },
+  {
+   "id": "1e3f4672-c97c-4869-94a3-dd88a2ac2263",
+   "slug": "hell-s-kitchen-2e6afbef",
+   "city": "washington",
+   "why": "no page of that name (nearest: Hell's Kitchen, Manhattan)"
+  },
+  {
+   "id": "6bdef778-5647-4b94-b11d-a353334f1711",
+   "slug": "hank-azaria-and-the-ez-street-band-a-springsteen-5b7ffff2",
+   "city": "washington",
+   "why": "no page"
+  },
+  {
+   "id": "f70fca23-d5a7-4833-8d3e-a9a24ef274cf",
+   "slug": "lukas-nelson-live-b62dacfd",
+   "city": "washington",
+   "why": "no page"
+  },
+  {
+   "id": "5c22c92a-1139-484c-9aa8-b12aa29dc7ea",
+   "slug": "national-symphony-orchestra-presents-home-alone-174d9252",
+   "city": "washington",
+   "why": "no page"
+  },
+  {
+   "id": "1c6f7178-13b5-47a6-9086-04dc42b45eaf",
+   "slug": "plain-english-with-derek-thompson-live-338850ac",
+   "city": "washington",
+   "why": "no page"
+  },
+  {
+   "id": "47cfe24f-ba39-4f43-9738-2c8df091ca2a",
+   "slug": "waitress-06643321",
+   "city": "washington",
+   "why": "no page of that name (nearest: Waiting staff)"
+  },
+  {
+   "id": "17c24a8c-013d-45e5-a466-7a55df30cdef",
+   "slug": "deep-dive-live-at-the-atlantis-3efb4eb9",
+   "city": "washington",
+   "why": "no page"
+  },
+  {
+   "id": "04214f06-75e8-4abe-94fa-632ba1f100a4",
+   "slug": "squirrel-nut-zippers-christmas-caravan-tour-881e607b",
+   "city": "washington",
+   "why": "no page"
+  },
+  {
+   "id": "43f52570-e1d1-42a0-a860-046c4ccbd158",
+   "slug": "2dead-boyz-x-the-underachievers-15937468",
+   "city": "washington",
+   "why": "no page"
+  },
+  {
+   "id": "c94af5d3-38d5-442e-9302-ac7913e15d29",
+   "slug": "baby-bugs-europe-tour-2027-d5b77e49",
+   "city": "wien",
+   "why": "no page of that name (nearest: Baby Bash)"
+  },
+  {
+   "id": "0240f5b6-6556-446c-a27c-5ce70239f6aa",
+   "slug": "jan-marczewski-domowki-tour-7d81e64c",
+   "city": "wroclaw",
+   "why": "no page of that name (nearest: Nightbirde)"
+  },
+  {
+   "id": "281afde5-3be6-4ef2-8085-dca6e5aff164",
+   "slug": "ramzey-d9d2d4a1",
+   "city": "zurich",
+   "why": "no page of that name (nearest: Ramziyeh-e Yek)"
+  }
+ ]
+}

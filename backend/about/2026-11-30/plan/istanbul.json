@@ -1,0 +1,76 @@
+{
+ "city": "istanbul",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "3fea431e-ccea-4e2c-b172-cf757778c18e",
+   "slug": "simge-berkay-6dc1f6c2",
+   "title": "Simge - Berkay",
+   "act": "Simge",
+   "name": "Simge",
+   "description": "Turkish singer, songwriter and composer (born 1981)",
+   "source_url": "https://en.wikipedia.org/wiki/Simge_(singer)",
+   "extract": "Simge Sağın, known mononymously as Simge, is a Turkish singer. From early 2010s, she started to make Turkish pop songs, and with the release of her single \"Miş Miş\" in 2015 she became one of the most famous artists in Turkey."
+  },
+  {
+   "id": "f8ff79bc-d0fe-4cfc-b134-a1c3b42b4c89",
+   "slug": "ersay-uner-0f0ba43f",
+   "title": "Ersay Üner",
+   "act": "Ersay Üner",
+   "name": "Ersay Üner",
+   "description": "Turkish pop music singer-songwriter (born 1978)",
+   "source_url": "https://en.wikipedia.org/wiki/Ersay_%C3%9Cner",
+   "extract": "Ersay Üner, is a Turkish pop music singer-songwriter. He became known in Turkey in 2000s by writing and composing songs for Demet Akalın."
+  },
+  {
+   "id": "b721691a-50f1-496c-b1a0-de72d6b8734c",
+   "slug": "demet-akal-n-eaaa4f7e",
+   "title": "Demet Akalın",
+   "act": "Demet Akalın",
+   "name": "Demet Akalın",
+   "description": "Turkish singer",
+   "source_url": "https://en.wikipedia.org/wiki/Demet_Akal%C4%B1n",
+   "extract": "Demet Akalın is a Turkish singer and former model. Due to the popular songs she has released since the middle of the 2000s, she has become a prominent figure in Turkish pop music."
+  },
+  {
+   "id": "9e902926-2ea4-40f9-afe6-3dce0fb5ed2d",
+   "slug": "levent-yuksel-3c9a4a0d",
+   "title": "Levent Yüksel",
+   "act": "Levent Yüksel",
+   "name": "Levent Yüksel",
+   "description": "Turkish musician (born 1964)",
+   "source_url": "https://en.wikipedia.org/wiki/Levent_Y%C3%BCksel",
+   "extract": "Levent Uğur Yüksel is a Turkish pop singer and multi instrumentalist. He has been active in live music industry since 1993."
+  },
+  {
+   "id": "4fb29cf5-5e03-405c-8627-cd8a51d9a7c0",
+   "slug": "ebru-yasar-8be5a43c",
+   "title": "Ebru Yaşar",
+   "act": "Ebru Yaşar",
+   "name": "Ebru Yaşar",
+   "description": "Turkish pop music singer (born 1977)",
+   "source_url": "https://en.wikipedia.org/wiki/Ebru_Ya%C5%9Far",
+   "extract": "Ebru Yaşar is a Turkish pop music singer."
+  },
+  {
+   "id": "57051c84-be25-4180-b017-14bd76ee5c44",
+   "slug": "merve-ozbey-83a26270",
+   "title": "Merve Özbey",
+   "act": "Merve Özbey",
+   "name": "Merve Özbey",
+   "description": "Turkish singer and songwriter (born 1988)",
+   "source_url": "https://en.wikipedia.org/wiki/Merve_%C3%96zbey",
+   "extract": "Merve Özbey is a Turkish singer and songwriter. Due to her collaborations with Erdem Kınay in the songs \"Duman\" and \"Helal Ettim\", she became famous in Turkey."
+  },
+  {
+   "id": "c6bb1890-7133-430e-8af6-a0e75854a105",
+   "slug": "yuzyuzeyken-konusuruz-6d7cbe67",
+   "title": "Yüzyüzeyken Konuşuruz",
+   "act": "Yüzyüzeyken Konuşuruz",
+   "name": "Yüzyüzeyken Konuşuruz",
+   "description": "Alternative rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Y%C3%BCzy%C3%BCzeyken_Konu%C5%9Furuz",
+   "extract": "Yüzyüzeyken Konuşuruz is a Turkish independent alternative rock band founded in May 2011 in Ankara, Turkey by Engin Sevik and S. Kaan Boşnak."
+  }
+ ]
+}

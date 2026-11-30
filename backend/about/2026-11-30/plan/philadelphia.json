@@ -1,0 +1,46 @@
+{
+ "city": "philadelphia",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "b3034b09-ace1-473d-820e-cb2b20cbdea4",
+   "slug": "jalen-ngonda-doctrine-of-love-tour-94db0983",
+   "title": "Jalen Ngonda: Doctrine of Love Tour",
+   "act": "Jalen Ngonda",
+   "name": "Jalen Ngonda",
+   "description": "American soul musician",
+   "source_url": "https://en.wikipedia.org/wiki/Jalen_Ngonda",
+   "extract": "Jalen N'Gonda is an American musician based in England. He came to prominence with the release of his debut studio album Come Around and Love Me (2023), and is known for his Motown-inspired soul music. N'Gonda is primarily a singer, but also plays various instruments during live performances."
+  },
+  {
+   "id": "753d07d3-d378-492d-a932-5c57ae598ff2",
+   "slug": "hunxho-4f5c37a4",
+   "title": "Hunxho",
+   "act": "Hunxho",
+   "name": "Hunxho",
+   "description": "American rapper (born 1999)",
+   "source_url": "https://en.wikipedia.org/wiki/Hunxho",
+   "extract": "Ibrahim Muhammad Dodo, known professionally as Hunxho is an American rapper, singer and songwriter. He is signed to 300 Entertainment. Hunxho initially rose to fame with the song \"Let's Get It\" in 2021, which spawned a remix with rapper 21 Savage. Later that year, he released the mixtape Street Poet 2."
+  },
+  {
+   "id": "5b3b2d5c-dc00-432e-9684-4217312c9959",
+   "slug": "bleood-kill-your-idols-tour-916ae9e1",
+   "title": "bleood - Kill Your Idols Tour",
+   "act": "bleood",
+   "name": "Bleood",
+   "description": "American rapper and record producer (born 2005)",
+   "source_url": "https://en.wikipedia.org/wiki/Bleood",
+   "extract": "Jamari Isiaha Spencer-Brown, known professionally as Bleood, is an American rapper and record producer. He initially emerged as a member of New York City rapper Xaviersobased's collective 1c34."
+  },
+  {
+   "id": "77c17ac9-d300-4340-9b39-63beb1aa6686",
+   "slug": "jeff-dean-e47da893",
+   "title": "Jeff Dean",
+   "act": "Jeff Dean",
+   "name": "Jeff Dean",
+   "description": "American musician",
+   "source_url": "https://en.wikipedia.org/wiki/Jeff_Dean_(musician)",
+   "extract": "Jeff Dean is a punk rock musician and recording engineer based in Chicago, Illinois. He is best known for playing guitar in The Bomb with Jeff Pezzati of Naked Raygun, and Noise By Numbers with Dan Vapid of The Methadones. He currently plays in Deep Tunnel Project."
+  }
+ ]
+}

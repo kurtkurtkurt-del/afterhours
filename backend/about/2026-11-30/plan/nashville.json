@@ -1,0 +1,26 @@
+{
+ "city": "nashville",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "72c80fb3-f7b0-48b8-b996-1741c79d0d94",
+   "slug": "the-texas-tenors-28aad823",
+   "title": "The Texas Tenors",
+   "act": "The Texas Tenors",
+   "name": "The Texas Tenors",
+   "description": "Trio vocal group",
+   "source_url": "https://en.wikipedia.org/wiki/The_Texas_Tenors",
+   "extract": "The Texas Tenors are a three-time Emmy Award-winning classical crossover, trio vocal group formed in 2009 by country singer JC Fisher, pop singer Marcus Collins and opera singer John Hagen. They were a top four finalist in the fourth season of America's Got Talent, making them the highest ranking vocal group in the show's history."
+  },
+  {
+   "id": "80fa8dc3-3235-4cd5-be66-fcf6d4bea593",
+   "slug": "emma-ruth-rundle-58a224e3",
+   "title": "Emma Ruth Rundle",
+   "act": "Emma Ruth Rundle",
+   "name": "Emma Ruth Rundle",
+   "description": "American singer (born 1983)",
+   "source_url": "https://en.wikipedia.org/wiki/Emma_Ruth_Rundle",
+   "extract": "Emma Ruth Rundle is an American singer-songwriter, guitarist, visual artist and poet based in Portland, Oregon. Formerly of the Nocturnes and Marriages, she has released five solo albums and is a member of Red Sparowes."
+  }
+ ]
+}

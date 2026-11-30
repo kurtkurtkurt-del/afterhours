@@ -1,0 +1,86 @@
+{
+ "city": "manchester",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "c857d5a1-a2d3-41ce-916c-6dbe2b523eb2",
+   "slug": "boston-manor-4b12a828",
+   "title": "Boston Manor",
+   "act": "Boston Manor",
+   "name": "Boston Manor",
+   "description": "British rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Boston_Manor_(band)",
+   "extract": "Boston Manor are a British rock band formed in Blackpool, Lancashire, England, in March 2013. They released a first EP, Here/Now, through Never Mend Records on Bandcamp, and in 2014 they signed with Failure By Design Records for their second EP, Driftwood. In 2015 the band signed with Pure Noise Records: with them, they released another EP, Saudade, as well as their full-length albums Be Nothing (2016), Welcome to the Neighbourhood (2018) and Glue (2020). The band's sound blends emo with heavier influences, reminiscent of '90s grunge and early 2000s post-hardcore. The band have been nominated for Best British Breakthrough at Kerrang! Awards in 2018 and Welcome to the Neighbourhood received a nomination for Best Album Artwork at Heavy Music Awards in 2019."
+  },
+  {
+   "id": "4729b2f6-e6cd-4276-932b-6460b7fe9a25",
+   "slug": "dominum-the-night-is-calling-tour-782be065",
+   "title": "Dominum - The Night Is Calling Tour",
+   "act": "Dominum",
+   "name": "Dominum",
+   "description": "German power metal band",
+   "source_url": "https://en.wikipedia.org/wiki/Dominum_(band)",
+   "extract": "Dominum is a German power metal band from Nuremberg, formed in 2022."
+  },
+  {
+   "id": "3fcb4d7d-7af5-4d96-8ffb-3e74febfe729",
+   "slug": "portugal-the-man-b6d62485",
+   "title": "Portugal. The Man",
+   "act": "Portugal. The Man",
+   "name": "Portugal. The Man",
+   "description": "American rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Portugal._The_Man",
+   "extract": "Portugal. The Man is an American rock band from Wasilla, Alaska, and based in Portland, Oregon. The group currently consists of founding member John Gourley, joined by a group of touring musicians for live performances. Gourley and co-founding bassist Zach Carothers met and began playing music together in 2001 at Wasilla High School."
+  },
+  {
+   "id": "674c4903-4ac7-4749-9a88-9cbf36b4206e",
+   "slug": "barenaked-ladies-0562743c",
+   "title": "Barenaked Ladies",
+   "act": "Barenaked Ladies",
+   "name": "Barenaked Ladies",
+   "description": "Canadian rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Barenaked_Ladies",
+   "extract": "Barenaked Ladies are a Canadian rock band formed in Scarborough, Ontario, in 1988. The group began as a duo of singer-guitarists Ed Robertson and Steven Page and expanded to a quintet with bassist Jim Creeggan, percussionist and keyboardist Andy Creeggan, and drummer Tyler Stewart. Multi-instrumentalist Kevin Hearn replaced Andy Creeggan in 1995. Page left the band in 2009; Robertson, Jim Creeggan, Stewart and Hearn have continued as a quartet."
+  },
+  {
+   "id": "183aa4de-ccc7-4b87-aa33-378a0fd6f8e7",
+   "slug": "sam-shackleton-00d6bb4b",
+   "title": "Sam Shackleton",
+   "act": "Sam Shackleton",
+   "name": "Sam Shackleton",
+   "description": "Scottish folk musician",
+   "source_url": "https://en.wikipedia.org/wiki/Sam_Shackleton",
+   "extract": "Sam Shackleton, also known as Sorley the Bard, is a Scottish folk musician, singer-songwriter, and clawhammer banjoist from Stirling. Based in Edinburgh, he records traditional trans-Atlantic folk music and original tracks."
+  },
+  {
+   "id": "c240f5e7-5c9c-44f8-82cb-ed147b9879e2",
+   "slug": "culture-club-the-singles-tour-e2ffd299",
+   "title": "Culture Club - The Singles Tour",
+   "act": "Culture Club",
+   "name": "Culture Club",
+   "description": "English pop band",
+   "source_url": "https://en.wikipedia.org/wiki/Culture_Club",
+   "extract": "Culture Club are an English pop band formed in London in 1981. The band comprises Boy George, Roy Hay, and Mikey Craig, and formerly included Jon Moss. Emerging in the New Romantic scene, they are considered one of the most representative and influential groups of the 1980s."
+  },
+  {
+   "id": "3d943615-670c-4e79-8f52-971fa453477b",
+   "slug": "slift-4e823590",
+   "title": "SLIFT",
+   "act": "SLIFT",
+   "name": "Slift",
+   "description": "French rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Slift",
+   "extract": "Slift is a French rock band from Toulouse. The band consists of brothers Jean and Rémi Fossat (bass), and their high school friend Canek Flores (drums). Since forming in 2016, the band has released four albums, two EPs, and multiple live sessions, in addition to touring internationally in Europe and North America."
+  },
+  {
+   "id": "6e174ea6-5779-450f-8ea6-b84581038577",
+   "slug": "ghostface-killah-b5bd6204",
+   "title": "Ghostface Killah",
+   "act": "Ghostface Killah",
+   "name": "Ghostface Killah",
+   "description": "American rapper (born 1970)",
+   "source_url": "https://en.wikipedia.org/wiki/Ghostface_Killah",
+   "extract": "Dennis David Coles, better known by his stage name Ghostface Killah, is an American rapper and a member of the hip-hop group Wu-Tang Clan. After the group achieved breakthrough success in the aftermath of Enter the Wu-Tang , the members went on to pursue solo careers to varying levels of success. Ghostface Killah debuted his solo career with Ironman, which was well received by music critics, in 1996. He has enjoyed continued success in the years that have followed, releasing critically acclaimed albums such as Supreme Clientele (2000) and Fishscale (2006). His stage name was taken from one of the characters in the 1979 kung fu film The Mystery of Chess Boxing. He is the founder of his own record label, Starks Enterprises."
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "city": "detroit",
+ "day": "2026-11-30",
+ "nights": [
+  {
+   "id": "cbba0e4d-20c6-4491-bb4d-749bf0bee47c",
+   "slug": "chris-tomlin-2907d021",
+   "title": "Chris Tomlin",
+   "act": "Chris Tomlin",
+   "name": "Chris Tomlin",
+   "description": "American Christian musician",
+   "source_url": "https://en.wikipedia.org/wiki/Chris_Tomlin",
+   "extract": "Christopher Dwayne Tomlin is an American contemporary Christian music singer, songwriter, and worship leader from Grand Saline, Texas. He is signed to Universal's Capitol Christian Music Group. His best-known songs include \"How Great Is Our God\", \"Our God\", \"Whom Shall I Fear \" and \"Holy Forever\"."
+  }
+ ]
+}
