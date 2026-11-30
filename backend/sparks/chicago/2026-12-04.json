@@ -1,0 +1,14 @@
+{
+  "city": "chicago",
+  "day": "2026-12-04",
+  "sparks": [
+    {
+      "kind": "festival",
+      "title": { "en": "christkindlmarket at daley plaza.", "de": "christkindlmarket am daley plaza.", "tr": "daley plaza'da christkindlmarket." },
+      "line": { "en": "open until 21:00 on friday. entry is free and the season runs to 24 december. go after work for the glühwein and the stalls.", "de": "freitags bis 21:00 geöffnet. eintritt frei, die saison läuft bis 24. dezember. nach der arbeit zu glühwein und ständen.", "tr": "cuma günü 21:00'e kadar açık. giriş ücretsiz, sezon 24 aralık'a kadar sürüyor. iş çıkışı glühwein ve tezgahlar için uğra." },
+      "place": { "en": "daley plaza", "de": "daley plaza", "tr": "daley plaza" },
+      "hour": 17, "minute": 30,
+      "why": "Christkindlmarket at Daley Plaza runs 20 nov to 24 dec, friday 11:00 to 21:00, free (radicalstorage.com 2026 guide; nbcchicago market hours); the official site was not opened."
+    }
+  ]
+}

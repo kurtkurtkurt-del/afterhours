@@ -1,0 +1,14 @@
+{
+  "city": "chicago",
+  "day": "2026-12-01",
+  "sparks": [
+    {
+      "kind": "sunrise",
+      "title": { "en": "sunrise over the lake at promontory point.", "de": "sonnenaufgang am see am promontory point.", "tr": "promontory point'te göl üstünde gündoğumu." },
+      "line": { "en": "sunrise is about 6:57 this week, so be on the point by 6:30. the park opens at 6:00. bring a hat; the lake wind is cold.", "de": "sonnenaufgang gegen 6:57 uhr. um 6:30 auf der landzunge sein; der park öffnet um 6:00. mütze mitnehmen, der seewind ist kalt.", "tr": "gündoğumu bu hafta yaklaşık 6:57. 6:30'da noktada ol; park 6:00'da açılıyor. şapka al, göl rüzgarı soğuk." },
+      "place": { "en": "promontory point", "de": "promontory point", "tr": "promontory point" },
+      "hour": 6, "minute": 30,
+      "why": "Sunrise about 6:57 at the start of December (surf-life.blue December 2026 table) and the park is open from 6:00 (Chicago Park District, Burnham Park listing); the forecast for the day was not confirmed."
+    }
+  ]
+}
