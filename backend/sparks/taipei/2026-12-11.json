@@ -1,0 +1,14 @@
+{
+  "city": "taipei",
+  "day": "2026-12-11",
+  "sparks": [
+    {
+      "kind": "festival",
+      "title": { "en": "german christmas market at taipei expo park.", "de": "deutscher weihnachtsmarkt im taipei expo park.", "tr": "taipei expo park'ta alman noel pazarı." },
+      "line": { "en": "the german christmas market runs friday to sunday at the corridor plaza in zhongshan, open 11:00 to 21:00 on friday. an early evening works best.", "de": "der deutsche weihnachtsmarkt läuft freitag bis sonntag am corridor plaza in zhongshan, freitags von 11:00 bis 21:00. am frühen abend hingehen.", "tr": "alman noel pazarı cumadan pazara kadar zhongshan'daki corridor plaza'da; cuma günü 11:00 ile 21:00 arası açık. akşamın erken saatlerinde git." },
+      "place": { "en": "taipei expo park, corridor plaza", "de": "taipei expo park, corridor plaza", "tr": "taipei expo park, corridor plaza" },
+      "hour": 17, "minute": 0,
+      "why": "German Trade Office Taipei listing: German Christmas Market Taipei, 11 to 13 Dec 2026, Corridor Plaza at Taipei Expo Park, Fri 11:00 to 21:00 (taiwan.ahk.de). Day eleven, taken from the second week because the first is thin."
+    }
+  ]
+}
