@@ -1,0 +1,27 @@
+{
+  "city": "seattle",
+  "day": "2026-12-10",
+  "sparks": [
+    {
+      "kind": "jazz",
+      "title": {
+        "en": "jazz at the tasting room, with susan pascal on vibes.",
+        "de": "jazz im tasting room, mit susan pascal am vibrafon.",
+        "tr": "tasting room'da caz, susan pascal vibrafonda."
+      },
+      "line": {
+        "en": "vibraphonist susan pascal and surprise guests singing holiday songs, 7 to 9 pm, in pike place market.",
+        "de": "vibrafonistin susan pascal und überraschungsgäste mit weihnachtsliedern, 19 bis 21 uhr, am pike place market.",
+        "tr": "vibrafoncu susan pascal ve noel şarkıları söyleyen sürpriz konuklar, 19:00 ile 21:00 arasında, pike place market'te."
+      },
+      "place": {
+        "en": "wines of washington, 1924 post alley",
+        "de": "wines of washington, 1924 post alley",
+        "tr": "wines of washington, 1924 post alley"
+      },
+      "hour": 19,
+      "minute": 0,
+      "why": "Jazz at the Tasting Room, Thu 10 Dec 7-9 pm at Wines of Washington, 1924 Post Alley, per the jazznearyou.com listing. Falls in days eight to fourteen."
+    }
+  ]
+}

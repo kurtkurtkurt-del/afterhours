@@ -1,0 +1,27 @@
+{
+  "city": "seattle",
+  "day": "2026-12-03",
+  "sparks": [
+    {
+      "kind": "jazz",
+      "title": {
+        "en": "jazz downbeat night at seattle jazzed on boren.",
+        "de": "downbeat-jazzabend bei seattle jazzed an der boren.",
+        "tr": "seattle jazzed'da downbeat caz gecesi, boren'de."
+      },
+      "line": {
+        "en": "the school's jazz lab combo plays with a local musician and a teaching artist, 6:30 to 8 pm on thursday.",
+        "de": "die jazz-lab-combo der schule spielt mit einem lokalen musiker und einem lehrenden künstler, 18:30 bis 20 uhr.",
+        "tr": "okulun jazz lab grubu, yerel bir müzisyen ve bir eğitmen sanatçıyla 18:30 ile 20:00 arasında çalıyor."
+      },
+      "place": {
+        "en": "seattle jazzed, 380 boren ave n",
+        "de": "seattle jazzed, 380 boren ave n",
+        "tr": "seattle jazzed, 380 boren ave n"
+      },
+      "hour": 18,
+      "minute": 30,
+      "why": "Seattle JazzED Downbeat, Thu 3 Dec 6:30-8 pm at 380 Boren Ave N, per the Seattle JazzED events page (seattlejazzed.org)."
+    }
+  ]
+}

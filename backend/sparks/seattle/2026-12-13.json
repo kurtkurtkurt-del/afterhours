@@ -1,0 +1,27 @@
+{
+  "city": "seattle",
+  "day": "2026-12-13",
+  "sparks": [
+    {
+      "kind": "football",
+      "title": {
+        "en": "seahawks vs giants at lumen field on sunday.",
+        "de": "seahawks gegen giants im lumen field am sonntag.",
+        "tr": "pazar günü lumen field'da seahawks – giants."
+      },
+      "line": {
+        "en": "home game, kick-off 1:25 pm on fox, at lumen field in sodo.",
+        "de": "heimspiel, anpfiff 13:25 uhr auf fox, im lumen field in sodo.",
+        "tr": "iç saha maçı, 13:25'te başlıyor, fox'ta yayınlanıyor; sodo'daki lumen field'da."
+      },
+      "place": {
+        "en": "lumen field",
+        "de": "lumen field",
+        "tr": "lumen field"
+      },
+      "hour": 13,
+      "minute": 25,
+      "why": "Seattle Seahawks vs New York Giants, Sun 13 Dec 1:25 pm PT at Lumen Field on FOX, per the Seahawks 2026 schedule coverage (seahawks.com) and a TickPick listing. Falls in days eight to fourteen."
+    }
+  ]
+}

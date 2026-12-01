@@ -1,0 +1,27 @@
+{
+  "city": "seattle",
+  "day": "2026-12-07",
+  "sparks": [
+    {
+      "kind": "football",
+      "title": {
+        "en": "seahawks vs cowboys on monday night at lumen field.",
+        "de": "seahawks gegen cowboys am montagabend im lumen field.",
+        "tr": "montag gecesi lumen field'da seahawks – cowboys."
+      },
+      "line": {
+        "en": "home game in week 13, kick-off 5:15 pm on espn, at lumen field in sodo.",
+        "de": "heimspiel in woche 13, anpfiff 17:15 uhr, übertragung auf espn, im lumen field in sodo.",
+        "tr": "13. hafta iç saha maçı, 17:15'te başlıyor, espn'de yayınlanıyor; sodo'daki lumen field'da."
+      },
+      "place": {
+        "en": "lumen field",
+        "de": "lumen field",
+        "tr": "lumen field"
+      },
+      "hour": 17,
+      "minute": 15,
+      "why": "Seattle Seahawks vs Dallas Cowboys, Mon 7 Dec 5:15 pm PT at Lumen Field on ESPN, per the Seahawks 2026 schedule coverage (seahawks.com) and a TickPick listing."
+    }
+  ]
+}
