@@ -1,0 +1,16 @@
+{
+ "city": "birmingham",
+ "day": "2026-12-01",
+ "nights": [
+  {
+   "id": "a0b84b6e-7c4c-4f6c-88ae-99bd0b4aa78e",
+   "slug": "the-twang-82f13ec8",
+   "title": "The Twang",
+   "act": "The Twang",
+   "name": "The Twang",
+   "description": "English indie rock band",
+   "source_url": "https://en.wikipedia.org/wiki/The_Twang",
+   "extract": "The Twang are an English indie rock band, formed in 2004 in Birmingham. The band have released five studio albums - Love It When I Feel Like This (2007), Jewellery Quarter (2009), 10:20 (2012), Neon Twang (2014), If Confronted Just Go Mad (2019) and a B-sides compilation, Subscription (2017). Consisting of vocalist and guitarist Phil Etheridge, bassist Jon Watkin, guitarist Stu Hartland and drummer Ash Sheehan, the band garnered national acclaim when NME magazine produced an article on music acts in the West Midlands. The band's original line-up consisted of Etheridge and Martin Saunders, Watkin, Hartland & Matty Clinton on drums."
+  }
+ ]
+}

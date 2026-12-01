@@ -1,0 +1,26 @@
+{
+ "city": "new-orleans",
+ "day": "2026-12-01",
+ "nights": [
+  {
+   "id": "29cd1a9a-5b3e-4c62-9422-a38e7ed211cb",
+   "slug": "boney-james-db64356a",
+   "title": "Boney James",
+   "act": "Boney James",
+   "name": "Boney James",
+   "description": "American saxophonist and songwriter",
+   "source_url": "https://en.wikipedia.org/wiki/Boney_James",
+   "extract": "Boney James is an American saxophonist, recording artist, songwriter and record producer."
+  },
+  {
+   "id": "2219469d-205b-4590-a9a1-3466029af0f5",
+   "slug": "the-soul-rebels-4c340b67",
+   "title": "The Soul Rebels",
+   "act": "The Soul Rebels",
+   "name": "The Soul Rebels",
+   "description": "New Orleans-based brass ensemble",
+   "source_url": "https://en.wikipedia.org/wiki/The_Soul_Rebels",
+   "extract": "The Soul Rebels are an eight-piece New Orleans-based brass ensemble that incorporate elements of soul, jazz, funk, hip-hop, rock and pop music within a contemporary brass band framework."
+  }
+ ]
+}

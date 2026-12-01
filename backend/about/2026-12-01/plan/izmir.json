@@ -1,0 +1,16 @@
+{
+ "city": "izmir",
+ "day": "2026-12-01",
+ "nights": [
+  {
+   "id": "79312833-6a25-43d0-9da3-dd8743fa59f1",
+   "slug": "fatih-erkoc-dfc84f53",
+   "title": "Fatih Erkoç",
+   "act": "Fatih Erkoç",
+   "name": "Fatih Erkoç",
+   "description": "Turkish singer and composer",
+   "source_url": "https://en.wikipedia.org/wiki/Fatih_Erko%C3%A7",
+   "extract": "Mehmet Fatih Erkoç is a Turkish jazz and pop music singer, multi-instrumentalist and composer."
+  }
+ ]
+}

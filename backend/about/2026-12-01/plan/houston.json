@@ -1,0 +1,36 @@
+{
+ "city": "houston",
+ "day": "2026-12-01",
+ "nights": [
+  {
+   "id": "2bc6eb4f-e1f6-4cbf-af23-f6c432845fc4",
+   "slug": "eric-benet-you-do-tour-c4948435",
+   "title": "Eric Benet - You Do Tour",
+   "act": "Eric Benet",
+   "name": "Eric Benét",
+   "description": "American musician (born 1966)",
+   "source_url": "https://en.wikipedia.org/wiki/Eric_Ben%C3%A9t",
+   "extract": "Eric Benét Jordan is an American R&B singer-songwriter and musician. He has been nominated for four Grammy Awards."
+  },
+  {
+   "id": "4eaf7a83-c299-4c69-a2cd-5a79605b1a47",
+   "slug": "futurebirds-b789f135",
+   "title": "Futurebirds",
+   "act": "Futurebirds",
+   "name": "Futurebirds",
+   "description": "US musical group",
+   "source_url": "https://en.wikipedia.org/wiki/Futurebirds",
+   "extract": "Futurebirds are an American Rock and Roll band formed in 2008 from Athens, Georgia, United States. Founded by University of Georgia students Daniel Womack, Carter King, Thomas Johnson, Brannen Miles and Payton Bradford, the group emerged from Athens' longstanding independent music scene and developed a style that blends rock and roll, Americana, country rock, folk rock, and neo-psychedelia."
+  },
+  {
+   "id": "840dc3a1-3067-493f-89e2-959b84dbf0b4",
+   "slug": "tyla-the-a-pop-world-tour-d732b909",
+   "title": "TYLA - THE A*POP WORLD TOUR",
+   "act": "TYLA",
+   "name": "Tyla",
+   "description": "South African singer-songwriter (born 2002)",
+   "source_url": "https://en.wikipedia.org/wiki/Tyla",
+   "extract": "Tyla Laura Seethal known mononymously as Tyla, is a South African singer-songwriter. Dubbed the \"Queen of Popiano\", her musical style is characterised by a fusion of pop and amapiano."
+  }
+ ]
+}

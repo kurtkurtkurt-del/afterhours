@@ -1,0 +1,26 @@
+{
+ "city": "manchester",
+ "day": "2026-12-01",
+ "nights": [
+  {
+   "id": "ea1c1d48-43ea-444b-b44b-3f6f466b6034",
+   "slug": "ledbyher-7c079937",
+   "title": "Ledbyher",
+   "act": "Ledbyher",
+   "name": "Ledbyher",
+   "description": "British rapper and record producer",
+   "source_url": "https://en.wikipedia.org/wiki/Ledbyher",
+   "extract": "Rachel Aisyah Diack, known professionally as Ledbyher, is a British rapper, songwriter and record producer. Cited by The Guardian as a member of the UK underground rap scene, she describes her musical style as \"bedroom drill\"."
+  },
+  {
+   "id": "706e81ba-31df-4688-b95c-49141ad6844a",
+   "slug": "the-bootleg-beatles-fc7fa431",
+   "title": "The Bootleg Beatles",
+   "act": "The Bootleg Beatles",
+   "name": "The Bootleg Beatles",
+   "description": "Beatles tribute band",
+   "source_url": "https://en.wikipedia.org/wiki/The_Bootleg_Beatles",
+   "extract": "The Bootleg Beatles are a Beatles tribute band. They have performed over 4,000 times since their establishment in March 1980."
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "city": "warszawa",
+ "day": "2026-12-01",
+ "nights": [
+  {
+   "id": "33573862-e756-409a-aea4-dcd62d047377",
+   "slug": "the-ocean-e6233a23",
+   "title": "THE OCEAN",
+   "act": "THE OCEAN",
+   "name": "The Ocean",
+   "description": "German post-metal band",
+   "source_url": "https://en.wikipedia.org/wiki/The_Ocean_(band)",
+   "extract": "The Ocean is a German post-metal band formed in 2001 by German guitarist Robin Staps."
+  },
+  {
+   "id": "14faa7a8-ef9e-41e7-b46e-f4216aa4eafe",
+   "slug": "hollywood-undead-eu-uk-2027-c8dc3923",
+   "title": "Hollywood Undead: EU/UK 2027",
+   "act": "Hollywood Undead",
+   "name": "Hollywood Undead",
+   "description": "American rap rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Hollywood_Undead",
+   "extract": "Hollywood Undead is an American rap rock band from Los Angeles, California, formed in 2005. All of the band members use pseudonyms and previously wore their own unique mask, most of which were based on the common hockey goaltender design. The band currently consists of five members: J-Dog, Funny Man, Johnny 3 Tears, Charlie Scene, and Danny. They released their debut album, Swan Songs, on September 2, 2008, and their live CD/DVD Desperate Measures, on November 10, 2009. Their second studio album, American Tragedy, was released April 5, 2011. Their third studio album, titled Notes from the Underground, was released on January 8, 2013."
+  },
+  {
+   "id": "ca97db01-4a6e-4223-9069-9b9601cedea5",
+   "slug": "quadeca-life-1-tour-b137a543",
+   "title": "Quadeca - Life 1 Tour",
+   "act": "Quadeca",
+   "name": "Quadeca",
+   "description": "American musician, producer, and YouTuber (born 2000)",
+   "source_url": "https://en.wikipedia.org/wiki/Quadeca",
+   "extract": "Benjamin Fernando Barajas Lasky, better known by his stage name Quadeca, is an American singer-songwriter, record producer and rapper. Lasky began uploading songs and videos to his YouTube channel in the 2010s and began pursuing his musical career in the 2020s, which has since been met with critical acclaim."
+  },
+  {
+   "id": "e5a4580d-b4ce-4577-b2e1-5f9e9982f578",
+   "slug": "john-summit-europe-ctrl-escape-arena-tour-ca05a15d",
+   "title": "JOHN SUMMIT – EUROPE CTRL ESCAPE ARENA TOUR",
+   "act": "JOHN SUMMIT",
+   "name": "John Summit",
+   "description": "American DJ and record producer (born 1994)",
+   "source_url": "https://en.wikipedia.org/wiki/John_Summit",
+   "extract": "John Walter Schuster, better known by his stage name John Summit, is an American DJ and record producer, former accountant and current owner of the Experts Only label. His music includes original tracks and remixes, primarily focused in the genre of tech house."
+  },
+  {
+   "id": "343c085b-6871-4a08-8039-8533fc573ae4",
+   "slug": "blind-channel-059a2eff",
+   "title": "BLIND CHANNEL",
+   "act": "BLIND CHANNEL",
+   "name": "Blind Channel",
+   "description": "Finnish nu metal band",
+   "source_url": "https://en.wikipedia.org/wiki/Blind_Channel",
+   "extract": "Blind Channel is a Finnish nu metal band from Oulu. They represented Finland in the Eurovision Song Contest 2021 with the song \"Dark Side\", finishing in sixth place. The band define their musical style as \"violent pop\"."
+  }
+ ]
+}

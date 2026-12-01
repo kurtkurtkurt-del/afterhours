@@ -1,0 +1,26 @@
+{
+ "city": "toronto",
+ "day": "2026-12-01",
+ "nights": [
+  {
+   "id": "ff396cb2-437c-49f5-ad2f-b3cffed945c1",
+   "slug": "the-trews-71b93681",
+   "title": "The Trews",
+   "act": "The Trews",
+   "name": "The Trews",
+   "description": "Canadian rock band",
+   "source_url": "https://en.wikipedia.org/wiki/The_Trews",
+   "extract": "The Trews are a Canadian rock band from Antigonish, Nova Scotia, consisting of vocalist Colin MacDonald, guitarist John-Angus MacDonald, bassist Jack Syperek, and drummer Theo Mckibbon. The band is currently based in Hamilton, Ontario. From their formation in 1997 to 2016, The Trews were among the top 150 best-selling Canadian artists in Canada and among the top 40 best-selling Canadian bands in Canada."
+  },
+  {
+   "id": "12c46cb3-5c53-4550-a6ee-d454a25dea8e",
+   "slug": "the-halluci-nation-6eee5366",
+   "title": "The Halluci Nation",
+   "act": "The Halluci Nation",
+   "name": "The Halluci Nation",
+   "description": "Canadian electronic music group",
+   "source_url": "https://en.wikipedia.org/wiki/The_Halluci_Nation",
+   "extract": "The Halluci Nation is an Aboriginal Canadian disk jockey collective that blends instrumental hip hop, reggae, moombahton and dubstep-influenced dance music with elements of First Nations music, particularly vocal chanting and drumming. The group's music has been labelled as powwow-step, a style of contemporary powwow music for urban First Nations in the dance club scene; popularized by the media as a description of the band's unique style, the term originated as the title of one of the band's earliest songs."
+  }
+ ]
+}

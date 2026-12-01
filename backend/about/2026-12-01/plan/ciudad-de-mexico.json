@@ -1,0 +1,16 @@
+{
+ "city": "ciudad-de-mexico",
+ "day": "2026-12-01",
+ "nights": [
+  {
+   "id": "15424a3f-f5c0-42eb-86e3-e02a186aeca1",
+   "slug": "gorillaz-6f31ed55",
+   "title": "Gorillaz",
+   "act": "Gorillaz",
+   "name": "Gorillaz",
+   "description": "British virtual band",
+   "source_url": "https://en.wikipedia.org/wiki/Gorillaz",
+   "extract": "Gorillaz are an English virtual band formed in 1998 by the musician Damon Albarn and the artist Jamie Hewlett. The band primarily consists of four fictional members: 2-D, Murdoc Niccals, Noodle and Russel Hobbs (drums). Their universe is presented in media such as music videos, interviews, comic strips and short cartoons. Gorillaz's music has featured collaborations with a wide range of musicians and featured artists, with Albarn as the only permanent musical contributor."
+  }
+ ]
+}

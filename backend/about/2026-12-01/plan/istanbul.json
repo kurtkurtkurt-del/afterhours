@@ -1,0 +1,16 @@
+{
+ "city": "istanbul",
+ "day": "2026-12-01",
+ "nights": [
+  {
+   "id": "6b345565-6d3e-4f57-b452-c4e4b308a994",
+   "slug": "y-ld-z-tilbe-9d70cac4",
+   "title": "Yıldız Tilbe",
+   "act": "Yıldız Tilbe",
+   "name": "Yıldız Tilbe",
+   "description": "Turkish singer (born 1966)",
+   "source_url": "https://en.wikipedia.org/wiki/Y%C4%B1ld%C4%B1z_Tilbe",
+   "extract": "Yıldız Tilbe is a Turkish singer and one of the best-selling musical artists in Turkey, known especially for her eastern-infused ballads."
+  }
+ ]
+}

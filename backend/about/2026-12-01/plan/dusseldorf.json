@@ -1,0 +1,26 @@
+{
+ "city": "dusseldorf",
+ "day": "2026-12-01",
+ "nights": [
+  {
+   "id": "052d9eba-750e-4c67-afdd-c0458ba8f497",
+   "slug": "david-garrett-immortal-classic-tour-2027-c5b7c180",
+   "title": "David Garrett - Immortal Classic Tour 2027",
+   "act": "David Garrett",
+   "name": "David Garrett",
+   "description": "German violinist (born 1980)",
+   "source_url": "https://en.wikipedia.org/wiki/David_Garrett",
+   "extract": "David Christian Bongartz, known by his stage name David Garrett, is a German classical and crossover violinist and recording artist."
+  },
+  {
+   "id": "d158472c-a6fc-4028-83fa-3ab5fc161baf",
+   "slug": "meute-387bd0b8",
+   "title": "MEUTE",
+   "act": "MEUTE",
+   "name": "Meute",
+   "description": "German techno marching band",
+   "source_url": "https://en.wikipedia.org/wiki/Meute",
+   "extract": "Meute is an eleven-piece self-described techno marching band from Germany.\nThe band arranges techno, house and deep house works by well-known DJs, augmenting them with electronic-like beats created by marching band instruments. In doing so, they seek to \"[create] a new genre by combining hypnotic driving techno and expressive brass band music\", thereby \"detaching electronic music from the DJ desk.\" Meute have toured Europe, the United States, and southern Africa, and have performed in a variety of venues, including city streets, music festivals, and classical concert halls."
+  }
+ ]
+}

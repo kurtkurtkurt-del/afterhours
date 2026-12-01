@@ -1,0 +1,36 @@
+{
+ "city": "dallas",
+ "day": "2026-12-01",
+ "nights": [
+  {
+   "id": "78b857ac-c07f-4edd-b152-28c8e5d7c1bc",
+   "slug": "yung-gravy-the-joyrider-tour-e4cd3bac",
+   "title": "Yung Gravy: The Joyrider Tour",
+   "act": "Yung Gravy",
+   "name": "Yung Gravy",
+   "description": "American rapper (born 1996)",
+   "source_url": "https://en.wikipedia.org/wiki/Yung_Gravy",
+   "extract": "Matthew Raymond Hauri, better known by his stage name Yung Gravy, is an American rapper."
+  },
+  {
+   "id": "bcd6fc37-44cb-4153-99ed-6727d8c5b846",
+   "slug": "goldie-ages-18-994931fd",
+   "title": "Goldie - Ages 18+",
+   "act": "Goldie",
+   "name": "Goldie",
+   "description": "British DJ and producer (born 1965)",
+   "source_url": "https://en.wikipedia.org/wiki/Goldie",
+   "extract": "Clifford Joseph Price, known professionally as Goldie, is an English music producer, DJ, graffiti artist and actor."
+  },
+  {
+   "id": "464eda49-9b5a-4881-b11c-417bfd60a172",
+   "slug": "robert-earl-keen-37ba168a",
+   "title": "Robert Earl Keen",
+   "act": "Robert Earl Keen",
+   "name": "Robert Earl Keen",
+   "description": "American country singer (born 1956)",
+   "source_url": "https://en.wikipedia.org/wiki/Robert_Earl_Keen",
+   "extract": "Robert Earl Keen is an American country singer and songwriter from Houston, Texas."
+  }
+ ]
+}

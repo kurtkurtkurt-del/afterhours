@@ -1,0 +1,36 @@
+{
+ "city": "atlanta",
+ "day": "2026-12-01",
+ "nights": [
+  {
+   "id": "341e4d36-4082-4b46-8fb9-5efbdb8dabb6",
+   "slug": "pretty-sick-2949b25b",
+   "title": "Pretty Sick",
+   "act": "Pretty Sick",
+   "name": "Pretty Sick",
+   "description": "American rock band from New York City",
+   "source_url": "https://en.wikipedia.org/wiki/Pretty_Sick",
+   "extract": "Pretty Sick is an American indie rock band from New York City, New York. It currently consists of vocalist and bassist Sabrina Fuentes, drummer Eva Kaufman, and guitarist Benjamin Arauz."
+  },
+  {
+   "id": "42f4c67b-066d-4dfb-b664-f4bd62583443",
+   "slug": "yuki-chiba-18a99e65",
+   "title": "Yuki Chiba",
+   "act": "Yuki Chiba",
+   "name": "Yuki Chiba",
+   "description": "Japanese rapper and singer (born 1990)",
+   "source_url": "https://en.wikipedia.org/wiki/Yuki_Chiba",
+   "extract": "Yuki Chiba , formerly known by his stage name Kohh, is a Japanese rapper, singer, and songwriter."
+  },
+  {
+   "id": "0dddc1b3-d4cf-402c-9282-042ca060f0d8",
+   "slug": "colour-revolt-a1035f92",
+   "title": "Colour Revolt",
+   "act": "Colour Revolt",
+   "name": "Colour Revolt",
+   "description": "American rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Colour_Revolt",
+   "extract": "Colour Revolt is an American rock band from Oxford, Mississippi."
+  }
+ ]
+}

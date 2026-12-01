@@ -1,0 +1,26 @@
+{
+ "city": "new-york",
+ "day": "2026-12-01",
+ "nights": [
+  {
+   "id": "eb592572-0494-408f-bc33-6d38545d1eca",
+   "slug": "kingdom-of-giants-9cad31e7",
+   "title": "Kingdom of Giants",
+   "act": "Kingdom of Giants",
+   "name": "Kingdom of Giants",
+   "description": "American metalcore band",
+   "source_url": "https://en.wikipedia.org/wiki/Kingdom_of_Giants",
+   "extract": "Kingdom of Giants is an American metalcore band from Sacramento, California. It was formed in 2010 from the remnants of other bands by Julian Perez, Max Bremer, Levi Norris, Dana Willax, Red Martin, and Stephen Rezza."
+  },
+  {
+   "id": "ce62e397-5e45-4f1c-84ed-8dfe5be919be",
+   "slug": "buena-vista-social-club-fdf4bf64",
+   "title": "Buena Vista Social Club",
+   "act": "Buena Vista Social Club",
+   "name": "Buena Vista Social Club",
+   "description": "Cuban musical ensemble",
+   "source_url": "https://en.wikipedia.org/wiki/Buena_Vista_Social_Club",
+   "extract": "Buena Vista Social Club was a musical ensemble primarily made up of Cuban musicians, formed in 1996. The project was organized by World Circuit executive Nick Gold, produced by American guitarist Ry Cooder and directed by Juan de Marcos González. They named the group after the members' club of the same name in the Buenavista quarter of Havana, a popular music venue in the 1940s. To showcase the popular styles of the time, such as son, bolero and danzón, they recruited a dozen veteran musicians, some of whom had been retired for many years."
+  }
+ ]
+}

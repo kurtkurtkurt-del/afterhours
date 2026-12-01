@@ -1,0 +1,26 @@
+{
+ "city": "chicago",
+ "day": "2026-12-01",
+ "nights": [
+  {
+   "id": "79c7cdfd-cf03-4c34-8769-7b5f1b0a9653",
+   "slug": "pat-mccurdy-a72fb41a",
+   "title": "Pat McCurdy",
+   "act": "Pat McCurdy",
+   "name": "Pat McCurdy",
+   "description": "American musician",
+   "source_url": "https://en.wikipedia.org/wiki/Pat_McCurdy",
+   "extract": "Pat McCurdy is an American singer-songwriter from Milwaukee, Wisconsin."
+  },
+  {
+   "id": "0a582f46-b540-4af0-b849-ac490d914db5",
+   "slug": "zeds-dead-4643ba32",
+   "title": "Zeds Dead",
+   "act": "Zeds Dead",
+   "name": "Zeds Dead",
+   "description": "Canadian electronic music duo",
+   "source_url": "https://en.wikipedia.org/wiki/Zeds_Dead",
+   "extract": "Zeds Dead is a Canadian electronic music duo from Toronto consisting of Dylan Mamid, also known as DC, and Zachary Rapp-Rovan, also known as Hooks. The duo rose to prominence releasing original music and remixes from 2009 to 2010 before becoming a staple on the international touring circuit thereafter. They explore a diverse variety of genres that combine aspects of dubstep, UK garage, house, electro house, hip-hop, glitch, drum and bass, and more."
+  }
+ ]
+}

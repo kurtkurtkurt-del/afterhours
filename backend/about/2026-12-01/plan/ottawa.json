@@ -1,0 +1,26 @@
+{
+ "city": "ottawa",
+ "day": "2026-12-01",
+ "nights": [
+  {
+   "id": "f795fa8c-45ab-4428-8525-8c06bcec54ec",
+   "slug": "death-from-above-1979-b38de4b0",
+   "title": "Death From Above 1979",
+   "act": "Death From Above 1979",
+   "name": "Death from Above 1979",
+   "description": "Canadian rock duo",
+   "source_url": "https://en.wikipedia.org/wiki/Death_from_Above_1979",
+   "extract": "Death from Above 1979 is a Canadian rock duo from Toronto, Ontario, formed in 2001 by bassist Jesse F. Keeler and drummer and vocalist Sebastien Grainger. The band released their debut album, You're a Woman, I'm a Machine, in 2004 and broke up in 2006. They reformed in 2011 and released their second album, The Physical World, in 2014. Since then the band has released two more albums, Outrage! Is Now in 2017 and Is 4 Lovers in 2021. A fifth, Private Lives, is slated for release in January 2027."
+  },
+  {
+   "id": "da40b270-0fba-4b99-8332-eaaa1e848a1e",
+   "slug": "dropkick-murphys-c1403f3f",
+   "title": "Dropkick Murphys",
+   "act": "Dropkick Murphys",
+   "name": "Dropkick Murphys",
+   "description": "American Celtic punk band",
+   "source_url": "https://en.wikipedia.org/wiki/Dropkick_Murphys",
+   "extract": "Dropkick Murphys are an American Celtic punk band formed in Quincy, Massachusetts, in 1996. The lineup consists of co-lead vocalist Ken Casey, drummer Matt Kelly, co-lead vocalist Al Barr, rhythm and lead guitarist James Lynch, lead guitarist and multi-instrumentalist Tim Brennan, multi-instrumentalist and rhythm guitarist Jeff DaRosa, and bassist Kevin Rheault. Casey has been the band's only constant member since the band formed. The band is known for their loud, energetic live shows."
+  }
+ ]
+}

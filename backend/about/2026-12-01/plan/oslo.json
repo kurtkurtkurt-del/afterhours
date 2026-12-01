@@ -1,0 +1,16 @@
+{
+ "city": "oslo",
+ "day": "2026-12-01",
+ "nights": [
+  {
+   "id": "a74969df-0b0f-4e42-8fd5-38c31348010f",
+   "slug": "catch-your-breath-0cda01c1",
+   "title": "Catch Your Breath",
+   "act": "Catch Your Breath",
+   "name": "Catch Your Breath",
+   "description": "American rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Catch_Your_Breath_(band)",
+   "extract": "Catch Your Breath is an American rock band based in Austin, Texas."
+  }
+ ]
+}

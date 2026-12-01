@@ -1,0 +1,36 @@
+{
+ "city": "philadelphia",
+ "day": "2026-12-01",
+ "nights": [
+  {
+   "id": "eb2d62c2-0de7-4dd0-8d13-294d77d93238",
+   "slug": "emma-ruth-rundle-ages-21-0dda2b68",
+   "title": "Emma Ruth Rundle - Ages 21+",
+   "act": "Emma Ruth Rundle",
+   "name": "Emma Ruth Rundle",
+   "description": "American singer (born 1983)",
+   "source_url": "https://en.wikipedia.org/wiki/Emma_Ruth_Rundle",
+   "extract": "Emma Ruth Rundle is an American singer-songwriter, guitarist, visual artist and poet based in Portland, Oregon. Formerly of the Nocturnes and Marriages, she has released five solo albums and is a member of Red Sparowes."
+  },
+  {
+   "id": "a5dd8eb6-07f9-4f7e-8bdc-f8e0ec5c7fcb",
+   "slug": "rhye-0286888f",
+   "title": "Rhye",
+   "act": "Rhye",
+   "name": "Rhye",
+   "description": "R&B musical project",
+   "source_url": "https://en.wikipedia.org/wiki/Rhye",
+   "extract": "Rhye is an R&B musical project of Canadian singer Mike Milosh. It originally consisted of him and Danish instrumentalist Robin Hannibal. They released the singles \"Open\" and \"The Fall\" online without much detail, which led to speculation about the band. Their debut album, Woman, was released on March 4, 2013. In June 2013, the album was longlisted for the 2013 Polaris Music Prize. In 2017, it was reported that Robin Hannibal was no longer a member of Rhye and that the project had evolved into a music collective led by Milosh and focused around the associated live band. Their second album, Blood, was released on February 2, 2018, and was largely written, produced, and performed by Milosh."
+  },
+  {
+   "id": "b49dec04-a8ac-4da6-8d0a-e9cc921cbba5",
+   "slug": "eyehategod-1424d099",
+   "title": "EYEHATEGOD",
+   "act": "EYEHATEGOD",
+   "name": "Eyehategod",
+   "description": "American sludge metal band",
+   "source_url": "https://en.wikipedia.org/wiki/Eyehategod",
+   "extract": "Eyehategod is an American sludge metal band from New Orleans, Louisiana, who formed in 1988. Their core lineup has remained consistent since the band's inception, with the exception of the bassist, until the death of drummer Joey LaCaze in 2013. As of 2026, the band has released six studio albums."
+  }
+ ]
+}

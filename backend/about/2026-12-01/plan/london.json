@@ -1,0 +1,46 @@
+{
+ "city": "london",
+ "day": "2026-12-01",
+ "nights": [
+  {
+   "id": "be45e655-e54e-4eea-a286-4c58b83df5f0",
+   "slug": "phoebe-bridgers-the-lost-tour-aaeeb810",
+   "title": "Phoebe Bridgers - The Lost Tour",
+   "act": "Phoebe Bridgers",
+   "name": "Phoebe Bridgers",
+   "description": "American singer and songwriter (born 1994)",
+   "source_url": "https://en.wikipedia.org/wiki/Phoebe_Bridgers",
+   "extract": "Phoebe Lucille Bridgers is an American singer-songwriter, record producer, and actress. Her indie folk music typically centers on acoustic guitar and electronic production, with melancholic lyrical themes. She has won four Grammy Awards from eighteen nominations."
+  },
+  {
+   "id": "b94c6138-03a7-45d4-8b41-54c78582d453",
+   "slug": "hermanos-gutierrez-f2c987ca",
+   "title": "Hermanos Gutiérrez",
+   "act": "Hermanos Gutiérrez",
+   "name": "Hermanos Gutiérrez",
+   "description": "Ecuadorian-Swiss band",
+   "source_url": "https://en.wikipedia.org/wiki/Hermanos_Guti%C3%A9rrez",
+   "extract": "Hermanos Gutiérrez is a Latin instrumental band formed in 2015 in Zürich by Ecuadorian-Swiss brothers Alejandro Gutiérrez and Estevan Gutiérrez. The US label Easy Eye Sound has released the band's fifth album El Bueno y el Malo in 2022, their sixth album Sonido Cósmico in 2024, and their seventh album Los Ojos Del Cóndor in 2026."
+  },
+  {
+   "id": "faec720b-e977-48c8-b135-9b9f7761b2ca",
+   "slug": "the-temperance-movement-let-it-all-out-tour-2026-b269674b",
+   "title": "The Temperance Movement - \r\nLet It All Out Tour 2026",
+   "act": "The Temperance Movement",
+   "name": "The Temperance Movement",
+   "description": "Blues rock band",
+   "source_url": "https://en.wikipedia.org/wiki/The_Temperance_Movement_(band)",
+   "extract": "The Temperance Movement are a British blues rock supergroup formed in 2011 by Glasgow-born vocalist Phil Campbell and guitarists Luke Potashnick and Paul Sayer. The rhythm section consists of bassist Nick Fyffe and drummer Simon Lea. The band released their Pride EP in 2012, and their eponymous debut studio album was released on 16 September 2013. Collectively the band have a rich history of experience, having previously played with Rooster, Ben's Brother, Jamiroquai, Ray Davies, The Waterboys and Feeder."
+  },
+  {
+   "id": "ac259cfd-807f-45a1-958c-a77a15d9e3c5",
+   "slug": "the-pretty-reckless-ca7b4bb4",
+   "title": "The Pretty Reckless",
+   "act": "The Pretty Reckless",
+   "name": "The Pretty Reckless",
+   "description": "American rock band",
+   "source_url": "https://en.wikipedia.org/wiki/The_Pretty_Reckless",
+   "extract": "The Pretty Reckless is an American rock band from New York City, formed in 2009. The band consists of Taylor Momsen, Ben Phillips, Mark Damon (bass), and Jamie Perkins (drums). In August 2010, the band released their debut studio album, Light Me Up. The album spawned three moderately successful singles, most notably \"Make Me Wanna Die\". The band released the Hit Me Like a Man EP in early 2012. In March 2014, the band released their second studio album, Going to Hell, which included the singles \"Heaven Knows\" and \"Messed Up World \", both of which topped the US and UK rock charts."
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "city": "koln",
+ "day": "2026-12-01",
+ "nights": [
+  {
+   "id": "205469e6-8a30-440e-877b-2a512d3ec176",
+   "slug": "emeli-sande-celebrating-15-years-of-our-version-be4953d6",
+   "title": "Emeli Sandé - Celebrating 15 Years Of ‘Our Version Of Events’",
+   "act": "Emeli Sandé",
+   "name": "Emeli Sandé",
+   "description": "British singer (born 1987)",
+   "source_url": "https://en.wikipedia.org/wiki/Emeli_Sand%C3%A9",
+   "extract": "Adele Emily Sandé, known professionally as Emeli Sandé, is a British singer and songwriter. Born in Sunderland, Tyne and Wear, England and raised in Alford, Aberdeenshire, Scotland, Sandé rose to prominence after her guest appearance on Chipmunk's 2009 single \"Diamond Rings\", which peaked within the top ten of the UK singles chart. The following year, she guest appeared on Wiley's single \"Never Be Your Woman\", which also peaked within the chart's top ten. In 2012, she received the Brit Awards' Critics' Choice Award."
+  },
+  {
+   "id": "75ecde99-bd9a-4c55-8fde-a0f255d180b4",
+   "slug": "wizthemc-around-the-sun-tour-010fa73e",
+   "title": "WizTheMc - AROUND THE SUN TOUR",
+   "act": "WizTheMc",
+   "name": "WizTheMc",
+   "description": "South African-German musician and producer (born 1999)",
+   "source_url": "https://en.wikipedia.org/wiki/WizTheMc",
+   "extract": "Sanele Sydow, better known by his stage name WizTheMc, is a South African singer-songwriter and record producer based in Berlin, Germany. He gained recognition for his 2020 single \"For a Minute\", which has over 76 million streams on Spotify, his 2025 collaboration with Bees & Honey, \"Show Me Love\" which has achieved gold certification in the UK, and top five chart positions in the UK and Germany with over 193M streams on Spotify."
+  }
+ ]
+}

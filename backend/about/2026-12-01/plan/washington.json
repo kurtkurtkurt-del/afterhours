@@ -1,0 +1,16 @@
+{
+ "city": "washington",
+ "day": "2026-12-01",
+ "nights": [
+  {
+   "id": "e49285a1-9fa4-4f75-8cc2-4043dfa352b2",
+   "slug": "matisyahu-festival-of-lights-7ec21ffe",
+   "title": "Matisyahu - Festival of Lights",
+   "act": "Matisyahu",
+   "name": "Matisyahu",
+   "description": "American musician",
+   "source_url": "https://en.wikipedia.org/wiki/Matisyahu",
+   "extract": "Matthew Paul Miller, known by his stage name Matisyahu, is an American singer, rapper, beatboxer, and musician."
+  }
+ ]
+}

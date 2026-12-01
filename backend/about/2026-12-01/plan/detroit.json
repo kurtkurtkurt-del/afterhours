@@ -1,0 +1,16 @@
+{
+ "city": "detroit",
+ "day": "2026-12-01",
+ "nights": [
+  {
+   "id": "0193d023-0ee3-4574-9e94-dc029dc0c77c",
+   "slug": "eric-benet-you-do-tour-813c1910",
+   "title": "Eric Benét - You Do Tour",
+   "act": "Eric Benét",
+   "name": "Eric Benét",
+   "description": "American musician (born 1966)",
+   "source_url": "https://en.wikipedia.org/wiki/Eric_Ben%C3%A9t",
+   "extract": "Eric Benét Jordan is an American R&B singer-songwriter and musician. He has been nominated for four Grammy Awards."
+  }
+ ]
+}

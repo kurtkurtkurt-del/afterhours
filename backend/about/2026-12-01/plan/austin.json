@@ -1,0 +1,26 @@
+{
+ "city": "austin",
+ "day": "2026-12-01",
+ "nights": [
+  {
+   "id": "87485581-f68d-4eab-8e5f-5393f7ae3958",
+   "slug": "american-aquarium-1df60ed5",
+   "title": "American Aquarium",
+   "act": "American Aquarium",
+   "name": "American Aquarium",
+   "description": "American alternative country band",
+   "source_url": "https://en.wikipedia.org/wiki/American_Aquarium",
+   "extract": "American Aquarium is an American alternative country band from Raleigh, North Carolina, United States."
+  },
+  {
+   "id": "c56e4326-e87f-4eb1-a651-2825e58a340d",
+   "slug": "underoath-define-the-great-line-20th-anniversary-5c88e834",
+   "title": "Underoath - Define the Great Line 20th Anniversary Tour",
+   "act": "Underoath",
+   "name": "Underoath",
+   "description": "American rock band",
+   "source_url": "https://en.wikipedia.org/wiki/Underoath",
+   "extract": "Underoath is an American rock band from Tampa, Florida. It was founded by lead vocalist Dallas Taylor and guitarist Luke Morton in 1997 in Ocala, Florida; subsequently, its additional members were from Tampa, including drummer, singer and last remaining original member Aaron Gillespie. The band's current lineup consists of Gillespie, keyboardist Christopher Dudley, lead guitarist Timothy McTague, bassist Grant Brandell, and lead vocalist Spencer Chamberlain."
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "city": "valencia",
+ "day": "2026-12-01",
+ "nights": [
+  {
+   "id": "38d03656-8d34-4dea-934a-9550d25377f8",
+   "slug": "alex-ubago-eda4ad39",
+   "title": "Alex Ubago",
+   "act": "Alex Ubago",
+   "name": "Álex Ubago",
+   "description": "Spanish musician (born 1981)",
+   "source_url": "https://en.wikipedia.org/wiki/%C3%81lex_Ubago",
+   "extract": "Álex Ubago is a Spanish musician. He is especially known for his heartfelt voice and his ballads. He was able to record his debut album ¿Qué pides tú? when manager Iñigo Argomaniz that used to go to Alex's cousin's bar heard a demo that Alex made for his girlfriend. His first album contains songs from that first demo recording; the songs are \"Sabes\" and \"Hay Que Ver\". Alex started to tour national radios with his guitar to sing his songs live and get further exposure. Eventually, this strategy worked, and his album finally hit the charts. But he reached absolute fame with the publication of the song \"Sin Miedo A Nada\", featuring Amaia Montero, which is his biggest hit to date."
+  }
+ ]
+}

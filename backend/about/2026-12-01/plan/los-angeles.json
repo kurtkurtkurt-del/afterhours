@@ -1,0 +1,16 @@
+{
+ "city": "los-angeles",
+ "day": "2026-12-01",
+ "nights": [
+  {
+   "id": "acbf59b5-1bc2-43a8-9c1b-69e3afce2c1f",
+   "slug": "the-hellp-470a2c6e",
+   "title": "The Hellp",
+   "act": "The Hellp",
+   "name": "The Hellp",
+   "description": "American band",
+   "source_url": "https://en.wikipedia.org/wiki/The_Hellp",
+   "extract": "The Hellp is an electronic music duo based in Los Angeles, California, consisting of Noah Dillon and Chandler Lucy. The band released their debut album Twin Sinner in 2016, followed by numerous extended plays and singles. In 2024, their sophomore album LL was released on Atlantic Records. Their third album Riviera was released in November 2025. The group is associated with the indie sleaze revival of the 2020s, though they reject the label."
+  }
+ ]
+}
