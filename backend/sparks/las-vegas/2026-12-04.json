@@ -1,0 +1,14 @@
+{
+  "city": "las-vegas",
+  "day": "2026-12-04",
+  "sparks": [
+    {
+      "kind": "jazz",
+      "title": { "en": "jazz and more, live on air, at tap & ash.", "de": "jazz and more, live auf sendung im tap & ash.", "tr": "tap & ash'te canlı yayında caz." },
+      "line": { "en": "the 91.5 jazz and more broadcast, 20:00 to 22:00, local and national artists, free entry, 21 and over. arts district.", "de": "die sendung 91.5 jazz and more, 20 bis 22 uhr, lokale und nationale künstlerinnen und künstler, eintritt frei, ab 21 jahren. arts district.", "tr": "91.5 jazz and more yayını, 20:00 ile 22:00 arası, yerel ve ulusal sanatçılar, giriş ücretsiz, 21 yaş ve üzeri. arts district." },
+      "place": { "en": "tap & ash social club", "de": "tap & ash social club", "tr": "tap & ash social club" },
+      "hour": 20, "minute": 0,
+      "why": "91.5 jazz and more live broadcast at Tap & Ash, 1606 S Commerce St, Fri 4 Dec 20:00-22:00 (UNLV events listing)."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "city": "las-vegas",
+  "day": "2026-12-06",
+  "sparks": [
+    {
+      "kind": "flea",
+      "title": { "en": "december craft festival at tivoli.", "de": "december craft festival im tivoli.", "tr": "tivoli'de aralık craft festivali." },
+      "line": { "en": "free craft, fine art and flea market stalls, about 70 exhibitors and five food booths, rain or shine. 2026 hours not yet published; past editions ran 10 to 4.", "de": "kostenloser markt mit kunsthandwerk, bildender kunst und flohmarktständen, rund 70 aussteller und fünf essensstände, bei jedem wetter. öffnungszeiten 2026 noch nicht veröffentlicht; frühere ausgaben liefen von 10 bis 16 uhr.", "tr": "ücretsiz; zanaat, güzel sanat ve pazar standları, yaklaşık 70 satıcı ve beş yiyecek standı, yağmur ya da güneş fark etmeksizin. 2026 saatleri henüz yayımlanmadı; önceki yıllar 10 ile 16 arasındaydı." },
+      "place": { "en": "tivoli village", "de": "tivoli village", "tr": "tivoli village" },
+      "hour": 10, "minute": 0,
+      "why": "December Craft Festival at Tivoli, 400 S Rampart Blvd, Sun 6 Dec, free (FestivalNet, TheCraftMap); 2026 hours unconfirmed, 10-4 in past years."
+    }
+  ]
+}

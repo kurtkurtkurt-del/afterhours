@@ -1,0 +1,14 @@
+{
+  "city": "las-vegas",
+  "day": "2026-12-05",
+  "sparks": [
+    {
+      "kind": "festival",
+      "title": { "en": "holiday night market at uncommons.", "de": "holiday night market im uncommons.", "tr": "uncommons'ta holiday night market." },
+      "line": { "en": "an evening market with local artisans, vintage curators, food and drink, at 6880 helen toland st. listings differ on the start, 5pm or 6pm; check before going.", "de": "ein abendmarkt mit lokalen kunsthandwerkern, vintage-kuratoren, essen und getränken, in der helen toland st 6880. die startzeit schwankt zwischen 17 und 18 uhr; vorher prüfen.", "tr": "yerel zanaatkarlar, vintage küratörler, yiyecek ve içeceklerle akşam pazarı, helen toland st 6880. başlangıç saati 17 ile 18 arasında değişiyor; gitmeden kontrol edin." },
+      "place": { "en": "uncommons", "de": "uncommons", "tr": "uncommons" },
+      "hour": 18, "minute": 0,
+      "why": "UnCommons Holiday Night Market, 6880 Helen Toland St, Sat 5 Dec, 6-10pm (fairsandfestivals.net); a vendor page gives 5-10pm."
+    }
+  ]
+}
