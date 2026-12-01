@@ -1,0 +1,14 @@
+{
+  "city": "san-francisco",
+  "day": "2026-12-04",
+  "sparks": [
+    {
+      "kind": "festival",
+      "title": { "en": "let's glow sf, countdown at the ferry building.", "de": "let's glow sf, countdown am ferry building.", "tr": "let's glow sf, ferry building'de geri sayım." },
+      "line": { "en": "opening night of the holiday projection festival, free, on harry bridges plaza. it then runs nightly until 13 december, 5:30 to 10 pm.", "de": "die eröffnungsnacht des weihnachtlichen projektionsfestivals, kostenlos, auf dem harry bridges plaza. danach jeden abend bis 13. dezember, 17:30 bis 22 uhr.", "tr": "tatil projeksiyon festivalinin açılış gecesi, ücretsiz, harry bridges plaza'da. sonrasında 13 aralığa kadar her akşam 17:30'dan 22'ye." },
+      "place": { "en": "harry bridges plaza", "de": "harry bridges plaza", "tr": "harry bridges plaza" },
+      "hour": 18, "minute": 0,
+      "why": "Let's Glow SF runs 4-13 Dec 2026, nightly 5:30-10pm, free; the 4 Dec countdown at Harry Bridges Plaza, 6-10pm, per goldengate.org and Funcheap (sf.funcheap.com). One listing gives 6-15 Dec, so check the official site."
+    }
+  ]
+}

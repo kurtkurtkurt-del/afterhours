@@ -1,0 +1,27 @@
+{
+  "city": "san-francisco",
+  "day": "2026-12-05",
+  "sparks": [
+    {
+      "kind": "crawl",
+      "title": {
+        "en": "mapp in the mission, from six.",
+        "de": "mapp in der mission, ab sechs.",
+        "tr": "mission'da mapp, altıdan itibaren."
+      },
+      "line": {
+        "en": "the mission arts performance project: free art, poetry and concerts across the mission, loosely organised. show up around seven and wander from mission and 20th.",
+        "de": "das mission arts performance project: kostenlose kunst, poesie und konzerte in der mission, lose organisiert. gegen sieben kommen und ab mission und 20th herumlaufen.",
+        "tr": "mission arts performance project: mission genelinde ücretsiz sanat, şiir ve konserler, gevşek biçimde organize. yediye doğru gelip mission ve 20th'den dolaş."
+      },
+      "place": {
+        "en": "mission st & 20th st",
+        "de": "mission st & 20th st",
+        "tr": "mission st & 20th st"
+      },
+      "hour": 18,
+      "minute": 0,
+      "why": "MAPP art, poetry and concert crawl, Sat 5 Dec 2026 6pm to midnight, free, at Mission St and 20th St, per a Funcheap listing (sf.funcheap.com); no venue lineup published yet."
+    }
+  ]
+}

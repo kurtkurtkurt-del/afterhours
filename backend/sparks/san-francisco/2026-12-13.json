@@ -1,0 +1,22 @@
+{
+  "city": "san-francisco",
+  "day": "2026-12-13",
+  "sparks": [
+    {
+      "kind": "football",
+      "title": { "en": "49ers against the rams, at levi's, 13:25.", "de": "49ers gegen die rams, im levi's, 13:25.", "tr": "49ers, rams karşısında, levi's'ta, 13:25." },
+      "line": { "en": "the niners at home to the rams on fox, kickoff 1:25 pm pacific. levi's stadium is in santa clara, so allow time for the drive.", "de": "die niners zu hause gegen die rams auf fox, anpfiff 13:25 pazifische zeit. das levi's stadium liegt in santa clara, also zeit für die fahrt einplanen.", "tr": "niners evinde rams'la, fox'ta, 13:25 pasifik saatiyle başlıyor. levi's stadyumu santa clara'da, yolculuk için zaman ayırın." },
+      "place": { "en": "levi's stadium", "de": "levi's stadium", "tr": "levi's stadium" },
+      "hour": 13, "minute": 25,
+      "why": "49ers vs Rams, week 14, Sun 13 Dec 2026, 1:25pm PT on FOX, per the 49ers.com schedule coverage and calendar listings. A FOX Sports page shows a different time, so confirm the kickoff."
+    },
+    {
+      "kind": "stars",
+      "title": { "en": "geminids at ocean beach, nine.", "de": "geminiden am ocean beach, neun uhr.", "tr": "ocean beach'te geminid'ler, dokuzda." },
+      "line": { "en": "the geminids peak overnight on 13 to 14 december; rates can reach 75 to 150 an hour under dark skies. dress warm, and check the sky forecast first.", "de": "die geminiden erreichen ihren höhepunkt in der nacht vom 13. auf den 14. dezember; bis zu 75 bis 150 pro stunde bei dunklem himmel. warm anziehen und vorher den himmel prüfen.", "tr": "geminid'ler 13 aralık'tan 14'üne geçen gece zirveye ulaşıyor; karanlık gökyüzünde saatte 75 ila 150 kadar. sıcak giyin ve önce gökyüzü tahminine bak." },
+      "place": { "en": "ocean beach", "de": "ocean beach", "tr": "ocean beach" },
+      "hour": 21, "minute": 0,
+      "why": "Geminids peak on the night of 13-14 Dec 2026, per EarthSky and Star Walk; 75 to 150 an hour under dark skies, per Farmers' Almanac. No cloud forecast for that night was found."
+    }
+  ]
+}
