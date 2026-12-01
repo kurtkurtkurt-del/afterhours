@@ -1,0 +1,14 @@
+{
+  "city": "miami",
+  "day": "2026-12-13",
+  "sparks": [
+    {
+      "kind": "football",
+      "title": { "en": "dolphins vs bears at hard rock stadium.", "de": "dolphins gegen bears im hard rock stadium.", "tr": "dolphins – bears, hard rock stadium'da." },
+      "line": { "en": "home game against the chicago bears, 1 pm sunday. a long lunch with the game on the screen before kickoff.", "de": "heimspiel gegen die chicago bears, sonntag 13 uhr. langes mittagessen mit dem spiel auf dem bildschirm vor anpfiff.", "tr": "chicago bears karşısında evde maç, pazar 13:00. başlamadan önce ekranda maçla uzun bir öğle yemeği." },
+      "place": { "en": "hard rock stadium", "de": "hard rock stadium", "tr": "hard rock stadium" },
+      "hour": 13, "minute": 0,
+      "why": "Dolphins home game vs Chicago Bears, Week 14, Sunday 13 December 1 pm ET, per the Dolphins 2026 home schedule (miamidolphins.com) and NFL week 14 listings. Days eight to fourteen; the stadium is in Miami Gardens."
+    }
+  ]
+}

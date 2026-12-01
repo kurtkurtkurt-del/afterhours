@@ -1,0 +1,14 @@
+{
+  "city": "miami",
+  "day": "2026-12-10",
+  "sparks": [
+    {
+      "kind": "jazz",
+      "title": { "en": "jazz at the piano bar, overtown series.", "de": "jazz an der piano bar, overtown-reihe.", "tr": "piano bar'da caz, overtown serisi." },
+      "line": { "en": "a jazz set on thursday, part of the hotel's overtown legacy series. book ahead for a table.", "de": "ein jazz-set am donnerstag, teil der overtown-legacy-reihe des hotels. vorher einen tisch reservieren.", "tr": "perşembe günü bir caz seti, otelin overtown legacy serisinin parçası. önceden masa ayırtın." },
+      "place": { "en": "the betsy piano bar", "de": "the betsy piano bar", "tr": "the betsy piano bar" },
+      "hour": 19, "minute": 30,
+      "why": "Jazz set at the Piano Bar at The Betsy on Thursday 10 December, part of the Overtown Legacy Series (miamiandbeaches.com). The venue is in Miami Beach and the start time is a suggestion. Days eight to fourteen."
+    }
+  ]
+}

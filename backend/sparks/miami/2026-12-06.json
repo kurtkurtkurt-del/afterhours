@@ -1,0 +1,14 @@
+{
+  "city": "miami",
+  "day": "2026-12-06",
+  "sparks": [
+    {
+      "kind": "flea",
+      "title": { "en": "sunday vintage market on flagler.", "de": "sonntags-vintagemarkt an der flagler street.", "tr": "flagler caddesi'nde pazar vintage pazarı." },
+      "line": { "en": "weekly sunday vintage stalls along east flagler street, noon to six. walk the 100 and 200 blocks.", "de": "wöchentlicher sonntagsmarkt in der east flagler street, mittags bis sechs. stände auf den blöcken 100 und 200.", "tr": "east flagler caddesi'nde her pazar, öğleden altıya kadar vintage tezgâhlar. 100 ve 200 bloklarında gezin." },
+      "place": { "en": "east flagler street", "de": "east flagler street", "tr": "east flagler street" },
+      "hour": 12, "minute": 0,
+      "why": "Sunday Vintage Market on Flagler, weekly noon to 6 on the 100 and 200 blocks of East Flagler Street, listing runs to 27 December (miamiandbeaches.com)."
+    }
+  ]
+}

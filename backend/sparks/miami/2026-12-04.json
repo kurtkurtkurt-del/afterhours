@@ -1,0 +1,14 @@
+{
+  "city": "miami",
+  "day": "2026-12-04",
+  "sparks": [
+    {
+      "kind": "festival",
+      "title": { "en": "art basel miami beach, public days.", "de": "art basel miami beach, öffentliche tage.", "tr": "art basel miami beach, halka açık günler." },
+      "line": { "en": "the fair's first public day, usually 11 to 6 at the convention center. come after work.", "de": "der erste öffentliche tag der messe, meist 11 bis 18 uhr im convention center. am späten nachmittag kommen.", "tr": "fuarın halka açık ilk günü, genellikle 11 ile 18 arası convention center'da. iş çıkışı gelin." },
+      "place": { "en": "miami beach convention center", "de": "miami beach convention center", "tr": "miami beach convention center" },
+      "hour": 17, "minute": 0,
+      "why": "Art Basel Miami Beach runs 4 to 6 December with public days after VIP previews (artbasel.com); usual hours 11 to 6 per miamiandbeaches.com. The venue is in Miami Beach and the start hour is a suggestion."
+    }
+  ]
+}

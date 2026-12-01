@@ -1,0 +1,14 @@
+{
+  "city": "miami",
+  "day": "2026-12-05",
+  "sparks": [
+    {
+      "kind": "festival",
+      "title": { "en": "family style miami art basel, downtown.", "de": "family style miami art basel in downtown.", "tr": "downtown'da family style miami art basel." },
+      "line": { "en": "a waterfront festival of food, art and music at maurice a. ferré park, saturday only.", "de": "ein festival am wasser mit essen, kunst und musik im maurice a. ferré park, nur am samstag.", "tr": "maurice a. ferré park'ta, yalnızca cumartesi, yemek, sanat ve müzikle bir kıyı festivali." },
+      "place": { "en": "maurice a. ferré park", "de": "maurice a. ferré park", "tr": "maurice a. ferré park" },
+      "hour": 16, "minute": 0,
+      "why": "Family Style Miami Art Basel, Saturday 5 December at Maurice A. Ferré Park in Downtown Miami (miamiandbeaches.com listing). The start hour is a suggestion; the listing did not confirm it."
+    }
+  ]
+}
