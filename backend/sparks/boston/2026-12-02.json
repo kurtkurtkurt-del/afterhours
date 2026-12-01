@@ -1,0 +1,14 @@
+{
+  "city": "boston",
+  "day": "2026-12-02",
+  "sparks": [
+    {
+      "kind": "football",
+      "title": { "en": "celtics – hornets at the td garden.", "de": "celtics – hornets im td garden.", "tr": "td garden'da celtics – hornets." },
+      "line": { "en": "the celtics host charlotte at 7:30 pm, their first home game of december. walk over from north station early.", "de": "die celtics empfangen charlotte um 19:30 uhr, das erste heimspiel im dezember. früh vom north station aus losgehen.", "tr": "celtics charlotte'ı saat 19:30'da ağırlıyor; aralık ayının ilk ev maçı. north station'dan erken yürüyün." },
+      "place": { "en": "td garden", "de": "td garden", "tr": "td garden" },
+      "hour": 18, "minute": 30,
+      "why": "Celtics vs Charlotte Hornets, Wed 2 Dec 7:30 pm ET at TD Garden (FanDuel Celtics schedule page; single source, the full December list differs between sources)."
+    }
+  ]
+}

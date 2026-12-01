@@ -1,0 +1,14 @@
+{
+  "city": "boston",
+  "day": "2026-12-04",
+  "sparks": [
+    {
+      "kind": "festival",
+      "title": { "en": "snowport in the seaport.", "de": "snowport im seaport.", "tr": "seaport'ta snowport." },
+      "line": { "en": "the holiday market is open friday 11 am to 9 pm, with shops and food, until 27 december. best after work.", "de": "der feiertagsmarkt hat freitag von 11 bis 21 uhr offen, mit läden und essen, bis zum 27. dezember. am besten nach der arbeit.", "tr": "tatil pazarı cuma günü 11:00 ile 21:00 arasında açık; dükkânlar ve yiyecekler var, 27 aralık'a kadar. işten sonra en güzeli." },
+      "place": { "en": "snowport, seaport", "de": "snowport, seaport", "tr": "snowport, seaport" },
+      "hour": 17, "minute": 0,
+      "why": "Snowport holiday market, 100 Seaport Blvd, open Fri 11 am to 9 pm through 27 Dec (Boston 25 News opening notice; NBC Boston hours)."
+    }
+  ]
+}

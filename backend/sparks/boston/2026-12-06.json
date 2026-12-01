@@ -1,0 +1,22 @@
+{
+  "city": "boston",
+  "day": "2026-12-06",
+  "sparks": [
+    {
+      "kind": "football",
+      "title": { "en": "patriots – bills at gillette, 4:25.", "de": "patriots – bills im gillette, 16:25.", "tr": "gillette'de patriots – bills, 16:25." },
+      "line": { "en": "patriots against buffalo at gillette, kickoff 4:25 pm on cbs. get to foxborough early for the lot.", "de": "patriots gegen buffalo im gillette, anpfiff 16:25 uhr auf cbs. früh in foxborough sein für den parkplatz.", "tr": "patriots, buffalo'ya karşı gillette'de; maç 16:25'te başlıyor, cbs'de yayınlanıyor. otoparka erken gidin." },
+      "place": { "en": "gillette stadium", "de": "gillette stadium", "tr": "gillette stadium" },
+      "hour": 15, "minute": 30,
+      "why": "Patriots vs Buffalo Bills, NFL week 13, Sun 6 Dec 4:25 pm ET at Gillette Stadium on CBS (CBS Boston and patriots.com schedule)."
+    },
+    {
+      "kind": "jazz",
+      "title": { "en": "cozy jazz at aeronaut.", "de": "cozy jazz im aeronaut.", "tr": "aeronaut'ta cozy jazz." },
+      "line": { "en": "free jazz at aeronaut brewing in somerville, 1 to 6:30 pm. an easy afternoon indoors, with a pint, before the game.", "de": "freier jazz im aeronaut brewing in somerville, 13 bis 18:30 uhr. ein ruhiger nachmittag drinnen, mit einem bier, vor dem spiel.", "tr": "somerville'de aeronaut brewing'de ücretsiz jazz, 13:00 ile 18:30 arası. maçtan önce içeride sakin bir öğleden sonra, bir bira ile." },
+      "place": { "en": "aeronaut brewing, somerville", "de": "aeronaut brewing, somerville", "tr": "aeronaut brewing, somerville" },
+      "hour": 13, "minute": 0,
+      "why": "Cozy jazz at Aeronaut Brewing, 14 Tyler St Somerville, Sun 6 Dec 1 to 6:30 pm, free (thebostoncalendar listing; single aggregator source, not checked on the venue site)."
+    }
+  ]
+}
