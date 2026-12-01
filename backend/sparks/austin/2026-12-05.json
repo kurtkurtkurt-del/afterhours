@@ -1,0 +1,14 @@
+{
+  "city": "austin",
+  "day": "2026-12-05",
+  "sparks": [
+    {
+      "kind": "festival",
+      "title": { "en": "german christmas market at the german free school.", "de": "deutscher weihnachtsmarkt an der german free school.", "tr": "german free school'da alman noel pazarı." },
+      "line": { "en": "one day of glühwein, erzgebirge gifts and st nick, 10 to 5, in the gardens of the 1857 school. wear shoes for the stairs.", "de": "ein tag glühwein, erzgebirge-geschenke und nikolaus, 10 bis 17 uhr, in den gärten der schule von 1857. festes schuhwerk für die treppen.", "tr": "bir gün boyunca glühwein, erzgebirge hediyeleri ve aziz nikolas, 10 ile 17 arası, 1857 okulunun bahçelerinde. merdivenler için rahat ayakkabı." },
+      "place": { "en": "german free school", "de": "german free school", "tr": "german free school" },
+      "hour": 10, "minute": 0,
+      "why": "German Christmas Market, Sat 5 Dec 2026, 10 am to 5 pm at 507 E 10th St, per an Eventbrite listing; some listings give 501 E 10th, so check the address before going."
+    }
+  ]
+}

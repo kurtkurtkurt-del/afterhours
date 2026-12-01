@@ -1,0 +1,14 @@
+{
+  "city": "austin",
+  "day": "2026-12-06",
+  "sparks": [
+    {
+      "kind": "flea",
+      "title": { "en": "city-wide vintage sale at the palmer events center.", "de": "city-wide vintage sale im palmer events center.", "tr": "palmer events center'da şehir çapında vintage satış." },
+      "line": { "en": "a vintage market running until 5 pm on sunday. get there early and keep the afternoon free.", "de": "ein vintage-markt bis 17 uhr am sonntag. früh kommen und den nachmittag freihalten.", "tr": "pazar günü 17'ye kadar süren bir vintage pazarı. erken gidin, öğleden sonrayı boş tutun." },
+      "place": { "en": "palmer events center", "de": "palmer events center", "tr": "palmer events center" },
+      "hour": 13, "minute": 0,
+      "why": "City-Wide Vintage Sale at Palmer Events Center, Sat 5 Dec 8:30 am to Sun 6 Dec 5 pm 2026, per a TicketTailor listing; the 1 pm start is a suggestion."
+    }
+  ]
+}
