@@ -1,0 +1,14 @@
+{
+  "city": "philadelphia",
+  "day": "2026-12-05",
+  "sparks": [
+    {
+      "kind": "festival",
+      "title": { "en": "firstival at the franklin institute, free weather science.", "de": "firstival im franklin institute, wetter zum mitmachen.", "tr": "franklin institute'ta firstival, ücretsiz hava bilimi." },
+      "line": { "en": "free weather-science day in franklin hall, 11 to 1. a members-only morning runs separately, so check the public slot before you go.", "de": "kostenloser wettertag in der franklin hall, 11 bis 13 uhr. der vormittag für mitglieder läuft separat, also die öffentliche zeit prüfen.", "tr": "franklin hall'da ücretsiz hava bilimi günü, 11 ile 13 arası. üyelere özel sabah ayrı yapılıyor, bu yüzden genel saati kontrol et." },
+      "place": { "en": "The Franklin Institute", "de": "The Franklin Institute", "tr": "The Franklin Institute" },
+      "hour": 11, "minute": 0,
+      "why": "Firstival at The Franklin Institute, Sat 5 Dec 11:00 to 13:00, Franklin Hall (Northeast Times listing)."
+    }
+  ]
+}

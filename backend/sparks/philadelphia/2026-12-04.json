@@ -1,0 +1,14 @@
+{
+  "city": "philadelphia",
+  "day": "2026-12-04",
+  "sparks": [
+    {
+      "kind": "festival",
+      "title": { "en": "christmas village at love park, open till nine.", "de": "christmas village am love park, bis neun offen.", "tr": "love park'ta christmas village, dokuza kadar açık." },
+      "line": { "en": "german-style open-air holiday market at love park, free entry, food and rides pay as you go. open noon to nine on friday.", "de": "deutscher open-air weihnachtsmarkt am love park, eintritt frei, essen und fahrten nach bezahlung. freitags von zwölf bis neun geöffnet.", "tr": "love park'ta açık hava alman tarzı yılbaşı pazarı, giriş ücretsiz, yiyecek ve atlıkarıncalar ödemeli. cuma günü öğlenden dokuza kadar açık." },
+      "place": { "en": "LOVE Park", "de": "LOVE Park", "tr": "LOVE Park" },
+      "hour": 17, "minute": 0,
+      "why": "Christmas Village runs 21 Nov to 27 Dec at LOVE Park and City Hall, Fri noon to 9 p.m. (visitphilly.com; Northeast Times Christmas Village 2026 listing)."
+    }
+  ]
+}
