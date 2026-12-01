@@ -1,0 +1,15 @@
+{
+  "city": "atlanta",
+  "day": "2026-12-02",
+  "sparks": [
+    {
+      "kind": "jazz",
+      "title": { "en": "jazz legacy project, a duke ellington tribute.", "de": "jazz legacy project, ein duke-ellington-tribut.", "tr": "jazz legacy project, duke ellington'a saygı." },
+      "line": { "en": "a duke ellington tribute at red clay music foundry, 7pm, tickets about $25. a quiet start to the week.", "de": "ein duke-ellington-tribut im red clay music foundry, 19 uhr, tickets etwa 25 dollar. ein ruhiger wochenstart.", "tr": "red clay music foundry'de duke ellington'a saygı, 19:00, bilet yaklaşık 25 dolar. haftaya sakin bir başlangıç." },
+      "place": { "en": "red clay music foundry", "de": "red clay music foundry", "tr": "red clay music foundry" },
+      "hour": 19,
+      "minute": 0,
+      "why": "Jazz Legacy Project, Duke Ellington tribute, Wed 2 Dec 7pm at Red Clay Music Foundry (discoveratlanta.com event listing)."
+    }
+  ]
+}

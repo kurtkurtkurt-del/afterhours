@@ -1,0 +1,15 @@
+{
+  "city": "atlanta",
+  "day": "2026-12-06",
+  "sparks": [
+    {
+      "kind": "football",
+      "title": { "en": "falcons vs lions at mercedes-benz stadium.", "de": "falcons gegen lions im mercedes-benz stadium.", "tr": "falcons – lions, mercedes-benz stadium'da." },
+      "line": { "en": "home game, 1pm kickoff on cbs. the falcons take on the detroit lions; go early for the walk in.", "de": "heimspiel, anpfiff 13 uhr auf cbs. die falcons gegen die detroit lions; früh kommen für den einlass.", "tr": "iç saha maçı, 13:00 vuruşu cbs'de. falcons detroit lions'a karşı; girişe erken gelin." },
+      "place": { "en": "mercedes-benz stadium", "de": "mercedes-benz stadium", "tr": "mercedes-benz stadium" },
+      "hour": 13,
+      "minute": 0,
+      "why": "Falcons vs Detroit Lions, Sun 6 Dec 1pm ET on CBS, Week 13 home game (CBS Atlanta and NFL schedule listings)."
+    }
+  ]
+}
