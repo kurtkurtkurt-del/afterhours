@@ -133,6 +133,7 @@
   "115_photo_requests.sql",
   "116_intro_hints.sql",
   "117_poster_uploads.sql",
+  "118_cities_offered.sql",
   ];
 
   /* A tool, not the site: its words live here, in the three languages. */

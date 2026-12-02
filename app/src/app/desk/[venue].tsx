@@ -11,12 +11,14 @@ import { dayLabel } from '@/data/when';
 import { useRefreshOnFocus } from '@/hooks/useRefresh';
 import { useLang } from '@/i18n';
 import { colors, fonts } from '@/theme/tokens';
+import { closedUnless } from '@/lib/closed';
+import { DESK_ON } from '@/content/flags';
 
 // One room on the desk: the numbers of the last 30 days against the 30 before, the nights
 // on top, the nights ahead (a tap edits, the star puts one on top), the past ones with
 // what they gathered, and the doors to the calendar, the word to your people and the
 // comments. The admin hands the room to someone here.
-export default function VenuePage() {
+function VenuePage() {
   const { venue } = useLocalSearchParams<{ venue: string }>();
   const role = useRole();
   const tick = useRefreshOnFocus();
@@ -158,3 +160,6 @@ const styles = StyleSheet.create({
   starOff: { color: colors.mute },
   pressed: { opacity: 0.6 },
 });
+
+// Closed for the minimum viable product (content/flags.ts).
+export default closedUnless(DESK_ON, VenuePage);

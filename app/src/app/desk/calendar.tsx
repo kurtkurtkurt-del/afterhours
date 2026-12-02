@@ -8,13 +8,15 @@ import { isoDay } from '@/components/DayPicker';
 import { useRefreshOnFocus } from '@/hooks/useRefresh';
 import { useLang } from '@/i18n';
 import { colors, fonts, radius } from '@/theme/tokens';
+import { closedUnless } from '@/lib/closed';
+import { DESK_ON } from '@/content/flags';
 
 const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const;
 
 // The room's month: a grid, weeks from Monday, a dot on every day with a night (red when
 // one is on top), the picked day's nights under it, and + on a free day opens the night
 // form with that day and this room filled in.
-export default function Calendar() {
+function Calendar() {
   const { venue } = useLocalSearchParams<{ venue: string }>();
   const tick = useRefreshOnFocus();
   const { t, tx, up } = useLang();
@@ -133,3 +135,6 @@ const styles = StyleSheet.create({
   plus: { marginTop: 16, height: 48, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.paper, alignItems: 'center', justifyContent: 'center' },
   plusText: { fontFamily: fonts.medium, fontSize: 15, color: colors.paper },
 });
+
+// Closed for the minimum viable product (content/flags.ts).
+export default closedUnless(DESK_ON, Calendar);

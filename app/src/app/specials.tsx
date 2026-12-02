@@ -12,11 +12,13 @@ import { dayLabel } from '@/data/when';
 import { useLang } from '@/i18n';
 import { colors, fonts, radius, barStyle } from '@/theme/tokens';
 import { brand } from '@/theme/layout';
+import { closedUnless } from '@/lib/closed';
+import { SPECIALS_ON } from '@/content/flags';
 
 // All the specialties (owner, 03.11.2026): the fifty occasions as squares, soonest
 // first, with a search line on top. A tap hands the occasion to the connect tab, which
 // opens its deck.
-export default function Specials() {
+function Specials() {
   const { t, up } = useLang();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
@@ -69,3 +71,6 @@ const styles = StyleSheet.create({
   line: { fontFamily: fonts.jet, fontSize: 8.5, letterSpacing: 1, opacity: 0.85, marginTop: 4 },
   none: { fontFamily: fonts.regular, fontSize: 14, color: colors.mute, marginTop: 10 },
 });
+
+// Closed for the minimum viable product (content/flags.ts).
+export default closedUnless(SPECIALS_ON, Specials);

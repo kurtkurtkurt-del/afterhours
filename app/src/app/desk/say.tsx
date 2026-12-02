@@ -7,9 +7,11 @@ import { myVenues, venuePush, venueStats, type MyVenue, type VenueStats } from '
 import { serverText } from '@/lib/serverText';
 import { useLang } from '@/i18n';
 import { colors, fonts } from '@/theme/tokens';
+import { closedUnless } from '@/lib/closed';
+import { DESK_ON } from '@/content/flags';
 
 // A word from the room to its people: one line, one push, once a day (venue_push).
-export default function Say() {
+function Say() {
   const { venue } = useLocalSearchParams<{ venue: string }>();
   const { t, up } = useLang();
   const [room, setRoom] = useState<MyVenue | null>(null);
@@ -66,3 +68,6 @@ const styles = StyleSheet.create({
   previewTitle: { fontFamily: fonts.semibold, fontSize: 14, color: colors.paper },
   previewBody: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 19, color: colors.paper },
 });
+
+// Closed for the minimum viable product (content/flags.ts).
+export default closedUnless(DESK_ON, Say);

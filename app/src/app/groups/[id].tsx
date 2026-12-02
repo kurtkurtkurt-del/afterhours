@@ -57,6 +57,7 @@ import { useLang } from '@/i18n';
 import { colors, fonts, radius, tint, barStyle, scrim, paperTint } from '@/theme/tokens';
 import { brand } from '@/theme/layout';
 import { usePullRefresh } from '@/components/Refresh';
+import { ALBUM_ON } from '@/content/flags';
 
 type Tab = 'trip' | 'swipe' | 'matches' | 'plan' | 'live';
 const ACTIONS = 86;
@@ -170,7 +171,7 @@ export default function GroupScreen() {
     { id: 'invite', label: t('groups.invite.link') },
     { id: 'look', label: t('groups.look') },
     { id: 'chat', label: t('groups.chat') },
-    { id: 'memories', label: t('groups.memories') },
+    ...(ALBUM_ON ? [{ id: 'memories', label: t('groups.memories') }] : []),
     { id: 'live', label: t('groups.tab.live') },
   ];
   const onMore = (k: string) => {
@@ -191,7 +192,7 @@ export default function GroupScreen() {
           <Pressable onPress={() => (shown === home ? (router.canGoBack() ? router.back() : router.replace('/groups')) : setTab(home))} hitSlop={8} style={({ pressed }) => [styles.round, pressed && styles.pressed]} accessibilityRole="button" accessibilityLabel={t('word.back')}>
             <Text style={styles.roundText}>‹</Text>
           </Pressable>
-          <Pressable onPress={() => go('/groups/memories')} onLongPress={() => id && reporting.ask('group', id)} style={styles.headLink} accessibilityRole="button" accessibilityHint={t('groups.memories.hint')}>
+          <Pressable onPress={ALBUM_ON ? () => go('/groups/memories') : undefined} onLongPress={() => id && reporting.ask('group', id)} style={styles.headLink} accessibilityRole="button" accessibilityHint={ALBUM_ON ? t('groups.memories.hint') : undefined}>
             {group ? <GroupBadge emoji={group.emoji} color={group.color} cover={group.cover_path} size={32} /> : null}
             <Text style={styles.name} numberOfLines={1}>{group?.name ?? '…'}</Text>
           </Pressable>
@@ -633,7 +634,7 @@ function PlanTab({ id, me, top, groupName }: { id: string; me: string; top: numb
             <View style={styles.planButtons}>
               {plan.ticket_url ? <Button label={t('groups.plan.buy')} onPress={() => Linking.openURL(plan.ticket_url!).catch(() => {})} /> : null}
               <View style={styles.flyerLinks}>
-                <Text style={styles.flyerLink} onPress={() => router.push({ pathname: '/groups/album', params: { id, event: plan.id } })}>{t('groups.album')}</Text>
+                {ALBUM_ON ? <Text style={styles.flyerLink} onPress={() => router.push({ pathname: '/groups/album', params: { id, event: plan.id } })}>{t('groups.album')}</Text> : null}
                 <Text style={styles.flyerLink} onPress={() => act(planSet(id, null))}>{t('groups.plan.drop')}</Text>
               </View>
             </View>

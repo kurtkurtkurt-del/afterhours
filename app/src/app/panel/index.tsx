@@ -11,6 +11,7 @@ import { overview, useRole, isStaff, type Overview } from '@/data/staff';
 import { useRefreshOnFocus } from '@/hooks/useRefresh';
 import { useLang, type Key } from '@/i18n';
 import { colors, fonts } from '@/theme/tokens';
+import { DESK_ON, DJS_ON } from '@/content/flags';
 
 // The panel: for an admin or a community manager, opened from the panel mark beside the
 // gear on the account page (11.10.2026; until then a sixth tab). Numbers on top, then
@@ -44,7 +45,7 @@ export default function PanelScreen() {
     );
   }
   // A community manager has the desk instead (97): their rooms, not the whole panel.
-  if (role === 'community_manager') return <Redirect href="/desk" />;
+  if (role === 'community_manager') return DESK_ON ? <Redirect href="/desk" /> : <Redirect href="/flow" />;
   const admin = role === 'admin';
   const go = (href: Href) => () => router.push(href);
   const numbers: [Key, number | null | undefined][] = [
@@ -82,7 +83,7 @@ export default function PanelScreen() {
       <Panel>
         <Row label={t('staff.night.new')} hint={t('staff.night.new.hint')} right={<Mark kind="more" />} onPress={go('/panel/night')} />
         <Row label={t('staff.venue.new')} hint={t('staff.venue.new.hint')} right={<Mark kind="more" />} onPress={go('/panel/venue')} />
-        <Row label={t('staff.dj.new')} hint={t('staff.dj.new.hint')} right={<Mark kind="more" />} onPress={go('/panel/dj')} />
+        {DJS_ON ? <Row label={t('staff.dj.new')} hint={t('staff.dj.new.hint')} right={<Mark kind="more" />} onPress={go('/panel/dj')} /> : null}
       </Panel>
 
       <Section title={t('staff.watch')} />
@@ -92,7 +93,7 @@ export default function PanelScreen() {
         <Row label={t('staff.reported')} hint={t('staff.reported.hint')} right={o?.reported ? <Value text={String(o.reported)} more /> : <Mark kind="more" />} onPress={go('/panel/reported')} />
         <Row label={t('staff.reports')} hint={t('staff.reports.hint')} right={reports ? <Value text={String(reports)} more /> : <Mark kind="more" />} onPress={go('/panel/reports')} />
         <Row label={t('staff.appeals')} hint={t('staff.appeals.hint')} right={appeals ? <Value text={String(appeals)} more /> : <Mark kind="more" />} onPress={go('/panel/appeals')} />
-        <Row label={t('staff.djs.waiting')} hint={t('staff.djs.waiting.hint')} right={djs ? <Value text={String(djs)} more /> : <Mark kind="more" />} onPress={go('/panel/djs')} />
+        {DJS_ON ? <Row label={t('staff.djs.waiting')} hint={t('staff.djs.waiting.hint')} right={djs ? <Value text={String(djs)} more /> : <Mark kind="more" />} onPress={go('/panel/djs')} /> : null}
         <Row label={t('staff.comments')} hint={t('staff.comments.hint')} right={<Mark kind="more" />} onPress={go('/panel/comments')} />
       </Panel>
 
@@ -100,7 +101,7 @@ export default function PanelScreen() {
         <>
           <Section title={t('staff.admin')} />
           <Panel>
-            <Row label={t('desk.open')} hint={t('desk.open.hint')} right={<Mark kind="more" />} onPress={go('/desk')} />
+            {DESK_ON ? <Row label={t('desk.open')} hint={t('desk.open.hint')} right={<Mark kind="more" />} onPress={go('/desk')} /> : null}
             <Row label={t('staff.people')} hint={t('staff.people.hint')} right={<Mark kind="more" />} onPress={go('/panel/people')} />
             <Row label={t('staff.feedback')} hint={t('staff.feedback.hint')} right={<Mark kind="more" />} onPress={go('/panel/feedback')} />
             <Row label={t('staff.log')} hint={t('staff.log.hint')} right={<Mark kind="more" />} onPress={go('/panel/log')} />

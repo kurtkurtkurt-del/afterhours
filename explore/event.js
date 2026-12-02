@@ -150,7 +150,7 @@
     /* A hand-picked night carries its most famous song (featured.js,
        when the page loads it); the chip plays the Apple Music preview. */
     const handPicked = (window.FEATURED || []).find((f) => f.slug === e.slug);
-    if (handPicked && handPicked.song && handPicked.artist) previewChip(frame, handPicked);
+    if (handPicked && handPicked.song && handPicked.artist && !(window.AH && AH.off && AH.off.listen)) previewChip(frame, handPicked); /* listen is off in the mvp, i18n.js */
     /* "who is this?" and listen, top right of the photo, the same two the app shows on
        every card and night page (26.10.2026): read from the database for this one night */
     if (e.id && window.AH && AH.mode === "live" && AH.request) extras(frame, e, !!handPicked);
@@ -415,7 +415,8 @@
     const box = el("div", "cs-extras");
     frame.appendChild(box);
     const post = (fn, body) => AH.request("/rpc/" + fn, { method: "POST", body: JSON.stringify(body) });
-    post("about_for", { p_events: [e.id], p_lang: AH.lang || "en" }).then((rows) => {
+    const off = AH.off || {}; /* the mvp switches, i18n.js */
+    if (!off.about) post("about_for", { p_events: [e.id], p_lang: AH.lang || "en" }).then((rows) => {
       const a = rows && rows[0];
       if (!a) return;
       const ask = el("button", "cs-ask", AH.t("night.about.ask"));
@@ -423,7 +424,7 @@
       ask.addEventListener("click", () => aboutPanel(a));
       box.insertBefore(ask, box.firstChild);
     }).catch(() => {});
-    if (hasChip) return; /* a hand-picked night already plays its song at the foot of the poster */
+    if (hasChip || off.listen) return; /* a hand-picked night already plays its song at the foot of the poster */
     post("previews_for", { p_events: [e.id] }).then((rows) => {
       const p = rows && rows[0];
       if (!p || !p.preview_url) return;

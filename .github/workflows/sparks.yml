@@ -10,8 +10,10 @@ on:
   push:
     branches: [main]
     paths: ["backend/sparks/**"]
-  schedule:
-    - cron: "40 1 * * *"
+  # mvp (02.12.2026): the agent sparks are switched off (app/src/content/flags.ts), so the schedule is too.
+  # Uncomment the lines below to bring it back; workflow_dispatch still runs it by hand.
+  # schedule:
+  #   - cron: "40 1 * * *"
   workflow_dispatch:
 
 jobs:

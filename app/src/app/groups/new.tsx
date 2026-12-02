@@ -38,6 +38,7 @@ import { allCities, type Place } from '@/data/staff';
 import { useLang } from '@/i18n';
 import { colors, fonts, radius, barStyle } from '@/theme/tokens';
 import { brand } from '@/theme/layout';
+import { MVP_CITIES, TRAVEL_ON } from '@/content/flags';
 
 // Making a group (/groups/new, ?with=<ids> from a suggestion), or its look (?id=…):
 // cover, name, sign, colour, and at the end who is in, leave, delete. The city and the
@@ -65,7 +66,8 @@ export default function GroupEdit() {
         }, (e) => setSaid({ text: why(e), bad: true }))
       : Promise.resolve();
   useEffect(() => {
-    allCities().then(setCities, () => {});
+    // mvp: a group is pinned to a city the service offers (content/flags.ts), or to none
+    allCities().then((all) => setCities(all.filter((c) => !MVP_CITIES || MVP_CITIES.includes(c.slug))), () => {});
     friendsList().then((l) => setFriends(l.filter((r) => r.status === 'accepted')), () => {});
     load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -217,7 +219,7 @@ function Wizard({ f, set, cities, friends, picked, toggle, said, busy, save }: {
             </View>
             {/* friends or travel (12.10.2026): a trip gets a route instead of a city */}
             <View style={styles.kinds}>
-              {(['lasting', 'travel'] as const).map((k) => {
+              {(TRAVEL_ON ? (['lasting', 'travel'] as const) : (['lasting'] as const)).map((k) => {
                 const on = (f.kind === 'travel') === (k === 'travel');
                 return (
                   <Pressable key={k} onPress={() => set({ kind: k })} accessibilityRole="radio" accessibilityState={{ selected: on }} style={[styles.kindCard, on && styles.kindCardOn]}>

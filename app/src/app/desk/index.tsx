@@ -8,11 +8,13 @@ import { myVenues, type MyVenue } from '@/data/venues';
 import { useRefreshOnFocus } from '@/hooks/useRefresh';
 import { useLang } from '@/i18n';
 import { colors, fonts } from '@/theme/tokens';
+import { closedUnless } from '@/lib/closed';
+import { DESK_ON } from '@/content/flags';
 
 // The venue desk (97_venue_desk.sql, owner 26.10.2026): what a community manager sees
 // instead of the staff panel. Their rooms with this month's numbers; under them what to
 // make, and the other rooms to talk to. The admin reaches it from the panel.
-export default function Desk() {
+function Desk() {
   const role = useRole();
   const tick = useRefreshOnFocus();
   const { t, up } = useLang();
@@ -82,3 +84,6 @@ const styles = StyleSheet.create({
   note: { fontFamily: fonts.regular, fontSize: 12, color: colors.mute, marginTop: 8 },
   pad: { height: 20 },
 });
+
+// Closed for the minimum viable product (content/flags.ts).
+export default closedUnless(DESK_ON, Desk);

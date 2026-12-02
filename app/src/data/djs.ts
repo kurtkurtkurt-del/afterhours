@@ -2,12 +2,14 @@ import { supabase } from '@/lib/supabase';
 import { must, outbox, pendingJobs, remember, send } from '@/lib/offline';
 import { djs as localDjs, sets as localSets, type Dj, type DjSet } from '@/content/djs';
 import { SAMPLES } from '@/content/samples';
+import { DJS_ON } from '@/content/flags';
 
 // 20_djs.sql: djs, dj_sets, dj_follows. Local samples when the table is empty or offline.
 const photos: Record<string, number> = Object.fromEntries(localDjs.map((d) => [d.id, d.photo]));
 const fallbackPhoto = localDjs[0].photo;
 
 export async function loadDjs(): Promise<{ djs: Dj[]; sets: DjSet[]; live: boolean }> {
+  if (!DJS_ON) return { djs: [], sets: [], live: false }; // off for the mvp: no dj anywhere
   // Raw rows are cached (photo numbers change between releases and are mapped every time).
   const raw = await remember('djs', '', async () => {
     const [a, b, c] = await Promise.all([
@@ -83,6 +85,7 @@ export async function setFollow(slug: string, on: boolean) {
 
 // Slugs of the DJs you follow (saved copy offline, waiting follows included).
 export async function followedSlugs(): Promise<string[]> {
+  if (!DJS_ON) return [];
   const data = await remember('djFollows', '', async () => {
     const rows = (await must(supabase.from('dj_follows').select('djs!inner(slug)'))) ?? [];
     return (rows as unknown as { djs: { slug: string } | { slug: string }[] }[]).flatMap((r) => (Array.isArray(r.djs) ? r.djs : [r.djs]).map((d) => d.slug));

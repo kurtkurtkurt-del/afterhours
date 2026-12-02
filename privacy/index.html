@@ -18,9 +18,9 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="../favicon-180.png" />
   <link rel="manifest" href="../manifest.webmanifest" />
-  <link rel="stylesheet" href="../fonts/fonts.css?v=205" />
-  <link rel="stylesheet" href="../style.css?v=205" />
-  <script src="../i18n.js?v=205"></script>
+  <link rel="stylesheet" href="../fonts/fonts.css?v=206" />
+  <link rel="stylesheet" href="../style.css?v=206" />
+  <script src="../i18n.js?v=206"></script>
 </head>
 <body>
 
@@ -45,57 +45,61 @@
     <section class="account">
       <p class="account-title">In short</p>
       <p class="help-text">
-        afterhours works without an account: you can look at the nights, the map and the djs as a guest.
-        With an account (or a guest session in the app) we keep only what the product needs to work:
-        your email, your handle, the nights you kept, your check-ins, your friendships, and what you wrote in a room.
-        Nothing you let go is ever shown to anyone. Who liked what is open to nobody, not even to us one by one.
+        afterhours is free and non-commercial: no advertising, no tracking, nothing sold.
+        You can look at the nights on the website without an account and try the app as a guest, without an email address.
+        With an account we keep only what the features you use need.
+        Nothing you let go is ever shown to anyone. You can download and delete what we hold about you yourself.
+        The minimum age is 16.
       </p>
     </section>
 
     <section class="account">
       <p class="account-title">What we keep, and why</p>
       <p class="help-text">
-        <strong>Email and password</strong> — to sign you in. Stored by Supabase (our database and authentication provider, servers in Frankfurt, EU). Guests in the app get an anonymous account with no email.<br />
-        <strong>Profile</strong> — handle, display name, one line, home city. Your handle is how friends find you; you can turn off being findable by strangers in settings.<br />
+        <strong>Email and password</strong> — to sign you in. Stored by Supabase (our database and authentication provider; our project runs in Frankfurt, EU); the password only as a hash. Guests in the app get an anonymous account with no email, deleted after 30 days unused.<br />
+        <strong>Sign-in with Google</strong> — if you choose it, Google confirms who you are and passes us your email address, your name and the address of your profile picture; we never receive your password.<br />
+        <strong>Profile</strong> — handle, display name, one line and a text about you, city, links, a photo. Your handle is how friends find you; you can turn off being findable by strangers in settings. Your photo is seen by confirmed friends, by people you sent a request to and, while you are findable, by members who open your card by its handle. Your links are seen by confirmed friends only.<br />
         <strong>Swipes</strong> — kept and let-go nights, so the deck does not repeat itself. Kept nights are visible to confirmed friends only if you allow it. Let-go nights are visible to no one.<br />
-        <strong>Check-ins</strong> — that you were at a night, the time, and (only if you allowed location) where you stood, so the card can be issued. Visible to you, to confirmed friends if you allow it, and as an initial to the others in the same room.<br />
-        <strong>Room posts</strong> — up to 200 characters, readable only by the people who checked in to the same night, frozen 48 hours after the night.<br />
-        <strong>Sign-in with Google or Apple</strong> — if you choose it in the app, Google or Apple confirm who you are and pass us your email; we do not receive your password there. Deleting your account on an iPhone also withdraws the Apple sign-in.<br />
-        <strong>Messages, groups, sparks and posts</strong> — direct messages between confirmed friends, group chats, plans and album photos, the sparks you start and the answers to them, posts with their likes and comments, who-is-coming answers and whether you got a ticket. Visible only to the people each one is for.<br />
-        <strong>Reports and blocks</strong> — what you report and whom you block, so the team can act and the block holds both ways. Errors the app runs into are kept for 30 days to fix them.<br />
-        <strong>Friendships</strong> — requests and confirmations.<br />
-        <strong>Your photograph</strong> — if you choose one in the app. Visible to you and to your confirmed friends, to nobody else. Removing it, or deleting your account from the app, removes the file.<br />
-        <strong>Notifications</strong> — if you allow them in the app. We keep your phone's push address, the app language and the phone's time zone (for quiet hours), and send a fixed sentence with a name (never the text of a message) through Expo's push service (Expo, 650 Castro St, Mountain View, USA; Google Firebase on Android, Apple on iPhone). Each kind can be switched off in the settings. Signing out or deleting your account removes the push address.<br />
-        <strong>Location</strong> — in the app, only while it is open, only when you allow it, to show nights near you and to check in. It is not stored except as part of a check-in.<br />
-        <strong>Background music</strong> — off by default; your choice of genre is stored on your device only.
+        <strong>Who is coming</strong> — your answer to a night (in, maybe, out), seen by confirmed friends only. Whether you got a ticket, if the app asks, stays with you; we never see a purchase.<br />
+        <strong>Friendships and blocks</strong> — requests, confirmations and whom you blocked. A block holds both ways and the other person is not told. Where the app shows your people as a map, friends see you there with the city from your profile; friends of friends see only a nameless dot, and nothing if you turn off being findable.<br />
+        <strong>Direct messages</strong> — between confirmed friends only. Encrypted in transit, not end to end; we do not read along.<br />
+        <strong>Groups</strong> — who is a member, invitations, your answers in the shared deck and the lines in the group chat. Seen by the members of the group.<br />
+        <strong>Sparks</strong> — the meetups you start (kind, title, time, place, reach) and who said in. Seen by the friends, and depending on the reach their friends, the spark goes to.<br />
+        <strong>Check-ins and cards</strong> — that you were at a night, the time, your card number and (only if you allowed location) where you stood. Visible to you, to confirmed friends if you allow it, and as an initial to the others who checked in to the same night.<br />
+        <strong>Room and comments</strong> — where a night has a room or comments, the lines you write. The room is read only by people who checked in to the same night; comments are public under your handle.<br />
+        <strong>Location</strong> — in the app, only while it is open, only when you allow it, to find the nights near you and show you on the map. It is stored only as part of a check-in, or as the meeting point of a spark you start with a place.<br />
+        <strong>Notifications</strong> — if you allow them in the app. We keep your phone's push address, the app language and the phone's time zone (for quiet hours), and send a fixed sentence with a name (never the text of a message) through Expo's push service (650 Industries, Inc., USA) and Google Firebase. Each kind can be switched off in the settings. Signing out or deleting your account removes the push address.<br />
+        <strong>Reports and closed accounts</strong> — what was reported, by whom, and a copy of the reported content, kept until a year after the report once it is settled. A short word list puts content forward for review; it removes nothing, a person always decides. A closed account can object in the app. If a closed account deletes itself, a hash of its email address and its handle stay, so the ban holds.<br />
+        <strong>Feedback and errors</strong> — what you write in the feedback form, with a way to reach you if you leave one. If the app crashes, the error message, platform and app version are kept for 30 days in our own database.<br />
+        <strong>On your device</strong> — no cookies. Your sign-in, your language and a copy of recently loaded content are stored on the device so the site and the app work, also offline.
       </p>
     </section>
 
     <section class="account">
       <p class="account-title">What we do not do</p>
       <p class="help-text">
-        No advertising, no advertising id, no analytics sdk, no tracking across apps or sites, no selling or sharing of personal data.
-        Besides the sign-in and push services above, the app talks to: Supabase (database, sign-in, files), Ticketmaster (public event listings, no personal data sent; a ticket link opens their page), Esri (map tiles for the area you look at; no personal data is sent, only the tile coordinates), and Apple Music (or Deezer) when you tap listen on a night: the 30 second preview streams from their servers, which see your ip address, nothing else.
+        No advertising, no advertising id, no analytics sdk, no tracking across apps or sites, no selling or sharing of personal data for advertising.
+        Besides Supabase and the sign-in and push services above, your device talks directly to: GitHub Pages (hosts the website and the web app), Ticketmaster (event images; a ticket link opens their page, and we never learn whether you buy), Esri (map tiles for the area you look at), Wikimedia (city photos), and Open-Meteo and TheSportsDB (weather and match dates for spark suggestions). They see your ip address and the requested file, not your account.
       </p>
     </section>
 
     <section class="account">
       <p class="account-title">Your rights</p>
       <p class="help-text">
-        You can see everything we hold about you in the app (settings → download my data) or on this site (settings → export).
-        You can delete your account in the app (settings → delete account) or on this site (<a href="../settings/index.html">settings</a>). Deletion removes your profile, swipes, check-ins, friendships, messages, posts, sparks and photos at once; a group you started passes to its longest member. Comments, room posts and group chat lines stay, with your name replaced by "someone".
-        Under the GDPR you also have the right to correction, restriction, portability and objection; write to the address in the <a href="../impressum/index.html">impressum</a>.
+        You can download everything we hold about you in the app (settings → download my data) or on this site (<a href="../settings/index.html">settings</a>).
+        You can delete your account in the app (settings → delete account), on this site in settings, or with only your email on the <a href="../delete/index.html">delete</a> page. Deletion removes your profile, swipes, answers, check-ins, friendships, direct messages (the whole thread), your lines in group chats and rooms, your sparks and your photo at once; a group you started passes to its longest member. What stays: a public comment on a night, with your name replaced by "someone"; feedback, without a link to you; reports and moderation records until their period ends; and backup copies for up to 30 days (encrypted member data) or 90 days (public content).
+        Under the GDPR you also have the right to correction, restriction, portability and objection, and to complain to a data protection authority; write to the address in the <a href="../impressum/index.html">impressum</a>.
       </p>
     </section>
 
     <section class="account">
       <p class="account-title">Hosting</p>
       <p class="help-text">
-        This site is hosted on GitHub Pages (GitHub B.V., Amsterdam). Server logs (ip address, time, requested file, browser) are processed by GitHub for security and stability. The app is distributed through Google Play and, later, the App Store; their own privacy terms apply to the download.
+        This site and the web app are hosted on GitHub Pages (GitHub, Inc., USA). Server logs (ip address, time, requested file, browser) are processed by GitHub for security and stability. Nightly backups are stored with GitHub as well; the one with member data is encrypted. The app is distributed through Google Play; Google's own privacy terms apply to the download.
       </p>
     </section>
 
-    <p class="legal-date">Last updated: 20.10.2026 · draft</p>
+    <p class="legal-date">Last updated: 02.12.2026 · draft</p>
     </div>
     <div data-lang-block="de" lang="de" style="display: contents">
     <p class="legal-warning">Zusammenfassung. Verbindlich ist die deutsche Seite <a href="../datenschutz/index.html">datenschutz</a>.</p>
@@ -104,57 +108,61 @@
     <section class="account">
       <p class="account-title">Kurz gesagt</p>
       <p class="help-text">
-        afterhours funktioniert ohne Konto: Die Nächte, die Karte und die DJs kannst du dir als Gast ansehen.
-        Mit einem Konto (oder einer Gastsitzung in der App) speichern wir nur, was das Produkt zum Funktionieren braucht:
-        deine E-Mail, dein Handle, die Nächte, die du behalten hast, deine Check-ins, deine Freundschaften und das, was du in einem Raum geschrieben hast.
-        Was du ziehen lässt, wird niemals jemandem gezeigt. Wer was gemocht hat, steht niemandem offen, im Einzelnen nicht einmal uns.
+        afterhours ist kostenlos und nicht kommerziell: keine Werbung, kein Tracking, nichts wird verkauft.
+        Die Nächte auf der Website siehst du ohne Konto, und die App kannst du als Gast ohne E-Mail-Adresse ausprobieren.
+        Mit einem Konto speichern wir nur, was die Funktionen brauchen, die du benutzt.
+        Was du ziehen lässt, wird niemals jemandem gezeigt. Was wir über dich gespeichert haben, kannst du selbst herunterladen und selbst löschen.
+        Das Mindestalter ist 16 Jahre.
       </p>
     </section>
 
     <section class="account">
       <p class="account-title">Was wir speichern und warum</p>
       <p class="help-text">
-        <strong>E-Mail und Passwort</strong> — um dich anzumelden. Gespeichert bei Supabase (unserem Anbieter für Datenbank und Authentifizierung, Server in Frankfurt, EU). Gäste in der App erhalten ein anonymes Konto ohne E-Mail.<br />
-        <strong>Profil</strong> — Handle, Anzeigename, eine Zeile, Heimatstadt. Über dein Handle finden dich Freunde; in den Einstellungen kannst du abschalten, dass Fremde dich finden können.<br />
+        <strong>E-Mail und Passwort</strong> — um dich anzumelden. Gespeichert bei Supabase (unserem Anbieter für Datenbank und Anmeldung; unser Projekt läuft in Frankfurt, EU); das Passwort nur als Hash. Gäste in der App erhalten ein anonymes Konto ohne E-Mail, das nach 30 Tagen ohne Nutzung gelöscht wird.<br />
+        <strong>Anmeldung mit Google</strong> — wenn du sie wählst, bestätigt Google, wer du bist, und gibt uns deine E-Mail-Adresse, deinen Namen und die Adresse deines Profilbilds; dein Passwort erhalten wir nie.<br />
+        <strong>Profil</strong> — Handle, Anzeigename, eine Zeile und ein Text über dich, Stadt, Links, ein Foto. Über dein Handle finden dich Freunde; in den Einstellungen kannst du abschalten, dass Fremde dich finden. Dein Foto sehen bestätigte Freunde, Personen, denen du eine Anfrage geschickt hast, und, solange du auffindbar bist, Mitglieder, die deine Karte über das Handle öffnen. Deine Links sehen nur bestätigte Freunde.<br />
         <strong>Swipes</strong> — behaltene und ziehen gelassene Nächte, damit sich der Stapel nicht wiederholt. Behaltene Nächte sind für bestätigte Freunde nur sichtbar, wenn du es erlaubst. Ziehen gelassene Nächte sieht niemand.<br />
-        <strong>Check-ins</strong> — dass du bei einer Nacht warst, die Uhrzeit und (nur wenn du den Standort erlaubt hast) wo du gestanden hast, damit die Karte ausgestellt werden kann. Sichtbar für dich, für bestätigte Freunde, wenn du es erlaubst, und als Initiale für die anderen im selben Raum.<br />
-        <strong>Beiträge im Raum</strong> — bis zu 200 Zeichen, lesbar nur für die Menschen, die bei derselben Nacht eingecheckt haben, eingefroren 48 Stunden nach der Nacht.<br />
-        <strong>Anmeldung mit Google oder Apple</strong> — wenn du sie in der App wählst, bestätigen Google oder Apple, wer du bist, und geben uns deine E-Mail; dein Passwort dort erhalten wir nicht. Löschst du dein Konto auf dem iPhone, wird auch die Apple-Anmeldung widerrufen.<br />
-        <strong>Nachrichten, Gruppen, Sparks und Posts</strong> — Direktnachrichten zwischen bestätigten Freunden, Gruppenchats, Pläne und Albumfotos, die Sparks, die du startest, und die Antworten darauf, Posts mit ihren Likes und Kommentaren, Antworten auf „wer kommt“ und ob du ein Ticket hast. Sichtbar nur für die Menschen, für die sie bestimmt sind.<br />
-        <strong>Meldungen und Blockierungen</strong> — was du meldest und wen du blockierst, damit das Team handeln kann und die Blockierung in beide Richtungen gilt. Fehler, auf die die App stößt, werden 30 Tage aufbewahrt, um sie zu beheben.<br />
-        <strong>Freundschaften</strong> — Anfragen und Bestätigungen.<br />
-        <strong>Dein Foto</strong> — wenn du in der App eines wählst. Sichtbar für dich und für deine bestätigten Freunde, für sonst niemanden. Wenn du es entfernst oder dein Konto in der App löschst, wird die Datei entfernt.<br />
-        <strong>Benachrichtigungen</strong> — wenn du sie in der App erlaubst. Wir speichern die Push-Adresse deines Telefons, die App-Sprache und die Zeitzone des Telefons (für die Ruhezeiten) und schicken die Nachricht über den Push-Dienst von Expo (Expo, 650 Castro St, Mountain View, USA; auf Android über Google Firebase, auf dem iPhone über Apple). Jede Art lässt sich in den Einstellungen abschalten. Abmelden oder das Konto löschen entfernt die Push-Adresse.<br />
-        <strong>Standort</strong> — in der App, nur solange sie geöffnet ist, nur wenn du es erlaubst, um Nächte in deiner Nähe zu zeigen und um einzuchecken. Er wird nicht gespeichert, außer als Teil eines Check-ins.<br />
-        <strong>Hintergrundmusik</strong> — standardmäßig aus; deine Genre-Auswahl wird nur auf deinem Gerät gespeichert.
+        <strong>Wer kommt</strong> — deine Antwort zu einer Nacht (dabei, vielleicht, nicht), sichtbar nur für bestätigte Freunde. Ob du ein Ticket hast, falls die App fragt, bleibt bei dir; einen Kauf sehen wir nie.<br />
+        <strong>Freundschaften und Blockierungen</strong> — Anfragen, Bestätigungen und wen du blockiert hast. Eine Blockierung gilt in beide Richtungen, und die andere Person erfährt davon nichts. Wo die App deine Leute als Karte zeigt, sehen Freunde dich dort mit der Stadt aus deinem Profil; deren Freunde sehen nur einen namenlosen Punkt, und nichts, wenn du abschaltest, dass man dich findet.<br />
+        <strong>Direktnachrichten</strong> — nur zwischen bestätigten Freunden. Auf dem Transportweg verschlüsselt, nicht Ende-zu-Ende; wir lesen nicht mit.<br />
+        <strong>Gruppen</strong> — wer Mitglied ist, Einladungen, eure Antworten im gemeinsamen Stapel und die Zeilen im Gruppenchat. Sichtbar für die Mitglieder der Gruppe.<br />
+        <strong>Sparks</strong> — die Treffen, die du startest (Art, Titel, Zeit, Ort, Reichweite), und wer zugesagt hat. Sichtbar für die Freunde und, je nach Reichweite, deren Freunde, an die der Spark geht.<br />
+        <strong>Check-ins und Karten</strong> — dass du bei einer Nacht warst, die Uhrzeit, deine Kartennummer und (nur wenn du den Standort erlaubt hast) wo du gestanden hast. Sichtbar für dich, für bestätigte Freunde, wenn du es erlaubst, und als Initiale für die anderen, die bei derselben Nacht eingecheckt haben.<br />
+        <strong>Raum und Kommentare</strong> — wo es zu einer Nacht einen Raum oder Kommentare gibt, die Zeilen, die du schreibst. Den Raum lesen nur Menschen, die bei derselben Nacht eingecheckt haben; Kommentare sind unter deinem Handle öffentlich.<br />
+        <strong>Standort</strong> — in der App, nur solange sie geöffnet ist, nur wenn du es erlaubst, um Nächte in deiner Nähe zu finden und dich auf der Karte zu zeigen. Gespeichert wird er nur als Teil eines Check-ins oder als Treffpunkt eines Sparks, den du mit Ort startest.<br />
+        <strong>Benachrichtigungen</strong> — wenn du sie in der App erlaubst. Wir speichern die Push-Adresse deines Telefons, die App-Sprache und die Zeitzone des Telefons (für die Ruhezeiten) und schicken einen festen Satz mit einem Namen (nie den Text einer Nachricht) über den Push-Dienst von Expo (650 Industries, Inc., USA) und Google Firebase. Jede Art lässt sich in den Einstellungen abschalten. Abmelden oder das Konto löschen entfernt die Push-Adresse.<br />
+        <strong>Meldungen und gesperrte Konten</strong> — was gemeldet wurde, von wem, und eine Kopie des gemeldeten Inhalts, aufbewahrt bis ein Jahr nach der Meldung, sobald sie erledigt ist. Eine kurze Wortliste legt Inhalte zur Prüfung vor; sie entfernt nichts, es entscheidet immer ein Mensch. Ein gesperrtes Konto kann in der App Einspruch einlegen. Löscht sich ein gesperrtes Konto selbst, bleiben ein Hashwert der E-Mail-Adresse und das Handle, damit die Sperre hält.<br />
+        <strong>Feedback und Fehler</strong> — was du ins Feedback-Formular schreibst, mit einem Weg, dich zu erreichen, wenn du einen hinterlässt. Stürzt die App ab, werden Fehlermeldung, Plattform und App-Version 30 Tage in unserer eigenen Datenbank aufbewahrt.<br />
+        <strong>Auf deinem Gerät</strong> — keine Cookies. Deine Anmeldung, deine Sprache und eine Kopie zuletzt geladener Inhalte liegen auf dem Gerät, damit Website und App funktionieren, auch ohne Netz.
       </p>
     </section>
 
     <section class="account">
       <p class="account-title">Was wir nicht tun</p>
       <p class="help-text">
-        Keine Werbung, keine Werbe-ID, kein Analyse-SDK, kein Tracking über Apps oder Websites hinweg, kein Verkauf und keine Weitergabe personenbezogener Daten.
-        Neben den oben genannten Anmelde- und Push-Diensten spricht die App mit: Supabase (Datenbank, Anmeldung, Dateien), Ticketmaster (öffentliche Veranstaltungslisten, es werden keine personenbezogenen Daten gesendet; ein Ticket-Link öffnet deren Seite), Esri (Kartenkacheln für das Gebiet, das du dir ansiehst; es werden keine personenbezogenen Daten gesendet, nur die Koordinaten der Kacheln) und Apple Music (oder Deezer), wenn du bei einer Nacht auf „listen“ tippst: die 30-Sekunden-Vorschau kommt von deren Servern, die deine IP-Adresse sehen, sonst nichts.
+        Keine Werbung, keine Werbe-ID, kein Analyse-SDK, kein Tracking über Apps oder Websites hinweg, kein Verkauf und keine Weitergabe personenbezogener Daten zu Werbezwecken.
+        Neben Supabase und den oben genannten Anmelde- und Push-Diensten spricht dein Gerät direkt mit: GitHub Pages (Hosting der Website und der Web-App), Ticketmaster (Bilder der Veranstaltungen; ein Ticket-Link öffnet deren Seite, und wir erfahren nie, ob du kaufst), Esri (Kartenkacheln für das Gebiet, das du dir ansiehst), Wikimedia (Stadtfotos) sowie Open-Meteo und TheSportsDB (Wetter und Spieltermine für Spark-Vorschläge). Sie sehen deine IP-Adresse und die angefragte Datei, nicht dein Konto.
       </p>
     </section>
 
     <section class="account">
       <p class="account-title">Deine Rechte</p>
       <p class="help-text">
-        Alles, was wir über dich gespeichert haben, kannst du in der App (Einstellungen → meine Daten herunterladen) oder auf dieser Seite (Einstellungen → Export) einsehen.
-        Dein Konto kannst du in der App (Einstellungen → Konto löschen) oder auf dieser Seite (<a href="../settings/index.html">Einstellungen</a>) löschen. Die Löschung entfernt dein Profil, deine Swipes, Check-ins, Freundschaften, Nachrichten, Posts, Sparks und Fotos sofort; eine Gruppe, die du gegründet hast, geht an ihr ältestes Mitglied. Kommentare, Beiträge im Raum und Zeilen im Gruppenchat bleiben, wobei dein Name durch „jemand“ ersetzt wird.
-        Nach der DSGVO hast du außerdem das Recht auf Berichtigung, Einschränkung, Datenübertragbarkeit und Widerspruch; schreib an die Adresse im <a href="../impressum/index.html">Impressum</a>.
+        Alles, was wir über dich gespeichert haben, kannst du in der App (Einstellungen → meine Daten herunterladen) oder auf dieser Seite (<a href="../settings/index.html">Einstellungen</a>) herunterladen.
+        Dein Konto löschst du in der App (Einstellungen → Konto löschen), auf dieser Seite in den Einstellungen oder nur mit deiner E-Mail auf der Seite <a href="../delete/index.html">Konto löschen</a>. Die Löschung entfernt dein Profil, deine Swipes, Antworten, Check-ins, Freundschaften, Direktnachrichten (den ganzen Verlauf), deine Zeilen in Gruppenchats und Räumen, deine Sparks und dein Foto sofort; eine Gruppe, die du gegründet hast, geht an ihr ältestes Mitglied. Es bleibt: ein öffentlicher Kommentar zu einer Nacht, wobei dein Name durch „someone“ ersetzt wird; Feedback, ohne Verbindung zu dir; Meldungen und Moderationsvermerke bis zum Ende ihrer Frist; und Kopien in den Sicherungen für bis zu 30 Tage (verschlüsselte Mitgliederdaten) beziehungsweise 90 Tage (öffentliche Inhalte).
+        Nach der DSGVO hast du außerdem das Recht auf Berichtigung, Einschränkung, Datenübertragbarkeit und Widerspruch und das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren; schreib an die Adresse im <a href="../impressum/index.html">Impressum</a>.
       </p>
     </section>
 
     <section class="account">
       <p class="account-title">Hosting</p>
       <p class="help-text">
-        Diese Seite wird bei GitHub Pages (GitHub B.V., Amsterdam) gehostet. Server-Logs (IP-Adresse, Uhrzeit, aufgerufene Datei, Browser) werden von GitHub für Sicherheit und Stabilität verarbeitet. Die App wird über Google Play und später über den App Store vertrieben; für den Download gelten deren eigene Datenschutzbestimmungen.
+        Diese Seite und die Web-App werden bei GitHub Pages (GitHub, Inc., USA) gehostet. Server-Logs (IP-Adresse, Uhrzeit, aufgerufene Datei, Browser) werden von GitHub für Sicherheit und Stabilität verarbeitet. Auch die nächtlichen Sicherungen liegen bei GitHub; die mit den Mitgliederdaten ist verschlüsselt. Die App wird über Google Play vertrieben; für den Download gelten die Datenschutzbestimmungen von Google.
       </p>
     </section>
 
-    <p class="legal-date">Stand: 20.10.2026 · Entwurf</p>
+    <p class="legal-date">Stand: 02.12.2026 · Entwurf</p>
     </div>
     <div data-lang-block="tr" lang="tr" style="display: contents">
     <p class="legal-warning">Özet. Bağlayıcı olan, Almanca <a href="../datenschutz/index.html">datenschutz</a> sayfasıdır.</p>
@@ -163,57 +171,61 @@
     <section class="account">
       <p class="account-title">Kısaca</p>
       <p class="help-text">
-        afterhours hesap olmadan da çalışır: gecelere, haritaya ve DJ'lere misafir olarak bakabilirsin.
-        Hesabın varsa (ya da uygulamada misafir oturumu açtıysan) yalnızca ürünün çalışması için gerekeni saklarız:
-        e-postan, kullanıcı adın, sakladığın geceler, check-in'lerin, arkadaşlıkların ve bir odada yazdıkların.
-        Bıraktığın hiçbir şey hiç kimseye gösterilmez. Kimin neyi beğendiği kimseye açık değildir; tek tek bakıldığında bize bile.
+        afterhours ücretsizdir ve ticari değildir: reklam yok, izleme yok, hiçbir şey satılmaz.
+        Web sitesindeki gecelere hesap olmadan bakabilir, uygulamayı e-posta adresi vermeden misafir olarak deneyebilirsin.
+        Hesabın varsa yalnızca kullandığın işlevlerin ihtiyaç duyduğunu saklarız.
+        Bıraktığın hiçbir şey hiç kimseye gösterilmez. Hakkında sakladıklarımızı kendin indirebilir ve kendin silebilirsin.
+        Asgari yaş 16'dır.
       </p>
     </section>
 
     <section class="account">
       <p class="account-title">Neyi saklıyoruz, neden</p>
       <p class="help-text">
-        <strong>E-posta ve parola</strong> — giriş yapabilmen için. Supabase'de saklanır (veritabanı ve kimlik doğrulama sağlayıcımız, sunucular Frankfurt'ta, AB). Uygulamadaki misafirler e-postasız, anonim bir hesap alır.<br />
-        <strong>Profil</strong> — kullanıcı adı, görünen ad, tek satır, yaşadığın şehir. Arkadaşların seni kullanıcı adınla bulur; yabancıların seni bulabilmesini ayarlardan kapatabilirsin.<br />
+        <strong>E-posta ve parola</strong> — giriş yapabilmen için. Supabase'de saklanır (veritabanı ve giriş sağlayıcımız; projemiz Frankfurt'ta, AB'de çalışır); parola yalnızca özet (hash) olarak. Uygulamadaki misafirler e-postasız, anonim bir hesap alır; 30 gün kullanılmazsa silinir.<br />
+        <strong>Google ile giriş</strong> — bunu seçersen kim olduğunu Google doğrular ve bize e-posta adresini, adını ve profil resminin adresini iletir; parolanı asla almayız.<br />
+        <strong>Profil</strong> — kullanıcı adı, görünen ad, hakkında tek satır ve bir metin, şehir, bağlantılar, bir fotoğraf. Arkadaşların seni kullanıcı adınla bulur; yabancıların seni bulabilmesini ayarlardan kapatabilirsin. Fotoğrafını onaylanmış arkadaşların, istek gönderdiğin kişiler ve sen bulunabilir olduğun sürece kartını kullanıcı adınla açan üyeler görür. Bağlantılarını yalnızca onaylanmış arkadaşların görür.<br />
         <strong>Kaydırmalar</strong> — sakladığın ve bıraktığın geceler; deste kendini tekrar etmesin diye. Sakladığın geceleri onaylanmış arkadaşların yalnızca sen izin verirsen görür. Bıraktığın geceleri kimse görmez.<br />
-        <strong>Check-in'ler</strong> — bir gecede bulunduğun, saati ve (yalnızca konuma izin verdiysen) nerede durduğun; kartın düzenlenebilmesi için. Sana, izin verirsen onaylanmış arkadaşlarına ve aynı odadaki diğerlerine baş harf olarak görünür.<br />
-        <strong>Oda yazıları</strong> — en fazla 200 karakter; yalnızca aynı geceye check-in yapanlar okuyabilir, geceden 48 saat sonra dondurulur.<br />
-        <strong>Google ya da Apple ile giriş</strong> — uygulamada bunu seçersen kim olduğunu Google ya da Apple doğrular ve bize e-postanı iletir; oradaki parolanı almayız. Hesabını iPhone'da silersen Apple girişi de geri çekilir.<br />
-        <strong>Mesajlar, gruplar, spark'lar ve paylaşımlar</strong> — onaylanmış arkadaşlar arasındaki doğrudan mesajlar, grup sohbetleri, planlar ve albüm fotoğrafları, başlattığın spark'lar ve onlara verilen cevaplar, beğeni ve yorumlarıyla paylaşımlar, "kim geliyor" cevapları ve bileti alıp almadığın. Yalnızca ilgili kişilere görünür.<br />
-        <strong>Şikayetler ve engeller</strong> — neyi şikayet ettiğin ve kimi engellediğin; ekip harekete geçebilsin ve engel iki yönde de geçerli olsun diye. Uygulamanın karşılaştığı hatalar düzeltilmek üzere 30 gün saklanır.<br />
-        <strong>Arkadaşlıklar</strong> — istekler ve onaylar.<br />
-        <strong>Fotoğrafın</strong> — uygulamada bir tane seçersen. Sana ve onaylanmış arkadaşlarına görünür, başka kimseye değil. Kaldırdığında ya da hesabını uygulamadan sildiğinde dosya da silinir.<br />
-        <strong>Bildirimler</strong> — uygulamada izin verirsen. Telefonunun bildirim adresini, uygulamanın dilini ve telefonun saat dilimini (sessiz saatler için) saklarız; sabit bir cümle ve bir ad (asla mesajın metni değil) Expo'nun bildirim servisiyle gider (Expo, 650 Castro St, Mountain View, ABD; Android'de Google Firebase, iPhone'da Apple üzerinden). Her türü ayarlardan kapatabilirsin. Çıkış yaptığında ya da hesabını sildiğinde bildirim adresi silinir.<br />
-        <strong>Konum</strong> — uygulamada, yalnızca uygulama açıkken, yalnızca sen izin verdiğinde; yakınındaki geceleri göstermek ve check-in yapmak için. Bir check-in'in parçası olması dışında saklanmaz.<br />
-        <strong>Arka plan müziği</strong> — varsayılan olarak kapalıdır; tür seçimin yalnızca cihazında saklanır.
+        <strong>Kim geliyor</strong> — bir geceye verdiğin cevap (varım, belki, yokum); yalnızca onaylanmış arkadaşların görür. Uygulama sorarsa biletin olup olmadığı sende kalır; bir satın almayı asla görmeyiz.<br />
+        <strong>Arkadaşlıklar ve engeller</strong> — istekler, onaylar ve kimi engellediğin. Engel iki yönde de geçerlidir ve karşı tarafa bildirilmez. Uygulamanın insanlarını harita olarak gösterdiği yerde arkadaşların seni profilindeki şehirle görür; onların arkadaşları yalnızca adsız bir nokta görür, bulunabilir olmayı kapatırsan hiçbir şey görmez.<br />
+        <strong>Doğrudan mesajlar</strong> — yalnızca onaylanmış arkadaşlar arasında. İletim sırasında şifrelidir, uçtan uca şifreli değildir; okumayız.<br />
+        <strong>Gruplar</strong> — kimin üye olduğu, davetler, ortak destedeki cevaplarınız ve grup sohbetindeki satırlar. Grubun üyelerine görünür.<br />
+        <strong>Spark'lar</strong> — başlattığın buluşmalar (tür, başlık, saat, yer, erişim) ve kimin “varım” dediği. Spark'ın gittiği arkadaşlara ve erişime göre onların arkadaşlarına görünür.<br />
+        <strong>Check-in'ler ve kartlar</strong> — bir gecede bulunduğun, saati, kart numaran ve (yalnızca konuma izin verdiysen) nerede durduğun. Sana, izin verirsen onaylanmış arkadaşlarına ve aynı geceye check-in yapan diğerlerine baş harf olarak görünür.<br />
+        <strong>Oda ve yorumlar</strong> — bir gecenin odası ya da yorumları varsa, yazdığın satırlar. Odayı yalnızca aynı geceye check-in yapanlar okur; yorumlar kullanıcı adınla herkese açıktır.<br />
+        <strong>Konum</strong> — uygulamada, yalnızca uygulama açıkken, yalnızca sen izin verdiğinde; yakınındaki geceleri bulmak ve seni haritada göstermek için. Yalnızca bir check-in'in parçası olarak ya da yer belirterek başlattığın bir spark'ın buluşma noktası olarak saklanır.<br />
+        <strong>Bildirimler</strong> — uygulamada izin verirsen. Telefonunun bildirim adresini, uygulamanın dilini ve telefonun saat dilimini (sessiz saatler için) saklarız; sabit bir cümle ve bir ad (asla mesajın metni değil) Expo'nun bildirim hizmeti (650 Industries, Inc., ABD) ve Google Firebase üzerinden gider. Her türü ayarlardan kapatabilirsin. Çıkış yaptığında ya da hesabını sildiğinde bildirim adresi silinir.<br />
+        <strong>Şikayetler ve kapatılan hesaplar</strong> — neyin, kim tarafından şikayet edildiği ve şikayet edilen içeriğin bir kopyası; sonuçlandıktan sonra şikayetten bir yıl sonrasına kadar saklanır. Kısa bir sözcük listesi içerikleri incelemeye sunar; hiçbir şeyi kaldırmaz, kararı her zaman bir insan verir. Kapatılan bir hesap uygulamada itiraz edebilir. Kapatılmış bir hesap kendini silerse, engel sürsün diye e-posta adresinin özet (hash) değeri ve kullanıcı adı kalır.<br />
+        <strong>Geri bildirim ve hatalar</strong> — geri bildirim formuna yazdıkların ve bırakırsan sana ulaşmanın bir yolu. Uygulama çökerse hata mesajı, platform ve uygulama sürümü 30 gün boyunca kendi veritabanımızda saklanır.<br />
+        <strong>Cihazında</strong> — çerez yok. Site ve uygulama bağlantı olmadan da çalışsın diye girişin, dilin ve son yüklenen içeriklerin bir kopyası cihazında durur.
       </p>
     </section>
 
     <section class="account">
       <p class="account-title">Neyi yapmıyoruz</p>
       <p class="help-text">
-        Reklam yok, reklam kimliği yok, analiz SDK'sı yok, uygulamalar veya siteler arasında izleme yok, kişisel verilerin satışı veya paylaşımı yok.
-        Yukarıdaki giriş ve bildirim hizmetleri dışında uygulama şunlarla konuşur: Supabase (veritabanı, giriş, dosyalar), Ticketmaster (herkese açık etkinlik listeleri, kişisel veri gönderilmez; bilet bağlantısı onların sayfasını açar), Esri (baktığın bölgenin harita karoları; kişisel veri gönderilmez, yalnızca karo koordinatları gönderilir) ve bir gecede "listen"e dokunduğunda Apple Music (ya da Deezer): 30 saniyelik önizleme onların sunucularından gelir; IP adresini görürler, başka bir şey değil.
+        Reklam yok, reklam kimliği yok, analiz SDK'sı yok, uygulamalar veya siteler arasında izleme yok, kişisel verilerin reklam amacıyla satışı veya paylaşımı yok.
+        Supabase ile yukarıdaki giriş ve bildirim hizmetleri dışında cihazın doğrudan şunlarla konuşur: GitHub Pages (web sitesinin ve web uygulamasının barındırılması), Ticketmaster (etkinlik görselleri; bilet bağlantısı onların sayfasını açar ve satın alıp almadığını asla öğrenmeyiz), Esri (baktığın bölgenin harita karoları), Wikimedia (şehir fotoğrafları), Open-Meteo ve TheSportsDB (spark önerileri için hava durumu ve maç tarihleri). IP adresini ve istenen dosyayı görürler, hesabını değil.
       </p>
     </section>
 
     <section class="account">
       <p class="account-title">Hakların</p>
       <p class="help-text">
-        Hakkında tuttuğumuz her şeyi uygulamada (ayarlar → verilerimi indir) veya bu sitede (ayarlar → dışa aktar) görebilirsin.
-        Hesabını uygulamada (ayarlar → hesabı sil) veya bu sitede (<a href="../settings/index.html">ayarlar</a>) silebilirsin. Silme işlemi profilini, kaydırmalarını, check-in'lerini, arkadaşlıklarını, mesajlarını, paylaşımlarını, spark'larını ve fotoğraflarını hemen kaldırır; kurduğun bir grup en eski üyesine geçer. Yorumlar, oda yazıları ve grup sohbetindeki satırlar kalır, adının yerine "biri" yazılır.
-        GDPR (DSGVO) uyarınca ayrıca düzeltme, kısıtlama, taşınabilirlik ve itiraz hakların vardır; <a href="../impressum/index.html">künyedeki</a> adrese yaz.
+        Hakkında tuttuğumuz her şeyi uygulamada (ayarlar → verilerimi indir) veya bu sitede (<a href="../settings/index.html">ayarlar</a>) indirebilirsin.
+        Hesabını uygulamada (ayarlar → hesabı sil), bu sitede ayarlardan ya da yalnızca e-postanla <a href="../delete/index.html">hesabını sil</a> sayfasından silebilirsin. Silme işlemi profilini, kaydırmalarını, cevaplarını, check-in'lerini, arkadaşlıklarını, doğrudan mesajlarını (tüm yazışmayı), grup sohbetlerindeki ve odalardaki satırlarını, spark'larını ve fotoğrafını hemen kaldırır; kurduğun bir grup en eski üyesine geçer. Kalanlar: bir geceye yazılmış herkese açık yorum, adının yerine "someone" yazılarak; seninle bağlantısı olmadan geri bildirim; süreleri dolana kadar şikayetler ve moderasyon kayıtları; ve yedeklerdeki kopyalar, en fazla 30 gün (şifreli üye verileri) ya da 90 gün (herkese açık içerikler).
+        GDPR (DSGVO) uyarınca ayrıca düzeltme, kısıtlama, taşınabilirlik ve itiraz hakların ile bir veri koruma makamına şikâyet hakkın vardır; <a href="../impressum/index.html">künyedeki</a> adrese yaz.
       </p>
     </section>
 
     <section class="account">
       <p class="account-title">Barındırma</p>
       <p class="help-text">
-        Bu site GitHub Pages'te barındırılır (GitHub B.V., Amsterdam). Sunucu günlükleri (IP adresi, saat, istenen dosya, tarayıcı) güvenlik ve istikrar için GitHub tarafından işlenir. Uygulama Google Play ve ileride App Store üzerinden dağıtılır; indirme için onların kendi gizlilik koşulları geçerlidir.
+        Bu site ve web uygulaması GitHub Pages'te barındırılır (GitHub, Inc., ABD). Sunucu günlükleri (IP adresi, saat, istenen dosya, tarayıcı) güvenlik ve istikrar için GitHub tarafından işlenir. Gece yedekleri de GitHub'da durur; üye verilerini içeren yedek şifrelidir. Uygulama Google Play üzerinden dağıtılır; indirme için Google'ın kendi gizlilik koşulları geçerlidir.
       </p>
     </section>
 
-    <p class="legal-date">Son güncelleme: 20.10.2026 · taslak</p>
+    <p class="legal-date">Son güncelleme: 02.12.2026 · taslak</p>
     </div>
   </main>
 
@@ -227,11 +239,11 @@
     </nav>
   </footer>
 
-  <script src="../config.js?v=205"></script>
-  <script src="../session.js?v=205"></script>
-  <script src="../data.js?v=205"></script>
-  <script src="../menu.js?v=205"></script>
+  <script src="../config.js?v=206"></script>
+  <script src="../session.js?v=206"></script>
+  <script src="../data.js?v=206"></script>
+  <script src="../menu.js?v=206"></script>
 
-  <script src="../webapp.js?v=205"></script>
+  <script src="../webapp.js?v=206"></script>
 </body>
 </html>

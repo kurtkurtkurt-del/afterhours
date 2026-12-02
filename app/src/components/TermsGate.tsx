@@ -13,7 +13,7 @@ import { brand } from '@/theme/layout';
 import PillAction, { PillRow } from '@/components/PillAction';
 
 // The first thing after signing in (guests too), and again when the terms change
-// (TERMS_VERSION in data/safety.ts): 18 or older, the terms, the privacy notice,
+// (TERMS_VERSION in data/safety.ts): 16 or older, the terms, the privacy notice,
 // no tolerance for abuse. Nothing else of the app is usable until it is accepted;
 // "not for me" signs out. Offline and never asked before: it waits for the network
 // rather than locking someone out.

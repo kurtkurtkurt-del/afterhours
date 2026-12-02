@@ -7,10 +7,12 @@ import { dmStart, why } from '@/data/dms';
 import { venuePeople, type VenuePerson } from '@/data/venues';
 import { useRefreshOnFocus } from '@/hooks/useRefresh';
 import { useLang } from '@/i18n';
+import { closedUnless } from '@/lib/closed';
+import { DESK_ON } from '@/content/flags';
 
 // The phone book of the rooms: every room with a manager, by city; a tap opens a direct
 // message with them (59_dms.sql), so one room talks to another without a middleman.
-export default function People() {
+function People() {
   const tick = useRefreshOnFocus();
   const { t } = useLang();
   const [list, setList] = useState<VenuePerson[] | null>(null);
@@ -47,3 +49,6 @@ export default function People() {
     </StaffPage>
   );
 }
+
+// Closed for the minimum viable product (content/flags.ts).
+export default closedUnless(DESK_ON, People);

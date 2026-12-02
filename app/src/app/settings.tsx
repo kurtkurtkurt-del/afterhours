@@ -25,7 +25,7 @@ import { resetTips } from '@/components/Tips';
 import { changeEmail, changePassword, deleteEverything, hasPassword, reauth, signedInRecently } from '@/data/safety';
 import { signInAgain } from '@/auth/reauth';
 import { exportToFile } from '@/data/settings';
-import { POSTS_ON } from '@/content/flags';
+import { DJS_ON, FILM_ON, POSTS_ON, TAP_ON } from '@/content/flags';
 import CodeSheet from '@/components/CodeSheet';
 import { ACCOUNT_TYPES, fetchSettings, saveSettings, setAccountType, type AccountType, type Settings } from '@/data/settings';
 import { isStaff, refreshRole, useRole } from '@/data/staff';
@@ -250,7 +250,7 @@ export default function SettingsScreen() {
                 right={<Switch on={settings?.discoverable ?? true} />}
                 onPress={() => patch({ discoverable: !(settings?.discoverable ?? true) })}
               />
-              {tapSupported() ? <Row label={t('tap.setting')} hint={t('tap.setting.hint')} right={<Switch on={tapOn} />} onPress={() => setTapOn(!tapOn)} /> : null}
+              {TAP_ON && tapSupported() ? <Row label={t('tap.setting')} hint={t('tap.setting.hint')} right={<Switch on={tapOn} />} onPress={() => setTapOn(!tapOn)} /> : null}
             </Panel>
             <Section title={t('block.list')} />
             <Panel>
@@ -381,7 +381,7 @@ export default function SettingsScreen() {
               onPress={given ? undefined : () => setSheet('type')}
             />
           ) : null}
-          {accountType === 'dj' ? (
+          {DJS_ON && accountType === 'dj' ? (
             <Row label={t('staff.mydj')} hint={t('staff.mydj.hint')} right={<Mark kind="more" />} onPress={() => router.push({ pathname: '/panel/dj', params: { mine: '1' } })} />
           ) : null}
           {session ? <Row label={t('settings.export')} hint={t('settings.export.hint')} right={<Mark kind="more" />} onPress={doExport} /> : null}
@@ -414,6 +414,7 @@ export default function SettingsScreen() {
         {section === 'about' ? (
           <>
         <Panel>
+          {FILM_ON ? (
           <Row
             label={t('settings.intro')}
             hint={t('settings.intro.hint')}
@@ -423,6 +424,7 @@ export default function SettingsScreen() {
               router.push('/film');
             }}
           />
+          ) : null}
           <Row
             label={t('tips.reset')}
             hint={t('tips.reset.hint')}

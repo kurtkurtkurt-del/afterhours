@@ -62,7 +62,9 @@ $$;
 grant execute on function public.spark_day(text) to anon, authenticated;
 
 do $$ begin
-  if to_regprocedure('public.migration_done(text)') is not null then
+  if to_regprocedure('public.migration_done(text, text)') is not null then
+    perform public.migration_done('99_spark_week.sql', '8796617f68af473fbf7a5f1607ddff9c051c23af266650d7858c2ea1a51e33de');
+  elsif to_regprocedure('public.migration_done(text)') is not null then
     perform public.migration_done('99_spark_week.sql');
   end if;
 end $$;

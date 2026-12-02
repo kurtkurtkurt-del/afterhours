@@ -7,10 +7,12 @@ import { venueComments, type VenueComment } from '@/data/venues';
 import { serverText } from '@/lib/serverText';
 import { useRefreshOnFocus } from '@/hooks/useRefresh';
 import { useLang } from '@/i18n';
+import { closedUnless } from '@/lib/closed';
+import { DESK_ON } from '@/content/flags';
 
 // The comments under the room's nights, newest first; a tap hides or shows one
 // (staff_comment_hide, 42). Hidden ones stay in the list, greyed, so they can come back.
-export default function Comments() {
+function Comments() {
   const { venue } = useLocalSearchParams<{ venue: string }>();
   const tick = useRefreshOnFocus();
   const { t } = useLang();
@@ -50,3 +52,6 @@ export default function Comments() {
     </StaffPage>
   );
 }
+
+// Closed for the minimum viable product (content/flags.ts).
+export default closedUnless(DESK_ON, Comments);

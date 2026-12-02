@@ -18,6 +18,8 @@ import { chain, layout, narrow, type Placed, type Shape } from '@/lib/islands';
 import { useLang } from '@/i18n';
 import { barStyle, colors, fonts, radius } from '@/theme/tokens';
 import { brand } from '@/theme/layout';
+import { closedUnless } from '@/lib/closed';
+import { PEOPLE_MAP_ON } from '@/content/flags';
 
 // Your people as a map (messages → the your people card; owner, 28.10.2026). You in the
 // middle, your friends around you, their circles as islands and the people beyond them
@@ -27,7 +29,7 @@ import { brand } from '@/theme/layout';
 // then shows what the circle around them already shows you (116) and two or three first
 // lines the model wrote from those facts alone (backend/functions/intro-lines). The friend
 // gets a message written from your answer, waiting unsent in the chat for you to change.
-export default function PeopleMapScreen() {
+function PeopleMapScreen() {
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const { t, tn, tx, up, lang } = useLang();
@@ -379,3 +381,6 @@ const styles = StyleSheet.create({
   lineText: { fontFamily: fonts.regular, fontSize: 14.5, lineHeight: 20, color: colors.paper },
   pillOff: { opacity: 0.4 },
 });
+
+// Closed for the minimum viable product (content/flags.ts).
+export default closedUnless(PEOPLE_MAP_ON, PeopleMapScreen);

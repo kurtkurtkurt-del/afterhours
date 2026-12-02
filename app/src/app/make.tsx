@@ -12,6 +12,7 @@ import { SPARKS } from '@/content/sparks';
 import { useLang } from '@/i18n';
 import { colors, fonts, radius, barStyle, scrim } from '@/theme/tokens';
 import { brand } from '@/theme/layout';
+import { HOST_ON } from '@/content/flags';
 
 // The + on the flow (design 12B): two big photo cards, a ticketed night for
 // everyone or a spark among friends. The spark card opens the kinds, each with its photo.
@@ -19,7 +20,7 @@ export default function Make() {
   const { t, up } = useLang();
   const insets = useSafeAreaInsets();
   const { session } = useAuth();
-  const [sparks, setSparks] = useState(false);
+  const [sparks, setSparks] = useState(!HOST_ON); // mvp: no night to send in, straight to the kinds
   const [q, setQ] = useState(''); // among friends: the kinds narrowed by what is typed (owner, 22.10.2026)
   const ticket = () => (!session || session.user.is_anonymous ? router.push('/signup') : router.replace('/panel/night'));
 

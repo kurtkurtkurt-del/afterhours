@@ -131,7 +131,7 @@ function loadKnob() {
   if (knobLoaded || !document.getElementById("knob")) return;
   knobLoaded = true;
   // A classic script, not a module: modules are blocked on file:// pages
-  for (const src of ["knob.js?v=205", "radio.js?v=205"]) {
+  for (const src of ["knob.js?v=206", "radio.js?v=206"]) {
     const s = document.createElement("script");
     s.src = src;
     s.async = false;            // radio.js runs after knob.js
@@ -524,9 +524,9 @@ setInterval(updateFooter, 20000);
   if (!box || !window.AH || !AH.request || AH.mode !== "live") return;
   AH.request("/rpc/city_counts", { method: "POST", body: "{}" })
     .then((rows) => {
-      const full = (rows || []).filter((c) => Number(c.n) > 0)
+      const full = (rows || []).filter((c) => Number(c.n) > 0 && (!AH.offers || AH.offers(c.slug))) /* the mvp's cities, i18n.js */
         .sort((a, b) => Number(b.n) - Number(a.n));
-      if (full.length < 4) return;         /* thin data: keep the old words */
+      if (full.length < (AH.cities ? 1 : 4)) return;   /* thin data: keep the old words (with the mvp's short list, any city will do) */
       box.textContent = "";
       full.slice(0, 6).forEach((c) => {
         const li = document.createElement("li");

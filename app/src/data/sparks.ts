@@ -1,6 +1,7 @@
 import { supabase } from '@/lib/supabase';
 import { invalidate, must, outbox, pendingJobs, remember, send } from '@/lib/offline';
 import type { SparkDayMap, SparkKind, SparkSay } from '@/content/sparks';
+import { CITY_SPARKS_ON } from '@/content/flags';
 
 // 27_sparks.sql + 28_spark_waves.sql + 30_spark_map.sql. The tables are closed; these calls are the only way in.
 
@@ -131,7 +132,7 @@ export async function sparkGet(id: string): Promise<SeenSpark | null> {
 // an agent, an empty map (the generic sparks show).
 type DayRow = { day: string; kind: SparkKind; title: SparkSay['title']; line: SparkSay['line']; place: SparkSay['place']; hour: number | null; minute: number | null; why: string | null };
 export async function sparkDay(city: string | null): Promise<SparkDayMap> {
-  if (!city) return {};
+  if (!CITY_SPARKS_ON || !city) return {}; // off for the mvp: the plain kinds show
   try {
     // 99_spark_week.sql: per kind the nearest day of the coming week; before 99 is in the
     // database the call fails and the one day of 98 is read instead.

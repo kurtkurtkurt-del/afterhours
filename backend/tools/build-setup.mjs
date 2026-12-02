@@ -106,6 +106,7 @@ const structure = [
   ["96_spark_edit.sql", "A SPARK CAN BE CHANGED AFTER IT WENT OUT"],
   ["97_venue_desk.sql", "THE VENUE DESK: COMMUNITY MANAGERS RUN THEIR ROOMS"],
   ["98_spark_days.sql", "THE SPARKS OF THE DAY, WRITTEN BY THE NIGHT AGENT"],
+  ["99_spark_week.sql", "THE SPARKS OF THE WEEK"],
   ["100_storage_queue.sql", "A FILE THAT CANNOT GO AT ONCE WAITS IN A QUEUE"],
   ["101_people_map.sql", "YOUR PEOPLE AS A MAP"],
   ["102_people_places.sql", "WHERE YOUR PEOPLE ARE"],
@@ -124,6 +125,7 @@ const structure = [
   ["115_photo_requests.sql", "THE FACE ON A REQUEST, AND ON AN OPEN CARD"],
   ["116_intro_hints.sql", "ASK FOR AN INTRO, WITH WHAT THE CIRCLE ALREADY SHOWS"],
   ["117_poster_uploads.sql", "A MEMBER HANGS THEIR OWN POSTER"],
+  ["118_cities_offered.sql", "THE CITIES THE SERVICE OFFERS"],
 ];
 
 /* A visible version stamp goes at the top of the file, so one look at the

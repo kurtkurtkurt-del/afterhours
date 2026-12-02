@@ -299,8 +299,34 @@
     document.documentElement.classList.remove("i18n-wait");
   }
 
+  /* The minimum viable product (owner, 02.12.2026): the same switches as the app's
+     app/src/content/flags.ts. What is switched off here is not shown on the site; the
+     pages and their scripts stay in the repository and come back by setting the line
+     to false (or AH.cities to null). This file is the one script every page loads,
+     which is why the switches sit here and not in a file of their own.
+       host   — a member listing a public night with a poster (host/, djs/)
+       listen — the 30 second preview on a night's page
+       about  — the "who is this" lines on a night's page
+       apple  — "continue with apple" on login/ and register/ (no iOS app yet, and the
+                provider is not set up; the legal pages name Google sign-in only) */
+  AH.off = { host: true, listen: true, about: true, apple: true };
+  AH.cities = ["berlin", "istanbul", "munchen"];
+  AH.offers = function (slug) { return !AH.cities || AH.cities.indexOf(slug) !== -1; };
+
+  function mvp() {
+    if (AH.off.apple) {
+      var apple = document.querySelectorAll('[data-provider="apple"]');
+      for (var a = 0; a < apple.length; a++) apple[a].parentNode.removeChild(apple[a]);
+    }
+    if (!AH.off.host) return;
+    /* the closed pages send whoever lands on them home; every link to them leaves the menus */
+    if (/\/(host|djs)\/(index\.html)?$/.test(location.pathname)) { location.replace("../index.html"); return; }
+    var links = document.querySelectorAll('a[href$="host/index.html"]');
+    for (var i = 0; i < links.length; i++) links[i].parentNode.removeChild(links[i]);
+  }
+
   function start() {
-    try { apply(document); addToMenu(); } finally { show(); }
+    try { mvp(); apply(document); addToMenu(); } finally { show(); }
 
     var waits = [];
     if (AH.sessionReady) waits.push(AH.sessionReady);

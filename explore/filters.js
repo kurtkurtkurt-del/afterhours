@@ -294,6 +294,7 @@
   function fetchCities() {
     if (!live()) return Promise.resolve(LOCAL_CITIES);
     return AH.request("/rpc/city_counts", { method: "POST", body: "{}" })
+      .then((rows) => (rows || []).filter((c) => !AH.offers || AH.offers(c.slug))) /* the mvp's cities, i18n.js */
       .catch(() => LOCAL_CITIES);
   }
 

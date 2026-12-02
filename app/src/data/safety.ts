@@ -7,7 +7,7 @@ import * as SecureStore from 'expo-secure-store';
 import { supabase } from '@/lib/supabase';
 import { isNetworkError, must } from '@/lib/offline';
 
-// 51_safety.sql: what the stores require — the terms (18+), reports, client errors —
+// 51_safety.sql: what the stores require — the terms (16+ since the owner's decision of 04.11.2026), reports, client errors —
 // and an account deletion that takes the files and the Apple link with it.
 
 // ------------------------------------------------------------------ the terms

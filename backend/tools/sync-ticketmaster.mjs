@@ -357,7 +357,9 @@ function venueSlug(name) {
 
 const cities = DRY && !SERVICE
   ? Object.keys(PLACES).map((slug) => ({ id: slug, slug, name: slug }))
-  : await db("/cities?select=id,slug,name,tz");
+  /* only the cities the service offers (118_cities_offered.sql): a city that waits as
+     soon or planned costs no call, and nothing republishes the nights that were retired */
+  : await db("/cities?select=id,slug,name,tz&status=eq.live");
 const typeRows = DRY && !SERVICE
   ? ["rave", "club-night", "konzert", "festival", "meetup"].map((slug) => ({ id: slug, slug }))
   : await db("/event_types?select=id,slug");

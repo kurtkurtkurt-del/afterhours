@@ -10,6 +10,7 @@ import { onListenKey, useFront } from '@/lib/front';
 import { FRAME, FRAME_FROM } from '@/lib/webFrame';
 import { useLang } from '@/i18n';
 import { colors, fonts, ground } from '@/theme/tokens';
+import { LISTEN_ON } from '@/content/flags';
 
 // What stands beside the app on a computer (owner, 26.10.2026, design A of
 // prototypes/desktop-mix.html): on the left the app introduced — the name, one line, the
@@ -55,7 +56,7 @@ const KEYS: [string, 'letgo' | 'keep' | 'ticket' | 'details' | 'listen' | 'undo'
   ['→', 'keep'],
   ['↑', 'ticket'],
   ['↓', 'details'],
-  ['space', 'listen'],
+  ...(LISTEN_ON ? ([['space', 'listen']] as [string, 'listen'][]) : []),
   ['z', 'undo'],
 ];
 

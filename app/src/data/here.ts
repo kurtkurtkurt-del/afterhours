@@ -5,6 +5,7 @@ import Storage from 'expo-sqlite/kv-store';
 import { fetchNear } from '@/data/near';
 import { detectCity } from '@/data/geo';
 import type { City } from '@/content/cities';
+import { MVP_CITIES } from '@/content/flags';
 
 // The city you are in. The whole app reads it from here (deck, map, sign-up).
 //
@@ -44,11 +45,22 @@ const write = (key: string, value: string | null) => {
   } catch {}
 };
 
+// The mvp offers a few cities (content/flags.ts). "everywhere" and a city outside them
+// settle on the home city, and a location outside them counts as no location, so no
+// screen ever asks the database for a city that is not offered. With MVP_CITIES null
+// nothing here changes anything.
+const HOME = { slug: 'munchen', name: 'münchen' };
+const offered = (slug: string | null | undefined) => !MVP_CITIES || (!!slug && MVP_CITIES.includes(slug));
+function settle(h: Here): Here {
+  if (!MVP_CITIES) return h;
+  return { ...h, ...(offered(h.city) ? null : { city: HOME.slug, name: HOME.name }), located: h.located && offered(h.located.slug) ? h.located : null };
+}
+
 const seenSlug = read(SEEN);
-let state: Here = { city: read(CITY), name: read(NAME), coords: null, from: 'saved', located: seenSlug ? { slug: seenSlug, name: read(SEEN_NAME) ?? seenSlug } : null };
+let state: Here = settle({ city: read(CITY), name: read(NAME), coords: null, from: 'saved', located: seenSlug ? { slug: seenSlug, name: read(SEEN_NAME) ?? seenSlug } : null });
 const listeners = new Set<() => void>();
 const tell = (next: Partial<Here>) => {
-  state = { ...state, ...next };
+  state = settle({ ...state, ...next });
   listeners.forEach((fn) => fn());
 };
 

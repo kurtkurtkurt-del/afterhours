@@ -39,6 +39,7 @@ import { upperData, useLang } from '@/i18n';
 import { colors, fonts, radius, barStyle, scrim } from '@/theme/tokens';
 import { brand } from '@/theme/layout';
 import { usePullRefresh } from '@/components/Refresh';
+import { SPECIALS_ON } from '@/content/flags';
 
 const fallbackPhoto = require('../../../assets/intro/concert.jpg');
 
@@ -128,6 +129,7 @@ export default function PeopleScreen() {
   const occasions = useMemo(() => bySoonest(specials).slice(0, 6), []);
   const [special, setSpecial] = useState<Partial<Record<SpecialId, Night[]>>>({});
   useEffect(() => {
+    if (!SPECIALS_ON) return;
     let live = true;
     occasions.forEach((o) => fetchSpecial(o, feedCity).then((rows) => live && setSpecial((m) => ({ ...m, [o.id]: rows }))));
     return () => {
@@ -649,7 +651,9 @@ export default function PeopleScreen() {
                 <Text style={styles.groupArrow}>+</Text>
               </Pressable>
             )}
-            {/* Specialties: two squares to a screen, the rest sideways; a tap opens the deck. */}
+            {/* Specialties: two squares to a screen, the rest sideways; a tap opens the deck. Off for the mvp (content/flags.ts). */}
+            {SPECIALS_ON ? (
+            <>
             <Pressable onPress={() => router.push('/specials')} accessibilityRole="button">
               <Head label={t('special.title')} note={`${t('special.all')} · ${specials.length} ›`} />
             </Pressable>
@@ -671,6 +675,8 @@ export default function PeopleScreen() {
                 );
               })}
             </ScrollView>
+            </>
+            ) : null}
 
           </>
         }

@@ -33,9 +33,11 @@ jobs:
         env:
           SUPABASE_SERVICE_ROLE: ${{ secrets.SUPABASE_SERVICE_ROLE }}
         run: node backend/tools/storage-sweep.mjs
-      - name: match the new nights to a preview on Apple
-        timeout-minutes: 50
-        continue-on-error: true
-        env:
-          SUPABASE_SERVICE_ROLE: ${{ secrets.SUPABASE_SERVICE_ROLE }}
-        run: node backend/tools/previews.mjs --all
+      # mvp (02.12.2026): listen is switched off (app/src/content/flags.ts LISTEN_ON), so nothing
+      # asks Apple for previews any more. Uncomment the step to bring it back.
+      # - name: match the new nights to a preview on Apple
+      #   timeout-minutes: 50
+      #   continue-on-error: true
+      #   env:
+      #     SUPABASE_SERVICE_ROLE: ${{ secrets.SUPABASE_SERVICE_ROLE }}
+      #   run: node backend/tools/previews.mjs --all

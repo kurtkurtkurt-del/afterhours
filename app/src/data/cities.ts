@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { must, remember } from '@/lib/offline';
-import { cities as fallback, type City } from '@/content/cities';
+import { cities as every, type City } from '@/content/cities';
+import { MVP_CITIES } from '@/content/flags';
+
+// The mvp offers three cities (content/flags.ts); null there lists them all again.
+const offered = (id: string) => !MVP_CITIES || MVP_CITIES.includes(id);
+const fallback = every.filter((c) => offered(c.id));
 
 type Row = { slug: string; name: string; status: string; sort_order: number; country: string | null; country_slug: string | null; n: number };
 
@@ -11,7 +16,7 @@ export async function loadCities(): Promise<City[]> {
   const data = await remember('cities', '', () => must(supabase.rpc('city_counts')), 1, { ttl: 10 * 60_000 }).catch(() => null);
   if (!data) return [];
   return (data as Row[])
-    .filter((r) => r.n > 0)
+    .filter((r) => r.n > 0 && offered(r.slug))
     .sort((a, b) => a.sort_order - b.sort_order)
     .map((r) => ({ id: r.slug, name: r.name, nights: r.n, country: r.country ?? '', countrySlug: r.country_slug ?? '' }));
 }

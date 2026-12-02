@@ -1,6 +1,6 @@
 -- ============================================================
 --  afterhours — SETUP 1 / 2 : THE STRUCTURE
---  VERSION: 2026-11-04 17:04   ← if the editor shows this line, it is the right copy
+--  VERSION: 2026-12-02 11:26   ← if the editor shows this line, it is the right copy
 --
 --  In the Supabase panel: SQL Editor → New query → paste this file
 --  IN FULL → Run.
@@ -18185,6 +18185,82 @@ end $$;
 
 
 -- ============================================================
+--  THE SPARKS OF THE WEEK   (99_spark_week.sql)
+-- ============================================================
+
+-- afterhours — the sparks of the week, for every city (99)
+--
+-- 98 read one day: the day the city is about to live. The week agent (owner, 26.10.2026)
+-- walks every city in turn and writes what it finds for the coming seven days — a derby
+-- on saturday, a market on thursday, a warm evening on sunday — not all kinds, not every
+-- day: whatever it found. So a kind is read for the nearest day that has it.
+--
+--   spark_week(city)   for anyone: per kind, the row of the nearest day from the day the
+--                      city is living (before 05:00 that is yesterday) up to seven days
+--                      ahead. A kind with nothing in that week has no row (the generic
+--                      spark shows). The card then suggests that day.
+--   spark_day(city)    as 98, but its fallback no longer reaches into the future: with
+--                      a week written ahead, "the latest day there is" was next sunday.
+--
+-- Nothing new is written: the table is that of 98, filled by backend/tools/spark-days.mjs.
+
+create or replace function public.spark_here_day(p_city text)
+returns date
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select case when extract(hour from t) < 5 then t::date - 1 else t::date end
+  from (select now() at time zone coalesce((select c.tz from public.cities c where c.slug = p_city), 'Europe/Berlin') as t) k;
+$$;
+
+create or replace function public.spark_week(p_city text)
+returns table (day date, kind text, title jsonb, line jsonb, place jsonb, hour int, minute int, why text)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select distinct on (s.kind) s.day, s.kind, s.title, s.line, s.place, s.hour, s.minute, s.why
+  from public.spark_days s
+  where s.city_slug = p_city
+    and s.day between public.spark_here_day(p_city) and public.spark_here_day(p_city) + 7
+  order by s.kind, s.day;
+$$;
+grant execute on function public.spark_week(text) to anon, authenticated;
+
+create or replace function public.spark_day(p_city text)
+returns table (day date, kind text, title jsonb, line jsonb, place jsonb, hour int, minute int, why text)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  with pick as (
+    select coalesce(
+      (select max(s.day) from public.spark_days s
+        where s.city_slug = p_city and s.day between public.spark_here_day(p_city) and public.spark_here_day(p_city) + 1),
+      (select max(s.day) from public.spark_days s
+        where s.city_slug = p_city and s.day <= public.spark_here_day(p_city))) as d
+  )
+  select s.day, s.kind, s.title, s.line, s.place, s.hour, s.minute, s.why
+  from public.spark_days s, pick p
+  where s.city_slug = p_city and s.day = p.d
+  order by s.kind;
+$$;
+grant execute on function public.spark_day(text) to anon, authenticated;
+
+do $$ begin
+  if to_regprocedure('public.migration_done(text, text)') is not null then
+    perform public.migration_done('99_spark_week.sql', '8796617f68af473fbf7a5f1607ddff9c051c23af266650d7858c2ea1a51e33de');
+  elsif to_regprocedure('public.migration_done(text)') is not null then
+    perform public.migration_done('99_spark_week.sql');
+  end if;
+end $$;
+
+
+-- ============================================================
 --  A FILE THAT CANNOT GO AT ONCE WAITS IN A QUEUE   (100_storage_queue.sql)
 -- ============================================================
 
@@ -22113,5 +22189,153 @@ do $$ begin
     perform public.migration_done('117_poster_uploads.sql', 'f371fa846619a9f34880b902e93833e97af5f33e3586e2e69c9241b0da0be004');
   elsif to_regprocedure('public.migration_done(text)') is not null then
     perform public.migration_done('117_poster_uploads.sql');
+  end if;
+end $$;
+
+
+-- ============================================================
+--  THE CITIES THE SERVICE OFFERS   (118_cities_offered.sql)
+-- ============================================================
+
+-- afterhours — the cities the service offers (118)
+--
+-- Until now every city of the coverage (16_coverage.sql) was live: the morning sync asked
+-- Ticketmaster about each of them and every night it found was on the deck, the map and
+-- the wall. The first release (owner, 02.12.2026) offers three cities. The new app and
+-- site builds show only those (app/src/content/flags.ts MVP_CITIES, i18n.js AH.cities),
+-- but the database still held and published the rest: the map, panned far enough, showed
+-- them, and the sync spent its calls on cities nobody is offered.
+--
+-- This file changes no row by itself, so the tests and a fresh setup keep every city they
+-- seed. It adds three things:
+--
+--   cities_offered        the list of slugs the service offers. Empty means no narrowing
+--                         at all: everything behaves as it did before this file.
+--   cities_hold_waiting   a trigger on cities. While the list is not empty, a city that
+--                         is not on it cannot be live: whatever writes live (16_coverage
+--                         pasted again, update-world, a hand in the editor) lands as soon.
+--                         Without it, running the setup again would quietly reopen every
+--                         city and the next sync would publish all their nights.
+--   cities_offer(slugs)   the call, made once on the live database by whoever holds the
+--                         database address (the exact line is in README section 0; a
+--                         quote mark in a comment here trips the editors).
+--
+-- What the call does, in one transaction:
+--   · the list becomes exactly the named cities;
+--   · the named cities are live; every other live city waits as soon (the status the
+--     schema has had since 01 for a city that is coming); planned stays planned;
+--   · every published night in a city that is not live is retired (is_published =
+--     false) and the call says how many.
+--
+-- Retired is not deleted. The swipe, the answer, the ticket mark, a check-in card, a
+-- room and the export all stay. But a night that was still AHEAD when its city closed is
+-- not the same as a night that has passed: it leaves kept lists, a group that planned it
+-- has no plan, its page opens on nothing (95 answers for past and cancelled nights only)
+-- and nobody can check in to it. So before the call, count what members hold on future
+-- nights outside the named cities; the call is the wrong tool while that number is not
+-- one the owner has seen.
+--
+-- The sync (backend/tools/sync-ticketmaster.mjs) reads only live cities, so a waiting
+-- city costs no call and nothing republishes its nights. THAT LINE MUST BE ON main BEFORE
+-- THE CALL: the morning run uses main, and the older script reads every city and writes
+-- every night it finds back as published. Do not call while a sync is running either
+-- (it read its city list when it started).
+--
+-- Opening a city again is the same call with the longer list: its status turns live and
+-- the next morning sync finds its nights and publishes them (the soonest ones first; the
+-- rest as the window moves). Nights the staff or a member entered by hand in a city that
+-- waited stay retired until someone publishes them again. To lift the narrowing
+-- altogether, name every city.
+--
+-- Only the database owner and the service role may call it: it is not a button.
+
+create table if not exists public.cities_offered (
+  slug   text primary key references public.cities (slug) on delete cascade,
+  since  timestamptz not null default now()
+);
+alter table public.cities_offered enable row level security;
+revoke all on table public.cities_offered from public, anon, authenticated;
+
+create or replace function public.cities_hold_waiting()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new.status = 'live'
+     and exists (select 1 from public.cities_offered)
+     and not exists (select 1 from public.cities_offered o where o.slug = new.slug) then
+    new.status := 'soon';
+  end if;
+  return new;
+end;
+$$;
+revoke execute on function public.cities_hold_waiting() from public, anon, authenticated;
+
+drop trigger if exists cities_hold_waiting on public.cities;
+create trigger cities_hold_waiting
+  before insert or update on public.cities
+  for each row execute function public.cities_hold_waiting();
+
+create or replace function public.cities_offer(p_slugs text[])
+returns table (live integer, waiting integer, retired integer)
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  n_live integer;
+  n_waiting integer;
+  n_retired integer;
+  unknown text;
+begin
+  if p_slugs is null or cardinality(p_slugs) = 0 then
+    raise exception 'cities_offer: name at least one city';
+  end if;
+  if array_position(p_slugs, null) is not null then
+    raise exception 'cities_offer: the list holds an empty name';
+  end if;
+  select string_agg(s, ', ' order by s) into unknown
+    from unnest(p_slugs) s
+   where not exists (select 1 from public.cities c where c.slug = s);
+  if unknown is not null then
+    raise exception 'cities_offer: no such city: %', unknown;
+  end if;
+
+  -- the list first: the trigger above reads it while the statuses move
+  delete from public.cities_offered where slug <> all(p_slugs);
+  insert into public.cities_offered (slug)
+    select distinct s from unnest(p_slugs) s
+    on conflict (slug) do nothing;
+
+  update public.cities set status = 'live' where slug = any(p_slugs) and status <> 'live';
+  update public.cities set status = 'soon' where slug <> all(p_slugs) and status = 'live';
+
+  with gone as (
+    update public.events e
+       set is_published = false
+     where e.is_published
+       and e.city_id in (select c.id from public.cities c where c.status <> 'live')
+    returning 1
+  )
+  select count(*)::integer into n_retired from gone;
+
+  select count(*) filter (where c.status = 'live')::integer,
+         count(*) filter (where c.status <> 'live')::integer
+    into n_live, n_waiting
+    from public.cities c;
+
+  return query select n_live, n_waiting, n_retired;
+end;
+$$;
+
+revoke execute on function public.cities_offer(text[]) from public, anon, authenticated;
+
+do $$ begin
+  if to_regprocedure('public.migration_done(text, text)') is not null then
+    perform public.migration_done('118_cities_offered.sql', 'e78b96ba2f46fed7c3e43847b719ae887a5b1e02f64e758b57bf5ec518f46a98');
+  elsif to_regprocedure('public.migration_done(text)') is not null then
+    perform public.migration_done('118_cities_offered.sql');
   end if;
 end $$;

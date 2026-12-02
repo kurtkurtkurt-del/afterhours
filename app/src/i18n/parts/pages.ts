@@ -267,9 +267,9 @@ export const pages = {
   'friend.remove': { en: 'remove friend', de: 'freund entfernen', tr: 'arkadaşı çıkar' },
   'terms.title': { en: 'before you go in', de: 'bevor du reingehst', tr: 'içeri girmeden önce' },
   'terms.body': {
-    en: 'afterhours is about nights out, so it is for people 18 and older. by going on you accept the terms of use and the privacy notice.',
-    de: 'bei afterhours geht es ums ausgehen, deshalb ist es ab 18. wenn du weitermachst, akzeptierst du die nutzungsbedingungen und die datenschutzerklärung.',
-    tr: 'afterhours gece hayatı üzerine, bu yüzden 18 yaş ve üstü içindir. devam ederek kullanım şartlarını ve gizlilik bildirimini kabul edersin.',
+    en: 'afterhours is about nights out, so it is for people 16 and older. by going on you accept the terms of use and the privacy notice.',
+    de: 'bei afterhours geht es ums ausgehen, deshalb ist es ab 16. wenn du weitermachst, akzeptierst du die nutzungsbedingungen und die datenschutzerklärung.',
+    tr: 'afterhours gece hayatı üzerine, bu yüzden 16 yaş ve üstü içindir. devam ederek kullanım şartlarını ve gizlilik bildirimini kabul edersin.',
   },
   'terms.rules': {
     en: 'no tolerance for harassment, hate, threats, nudity or spam. anything can be reported or blocked; the team looks at every report within 24 hours and removes what breaks the rules, and the people who post it.',
@@ -277,7 +277,7 @@ export const pages = {
     tr: 'tacize, nefrete, tehdide, çıplaklığa ve spama tolerans yok. her şey şikayet edilebilir ya da engellenebilir; ekip her şikayete 24 saat içinde bakar, kurallara aykırı olanı ve paylaşanı kaldırır.',
   },
   'terms.read': { en: 'terms of use', de: 'nutzungsbedingungen', tr: 'kullanım şartları' },
-  'terms.adult': { en: 'i am 18 or older and accept the terms', de: 'ich bin mindestens 18 und akzeptiere die bedingungen', tr: '18 yaşında ya da büyüğüm ve şartları kabul ediyorum' },
+  'terms.adult': { en: 'i am 16 or older and accept the terms', de: 'ich bin mindestens 16 und akzeptiere die bedingungen', tr: '16 yaşında ya da büyüğüm ve şartları kabul ediyorum' },
   'terms.accept': { en: 'go in', de: 'rein', tr: 'içeri gir' },
   'terms.leave': { en: 'not for me — sign out', de: 'nichts für mich — abmelden', tr: 'bana göre değil — çıkış yap' },
   'theme.label': { en: 'ground', de: 'grund', tr: 'zemin' },

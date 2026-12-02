@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/auth/AuthContext';
+import { DESK_ON } from '@/content/flags';
 
 // 97_venue_desk.sql: a community manager runs a room. Every write is a function with
 // its own check in the database; what the desk hides or shows is only for looks.
@@ -44,7 +45,7 @@ export function useRunsVenues(handle: string | null, off = false) {
   const uid = session?.user.id;
   const [runs, setRuns] = useState<RunsVenue[]>([]);
   useEffect(() => {
-    if (off || (!handle && !uid)) return;
+    if (!DESK_ON || off || (!handle && !uid)) return; // off for the mvp: nobody carries the badge
     let live = true;
     personVenues(handle).then((l) => live && setRuns(l), () => {});
     return () => {

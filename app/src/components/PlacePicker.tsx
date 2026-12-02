@@ -9,6 +9,7 @@ import { cityPhotos, cityPhotosNow, type CityPhoto } from '@/data/cityPhotos';
 import { useLang } from '@/i18n';
 import { colors, fonts, radius, scrim } from '@/theme/tokens';
 import { brand } from '@/theme/layout';
+import { MVP_CITIES } from '@/content/flags';
 
 type Props = {
   open: boolean;
@@ -64,9 +65,11 @@ export default function PlacePicker({ open, cities, selected, onSelect, onClose 
           <>
             <Text style={styles.step}>{up(t('filter.country'))} · 1/2</Text>
             <ScrollView style={styles.list} showsVerticalScrollIndicator={false}>
+              {MVP_CITIES ? null : (
               <Pressable onPress={() => pick(null)} accessibilityRole="button" style={({ pressed }) => [styles.everywhere, pressed && styles.pressed]}>
                 <Text style={[styles.everywhereText, selected === null && styles.on]}>{t('filter.everywhere')}</Text>
               </Pressable>
+              )}
               {countries.map((c) => {
                 const on = c.slug === current;
                 return (

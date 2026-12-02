@@ -15,6 +15,8 @@ import { useLang } from '@/i18n';
 import { colors, fonts, radius, barStyle } from '@/theme/tokens';
 import { brand } from '@/theme/layout';
 import { usePullRefresh } from '@/components/Refresh';
+import { closedUnless } from '@/lib/closed';
+import { ALBUM_ON } from '@/content/flags';
 
 const two = (n: number) => String(n).padStart(2, '0');
 // photo heights cycle, so the two columns do not line up like a grid
@@ -26,7 +28,7 @@ type Tile = { kind: 'night'; night: GroupNight } | { kind: 'photo'; photo: WallP
 // added, newest night first, with each night's name dropped in as a card before its
 // photos (red when all of you were there). One line of vibe and numbers on top.
 // + adds a photo to one of the nights (or the plan).
-export default function Memories() {
+function Memories() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { t, up } = useLang();
   const insets = useSafeAreaInsets();
@@ -146,3 +148,6 @@ const styles = StyleSheet.create({
   plusText: { fontFamily: fonts.medium, fontSize: 30, color: colors.ink, marginTop: -2 },
   pressed: { opacity: 0.6 },
 });
+
+// Closed for the minimum viable product (content/flags.ts).
+export default closedUnless(ALBUM_ON, Memories);

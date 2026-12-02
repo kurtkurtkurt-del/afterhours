@@ -16,13 +16,15 @@ import { useAuth } from '@/auth/AuthContext';
 import { upperData, useLang } from '@/i18n';
 import { colors, fonts, radius, barStyle, scrim } from '@/theme/tokens';
 import { brand } from '@/theme/layout';
+import { closedUnless } from '@/lib/closed';
+import { DJS_ON } from '@/content/flags';
 
 const GAP = 12;
 const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 const two = (n: number) => String(n).padStart(2, '0');
 
 // DJ page: large photo and details, a strip of small photos, sets as records in two columns.
-export default function DjScreen() {
+function DjScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
@@ -163,3 +165,6 @@ const styles = StyleSheet.create({
   nextRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', paddingHorizontal: brand.left, paddingVertical: 12, borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.ink3, marginHorizontal: brand.left },
   nextVenue: { fontFamily: fonts.medium, fontSize: 18, letterSpacing: -0.3, color: colors.paper },
 });
+
+// Closed for the minimum viable product (content/flags.ts).
+export default closedUnless(DJS_ON, DjScreen);

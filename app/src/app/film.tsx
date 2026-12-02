@@ -10,6 +10,8 @@ import { useLang } from '@/i18n';
 import { useAuth } from '@/auth/AuthContext';
 import { colors, fonts, radius } from '@/theme/tokens';
 import { brand } from '@/theme/layout';
+import { closedUnless } from '@/lib/closed';
+import { FILM_ON } from '@/content/flags';
 
 // Intro film: "explore your city" plays it, then the sign-up screen follows. Someone
 // signed in (settings → show the intro again) goes back where they came from instead.
@@ -21,7 +23,7 @@ import { brand } from '@/theme/layout';
 const FILM = require('../../assets/film/film.html');
 const LONGEST = 60_000; // hard upper bound, whatever the film length
 
-export default function FilmScreen() {
+function FilmScreen() {
   const { t, lang } = useLang();
   // the language the film is loaded with (read once: the effect runs on mount only)
   const langAtStart = useRef(lang);
@@ -99,3 +101,6 @@ const styles = StyleSheet.create({
   skipText: { fontFamily: fonts.regular, fontSize: 13, color: colors.onPhoto },
   pressed: { opacity: 0.6 },
 });
+
+// Closed for the minimum viable product (content/flags.ts).
+export default closedUnless(FILM_ON, FilmScreen);

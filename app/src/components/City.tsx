@@ -14,6 +14,7 @@ import LangRow from '@/components/LangRow';
 import { useT } from '@/i18n';
 import { colors, fonts, barStyle } from '@/theme/tokens';
 import { brand } from '@/theme/layout';
+import { FILM_ON } from '@/content/flags';
 
 type Props = { play: boolean; soundOn: boolean; onToggleSound: () => void; onPickSound: () => void };
 
@@ -88,7 +89,7 @@ export default function City({ play, soundOn, onToggleSound, onPickSound }: Prop
         <View style={styles.gap} />
         <Button label={t('word.signin')} onPress={() => router.push({ pathname: '/signup', params: { mode: 'in' } })} />
         <Button label={t('word.signup')} kind="line" onPress={() => router.push('/signup')} />
-        <Button label={t('home.explore')} kind="line" onPress={() => router.push('/film')} />
+        {FILM_ON ? <Button label={t('home.explore')} kind="line" onPress={() => router.push('/film')} /> : null}
       </Animated.View>
     </View>
   );

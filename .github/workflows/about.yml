@@ -14,9 +14,11 @@ on:
   push:
     branches: [main]
     paths: ["backend/about/**"]
-  schedule:
-    - cron: "0 20 * * *"
-    - cron: "40 7 * * *"
+  # mvp (02.12.2026): the who-is-this texts are switched off (app/src/content/flags.ts), so the schedule is too.
+  # Uncomment the lines below to bring it back; workflow_dispatch still runs it by hand.
+  # schedule:
+  #   - cron: "0 20 * * *"
+  #   - cron: "40 7 * * *"
   workflow_dispatch:
     inputs:
       step:

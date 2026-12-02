@@ -8,10 +8,12 @@ import { useAuth } from '@/auth/AuthContext';
 import { albumAdd, albumRemove, groupAlbum, photoUrl, why, type AlbumPhoto } from '@/data/groups';
 import { useLang } from '@/i18n';
 import { colors, fonts, radius, ground } from '@/theme/tokens';
+import { closedUnless } from '@/lib/closed';
+import { ALBUM_ON } from '@/content/flags';
 
 // One night's album for a group: what members added, oldest first. A long press
 // takes a photo out (yours, or any if you own the group; the database decides).
-export default function Album() {
+function Album() {
   const { id, event } = useLocalSearchParams<{ id: string; event: string }>();
   const { t } = useLang();
   const { session } = useAuth();
@@ -63,3 +65,6 @@ const styles = StyleSheet.create({
   cell: { width: '32%', aspectRatio: 1, borderRadius: radius.sm, overflow: 'hidden', backgroundColor: colors.ink3, justifyContent: 'flex-end' },
   by: { margin: 5, alignSelf: 'flex-start', paddingHorizontal: 6, paddingVertical: 2, borderRadius: radius.pill, overflow: 'hidden', backgroundColor: ground(0.6), fontFamily: fonts.regular, fontSize: 10, color: colors.paper },
 });
+
+// Closed for the minimum viable product (content/flags.ts).
+export default closedUnless(ALBUM_ON, Album);

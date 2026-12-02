@@ -8,11 +8,13 @@ import SwipeStack, { type StackHandle } from '@/components/SwipeStack';
 import { djsWaiting, verifyDj, why, type WaitingDj as Item } from '@/data/staff';
 import { useLang } from '@/i18n';
 import { queueStyles as styles } from '@/components/QueueStyles';
+import { closedUnless } from '@/lib/closed';
+import { DJS_ON } from '@/content/flags';
 
 // Dj pages people made for themselves (53_trust.sql), oldest first, as a pile: right
 // lets the page through (everyone sees it), left turns it down. Check the name is
 // really theirs: anyone can type "dj" as the code.
-export default function DjsWaiting() {
+function DjsWaiting() {
   const { t, up } = useLang();
   const stack = useRef<StackHandle>(null);
   const [list, setList] = useState<Item[] | null>(null);
@@ -70,3 +72,6 @@ export default function DjsWaiting() {
     </StaffPage>
   );
 }
+
+// Closed for the minimum viable product (content/flags.ts).
+export default closedUnless(DJS_ON, DjsWaiting);

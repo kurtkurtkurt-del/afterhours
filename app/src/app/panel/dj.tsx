@@ -7,6 +7,8 @@ import StaffPage, { Choice, Field, Quiet, Said, staffStyles } from '@/components
 import { Panel, Row, Section } from '@/components/Row';
 import { addSet, allCities, deleteSet, myDj, saveDj, saveMyDj, setsOf, why, type DjForm, type DjSetRow, type MyDj, type Place } from '@/data/staff';
 import { useLang } from '@/i18n';
+import { closedUnless } from '@/lib/closed';
+import { DJS_ON } from '@/content/flags';
 
 const SOUNDS = [
   { id: 'house', label: 'house' },
@@ -24,7 +26,7 @@ const waitingFor = async (id: string) => {
   return data ? !(data as { verified: boolean }).verified : false;
 };
 
-export default function DjPage() {
+function DjPage() {
   const { mine } = useLocalSearchParams<{ mine?: string }>();
   const own = mine === '1';
   const { t } = useLang();
@@ -124,3 +126,6 @@ export default function DjPage() {
     </StaffPage>
   );
 }
+
+// Closed for the minimum viable product (content/flags.ts).
+export default closedUnless(DJS_ON, DjPage);

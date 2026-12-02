@@ -20,6 +20,68 @@ first, Istanbul next, and the cities the sync reaches.
 
 ---
 
+## 0. The minimum viable product (02.12.2026)
+
+The owner's goal since 02.12.2026: get a first release out — nothing in it that earns
+money, nothing legally doubtful, as simple as it can be. What ships is one sentence:
+**swipe your city's nights, keep them, your friends see, go together.** Everything else
+is switched off, not deleted; this file still describes the whole product, and the
+switches below say what of it is live.
+
+| Switch | Off means | Where it is read |
+|---|---|---|
+| `LISTEN_ON` | no 30 second preview anywhere (Apple's and Deezer's terms do not clearly cover an app playing them) | `data/previews.ts`, `WebSides.web.tsx`; site `AH.off.listen` (night page chip + listen button) |
+| `ABOUT_ON` | no "who is this" | `data/about.ts`; site `AH.off.about` |
+| `CITY_SPARKS_ON` | the agent's sparks of the day/week are not read; the 31 plain kinds show | `data/sparks.ts` (`sparkDay`) |
+| `DESK_ON` | no venue desk, no "runs X" badge; a community manager lands on the flow | `app/desk/*`, `data/venues.ts`, `panel/index.tsx` |
+| `DJS_ON` | no dj pages, follows, dj stories, staff dj forms | `app/dj/[id]`, `panel/dj`, `panel/djs`, `data/djs.ts`, `settings.tsx` |
+| `HOST_ON` | a member cannot send in a public night (the + opens the spark kinds; `panel/night` is staff only); site `host/` and `djs/` send home and leave the menus | `make.tsx`, `panel/night.tsx`; site `AH.off.host` |
+| `TRAVEL_ON` | a new group cannot be a travel group | `groups/new.tsx` |
+| `ALBUM_ON` | no group album, no memories page | `groups/album`, `groups/memories`, `groups/[id].tsx` |
+| `SPECIALS_ON` | no specialties on connect, no `/specials` | `(tabs)/people.tsx`, `specials.tsx` |
+| `FILM_ON` | no replay of the intro film (the opening itself stays) | `film.tsx`, `settings.tsx`, `City.tsx` |
+| `TAP_ON` | no tap / NFC card | `_layout.tsx`, `settings.tsx` |
+| `MVP_CITIES` | the place picker offers berlin · istanbul · münchen; "everywhere" and a city or location outside them settle on münchen | `data/cities.ts`, `data/here.ts`, `PlacePicker.tsx`; site `AH.cities` (`explore/filters.js`, `app.js`) |
+| `PEOPLE_MAP_ON` | stays **on**: it is where a friend is added and a request answered | `people-map.tsx` |
+
+The app's switches are `app/src/content/flags.ts`; a closed screen is wrapped by
+`closedUnless()` (`app/src/lib/closed.tsx`) and redirects to the flow, a closed data call
+answers empty so the buttons that hang on it never draw. The site's switches sit at the
+foot of `i18n.js` (`AH.off`, `AH.cities`), the one script every page loads. Bringing a
+thing back is one line in each of the two files.
+
+**The database offers the same three cities** (`118_cities_offered.sql`): the file adds
+the list `cities_offered`, the call `public.cities_offer(text[])` and a trigger on
+`cities` that keeps a city off the list from being written `live` (so pasting the setup or
+`16_coverage.sql` again cannot quietly reopen ninety cities). It changes no row by itself;
+the narrowing is one call on the live database, by whoever holds its address —
+
+```sql
+select * from public.cities_offer(array['berlin', 'istanbul', 'munchen']);
+```
+
+— the named cities are `live`, every other live city waits as `soon`, and every published
+night in a city that is not live is retired (`is_published = false`; retired is not
+deleted, as with a night that has passed). The morning sync reads only live cities since
+the same day, so a waiting city costs no Ticketmaster call. Opening a city again is the
+same call with the longer list; the next sync publishes its nights. **Two rules for the
+call:** the sync's live-only line must be on `main` first (the morning run uses `main`,
+and the older script republishes every city), and count first what members hold on
+future nights outside the named cities — a night that was still ahead when its city
+closed leaves kept lists and group plans and its page opens on nothing (02.12.2026: 3212
+published nights elsewhere, all from Ticketmaster, none kept, answered or planned by
+anyone). The sync no longer
+asks Apple for previews either (the step in `sync-events.yml` is commented out).
+
+**Not switched off by this (still to decide or do):** the landing page still has its "who is playing" screen (the
+screens are numbered in `app.js`, `radio.js` and `style.css`, so taking one out is a
+design job). On the site `continue with apple` is off too (`AH.off.apple`: no iOS app
+yet, the provider is not set up). The three cloud routines (about
+night, spark week, spark night · munchen) were disabled the same day; the GitHub actions
+`about.yml` and `sparks.yml` still run on their schedules and write nothing new.
+
+---
+
 ## 1. What it is trying to do
 
 The product in three sentences:
@@ -121,7 +183,7 @@ listing: §6.
 | `feedback/` | **Feedback** — subject, message, an optional way to reach you. No sign-in needed | works |
 | `help/` | How this works: the app's six steps (one card · it becomes a card · the room · who is going · near you · who is playing), then what the web shows. Two live numbers at the top from `health()` | works |
 | `privacy/` | The English summary of the datenschutz page, covering the app too (20.10.2026: Google/Apple sign-in, messages, groups, sparks, posts, reports and blocks, Apple Music previews, what a deletion takes; in en · de · tr). The binding German page still lags behind it | works |
-| `impressum/` `datenschutz/` `agb/` | The German legal pages | **placeholder** (the square brackets are still to be filled in) |
+| `impressum/` `datenschutz/` `agb/` | The German legal pages, rewritten on 02.12.2026 for the minimum viable product (§0): a private, free service, age 16, what the app really processes, who receives it, how long it is kept, how reports and bans work. In de · en · tr like every page | written; **four identity fields are open** — `[Vor- und Nachname]`, `[Straße und Hausnummer]`, `[PLZ und Ort]`, `[E-Mail-Adresse]`. `python3 tools-legal.py --check` lists them, `python3 tools-legal.py --name … --street … --city … --email …` fills every page at once and takes the draft banner off |
 | `404.html` | "this one is gone for good." — four ways out | works |
 | `admin/` | The admin panel: events, venues, types, feedback, comments, profiles, poster uploads | works, admins only |
 | `sound/` · `posters/` | Empty index pages over the sound files and the drawn posters | leave them |
@@ -1208,7 +1270,7 @@ browser keeps using the old file:
 find . -name "*.html" -not -path "./.git/*" -not -path "./backend/*" -not -path "./app/*" | xargs perl -pi -e 's/\?v=135/?v=135/g'
 ```
 
-The current version: **195**.
+The current version: **206**.
 
 The explore date filter is real (every synced night carries a true
 date): tonight / tomorrow / this weekend / this week / this month /

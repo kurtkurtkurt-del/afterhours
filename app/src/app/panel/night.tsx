@@ -15,6 +15,7 @@ import { Panel, Row, Section, Switch, Value } from '@/components/Row';
 import { useEventTypes } from '@/data/types';
 import { allCities, deleteNight, isStaff, mySubmissions, saveNight, staffNights, submitNight, useRole, venuesIn, why, withdrawNight, type Place, type Submission, type Venue } from '@/data/staff';
 import { useLang } from '@/i18n';
+import { HOST_ON } from '@/content/flags';
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -97,6 +98,15 @@ export default function NightForm() {
       { text: t('staff.delete'), style: 'destructive', onPress: () => id && deleteNight(id).then(() => router.back(), (e) => setSaid({ text: why(e), bad: true })) },
     ]);
 
+  // mvp (content/flags.ts): a member cannot send in a public night; the staff still add them.
+  // An empty page rather than a redirect, so an admin whose role is still loading is not thrown out.
+  if (!HOST_ON && !staff) {
+    return (
+      <StaffPage title={t('staff.title')}>
+        <Quiet text="…" />
+      </StaffPage>
+    );
+  }
   return (
     <StaffPage title={id ? t('staff.night.edit') : t('staff.night.new')}>
       {!staff ? <Quiet text={t('submit.how')} /> : null}
