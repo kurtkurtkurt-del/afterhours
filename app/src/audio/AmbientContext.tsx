@@ -3,6 +3,7 @@ import { AppState } from 'react-native';
 import { setAudioModeAsync, useAudioPlaylist } from 'expo-audio';
 import Storage from 'expo-sqlite/kv-store';
 import { genres, tracks, type Genre } from '@/content/music';
+import { AMBIENT_ON } from '@/content/flags';
 
 const KEY = 'ambient.on';
 const KEY_GENRE = 'ambient.genre';
@@ -36,7 +37,7 @@ const isGenre = (v: string | null): v is Genre => genres.some((g) => g.id === v)
 
 // Background music. Lives at the root so it survives navigation.
 // Off by default; the preference and genre persist on the device; soft fades; pauses in the background.
-export function AmbientProvider({ children }: { children: ReactNode }) {
+function AmbientOn({ children }: { children: ReactNode }) {
   const [on, setOn] = useState<boolean>(() => Storage.getItemSync(KEY) === '1');
   const [genre, setGenreState] = useState<Genre>(() => {
     const v = Storage.getItemSync(KEY_GENRE);
@@ -195,6 +196,12 @@ function Engine({ genre, on, armed }: { genre: Genre; on: boolean; armed: boolea
 
   return null;
 }
+
+// Off for the mvp (content/flags.ts): no music, no engine, and the toggles never draw.
+function AmbientOff({ children }: { children: ReactNode }) {
+  return <>{children}</>;
+}
+export const AmbientProvider = AMBIENT_ON ? AmbientOn : AmbientOff;
 
 export function useAmbient() {
   return useContext(Ctx);

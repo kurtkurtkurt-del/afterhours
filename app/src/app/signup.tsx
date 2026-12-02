@@ -19,6 +19,7 @@ import { useT } from '@/i18n';
 import { supabase } from '@/lib/supabase';
 import { colors, fonts, radius, barStyle } from '@/theme/tokens';
 import { brand } from '@/theme/layout';
+import { GUEST_ON } from '@/content/flags';
 
 // Sign up / sign in.
 export default function SignUpScreen() {
@@ -38,7 +39,7 @@ export default function SignUpScreen() {
   // still recorded; adding an email later upgrades the same user to an account.
   const enter = async () => {
     if (busy) return;
-    const guest = !email.trim() && !password;
+    const guest = GUEST_ON && !email.trim() && !password; // mvp: no guest (content/flags.ts)
     setBusy(true);
     setNote(null);
     try {
@@ -165,7 +166,7 @@ export default function SignUpScreen() {
               <Text style={styles.small}>{t('signup.resend')}</Text>
             </Pressable>
           ) : null}
-          <Text style={styles.small}>{t('signup.guest')}</Text>
+          {GUEST_ON ? <Text style={styles.small}>{t('signup.guest')}</Text> : null}
           <BackButton inline />
         </View>
         </View>

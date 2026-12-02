@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Image } from 'expo-image';
 import { useLang, type Key } from '@/i18n';
 import { colors, fonts, radius, ground, paperTint } from '@/theme/tokens';
+import { TIPS_ON } from '@/content/flags';
 
 // First visit to a page: one short tip over the page (since 12.10.2026 a single one;
 // two pages were too many), then never again on that page. Settings → about →
@@ -55,7 +56,12 @@ function BigTitle({ text }: { text: string }) {
 // bottom: how much of the screen's foot the page's own bar covers (the tab bar, the
 // action buttons). The button sits above that; until 26.10.2026 the value was ignored
 // and the button sat 56 px from the edge, under the tab bar on the first open.
-export default function Tips({ page, tip, bottom = 0 }: { page: Page; tip: Tip; bottom?: number }) {
+// Off for the mvp (content/flags.ts): no tip opens over any page.
+export default function Tips(props: { page: Page; tip: Tip; bottom?: number }) {
+  return TIPS_ON ? <TipsOn {...props} /> : null;
+}
+
+function TipsOn({ page, tip, bottom = 0 }: { page: Page; tip: Tip; bottom?: number }) {
   const { t, up } = useLang();
   const insets = useSafeAreaInsets();
   const [on, setOn] = useState(false);

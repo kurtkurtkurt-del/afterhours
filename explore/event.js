@@ -246,6 +246,7 @@
        over the top of it — three sets of pictures on one screen with the
        black underneath them. Outside the grid the columns can only reach
        the end of the contact sheet, and the band is what comes after. */
+    if (window.AH && AH.off && AH.off.cards) return; /* the mvp has no cards (i18n.js) */
     const band = buildCard(e, m, kind, handPicked, rnd);
     area.insertAdjacentElement("afterend", band);
   }

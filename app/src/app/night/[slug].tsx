@@ -38,6 +38,7 @@ import { friendsList, type FriendRow } from '@/data/friends';
 import { friendPhotos } from '@/data/photo';
 import { brand } from '@/theme/layout';
 import PillAction from '@/components/PillAction';
+import { CARDS_ON, COMMENTS_ON, ROOMS_ON } from '@/content/flags';
 
 const fallback = require('../../../assets/intro/concert.jpg');
 
@@ -110,7 +111,7 @@ export default function NightScreen() {
         if (data) {
           setNight(data);
           // Beforehours as soon as the night is known; errors quietly give an empty list.
-          fetchComments(data.id).then((c) => { if (!cancelled) setTalk(c); }).catch(() => { if (!cancelled) setTalk([]); });
+          if (COMMENTS_ON) fetchComments(data.id).then((c) => { if (!cancelled) setTalk(c); }).catch(() => { if (!cancelled) setTalk([]); });
         } else setMissing(true);
       })
       .catch((error) => {
@@ -346,7 +347,7 @@ export default function NightScreen() {
                     <Button label={`${t('night.getTicket')} ↗`} kind="red" onPress={openTicket} />
                   )
                 ) : room?.checked_in ? (
-                  <Button label={t('night.room')} kind="red" onPress={() => router.push(`/room/${night.slug}`)} />
+                  ROOMS_ON ? <Button label={t('night.room')} kind="red" onPress={() => router.push(`/room/${night.slug}`)} /> : <Button label={t('night.checkedin.one', { n: '✓' })} kind="line" onPress={() => {}} />
                 ) : (
                   <Button label={busy ? t('word.moment') : t('night.checkin')} kind="red" onPress={doCheckIn} />
                 )}
@@ -361,7 +362,7 @@ export default function NightScreen() {
               {night.ticket_url ? (
                 <View style={{ flex: 1 }}>
                   {room?.checked_in ? (
-                    <Button label={t('night.room')} onPress={() => router.push(`/room/${night.slug}`)} />
+                    ROOMS_ON ? <Button label={t('night.room')} onPress={() => router.push(`/room/${night.slug}`)} /> : <Button label={t('night.checkedin.one', { n: '✓' })} kind="line" onPress={() => {}} />
                   ) : (
                     <Button label={busy ? t('word.moment') : t('night.checkin')} onPress={doCheckIn} />
                   )}
@@ -409,7 +410,8 @@ export default function NightScreen() {
             {night.body && !isSyncedBody(night.body) ? <Text style={styles.text}>{night.body}</Text> : null}
             {night.starts_at ? <Text style={styles.mono}>{up(whenLine(night.starts_at))}</Text> : null}
 
-            {/* Beforehours: what people said before the night. Anyone can post, guests too. */}
+            {/* Beforehours: what people said before the night. Off for the mvp (content/flags.ts). */}
+            {COMMENTS_ON ? (
             <View style={styles.talk}>
               <Text style={styles.mono}>{upperData('beforehours')}</Text>
               {talk === null ? (
@@ -454,6 +456,7 @@ export default function NightScreen() {
                 </Pressable>
               </View>
             </View>
+            ) : null}
           </View>
         </PullDownScroll>
         </KeyboardAvoidingView>
@@ -463,8 +466,10 @@ export default function NightScreen() {
       {/* Card earned: first reveal, then the room. */}
       <Modal visible={!!card} transparent animationType="fade" onRequestClose={() => setCard(null)}>
         <Pressable style={styles.dim} onPress={() => setCard(null)}>
-          <Text style={styles.cardLabel}>{up(t('night.card', { no: card ? String(card.card_no).padStart(4, '0') : '' }))}</Text>
-          {card ? <AfterhoursCard data={toCardData(card)} index={card.card_no} width={Math.min(width - 48, 340)} /> : null}
+          {/* mvp (content/flags.ts): no card, the check-in alone with its undo */}
+          <Text style={styles.cardLabel}>{CARDS_ON ? up(t('night.card', { no: card ? String(card.card_no).padStart(4, '0') : '' })) : up(t('night.checkedin.one', { n: '✓' }))}</Text>
+          {CARDS_ON && card ? <AfterhoursCard data={toCardData(card)} index={card.card_no} width={Math.min(width - 48, 340)} /> : null}
+          {ROOMS_ON ? (
           <Pressable
             onPress={() => {
               setCard(null);
@@ -474,6 +479,7 @@ export default function NightScreen() {
           >
             <Text style={styles.roomBtnText}>{t('night.openroom')}</Text>
           </Pressable>
+          ) : null}
           {/* Within the hour the check-in can be taken back (88_checkin_truth.sql); after it
               the server answers "toolate" and the note says the card stays. */}
           {card && !card.waiting ? (

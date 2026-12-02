@@ -39,7 +39,7 @@ import { upperData, useLang } from '@/i18n';
 import { colors, fonts, radius, barStyle, scrim } from '@/theme/tokens';
 import { brand } from '@/theme/layout';
 import { usePullRefresh } from '@/components/Refresh';
-import { SPECIALS_ON } from '@/content/flags';
+import { SPECIALS_ON, WAVES_ON } from '@/content/flags';
 
 const fallbackPhoto = require('../../../assets/intro/concert.jpg');
 
@@ -405,7 +405,7 @@ export default function PeopleScreen() {
     { id: 'mine', label: t('deck.yours'), cards: mineCards },
     { id: 'wave2', label: t('deck.wave2'), cards: wave2 },
     { id: 'wave3', label: t('deck.wave3'), cards: wave3 },
-  ];
+  ].filter((d) => WAVES_ON || (d.id !== 'wave2' && d.id !== 'wave3')) as { id: 'mine' | 'friends' | 'wave2' | 'wave3'; label: string; cards: DeckCard[]; red?: boolean }[];
 
   return (
     <View style={styles.root}>

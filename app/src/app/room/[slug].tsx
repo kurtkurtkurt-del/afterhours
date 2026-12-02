@@ -14,6 +14,8 @@ import { useShelf } from '@/lib/offline';
 import { colors, fonts, radius, barStyle } from '@/theme/tokens';
 import { brand } from '@/theme/layout';
 import { usePullRefresh } from '@/components/Refresh';
+import { closedUnless } from '@/lib/closed';
+import { ROOMS_ON } from '@/content/flags';
 
 const two = (n: number) => String(n).padStart(2, '0');
 const left = (iso: string) => {
@@ -33,7 +35,7 @@ const ddmm = (iso: string | null) => {
 
 // The moment: the night's chat room. Attendees can post for 48 hours; it stays readable forever.
 // "a · thread": name and time as small meta, your own lines right-aligned with a red rule, input at the bottom.
-export default function RoomScreen() {
+function RoomScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const insets = useSafeAreaInsets();
   const refresh = usePullRefresh();
@@ -201,3 +203,6 @@ const styles = StyleSheet.create({
   sendText: { fontFamily: fonts.medium, fontSize: 13, color: colors.ink },
   pressed: { opacity: 0.7 },
 });
+
+// Closed for the minimum viable product (content/flags.ts).
+export default closedUnless(ROOMS_ON, RoomScreen);

@@ -14,6 +14,7 @@ import { useT } from '@/i18n';
 import { colors, fonts, barStyle } from '@/theme/tokens';
 import { brand } from '@/theme/layout';
 import { usePullRefresh } from '@/components/Refresh';
+import { INTRO_FILMS_ON } from '@/content/flags';
 
 // City picker. The chosen city is stored, the photo fades out, and the app opens.
 export default function ExploreScreen() {
@@ -22,7 +23,7 @@ export default function ExploreScreen() {
   const { session } = useAuth();
   const t = useT();
   // Intro on first visit only (it can be replayed from settings).
-  const [intro, setIntro] = useState(() => Storage.getItemSync('intro.seen') !== '1');
+  const [intro, setIntro] = useState(() => INTRO_FILMS_ON && Storage.getItemSync('intro.seen') !== '1'); // mvp: no walk-through
   const finishIntro = () => {
     Storage.setItemSync('intro.seen', '1');
     setIntro(false);

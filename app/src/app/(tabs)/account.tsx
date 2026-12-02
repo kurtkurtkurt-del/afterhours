@@ -12,7 +12,7 @@ import PickerSheet from '@/components/PickerSheet';
 import ProfileCounts from '@/components/ProfileCounts';
 import Sleeve, { recordFor, recordThumb } from '@/components/Sleeve';
 import { RECORDS } from '@/content/records';
-import { ALL_CITY_RECORDS } from '@/content/flags';
+import { ALL_CITY_RECORDS, CARDS_ON, ROOMS_ON } from '@/content/flags';
 import { useCities } from '@/data/cities';
 import Scrim from '@/components/Scrim';
 import SoundCorner from '@/components/SoundCorner';
@@ -413,7 +413,9 @@ export default function AccountScreen() {
           ) : null}
         </View>
 
-        {/* The collection starts halfway into the bottom of the first screen. */}
+        {/* The collection starts halfway into the bottom of the first screen. Off for the mvp (content/flags.ts). */}
+        {CARDS_ON ? (
+        <>
         <View style={{ height: gap }} />
         <View onLayout={(e) => setHeadH(e.nativeEvent.layout.height)} style={[styles.row, styles.deckHead]}>
           <View style={styles.rowLeft}>
@@ -438,10 +440,12 @@ export default function AccountScreen() {
             </Pressable>
           ))}
         </ScrollView>
+        </>
+        ) : null}
 
         <View style={[styles.rule, styles.onInkRule]} />
         <View style={[styles.row, styles.deckFoot]}>
-          <Text style={[styles.small, styles.onInkSmall]}>{up(t('account.deck.hint'))}</Text>
+          {CARDS_ON ? <Text style={[styles.small, styles.onInkSmall]}>{up(t('account.deck.hint'))}</Text> : <View />}
           {session ? (
             <Text style={[styles.small, styles.onInkSmall]}>{up(`${tn('account.nKept', profile?.kept_count ?? 0)} · ${tn('account.nFriends', profile?.friend_count ?? 0)}`)}</Text>
           ) : null}
@@ -528,7 +532,7 @@ export default function AccountScreen() {
             <AfterhoursCard data={collection[open]} index={open} width={Math.min(width - 48, 360, Math.floor((height - 300) / 1.5))} />
           )}
           {/* Under the card: that night's room. Sample cards have none. */}
-          {open !== null && real && cards?.[open] ? (
+          {ROOMS_ON && open !== null && real && cards?.[open] ? (
             <Pressable
               onPress={() => {
                 // Android: a page pushed while the modal closes ended up beneath it; close first, then navigate.

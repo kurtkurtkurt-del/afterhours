@@ -308,21 +308,42 @@
        listen — the 30 second preview on a night's page
        about  — the "who is this" lines on a night's page
        apple  — "continue with apple" on login/ and register/ (no iOS app yet, and the
-                provider is not set up; the legal pages name Google sign-in only) */
-  AH.off = { host: true, listen: true, about: true, apple: true };
+                provider is not set up; the legal pages name Google sign-in only)
+       music  — the landing's sound switch and the radio on the knob screen (CC BY tracks
+                that need their artists named; the knob itself still turns)
+       cards  — the afterhours cards: cards/ sends home and leaves the menus, the night
+                page has no card band, a profile no shelf, help no card section
+       rooms  — the room after check-in (help loses its room section) */
+  AH.off = { host: true, listen: true, about: true, apple: true, music: true, cards: true, rooms: true };
   AH.cities = ["berlin", "istanbul", "munchen"];
   AH.offers = function (slug) { return !AH.cities || AH.cities.indexOf(slug) !== -1; };
 
   function mvp() {
+    if (AH.off.music) {
+      var sound = document.getElementById("sound");
+      if (sound) sound.parentNode.removeChild(sound);
+    }
     if (AH.off.apple) {
       var apple = document.querySelectorAll('[data-provider="apple"]');
       for (var a = 0; a < apple.length; a++) apple[a].parentNode.removeChild(apple[a]);
     }
-    if (!AH.off.host) return;
     /* the closed pages send whoever lands on them home; every link to them leaves the menus */
-    if (/\/(host|djs)\/(index\.html)?$/.test(location.pathname)) { location.replace("../index.html"); return; }
-    var links = document.querySelectorAll('a[href$="host/index.html"]');
-    for (var i = 0; i < links.length; i++) links[i].parentNode.removeChild(links[i]);
+    var closed = [];
+    if (AH.off.host) closed.push("host", "djs");
+    if (AH.off.cards) closed.push("cards");
+    if (!closed.length) return;
+    if (new RegExp("/(" + closed.join("|") + ")/(index\\.html)?$").test(location.pathname)) { location.replace("../index.html"); return; }
+    for (var c = 0; c < closed.length; c++) {
+      var links = document.querySelectorAll('a[href$="' + closed[c] + '/index.html"]');
+      for (var i = 0; i < links.length; i++) links[i].parentNode.removeChild(links[i]);
+    }
+    var gone = [];
+    if (AH.off.cards) gone.push("help.card.title");
+    if (AH.off.rooms) gone.push("help.room.title");
+    for (var g = 0; g < gone.length; g++) {
+      var help = document.querySelector('[data-i18n="' + gone[g] + '"]');
+      if (help && help.closest("section")) help.closest("section").remove();
+    }
   }
 
   function start() {

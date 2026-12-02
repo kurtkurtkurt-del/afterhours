@@ -19,7 +19,7 @@ import { useLang } from '@/i18n';
 import { barStyle, colors, fonts, radius } from '@/theme/tokens';
 import { brand } from '@/theme/layout';
 import { closedUnless } from '@/lib/closed';
-import { PEOPLE_MAP_ON } from '@/content/flags';
+import { INTRO_LINES_ON, PEOPLE_MAP_ON } from '@/content/flags';
 
 // Your people as a map (messages → the your people card; owner, 28.10.2026). You in the
 // middle, your friends around you, their circles as islands and the people beyond them
@@ -87,6 +87,7 @@ function PeopleMapScreen() {
     const code = who.id;
     setReason(r);
     setLines(null);
+    if (!INTRO_LINES_ON) return setLines([]); // mvp: no model writes first lines (content/flags.ts)
     introLines(code, r, lang).then((l) => asked.current === code && setLines(l), () => asked.current === code && setLines([]));
   };
   // small true things, each from what you can already see; none when there is nothing to say

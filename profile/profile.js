@@ -219,7 +219,7 @@
 
     /* ---- the shelf (C): what those nights left them with ----
        No nights, no shelf: a black band saying "0" is not a shelf. */
-    if (nights.length) area.insertAdjacentElement("afterend", buildShelf(p, nights));
+    if (nights.length && !(AH.off && AH.off.cards)) area.insertAdjacentElement("afterend", buildShelf(p, nights)); /* mvp: no cards */
   }
 
   /* You are the filled square, as everywhere on the site. Every hop is a

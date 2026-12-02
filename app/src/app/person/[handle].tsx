@@ -28,6 +28,7 @@ import { upperData, useLang } from '@/i18n';
 import { colors, fonts, ground, barStyle } from '@/theme/tokens';
 import { brand } from '@/theme/layout';
 import PillAction, { PillRow } from '@/components/PillAction';
+import { CARDS_ON } from '@/content/flags';
 
 type Loaded = { card: PersonCard; found: Found | null } | null;
 
@@ -213,6 +214,9 @@ export default function PersonScreen() {
               ) : null}
             </View>
 
+            {/* the collection: off for the mvp (content/flags.ts) */}
+            {CARDS_ON ? (
+            <>
             <View style={{ height: gap }} />
 
             <View onLayout={(e) => setHeadH(e.nativeEvent.layout.height)} style={[styles.pad, styles.head]}>
@@ -250,6 +254,8 @@ export default function PersonScreen() {
             ) : (
               <View style={[styles.deckScroll, styles.pad, { height: cardH / 2 }]} />
             )}
+            </>
+            ) : null}
           </>
         )}
       </PullDownScroll>

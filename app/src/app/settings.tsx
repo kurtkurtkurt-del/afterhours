@@ -25,7 +25,7 @@ import { resetTips } from '@/components/Tips';
 import { changeEmail, changePassword, deleteEverything, hasPassword, reauth, signedInRecently } from '@/data/safety';
 import { signInAgain } from '@/auth/reauth';
 import { exportToFile } from '@/data/settings';
-import { DJS_ON, FILM_ON, POSTS_ON, TAP_ON } from '@/content/flags';
+import { DJS_ON, FILM_ON, POSTS_ON, TAP_ON, TIPS_ON, WAVES_ON } from '@/content/flags';
 import CodeSheet from '@/components/CodeSheet';
 import { ACCOUNT_TYPES, fetchSettings, saveSettings, setAccountType, type AccountType, type Settings } from '@/data/settings';
 import { isStaff, refreshRole, useRole } from '@/data/staff';
@@ -67,7 +67,7 @@ const NOTIFY = [
     rows: [
       { key: 'notify_digest', label: 'notify.digest', hint: 'notify.digest.hint' },
       { key: 'notify_djs', label: 'notify.djs', hint: 'notify.djs.hint' },
-      { key: 'notify_waves', label: 'notify.waves', hint: 'notify.waves.hint' },
+      ...(WAVES_ON ? [{ key: 'notify_waves', label: 'notify.waves', hint: 'notify.waves.hint' } as const] : []),
       { key: 'notify_sparks', label: 'notify.sparks', hint: 'notify.sparks.hint' },
     ],
   },
@@ -425,6 +425,7 @@ export default function SettingsScreen() {
             }}
           />
           ) : null}
+          {TIPS_ON ? (
           <Row
             label={t('tips.reset')}
             hint={t('tips.reset.hint')}
@@ -433,6 +434,7 @@ export default function SettingsScreen() {
               Alert.alert(t('tips.reset'), t('tips.reset.done'));
             }}
           />
+          ) : null}
           {/* The site's help and feedback pages had no way in from the app (C5, 20.10.2026). */}
           <Row label={t('settings.help')} hint={t('settings.help.hint')} right={<Mark kind="out" />} onPress={() => Linking.openURL(SITE + 'help/')} />
           <Row label={t('settings.feedback')} hint={t('settings.feedback.hint')} right={<Mark kind="out" />} onPress={() => Linking.openURL(SITE + 'feedback/')} />

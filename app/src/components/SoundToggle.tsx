@@ -1,11 +1,17 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useT } from '@/i18n';
 import { colors, fonts } from '@/theme/tokens';
+import { AMBIENT_ON } from '@/content/flags';
 
 type Props = { on: boolean; onPress: () => void; onLongPress?: () => void; tone?: 'paper' | 'ink' | 'photo' };
 
 // Small text and a dot at the top right. The dot turns spot red when on.
-export default function SoundToggle({ on, onPress, onLongPress, tone = 'paper' }: Props) {
+// The music is off for the mvp (content/flags.ts): the toggle does not draw anywhere.
+export default function SoundToggle(props: Props) {
+  return AMBIENT_ON ? <SoundToggleOn {...props} /> : null;
+}
+
+function SoundToggleOn({ on, onPress, onLongPress, tone = 'paper' }: Props) {
   const t = useT();
   const ink = tone === 'ink';
   const photo = tone === 'photo'; // over a picture or a coloured room: light in both themes

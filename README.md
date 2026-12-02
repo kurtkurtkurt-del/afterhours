@@ -43,6 +43,14 @@ switches below say what of it is live.
 | `TAP_ON` | no tap / NFC card | `_layout.tsx`, `settings.tsx` |
 | `MVP_CITIES` | the place picker offers berlin · istanbul · münchen; "everywhere" and a city or location outside them settle on münchen | `data/cities.ts`, `data/here.ts`, `PlacePicker.tsx`; site `AH.cities` (`explore/filters.js`, `app.js`) |
 | `PEOPLE_MAP_ON` | stays **on**: it is where a friend is added and a request answered | `people-map.tsx` |
+| `INTRO_LINES_ON` | asking a friend for an intro works, but no model writes first lines (no call to `backend/functions/intro-lines`) | `people-map.tsx` |
+| `GUEST_ON` | no looking around without an account: the sign-up form needs an email (guest sessions made before stay) | `signup.tsx` |
+| `ROOMS_ON` · `COMMENTS_ON` | no room after check-in, no beforehours comments under a night (the site's night page had none already); checked in shows as a quiet line | `room/[slug]`, `night/[slug].tsx`, `(tabs)/account.tsx` |
+| `AMBIENT_ON` | no background music and no sound switch anywhere; site `AH.off.music` drops the landing's switch and the knob's radio | `audio/AmbientContext.tsx`, `SoundToggle.tsx`; site `app.js` |
+| `WAVES_ON` | no friends-of-friends decks, a spark goes to friends only, no waves push switch | `data/waves.ts`, `(tabs)/people.tsx`, `spark/[kind].tsx`, `settings.tsx` |
+| `TIPS_ON` | no tip opens over a page, no "show the tips again" row | `components/Tips.tsx`, `settings.tsx` |
+| `INTRO_FILMS_ON` | no logo film on opening (a plain ground while sign-in is checked) and no walk-through on the first visit | `app/index.tsx`, `app/explore.tsx` |
+| `CARDS_ON` | no afterhours cards: no collection on your page or a person's, no card after a check-in (check-in stays, with its undo); site `AH.off.cards` sends `cards/` home, drops the night page's card band, the profile's shelf and help's card section (`AH.off.rooms` drops help's room section) | `(tabs)/account.tsx`, `person/[handle].tsx`, `night/[slug].tsx`; site `i18n.js`, `explore/event.js`, `profile/profile.js` |
 
 The app's switches are `app/src/content/flags.ts`; a closed screen is wrapped by
 `closedUnless()` (`app/src/lib/closed.tsx`) and redirects to the flow, a closed data call
@@ -1270,7 +1278,7 @@ browser keeps using the old file:
 find . -name "*.html" -not -path "./.git/*" -not -path "./backend/*" -not -path "./app/*" | xargs perl -pi -e 's/\?v=135/?v=135/g'
 ```
 
-The current version: **206**.
+The current version: **207**.
 
 The explore date filter is real (every synced night carries a true
 date): tonight / tomorrow / this weekend / this week / this month /

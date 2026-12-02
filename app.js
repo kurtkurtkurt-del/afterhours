@@ -131,7 +131,9 @@ function loadKnob() {
   if (knobLoaded || !document.getElementById("knob")) return;
   knobLoaded = true;
   // A classic script, not a module: modules are blocked on file:// pages
-  for (const src of ["knob.js?v=206", "radio.js?v=206"]) {
+  /* the mvp has no music (i18n.js AH.off.music): the knob turns, the radio stays silent */
+  const music = !(window.AH && AH.off && AH.off.music);
+  for (const src of music ? ["knob.js?v=207", "radio.js?v=207"] : ["knob.js?v=207"]) {
     const s = document.createElement("script");
     s.src = src;
     s.async = false;            // radio.js runs after knob.js
@@ -358,7 +360,7 @@ if (demoNight && demoNight.image) {
 const ambient = (() => {
   const toggle = document.getElementById("sound-toggle");
   const list = document.getElementById("sound-genres");
-  if (!toggle || !list) return null;
+  if (!toggle || !list || (window.AH && AH.off && AH.off.music)) return null; /* mvp: no music (i18n.js) */
 
   const GENRES = ["house", "techno", "rap"];
   const VOLUME = 0.7, FADE_MS = 600, HOLD_MS = 350;

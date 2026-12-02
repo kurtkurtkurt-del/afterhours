@@ -24,6 +24,7 @@ import { upperData, useLang, type Key } from '@/i18n';
 import { colors, fonts, radius, barStyle, scrim, paperTint } from '@/theme/tokens';
 import { brand } from '@/theme/layout';
 import PillAction from '@/components/PillAction';
+import { WAVES_ON } from '@/content/flags';
 
 const DAYS: Key[] = ['day.sun', 'day.mon', 'day.tue', 'day.wed', 'day.thu', 'day.fri', 'day.sat'];
 const two = (n: number) => String(n).padStart(2, '0');
@@ -215,7 +216,7 @@ function CreateBody({ spark, width, whenText }: { spark: Spark; width: number; w
               ))}
             </View>
           </View>
-          {session && !session.user.is_anonymous ? (
+          {WAVES_ON && session && !session.user.is_anonymous ? (
             <View style={styles.field}>
               <Text style={styles.rowK}>{t('spark.waveNote')}</Text>
               {waves.map((w) => {
