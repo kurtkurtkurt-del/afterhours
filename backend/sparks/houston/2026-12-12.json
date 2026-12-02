@@ -1,0 +1,14 @@
+{
+  "city": "houston",
+  "day": "2026-12-12",
+  "sparks": [
+    {
+      "kind": "jazz",
+      "title": { "en": "jazz houston's bayou city christmas.", "de": "jazz houston, bayou city christmas.", "tr": "jazz houston'ın bayou city noeli." },
+      "line": { "en": "a brass-led holiday concert at 7:30 pm, bayou city and crescent city christmas. tickets from 28 dollars.", "de": "ein bläserbetontes weihnachtskonzert um 19:30 uhr, bayou city und crescent city christmas. tickets ab 28 dollar.", "tr": "saat 19:30'da pirinç ağırlıklı bir tatil konseri, bayou city ve crescent city noeli. biletler 28 dolardan." },
+      "place": { "en": "the hobby center for the performing arts", "de": "the hobby center for the performing arts", "tr": "the hobby center for the performing arts" },
+      "hour": 19, "minute": 30,
+      "why": "Jazz Houston Bayou City-Crescent City Christmas, Sat 12 Dec 2026 7:30 pm, Hobby Center listing (thehobbycenter.org)."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "city": "houston",
+  "day": "2026-12-03",
+  "sparks": [
+    {
+      "kind": "festival",
+      "title": { "en": "energy corridor tree lighting, free.", "de": "energy corridor weihnachtsbaum-beleuchtung, gratis.", "tr": "energy corridor ağaç ışıklandırması, ücretsiz." },
+      "line": { "en": "the district's annual tree lighting, 6 to 9 pm, free, at the hyatt regency houston west on katy freeway.", "de": "die jährliche weihnachtsbaum-beleuchtung des viertels, 18 bis 21 uhr, kostenlos, im hyatt regency houston west an der katy freeway.", "tr": "bölgenin yıllık ağaç ışıklandırması, 18:00 ile 21:00 arası, ücretsiz, hyatt regency houston west'te, katy freeway üzerinde." },
+      "place": { "en": "hyatt regency houston west", "de": "hyatt regency houston west", "tr": "hyatt regency houston west" },
+      "hour": 18, "minute": 0,
+      "why": "Energy Corridor District annual holiday tree lighting, Thu 3 Dec 2026 6-9 pm, free (energycorridor.org 2026 holiday tree lighting listing)."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "city": "houston",
+  "day": "2026-12-05",
+  "sparks": [
+    {
+      "kind": "flea",
+      "title": { "en": "heights holiday market, 22nd year.", "de": "heights holiday market, 22. jahr.", "tr": "heights holiday market, 22. yıl." },
+      "line": { "en": "a holiday market in the heart of the heights, 10 am to 4 pm. good for gifts and a slow saturday morning.", "de": "ein weihnachtsmarkt im herzen der heights, 10 bis 16 uhr. gut für geschenke und einen ruhigen samstagvormittag.", "tr": "heights'ın kalbinde bir tatil pazarı, 10:00 ile 16:00 arası. hediyeler ve sakin bir cumartesi sabahı için iyi." },
+      "place": { "en": "the heights, houston", "de": "the heights, houston", "tr": "the heights, houston" },
+      "hour": 10, "minute": 0,
+      "why": "22nd Heights Holiday Market, Sat 5 Dec 2026 10 am-4 pm (papercitymag.com, Heights Holiday Market listing)."
+    }
+  ]
+}
