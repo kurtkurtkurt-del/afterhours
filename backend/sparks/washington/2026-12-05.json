@@ -1,0 +1,14 @@
+{
+  "city": "washington",
+  "day": "2026-12-05",
+  "sparks": [
+    {
+      "kind": "stars",
+      "title": { "en": "the sky tonight at the air and space museum.", "de": "the sky tonight im air and space museum.", "tr": "air and space museum'da the sky tonight." },
+      "line":  { "en": "a 25 minute planetarium show on tonight's sky, free with a timed pass booked online. a good start to a saturday on the mall.", "de": "eine 25-minütige planetariumsshow über den heutigen nachthimmel, kostenlos mit online reserviertem zeitfenster. ein guter start in den samstag auf der mall.", "tr": "gecenin gökyüzü hakkında 25 dakikalık planetaryum gösterisi, ücretsiz ama online zaman biletiyle. mall'da cumartesiye iyi bir başlangıç." },
+      "place": { "en": "national air and space museum", "de": "national air and space museum", "tr": "national air and space museum" },
+      "hour": 10, "minute": 30,
+      "why": "The Sky Tonight planetarium show, Sat 5 Dec 2026 at 10:30 per the washington.org listing; free with timed pass (airandspace.si.edu)."
+    }
+  ]
+}

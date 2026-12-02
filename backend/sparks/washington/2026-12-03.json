@@ -1,0 +1,14 @@
+{
+  "city": "washington",
+  "day": "2026-12-03",
+  "sparks": [
+    {
+      "kind": "festival",
+      "title": { "en": "enchant christmas at nationals park.", "de": "enchant christmas im nationals park.", "tr": "nationals park'ta enchant christmas." },
+      "line":  { "en": "the ballpark becomes a holiday light display, open nightly until 27 december, about 4:30 to 10:30 pm. tickets through the nationals site.", "de": "der ballpark wird zu einer weihnachtlichen lichtershow, täglich bis 27. dezember, etwa 16:30 bis 22:30 uhr. tickets über die seite der nationals.", "tr": "stadyum 27 aralığa kadar her gece bir kış ışık gösterisine dönüşüyor, yaklaşık 16:30 ile 22:30 arası. biletler nationals sitesinden." },
+      "place": { "en": "nationals park", "de": "nationals park", "tr": "nationals park" },
+      "hour": 17, "minute": 30,
+      "why": "Enchant Christmas at Nationals Park, nightly 4:30 to 10:30 pm through 27 Dec 2026 (washington.org event listing; mlb.com Nationals page)."
+    }
+  ]
+}

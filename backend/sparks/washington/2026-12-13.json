@@ -1,0 +1,27 @@
+{
+  "city": "washington",
+  "day": "2026-12-13",
+  "sparks": [
+    {
+      "kind": "football",
+      "title": {
+        "en": "commanders vs texans at northwest stadium.",
+        "de": "commanders gegen texans im northwest stadium.",
+        "tr": "commanders – texans, northwest stadium'da."
+      },
+      "line": {
+        "en": "nfl week 14 at home, kickoff 1 pm eastern on cbs. the stadium was known as fedexfield until its rebrand.",
+        "de": "nfl woche 14 zu hause, anpfiff 13 uhr ostküstenzeit auf cbs. das stadion hieß bis zur umbenennung fedexfield.",
+        "tr": "nfl 14. hafta evde, başlama 13.00 doğu saati, cbs'de. stadyum yeniden adlandırılmadan önce fedexfield'dı."
+      },
+      "place": {
+        "en": "northwest stadium",
+        "de": "northwest stadium",
+        "tr": "northwest stadium"
+      },
+      "hour": 13,
+      "minute": 0,
+      "why": "Commanders host the Houston Texans, Sun 13 Dec 2026 at 1 pm ET, week 14 (commanders.com 2026 schedule; WJLA)."
+    }
+  ]
+}
