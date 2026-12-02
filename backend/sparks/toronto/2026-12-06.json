@@ -1,0 +1,14 @@
+{
+  "city": "toronto",
+  "day": "2026-12-06",
+  "sparks": [
+    {
+      "kind": "flea",
+      "title": { "en": "early bird christmas market at the parkdale hall.", "de": "early bird weihnachtsmarkt in der parkdale hall.", "tr": "parkdale hall'da erken kuşlara noel pazarı." },
+      "line": { "en": "the first holiday market of december at the parkdale hall, run by toronto sunday market. free entry, 11:00 to 16:00.", "de": "der erste weihnachtsmarkt im dezember in der parkdale hall, organisiert vom toronto sunday market. eintritt frei, 11 bis 16 uhr.", "tr": "parkdale hall'da aralığın ilk tatil pazarı, toronto sunday market düzenliyor. giriş ücretsiz, 11:00 ile 16:00 arası." },
+      "place": { "en": "the parkdale hall", "de": "the parkdale hall", "tr": "the parkdale hall" },
+      "hour": 11, "minute": 0,
+      "why": "Early Bird Christmas Market, The Parkdale Hall, sun 6 dec 11 am to 4 pm, free (todocanada.ca event listing)."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "city": "toronto",
+  "day": "2026-12-05",
+  "sparks": [
+    {
+      "kind": "jazz",
+      "title": { "en": "ravi coltrane plays the coltrane centennial.", "de": "ravi coltrane spielt das coltrane-jubiläum.", "tr": "ravi coltrane, john coltrane yüzüncü yılını çalıyor." },
+      "line": { "en": "ravi coltrane at koerner hall, with ewen farncombe and friends as special guests. tickets from about 50 dollars; check the box office for the day's price.", "de": "ravi coltrane in der koerner hall, mit ewen farncombe & friends als gästen. tickets ab etwa 50 dollar; den aktuellen preis am besten an der kasse prüfen.", "tr": "koerner hall'da ravi coltrane, özel konuk ewen farncombe & friends ile. biletler yaklaşık 50 dolardan başlıyor; güncel fiyatı gişeden kontrol edin." },
+      "place": { "en": "koerner hall", "de": "koerner hall", "tr": "koerner hall" },
+      "hour": 20, "minute": 0,
+      "why": "Ravi Coltrane: The John Coltrane Centennial, Koerner Hall, sat 5 dec 8 pm (rcmusic.com concert listing, songkick.com)."
+    }
+  ]
+}
