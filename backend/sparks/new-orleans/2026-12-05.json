@@ -1,0 +1,15 @@
+{
+  "city": "new-orleans",
+  "day": "2026-12-05",
+  "sparks": [
+    {
+      "kind": "festival",
+      "title": { "en": "manning family children's holiday parade.", "de": "die manning family children's holiday parade.", "tr": "manning family children's holiday parade geçidi." },
+      "line": { "en": "the parade runs from the french market through the warehouse district on saturday morning. check the date with the organisers, it moved for rain in 2025.", "de": "die parade läuft am samstagvormittag vom french market durch den warehouse district. das datum vorher prüfen, 2025 wurde sie wegen regen verschoben.", "tr": "geçit cumartesi sabahı french market'ten warehouse district'e doğru ilerliyor. tarihi organizatörlerden kontrol edin; 2025'te yağmur nedeniyle kaydırıldı." },
+      "place": { "en": "french market to warehouse district", "de": "french market bis warehouse district", "tr": "french market'ten warehouse district'e" },
+      "hour": 11,
+      "minute": 0,
+      "why": "Manning Family Children's save-the-date for Saturday 5 December 2026 (manningchildrens.org) and the Audacy 2026 holiday events guide; the 2025 rain move is in the same sources."
+    }
+  ]
+}
