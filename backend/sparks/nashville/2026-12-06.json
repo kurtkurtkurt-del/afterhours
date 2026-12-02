@@ -1,0 +1,14 @@
+{
+  "city": "nashville",
+  "day": "2026-12-06",
+  "sparks": [
+    {
+      "kind": "football",
+      "title": { "en": "titans v commanders at nissan stadium.", "de": "titans gegen commanders im nissan stadium.", "tr": "titans – commanders, nissan stadium'da." },
+      "line": { "en": "nfl week 13 at noon cst, shown on cbs and paramount+. a sunday lunchtime game; get a table early at a bar near the stadium.", "de": "nfl, woche 13, anpfiff um 12:00 cst auf cbs und paramount+. ein sonntagmittags-spiel; früh einen tisch in einer bar nahe dem stadion sichern.", "tr": "nfl 13. hafta, 12:00 cst'de başlıyor, cbs ve paramount+'ta yayında. pazar öğlen maçı; stadyuma yakın bir barda erken yer ayır." },
+      "place": { "en": "nissan stadium", "de": "nissan stadium", "tr": "nissan stadium" },
+      "hour": 12, "minute": 0,
+      "why": "Titans vs Commanders, week 13, Sun 6 Dec 2026 12:00 CST on CBS, per tennesseetitans.com schedule and Paramount+ listing."
+    }
+  ]
+}
