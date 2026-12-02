@@ -1,0 +1,27 @@
+{
+  "city": "denver",
+  "day": "2026-12-05",
+  "sparks": [
+    {
+      "kind": "festival",
+      "title": {
+        "en": "9news parade of lights downtown.",
+        "de": "9news parade of lights in der innenstadt.",
+        "tr": "şehir merkezinde 9news parade of lights."
+      },
+      "line": {
+        "en": "the 52nd parade through downtown, listed to start at 18:00. the route changed this year, so check the closures before you go.",
+        "de": "die 52. parade durch die innenstadt, angesetzt für 18:00. die route hat sich dieses jahr geändert, also vorher die sperrungen prüfen.",
+        "tr": "52. geçit töreni şehir merkezinde, 18:00'de başlıyor olarak duyurulmuş. güzergâh bu yıl değişti, gitmeden önce kapanmaları kontrol et."
+      },
+      "place": {
+        "en": "downtown denver",
+        "de": "downtown denver",
+        "tr": "downtown denver"
+      },
+      "hour": 18,
+      "minute": 0,
+      "why": "52nd annual 9NEWS Parade of Lights, Sat 5 Dec 2026, 6 PM listing (Downtown Denver Partnership; 5280 event listing; organisers note a route change)."
+    }
+  ]
+}
