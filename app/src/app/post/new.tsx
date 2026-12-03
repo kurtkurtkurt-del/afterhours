@@ -9,7 +9,7 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { StatusBar } from 'expo-status-bar';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
-import { POSTS_ON } from '@/content/flags';
+import { POSTS_ON, STORIES_ON } from '@/content/flags';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Button from '@/components/Button';
 import PickerSheet from '@/components/PickerSheet';
@@ -31,7 +31,7 @@ import { brand } from '@/theme/layout';
 // ring on top of messages for a day. The yours tab and the past feed stay off.
 export default function NewPostGate() {
   const { story } = useLocalSearchParams<{ story?: string }>();
-  return POSTS_ON || story ? <NewPost story={!!story} /> : <Redirect href="/flow" />;
+  return POSTS_ON || (STORIES_ON && story) ? <NewPost story={!!story} /> : <Redirect href="/flow" />;
 }
 
 function NewPost({ story }: { story: boolean }) {

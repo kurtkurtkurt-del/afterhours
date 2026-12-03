@@ -73,3 +73,6 @@ export const INTRO_FILMS_ON = false;
 // the afterhours cards: the collection on your page and on a person's page, and the card
 // that comes up after a check-in. Check-in itself stays (who is there, the undo).
 export const CARDS_ON = false;
+// stories: a photo post seen as a ring on top of messages for a day (and the + that adds
+// one). Off: no ring, no +, and /post/new?story=1 sends to the flow like any post.
+export const STORIES_ON = false;

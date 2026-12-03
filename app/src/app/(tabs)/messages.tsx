@@ -31,6 +31,7 @@ import PeopleMap, { fitScale } from '@/components/PeopleMap';
 import { peopleMap, type MapData } from '@/data/peopleMap';
 import { layout as mapLayout } from '@/lib/islands';
 import { usePullRefresh } from '@/components/Refresh';
+import { STORIES_ON } from '@/content/flags';
 
 
 // Messages, a tab of its own since 12.10.2026 (design B in prototypes/messages-page.html;
@@ -105,7 +106,7 @@ export default function MessagesScreen() {
           <View style={styles.band}>
             <Text style={styles.title}>{t('messages.title')}</Text>
             {/* + adds a story: a post with a photo, shown as a ring on top for a day (owner, 26.10.2026) */}
-            {session && !session.user.is_anonymous ? (
+            {STORIES_ON && session && !session.user.is_anonymous ? (
               <Pressable onPress={() => router.push('/post/new?story=1')} hitSlop={8} accessibilityRole="button" accessibilityLabel={t('stories.add')} style={({ pressed }) => [styles.plusWrap, pressed && styles.pressed]}>
                 <View style={styles.plus}>
                   <Svg width={16} height={16} viewBox="0 0 16 16">
@@ -123,9 +124,12 @@ export default function MessagesScreen() {
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
+        {/* stories: off for the mvp (content/flags.ts) */}
+        {STORIES_ON ? (
         <View style={styles.stories}>
           <StoryStrip />
         </View>
+        ) : null}
 
         {session ? (
           <>
