@@ -1,5 +1,6 @@
 import Storage from 'expo-sqlite/kv-store';
 import { myCards, type CardRow } from '@/data/checkin';
+import { GROUPS_ON } from '@/content/flags';
 import { groupThread, myGroups, type GroupRow, type Line } from '@/data/groups';
 import { dmList, dmSeen, type DmThread } from '@/data/dms';
 
@@ -41,7 +42,7 @@ export const roomUnread = (c: CardRow) => (!c.frozen && left(c.freeze_at) ? Math
 export async function inbox(): Promise<Inbox> {
   const [rooms, groups, threads] = await Promise.all([
     myCards().catch(() => [] as CardRow[]),
-    myGroups().catch(() => [] as GroupRow[]),
+    GROUPS_ON ? myGroups().catch(() => [] as GroupRow[]) : Promise.resolve([] as GroupRow[]), // off in the mvp (content/flags.ts)
     dmList().catch(() => [] as DmThread[]),
   ]);
   // a direct thread: one unread when its last line is not mine and newer than what I saw

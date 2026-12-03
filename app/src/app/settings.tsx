@@ -25,7 +25,7 @@ import { resetTips } from '@/components/Tips';
 import { changeEmail, changePassword, deleteEverything, hasPassword, reauth, signedInRecently } from '@/data/safety';
 import { signInAgain } from '@/auth/reauth';
 import { exportToFile } from '@/data/settings';
-import { DJS_ON, FILM_ON, POSTS_ON, TAP_ON, TIPS_ON, WAVES_ON } from '@/content/flags';
+import { DJS_ON, FILM_ON, GROUPS_ON, POSTS_ON, TAP_ON, TIPS_ON, WAVES_ON } from '@/content/flags';
 import CodeSheet from '@/components/CodeSheet';
 import { ACCOUNT_TYPES, fetchSettings, saveSettings, setAccountType, type AccountType, type Settings } from '@/data/settings';
 import { isStaff, refreshRole, useRole } from '@/data/staff';
@@ -75,7 +75,7 @@ const NOTIFY = [
     // 48_group_push.sql
     title: 'notify.together',
     rows: [
-      { key: 'notify_groups', label: 'notify.groups', hint: 'notify.groups.hint' },
+      ...(GROUPS_ON ? [{ key: 'notify_groups', label: 'notify.groups', hint: 'notify.groups.hint' } as const] : []),
       ...(POSTS_ON ? [{ key: 'notify_posts', label: 'notify.posts', hint: 'notify.posts.hint' } as const] : []),
       { key: 'notify_dms', label: 'notify.dms', hint: 'notify.dms.hint' },
     ],

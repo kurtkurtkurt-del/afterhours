@@ -39,7 +39,7 @@ import { upperData, useLang } from '@/i18n';
 import { colors, fonts, radius, barStyle, scrim } from '@/theme/tokens';
 import { brand } from '@/theme/layout';
 import { usePullRefresh } from '@/components/Refresh';
-import { FRIENDS_DECK_ON, GALLERY_FILLER_ON, SPECIALS_ON, WAVES_ON } from '@/content/flags';
+import { FRIENDS_DECK_ON, GALLERY_FILLER_ON, GROUPS_ON, SPECIALS_ON, WAVES_ON } from '@/content/flags';
 
 const fallbackPhoto = require('../../../assets/intro/concert.jpg');
 
@@ -61,7 +61,7 @@ export default function PeopleScreen() {
   // Your groups (44_groups.sql), read on every visit.
   const pulled = useShelf('groups'); // redraws when a refresh lands on the shelf, or on a pull
   const [freshGroups, setGroups] = useState<GroupRow[] | null>(null);
-  const groups = freshGroups ?? peek<GroupRow[]>('groups', '') ?? [];
+  const groups = !GROUPS_ON ? [] : freshGroups ?? peek<GroupRow[]>('groups', '') ?? [];
   const { session } = useAuth();
   const real = useYours();
   const { t, tn, tx, up, lang } = useLang();
@@ -84,6 +84,7 @@ export default function PeopleScreen() {
   useFocusEffect(
     useCallback(() => {
       let live = true;
+      if (!GROUPS_ON) return; // groups are off in the mvp (content/flags.ts)
       myGroups()
         .then(async (list) => {
           if (!live) return;
@@ -632,7 +633,10 @@ export default function PeopleScreen() {
             ) : null}
 
             {/* Groups (connect, design A, 12.10.2026): the first two as covers, side by side;
-                the plans themselves are in the gallery. A tap opens the group; the heading opens all. */}
+                the plans themselves are in the gallery. A tap opens the group; the heading opens all.
+                Off for the mvp (GROUPS_ON). */}
+            {GROUPS_ON ? (
+            <>
             <View style={[styles.groupsHead, !galleryShown && styles.groupsHeadFirst]}>
               <Text style={styles.groupsTitle}>{t('groups.entry')}{groups.some((g) => g.live) ? <Text style={styles.redText}> · {t('groups.liveNow', { n: groups.reduce((a, g) => a + g.live, 0) })}</Text> : null}</Text>
               <Pressable onPress={() => router.push('/groups')} hitSlop={8} accessibilityRole="button">
@@ -668,6 +672,8 @@ export default function PeopleScreen() {
                 <Text style={styles.groupArrow}>+</Text>
               </Pressable>
             )}
+            </>
+            ) : null}
             {/* Specialties: two squares to a screen, the rest sideways; a tap opens the deck. Off for the mvp (content/flags.ts). */}
             {SPECIALS_ON ? (
             <>

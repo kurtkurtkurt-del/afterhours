@@ -86,3 +86,7 @@ export const STORIES_ON = false;
 // gallery, and no "coming up in your city" nights filling it while friends had kept nothing.
 export const FRIENDS_DECK_ON = false;
 export const GALLERY_FILLER_ON = false;
+// groups (owner, 03.12.2026): the groups section on connect, the groups' plans and votes in
+// its gallery, the group chats in messages, and the invitation links (they open connect).
+// The /groups screens stay in the code, with no way in.
+export const GROUPS_ON = false;
