@@ -81,8 +81,8 @@ export const CARDS_ON = false;
 export const STORIES_ON = false;
 
 // Connect, third cut (owner, 03.12.2026): the gallery under "with your people" shows only the
-// nights your friends are going to. Off: the card button and the deck samples that opened the
-// friends' deck from there, and the "coming up in your city" nights that filled the gallery
-// while friends had kept nothing.
+// nights your friends are going to. Off: the deck viewer (friends · yours · waves) never opens;
+// the card button on a gallery card goes to that night's page instead; no deck samples in the
+// gallery, and no "coming up in your city" nights filling it while friends had kept nothing.
 export const FRIENDS_DECK_ON = false;
 export const GALLERY_FILLER_ON = false;

@@ -585,8 +585,10 @@ export default function PeopleScreen() {
                                 <Text style={styles.btnTextLine}>{answers[item.n.id] ? t('yours.you', { answer: tx('yours.answer.' + answers[item.n.id], answers[item.n.id]) }) : t('who.coming')}</Text>
                               </Pressable>
                               {/* into the friends' deck from here (owner, 28.10.2026): the gallery stays, the deck is one tap away */}
-                              {FRIENDS_DECK_ON ? (
-                              <Pressable onPress={() => setDeck(item.wave?.id ?? 'friends')} hitSlop={6} style={({ pressed }) => [styles.btnLine, styles.btnDeck, pressed && styles.pressed]} accessibilityRole="button" accessibilityLabel={item.wave?.label ?? t('deck.friends')}>
+                              {/* the card button: into the friends' deck, or with the decks off (owner,
+                                  03.12.2026) straight to the night's own page */}
+                              {FRIENDS_DECK_ON || item.n.slug ? (
+                              <Pressable onPress={() => (FRIENDS_DECK_ON ? setDeck(item.wave?.id ?? 'friends') : router.push(`/night/${item.n.slug}`))} hitSlop={6} style={({ pressed }) => [styles.btnLine, styles.btnDeck, pressed && styles.pressed]} accessibilityRole="button" accessibilityLabel={item.wave?.label ?? t('deck.friends')}>
                                 <Svg width={16} height={16} viewBox="0 0 16 16">
                                   <Rect x={5.5} y={1.5} width={8} height={11} rx={1.6} stroke={colors.onPhoto} strokeWidth={1.5} fill="none" transform="rotate(8 9.5 7)" />
                                   <Rect x={2.5} y={3.5} width={8} height={11} rx={1.6} stroke={colors.onPhoto} strokeWidth={1.5} fill={scrim(0.45)} />
@@ -725,7 +727,8 @@ export default function PeopleScreen() {
       />
 
       {/* Card viewer: sits under the tab bar, which keeps floating on top. */}
-      {deck ? (
+      {/* the decks are off in the mvp (FRIENDS_DECK_ON); a themed special still opens one when on */}
+      {deck && (FRIENDS_DECK_ON || isSpecial(deck)) ? (
         <DeckViewer
           key={deck}
           tabs={isSpecial(deck) ? undefined : decks.map((d) => ({ id: d.id, label: t(d.id === 'mine' ? 'deck.tab.mine' : d.id === 'friends' ? 'deck.tab.friends' : d.id === 'wave2' ? 'deck.tab.wave2' : 'deck.tab.wave3'), count: d.cards.length }))}
