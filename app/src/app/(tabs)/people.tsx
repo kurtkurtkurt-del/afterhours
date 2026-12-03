@@ -39,7 +39,7 @@ import { upperData, useLang } from '@/i18n';
 import { colors, fonts, radius, barStyle, scrim } from '@/theme/tokens';
 import { brand } from '@/theme/layout';
 import { usePullRefresh } from '@/components/Refresh';
-import { SPECIALS_ON, WAVES_ON } from '@/content/flags';
+import { FRIENDS_DECK_ON, GALLERY_FILLER_ON, SPECIALS_ON, WAVES_ON } from '@/content/flags';
 
 const fallbackPhoto = require('../../../assets/intro/concert.jpg');
 
@@ -301,7 +301,7 @@ export default function PeopleScreen() {
   // Friends' nights in your city first, then what is coming up there, then their nights elsewhere.
   const byKeepers = (a: YoursNight, b: YoursNight) => b.friends.length - a.friends.length || String(a.startsAt ?? '').localeCompare(String(b.startsAt ?? ''));
   const here = sample ? nights : nights.filter((n) => n.city === feedCity).sort(byKeepers);
-  const filler: YoursNight[] = sample
+  const filler: YoursNight[] = sample || !GALLERY_FILLER_ON
     ? []
     : upcoming
         .filter((u) => !nights.some((n) => n.id === u.id))
@@ -319,7 +319,7 @@ export default function PeopleScreen() {
   // friends' deck, of the 2nd and of the 3rd wave that is not already in the gallery. The
   // card looks like the others; its pill says which deck it came from and opens it.
   const seen = new Set(ranked.map((n) => n.id));
-  const waveSlides: Slide[] = (
+  const waveSlides: Slide[] = !FRIENDS_DECK_ON ? [] : (
     [
       { id: 'friends', label: t('spark.wave1.short'), cards: friendsDeck },
       { id: 'wave2', label: t('deck.wave2'), cards: wave2 },
@@ -585,12 +585,14 @@ export default function PeopleScreen() {
                                 <Text style={styles.btnTextLine}>{answers[item.n.id] ? t('yours.you', { answer: tx('yours.answer.' + answers[item.n.id], answers[item.n.id]) }) : t('who.coming')}</Text>
                               </Pressable>
                               {/* into the friends' deck from here (owner, 28.10.2026): the gallery stays, the deck is one tap away */}
+                              {FRIENDS_DECK_ON ? (
                               <Pressable onPress={() => setDeck(item.wave?.id ?? 'friends')} hitSlop={6} style={({ pressed }) => [styles.btnLine, styles.btnDeck, pressed && styles.pressed]} accessibilityRole="button" accessibilityLabel={item.wave?.label ?? t('deck.friends')}>
                                 <Svg width={16} height={16} viewBox="0 0 16 16">
                                   <Rect x={5.5} y={1.5} width={8} height={11} rx={1.6} stroke={colors.onPhoto} strokeWidth={1.5} fill="none" transform="rotate(8 9.5 7)" />
                                   <Rect x={2.5} y={3.5} width={8} height={11} rx={1.6} stroke={colors.onPhoto} strokeWidth={1.5} fill={scrim(0.45)} />
                                 </Svg>
                               </Pressable>
+                              ) : null}
                             </View>
                           </View>
                         </Pressable>

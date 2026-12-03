@@ -82,8 +82,8 @@ function RootLayout() {
     if (Platform.OS === 'android') NavigationBar.setHidden(true);
   }, []);
 
-  // Same ink background as the splash while fonts load.
-  if (!loaded) return <View style={{ flex: 1, backgroundColor: colors.ink }} />;
+  // Black, like the splash, while fonts load (owner, 03.12.2026: the entry is all black).
+  if (!loaded) return <View style={{ flex: 1, backgroundColor: '#000000' }} />;
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>

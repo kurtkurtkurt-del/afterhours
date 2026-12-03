@@ -7,7 +7,6 @@ import Intro from '@/components/Intro';
 import { useAmbient } from '@/audio/AmbientContext';
 import { useAuth } from '@/auth/AuthContext';
 import { INTRO_FILMS_ON } from '@/content/flags';
-import { colors } from '@/theme/tokens';
 
 // Single screen: the city screen waits underneath while the intro plays on top,
 // so there is no blank frame from a route change.
@@ -43,4 +42,4 @@ export default function Home() {
 }
 
 // ground: while it is not known who is opening the app (no film in the mvp), the ground alone
-const styles = StyleSheet.create({ root: { flex: 1 }, ground: { flex: 1, backgroundColor: colors.ink } });
+const styles = StyleSheet.create({ root: { flex: 1 }, ground: { flex: 1, backgroundColor: '#000000' } });

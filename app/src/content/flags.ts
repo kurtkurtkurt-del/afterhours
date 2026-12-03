@@ -79,3 +79,10 @@ export const CARDS_ON = false;
 // stories: a photo post seen as a ring on top of messages for a day (and the + that adds
 // one). Off: no ring, no +, and /post/new?story=1 sends to the flow like any post.
 export const STORIES_ON = false;
+
+// Connect, third cut (owner, 03.12.2026): the gallery under "with your people" shows only the
+// nights your friends are going to. Off: the card button and the deck samples that opened the
+// friends' deck from there, and the "coming up in your city" nights that filled the gallery
+// while friends had kept nothing.
+export const FRIENDS_DECK_ON = false;
+export const GALLERY_FILLER_ON = false;
