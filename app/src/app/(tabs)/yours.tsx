@@ -173,7 +173,7 @@ function Head({ label, note, red }: { label: string; note?: string; red?: boolea
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.ink },
   band: { position: 'absolute', top: 0, left: 0, right: 0, height: brand.top + 44, backgroundColor: colors.ink, zIndex: 2 },
-  title: { position: 'absolute', top: brand.top - 8, left: brand.left, fontFamily: fonts.semibold, fontSize: 30, lineHeight: 32, letterSpacing: -0.9, color: colors.paper },
+  title: { position: 'absolute', top: brand.top - 10, left: brand.left, fontFamily: fonts.semibold, fontSize: 30, lineHeight: 36, letterSpacing: -0.9, color: colors.paper },
   plus: { position: 'absolute', top: brand.top - 6, right: brand.left + 126, width: 28, height: 28, borderRadius: 14, backgroundColor: colors.paper, alignItems: 'center', justifyContent: 'center' },
   body: { paddingTop: brand.top + 56 },
   pressed: { opacity: 0.6 },

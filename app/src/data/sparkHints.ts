@@ -66,7 +66,17 @@ async function forecast(at: [number, number]): Promise<Day[]> {
 // above all a night swim) or mild (the hike, the sunrise); weekends a little more.
 // Below zero: not worth suggesting. Sparks indoors are not scored (0).
 // The sparks of 11.10.2026 that are outdoors score like their nearest cousin.
-const LIKE: Partial<Record<Spark['kind'], Spark['kind']>> = { openair: 'grill', picnic: 'grill', pingpong: 'grill', bike: 'hike', flea: 'hike', walk: 'hike', football: 'hike', stars: 'sunrise' };
+// The outdoor ones of 03.12.2026 the same way: warm enough like the grill, mild like the
+// hike, a clear sky like the sunrise, ice cream like a rooftop, the beach like the swim.
+// The sledding, the snow day and the ice rink stay out: the forecast here knows warm and
+// dry, not snow, and every cousin would send them away from the cold days they need.
+const LIKE: Partial<Record<Spark['kind'], Spark['kind']>> = {
+  openair: 'grill', picnic: 'grill', pingpong: 'grill', bike: 'hike', flea: 'hike', walk: 'hike', football: 'hike', stars: 'sunrise',
+  run: 'hike', basketball: 'hike', volleyball: 'grill', tennis: 'hike', frisbee: 'hike', yoga: 'grill', kayak: 'grill', boat: 'grill',
+  kite: 'hike', roadtrip: 'hike', camping: 'grill', fishing: 'hike', beach: 'swim', sunset: 'sunrise', minigolf: 'hike',
+  hideseek: 'hike', scavenger: 'hike', chess: 'hike', photowalk: 'hike', icecream: 'rooftop', streetfood: 'grill',
+  wintermarket: 'sunrise', citytour: 'hike', volunteer: 'hike', zoo: 'hike',
+};
 export const OUTDOORS: Spark['kind'][] = ['grill', 'hike', 'sunrise', 'rooftop', 'swim', ...(Object.keys(LIKE) as Spark['kind'][])];
 
 export function dayScore(wanted: Spark['kind'], d: Day, weekday: number): number {

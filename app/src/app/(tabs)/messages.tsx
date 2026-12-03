@@ -3,7 +3,6 @@ import { Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensio
 import Animated, { Easing, SlideInDown } from 'react-native-reanimated';
 import Scrim from '@/components/Scrim';
 import KeyboardSafe from '@/components/KeyboardSafe';
-import { Image } from 'expo-image';
 import PullDownScroll from '@/components/PullDownScroll';
 import { StatusBar } from 'expo-status-bar';
 import { router } from 'expo-router';
@@ -20,7 +19,7 @@ import { peek, remember, useShelf } from '@/lib/offline';
 import { dmStart, why } from '@/data/dms';
 import { friendsList, type FriendRow } from '@/data/friends';
 import { friendPhotos, usePhoto } from '@/data/photo';
-import Avatar from '@/components/Avatar';
+import { Face } from '@/components/Avatar';
 import Input from '@/components/Input';
 import { useRefreshOnFocus } from '@/hooks/useRefresh';
 import { useTabBarSpace } from '@/components/TabBar';
@@ -184,7 +183,7 @@ export default function MessagesScreen() {
                     return (
                       <Pressable key={d.id} onPress={() => router.push({ pathname: '/dm/[id]', params: { id: d.id, name: (d.name ?? d.handle ?? '').toLowerCase() } })} accessibilityRole="button" style={({ pressed }) => [styles.row, pressed && styles.pressed]}>
                         <View style={[styles.face, out && styles.faceLive]}>
-                          {photo ? <Image source={{ uri: photo }} style={StyleSheet.absoluteFill} contentFit="cover" /> : <Avatar name={d.handle ?? d.name ?? '?'} size={34} />}
+                          <Face uri={photo} size={34} />
                         </View>
                         <View style={styles.text}>
                           <Text style={styles.name} numberOfLines={1}>{(d.name ?? d.handle ?? '').toLowerCase()}</Text>
@@ -216,7 +215,7 @@ export default function MessagesScreen() {
             <ScrollView style={styles.sheetList} keyboardShouldPersistTaps="handled">
               {shownFriends.slice(0, 8).map((f) => (
                 <Pressable key={f.other_id} onPress={() => pick(f)} accessibilityRole="button" style={({ pressed }) => [styles.row, pressed && styles.pressed]}>
-                  <View style={styles.face}>{photos.get(f.other_id) ? <Image source={{ uri: photos.get(f.other_id) }} style={StyleSheet.absoluteFill} contentFit="cover" /> : <Avatar name={f.handle ?? f.display_name ?? '?'} size={34} />}</View>
+                  <View style={styles.face}><Face uri={photos.get(f.other_id)} size={34} /></View>
                   <View style={styles.text}>
                     <Text style={styles.name} numberOfLines={1}>{(f.display_name ?? f.handle ?? '').toLowerCase()}</Text>
                     <Text style={styles.meta} numberOfLines={1}>@{f.handle}</Text>
@@ -249,7 +248,9 @@ const styles = StyleSheet.create({
   plus: { width: 34, height: 34, borderRadius: 17, backgroundColor: colors.paper, alignItems: 'center', justifyContent: 'center' },
   plusWord: { fontFamily: fonts.medium, fontSize: 11, letterSpacing: -0.2, color: colors.mute, marginTop: 4 },
   band: { position: 'absolute', top: 0, left: 0, right: 0, height: brand.top + 44, backgroundColor: colors.ink, zIndex: 2 },
-  title: { position: 'absolute', top: brand.top - 8, left: brand.left, fontFamily: fonts.semibold, fontSize: 30, lineHeight: 32, letterSpacing: -0.9, color: colors.paper },
+  // lineHeight 36, not 32: Inter Tight's g/y/p/ç drop ~6.7 px below the baseline and Android clips a Text to its
+  // line box, so at 32 the bottom of the g was cut. top moved up 2 so the baseline stays where it was (owner, 03.12.2026)
+  title: { position: 'absolute', top: brand.top - 10, left: brand.left, fontFamily: fonts.semibold, fontSize: 30, lineHeight: 36, letterSpacing: -0.9, color: colors.paper },
   body: { paddingTop: brand.top + 48, paddingHorizontal: brand.left },
   stories: { marginHorizontal: -brand.left, marginBottom: 6 },
   peopleRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 12, paddingVertical: 10, paddingHorizontal: 12, borderWidth: 1, borderColor: colors.ink3, borderRadius: radius.md, backgroundColor: colors.card },

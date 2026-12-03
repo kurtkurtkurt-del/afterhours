@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { serverText } from '@/lib/serverText';
 import Tips from '@/components/Tips';
-import { Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Keyboard, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import Svg, { Circle, Path } from 'react-native-svg';
+import { LinearGradient } from 'expo-linear-gradient';
 import Storage from 'expo-sqlite/kv-store';
 import Deck, { isCard, isSpark, openSpark, sparkCard, type DeckEntry, type DeckHandle, type SparkEntry } from '@/components/Deck';
 import { setNightSeq } from '@/lib/nightSeq';
 import { FlowClassic, FlowPosters, ViewSwitch, readFlowView, setFlowView, type FlowView, type ViewRow } from '@/components/FlowViews';
+import { SparkNone, SparkSearch, matches, sparkHay } from '@/components/SparkSearch';
 import { SPARKS, sparkIn, sparkOf, type SparkDayMap } from '@/content/sparks';
 import { sparkAnswer, sparkDay, sparkInbox, type SparkInvite } from '@/data/sparks';
 import BigPicker from '@/components/BigPicker';
@@ -22,7 +24,7 @@ import { friendsKept, friendsList, type FriendKept, type FriendRow } from '@/dat
 import { friendPhotos } from '@/data/photo';
 import { friendsLive, type LiveFriend } from '@/data/checkin';
 import { useAuth } from '@/auth/AuthContext';
-import { router, useFocusEffect } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCities } from '@/data/cities';
 import { chooseCity, useHere } from '@/data/here';
 import { useTabReset } from '@/hooks/useTabReset';
@@ -91,15 +93,35 @@ export default function FlowScreen() {
   const tabSpace = useTabBarSpace();
   const insets = useSafeAreaInsets();
   const [swiped, setSwiped] = useState(0);
+  // /flow?panel=spark (the "start sparking" tile on your page) opens the spark panel; the
+  // param is cleared so a later visit keeps whatever panel was picked by hand.
+  const asked = useLocalSearchParams<{ panel?: string }>().panel;
+  useFocusEffect(
+    useCallback(() => {
+      if (asked !== 'spark') return;
+      router.setParams({ panel: undefined });
+      if (panel === 'spark') return;
+      setSwiped(0);
+      setPanel('spark');
+      Storage.setItemSync('panel', 'spark');
+    }, [asked, panel]),
+  );
   // swipe · classic · poster (owner, 28.10.2026): the same nights as a deck, a list by day or a
   // wall of posters; the phone remembers the last one, for the tickets and the spark panel alike.
   const [view, setView] = useState<FlowView>(readFlowView);
   const pickView = (v: FlowView) => {
+    Keyboard.dismiss(); // the deck has no search field to keep the keyboard for
     setView(v);
     setFlowView(v);
   };
   // the onboarding may have chosen while this tab was already mounted
   useFocusEffect(useCallback(() => setView(readFlowView()), []));
+  // What is typed in the search on top of the spark list and wall. It stays while you open a
+  // spark and come back, and while you change between list and wall; switching to tickets or
+  // tapping the flow tab again empties it.
+  const [find, setFind] = useState('');
+  // leaving the page puts the keyboard away (the field may still have it)
+  useFocusEffect(useCallback(() => () => Keyboard.dismiss(), []));
   // kept from the list or the wall (a heart is a swipe right; a second tap takes it back)
   const [listKept, setListKept] = useState<Set<string>>(new Set());
   // Bottom edge of the picker chip; the poster starts below it (the chip wraps in Turkish).
@@ -111,6 +133,8 @@ export default function FlowScreen() {
   // Tapping the tab again closes the picker and deals the deck from the start.
   useTabReset('flow', () => {
     setSheet(null);
+    setFind('');
+    Keyboard.dismiss();
     setSwiped(0);
     setReloads((n) => n + 1);
   });
@@ -173,6 +197,10 @@ export default function FlowScreen() {
     if (nights) setLast({ panel, city, list: nights }); // eslint-disable-line react-hooks/set-state-in-effect -- remembers the last deal
   }, [nights, panel, city]);
   const shown = nights ?? (last && last.panel === panel && last.city === city ? last.list : null);
+  // the words each spark is found by, in the app's language and in English (components/SparkSearch.tsx)
+  const hays = useMemo(() => new Map((shown ?? []).flatMap((e) => (isSpark(e) ? [[e.id, sparkHay(e, lang)] as const] : []))), [shown, lang]);
+  const searching = panel === 'spark' && view !== 'swipe';
+  const query = searching ? find.trim() : '';
   useEffect(() => {
     let cancelled = false;
     // Time filtering is client-side: fetch wider, filter here.
@@ -309,6 +337,8 @@ export default function FlowScreen() {
   const pickPanel = (p: Panel) => {
     if (p === panel) return;
     setSwiped(0);
+    setFind('');
+    Keyboard.dismiss();
     setPanel(p);
     Storage.setItemSync('panel', p);
   };
@@ -395,6 +425,7 @@ export default function FlowScreen() {
             const rows: ViewRow[] = shown.flatMap((e): ViewRow[] => {
               if (isCard(e)) return [];
               if (isSpark(e)) {
+                if (query && !matches(hays.get(e.id) ?? '', query)) return [];
                 // a spark: the heart says "in" to a friend's invite (again: taken back); a suggestion opens its page
                 const c = sparkCard(e, t, lang);
                 const on = listKept.has(e.id);
@@ -408,8 +439,25 @@ export default function FlowScreen() {
             // opening a night remembers the list's order, so its page can swipe to the next one
             const slugs = rows.flatMap((r) => (r.night ? [r.night.slug] : []));
             rows.forEach((r) => { if (r.night) { const go = r.open; r.open = () => { setNightSeq(slugs); go(); }; } });
-            const props = { rows, top: (headBottom || Math.max(brand.top, insets.top + 24) + 30) + 6, bottom: tabSpace + 24 };
-            return view === 'classic' ? <FlowClassic {...props} /> : <FlowPosters {...props} />;
+            // The list and the wall scroll in their own box that starts under the head, so rows
+            // never pass under the city, the switch or the pills (nor the status bar); a short
+            // fade from the ground softens the edge they slide out at.
+            // On the spark side a search field sits on top of that box, under the head and above
+            // the scrolling part, so it stays at hand in a long list and never covers the head.
+            const props = { rows, top: LIST_FADE, bottom: tabSpace + 24, empty: query ? <SparkNone /> : null };
+            return (
+              <View style={[styles.listBox, { top: headBottom || Math.max(brand.top, insets.top + 24) + 30 }]}>
+                {searching ? (
+                  <View style={styles.findRow}>
+                    <SparkSearch value={find} onChange={setFind} />
+                  </View>
+                ) : null}
+                <View style={styles.listIn}>
+                  {view === 'classic' ? <FlowClassic {...props} /> : <FlowPosters {...props} />}
+                  <LinearGradient colors={[ground(1), ground(0)]} style={styles.listFade} pointerEvents="none" />
+                </View>
+              </View>
+            );
           })()
         ) : shown ? (
           <Deck ref={deck} key={`${panel}/${city}/${type}/${when}/${reloads}`} nights={shown} friendsOf={friendsOf} bottom={tabSpace + ACTIONS} top={(headBottom || Math.max(brand.top, insets.top + 24) + 30) + 14} onSwipe={onSwipe} onUndo={onUndo} onReset={onReset} onTop={onTop} listed={panel === 'tickets' && counts ? Object.values(counts).reduce((a, n) => a + n, 0) : 0} hasAbout={(e) => abouts.has(e.id)} onAbout={(e) => setReading(abouts.get(e.id) ?? null)} previewOf={(e) => previews.get(e.id)} />
@@ -466,6 +514,9 @@ export default function FlowScreen() {
   );
 }
 
+// gap between the head and the first row of the list / wall, and the fade over it
+const LIST_FADE = 10;
+
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.ink },
   // Ink pill so the pickers stay legible over the photo.
@@ -491,5 +542,9 @@ const styles = StyleSheet.create({
   actOff: { opacity: 0.35 },
   actKeep: { backgroundColor: colors.spot, borderColor: colors.spot },
   stage: { flex: 1 },
+  listBox: { position: 'absolute', left: 0, right: 0, bottom: 0, overflow: 'hidden' },
+  findRow: { paddingTop: LIST_FADE + 2 },
+  listIn: { flex: 1, overflow: 'hidden' },
+  listFade: { position: 'absolute', top: 0, left: 0, right: 0, height: LIST_FADE },
   note: { fontFamily: fonts.regular, fontSize: 11, letterSpacing: 1.4, color: colors.mute, textAlign: 'center', marginTop: 40 },
 });

@@ -425,7 +425,7 @@ const styles = StyleSheet.create({
   bar: { flex: 1, height: 4, borderRadius: 2, backgroundColor: colors.ink3 },
   barOn: { backgroundColor: colors.spot },
   stepMono: { fontFamily: fonts.jet, fontSize: 10, letterSpacing: 1.4, color: colors.spotText, marginTop: 20 },
-  question: { fontFamily: fonts.semibold, fontSize: 30, lineHeight: 32, letterSpacing: -0.9, color: colors.paper, marginTop: 8 },
+  question: { fontFamily: fonts.semibold, fontSize: 30, lineHeight: 32, letterSpacing: -0.9, color: colors.paper, marginTop: 8, overflow: 'visible' },
   wizBody: { paddingHorizontal: brand.left, paddingTop: 18, paddingBottom: 40 },
   wizFoot: { flexDirection: 'row', alignItems: 'center', gap: 18, paddingHorizontal: brand.left, paddingTop: 10, borderTopWidth: 1, borderTopColor: colors.ink3 },
   back: { fontFamily: fonts.medium, fontSize: 26, color: colors.paper, width: 24, textAlign: 'center' },

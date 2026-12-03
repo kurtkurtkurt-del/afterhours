@@ -1,10 +1,10 @@
-import { useMemo } from 'react';
+import { useMemo, type ReactElement } from 'react';
 import { FlatList, Pressable, SectionList, StyleSheet, Text, View, type ImageSourcePropType } from 'react-native';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Path } from 'react-native-svg';
 import NightThumb from '@/components/NightThumb';
-import Avatar from '@/components/Avatar';
+import { Face } from '@/components/Avatar';
 import type { DeckFriend } from '@/components/CardFace';
 import type { Night } from '@/data/deck';
 import { dayLabel } from '@/data/when';
@@ -35,7 +35,8 @@ export type ViewRow = {
   open: () => void;
   keep: () => void;
 };
-type Props = { rows: ViewRow[]; top: number; bottom: number };
+// empty: what an empty list says instead of "no nights for this choice" (the spark search's own line)
+type Props = { rows: ViewRow[]; top: number; bottom: number; empty?: ReactElement | null };
 const GOLD = '#E8B04B'; // sparks, as on the map and the deck
 
 const time = (iso: string | null) => {
@@ -65,7 +66,7 @@ function Faces({ list }: { list: DeckFriend[] }) {
     <View style={styles.faces}>
       {list.slice(0, 3).map((f, i) => (
         <View key={f.name} style={[styles.face, i > 0 && styles.faceOver, f.live && styles.faceLive]}>
-          {f.photo ? <Image source={{ uri: f.photo }} style={StyleSheet.absoluteFill} contentFit="cover" /> : <Avatar name={f.name} size={18} />}
+          <Face uri={f.photo} size={18} />
         </View>
       ))}
     </View>
@@ -74,7 +75,7 @@ function Faces({ list }: { list: DeckFriend[] }) {
 
 const Pic = ({ r }: { r: ViewRow }) => (r.night ? <NightThumb night={r.night} /> : r.local ? <Image source={r.local} style={StyleSheet.absoluteFill} contentFit="cover" /> : null);
 
-export function FlowClassic({ rows, top, bottom }: Props) {
+export function FlowClassic({ rows, top, bottom, empty }: Props) {
   const { t, tn, up } = useLang();
   const sections = useMemo(() => {
     const out: { key: string; title: string; data: ViewRow[] }[] = [];
@@ -94,6 +95,8 @@ export function FlowClassic({ rows, top, bottom }: Props) {
       initialNumToRender={14}
       contentContainerStyle={{ paddingTop: top, paddingBottom: bottom }}
       showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
+      keyboardDismissMode="on-drag"
       renderSectionHeader={({ section }) => (
         <View style={styles.day}>
           <Text style={styles.dayTitle}>{section.title}</Text>
@@ -111,7 +114,7 @@ export function FlowClassic({ rows, top, bottom }: Props) {
               <View style={styles.meta}>
                 {fr.length ? <Faces list={fr} /> : null}
                 <Text style={[styles.mono, fr.length > 0 && styles.red, n.gold && styles.goldText]} numberOfLines={1}>
-                  {fr.length ? up(tn('yours.friendsKept', fr.length)) : upperData(n.meta)}
+                  {fr.length ? up(tn('yours.friendsKept', fr.length)) : n.gold ? up(n.meta) : upperData(n.meta)}
                 </Text>
               </View>
             </View>
@@ -119,12 +122,12 @@ export function FlowClassic({ rows, top, bottom }: Props) {
           </Pressable>
         );
       }}
-      ListEmptyComponent={<Text style={styles.empty}>{up(t('flow.view.empty'))}</Text>}
+      ListEmptyComponent={empty ?? <Text style={styles.empty}>{up(t('flow.view.empty'))}</Text>}
     />
   );
 }
 
-export function FlowPosters({ rows, top, bottom }: Props) {
+export function FlowPosters({ rows, top, bottom, empty }: Props) {
   const { up } = useLang();
   // two columns, tall and short in turn, so the wall does not read as a grid
   const cols = useMemo(() => {
@@ -150,10 +153,13 @@ export function FlowPosters({ rows, top, bottom }: Props) {
   // a FlatList of one row keeps the same scrolling as the classic list
   return (
     <FlatList
-      data={[0]}
+      data={rows.length || !empty ? [0] : []}
       keyExtractor={() => 'wall'}
       showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
+      keyboardDismissMode="on-drag"
       contentContainerStyle={{ paddingTop: top, paddingBottom: bottom }}
+      ListEmptyComponent={empty}
       renderItem={() => (
         <View style={styles.wall}>
           {cols.map((c, i) => <View key={i} style={styles.col}>{c.map(card)}</View>)}

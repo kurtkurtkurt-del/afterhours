@@ -32,7 +32,7 @@ import { useTabReset } from '@/hooks/useTabReset';
 import { dayLabel } from '@/data/when';
 import { sparkInbox, type SparkInvite } from '@/data/sparks';
 import { rsvpFor, rsvpSet, type Answer, type Rsvp } from '@/data/rsvp';
-import Avatar from '@/components/Avatar';
+import Avatar, { Face } from '@/components/Avatar';
 import { useLocalCity } from '@/data/here';
 import { sparkOf } from '@/content/sparks';
 import { upperData, useLang } from '@/i18n';
@@ -195,6 +195,10 @@ export default function PeopleScreen() {
   // Friend search: while typing, results replace the page.
   const [query, setQuery] = useState('');
   const scroll = useRef<ScrollView>(null);
+  const [viewH, setViewH] = useState(0);
+  const [contentH, setContentH] = useState(0);
+  // the 28 under the last row is air, not content: a page that only needs that air still fits
+  const tall = !viewH || contentH - 28 > viewH + 1;
   const people = useRef<ScrollView>(null);
   const { width } = useWindowDimensions();
   // Sparks friends (and their waves) started that you have not answered.
@@ -406,6 +410,8 @@ export default function PeopleScreen() {
     { id: 'wave2', label: t('deck.wave2'), cards: wave2 },
     { id: 'wave3', label: t('deck.wave3'), cards: wave3 },
   ].filter((d) => WAVES_ON || (d.id !== 'wave2' && d.id !== 'wave3')) as { id: 'mine' | 'friends' | 'wave2' | 'wave3'; label: string; cards: DeckCard[]; red?: boolean }[];
+  // The gallery is drawn (or its place kept while it loads): it is then the first thing under the title.
+  const galleryShown = count > 0 || !real.ready || (sample && !upcoming.length);
 
   return (
     <View style={styles.root}>
@@ -414,8 +420,15 @@ export default function PeopleScreen() {
         <Text style={styles.title}>{t('connect.title')}</Text>
         <SoundCorner />
       </View>
+      {/* The page fits the screen, so it does not move (owner, 03.12.2026): scrolling is on only
+          when the content is taller than the view (specials switched on, a small phone). */}
       <ScrollView refreshControl={refresh}
         ref={scroll}
+        scrollEnabled={tall}
+        bounces={tall}
+        overScrollMode={tall ? 'auto' : 'never'}
+        onLayout={(e) => setViewH(e.nativeEvent.layout.height)}
+        onContentSizeChange={(_, h) => setContentH(h)}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={[styles.body, { paddingBottom: TAB_BAR_SPACE + insets.bottom + 28 }]}
         showsVerticalScrollIndicator={false}
@@ -427,7 +440,7 @@ export default function PeopleScreen() {
                 the 2nd and the 3rd wave — marked as such; the pill at the top opens that deck. */}
             {count ? (
               <>
-                <Head label={t('yours.withPeople')} note={sample ? up(t('yours.sample')) : `${two(slide + 1)}/${two(count)}`} />
+                <Head first label={t('yours.withPeople')} note={sample ? up(t('yours.sample')) : `${two(slide + 1)}/${two(count)}`} />
                 <FlatList
                   ref={gallery}
                   data={slides}
@@ -539,7 +552,7 @@ export default function PeopleScreen() {
                                   const f = friends.find((x) => x.name === name);
                                   return (
                                     <View key={name} style={[styles.keptFace, i > 0 && styles.keptOverlap, live.has(name) && styles.keptLive]}>
-                                      {f?.photo ? <Image source={{ uri: f.photo }} style={StyleSheet.absoluteFill} contentFit="cover" /> : <Avatar name={f?.handle ?? name} size={KEPT} />}
+                                      <Face uri={f?.photo} size={KEPT} />
                                     </View>
                                   );
                                 })}
@@ -606,17 +619,17 @@ export default function PeopleScreen() {
                   </View>
                 ) : null}
               </>
-            ) : !real.ready || (sample && !upcoming.length) ? (
+            ) : galleryShown ? (
               <>
                 {/* Still loading: the gallery's place is kept, so nothing below it jumps. */}
-                <Head label={t('yours.withPeople')} />
+                <Head first label={t('yours.withPeople')} />
                 <View style={[styles.hero, styles.heroWait, { width: slideW, height: slideW * 1.08 }]} />
               </>
             ) : null}
 
             {/* Groups (connect, design A, 12.10.2026): the first two as covers, side by side;
                 the plans themselves are in the gallery. A tap opens the group; the heading opens all. */}
-            <View style={styles.groupsHead}>
+            <View style={[styles.groupsHead, !galleryShown && styles.groupsHeadFirst]}>
               <Text style={styles.groupsTitle}>{t('groups.entry')}{groups.some((g) => g.live) ? <Text style={styles.redText}> · {t('groups.liveNow', { n: groups.reduce((a, g) => a + g.live, 0) })}</Text> : null}</Text>
               <Pressable onPress={() => router.push('/groups')} hitSlop={8} accessibilityRole="button">
                 <Text style={styles.groupsAll}>{groups.filter((g) => !g.archived).length > 2 ? `${t('connect.groups.all')} · ${groups.filter((g) => !g.archived).length} ›` : '+'}</Text>
@@ -747,10 +760,11 @@ const two = (n: number) => String(n).padStart(2, '0');
 // Who kept it, short: two names and +n.
 const names = (list: string[]) => (list.length > 2 ? `${list.slice(0, 2).join(', ')} +${list.length - 2}` : list.join(', '));
 
-// A section heading: the words, an optional count or note on the right.
-function Head({ label, note, red }: { label: string; note?: string; red?: boolean }) {
+// A section heading: the words, an optional count or note on the right. `first`: the one right
+// under the page title, which sits as close to it as messages' first card does (owner, 03.12.2026).
+function Head({ label, note, red, first }: { label: string; note?: string; red?: boolean; first?: boolean }) {
   return (
-    <View style={styles.head}>
+    <View style={[styles.head, first && styles.headFirst]}>
       <View style={styles.headLeft}>
         <Text style={styles.headText}>{label}</Text>
         <View style={[styles.headDot, red && styles.headDotRed]} />
@@ -767,9 +781,10 @@ const GOLD = '#E8B04B'; // sparks (as on the map)
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.ink },
   band: { position: 'absolute', top: 0, left: 0, right: 0, height: brand.top + 44, backgroundColor: colors.ink, zIndex: 2 },
-  title: { position: 'absolute', top: brand.top - 8, left: brand.left, fontFamily: fonts.semibold, fontSize: 30, lineHeight: 32, letterSpacing: -0.9, color: colors.paper },
+  title: { position: 'absolute', top: brand.top - 10, left: brand.left, fontFamily: fonts.semibold, fontSize: 30, lineHeight: 36, letterSpacing: -0.9, color: colors.paper },
   groupsLine: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 12, paddingHorizontal: 12, marginTop: 12, marginHorizontal: brand.left, borderWidth: 1, borderColor: colors.ink3, borderRadius: radius.md },
   groupsHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', marginTop: 4, paddingHorizontal: brand.left },
+  groupsHeadFirst: { marginTop: 14 }, // no gallery above it: the groups are the first section
   groupsTitle: { fontFamily: fonts.medium, fontSize: 17, letterSpacing: -0.3, color: colors.paper },
   groupsAll: { fontFamily: fonts.regular, fontSize: 12, color: colors.mute },
   // smaller than the page, air left and right (owner, 12.10.2026)
@@ -791,13 +806,17 @@ const styles = StyleSheet.create({
   planGroup: { fontFamily: fonts.semibold, fontSize: 16, letterSpacing: -0.3, color: colors.onPhoto },
   planMono: { fontFamily: fonts.jet, fontSize: 9.5, letterSpacing: 1.2, color: colors.onPhotoMute },
   planRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginTop: 8 },
-  body: { paddingTop: brand.top + 56 },
+  // as on messages: the page starts just under the title band; the first section adds its own 14.
+  // Before (till 03.12.2026) 56 here plus the section heading's 30 left ~100dp of nothing under
+  // "connect." — spacing kept from when the search field sat above the gallery.
+  body: { paddingTop: brand.top + 48 },
   pressed: { opacity: 0.6 },
   redText: { color: colors.spotText },
   redOnPhoto: { color: colors.onPhotoSpot },
   goldText: { color: GOLD },
 
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: brand.left, marginTop: 30, marginBottom: 12 },
+  headFirst: { marginTop: 14 },
   headLeft: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   headText: { fontFamily: fonts.medium, fontSize: 17, letterSpacing: -0.3, color: colors.paper },
   headDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.ink3 },

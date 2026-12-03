@@ -126,6 +126,7 @@ const structure = [
   ["116_intro_hints.sql", "ASK FOR AN INTRO, WITH WHAT THE CIRCLE ALREADY SHOWS"],
   ["117_poster_uploads.sql", "A MEMBER HANGS THEIR OWN POSTER"],
   ["118_cities_offered.sql", "THE CITIES THE SERVICE OFFERS"],
+  ["119_spark_kinds_3.sql", "SIXTY-ONE MORE SPARKS"],
 ];
 
 /* A visible version stamp goes at the top of the file, so one look at the

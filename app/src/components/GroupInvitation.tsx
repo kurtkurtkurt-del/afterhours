@@ -4,6 +4,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { GROUP_COLORS, type GroupColor } from '@/data/groups';
 import { useLang } from '@/i18n';
 import { colors, fonts } from '@/theme/tokens';
+import Avatar from '@/components/Avatar';
 
 // The face of an invitation (design 10D): the group's colour running into ink, its
 // emoji and name large, who is in as faces with one empty place for you, a line
@@ -29,7 +30,7 @@ export default function GroupInvitation({ emoji, name, color, line, names, child
       <View style={styles.faces}>
         {names.slice(0, 5).map((n, i) => (
           <View key={`${n}-${i}`} style={[styles.face, i > 0 && styles.overlap]}>
-            <Text style={styles.faceText}>{(n || '?').charAt(0).toUpperCase()}</Text>
+            <Avatar size={49} />
           </View>
         ))}
         <View style={[styles.face, styles.overlap, styles.you]}>
@@ -48,9 +49,8 @@ const styles = StyleSheet.create({
   name: { fontFamily: fonts.logo, fontSize: 42, lineHeight: 42, color: colors.onPhoto, textAlign: 'center', marginTop: 6 },
   line: { fontFamily: fonts.regular, fontSize: 14, color: '#f3d6d4', marginTop: 6, textAlign: 'center' },
   faces: { flexDirection: 'row', justifyContent: 'center', marginTop: 28 },
-  face: { width: 54, height: 54, borderRadius: 27, backgroundColor: '#3a3632', borderWidth: 2.5, borderColor: '#2a0705', alignItems: 'center', justifyContent: 'center' },
+  face: { width: 54, height: 54, borderRadius: 27, backgroundColor: '#3a3632', borderWidth: 2.5, borderColor: '#2a0705', overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   overlap: { marginLeft: -12 },
-  faceText: { fontFamily: fonts.semibold, fontSize: 20, color: colors.onPhoto },
   you: { backgroundColor: 'transparent', borderStyle: 'dashed', borderColor: colors.paper },
   youText: { fontFamily: fonts.medium, fontSize: 12, color: colors.onPhoto },
   body: { flex: 1, paddingHorizontal: 24, paddingTop: 24 },

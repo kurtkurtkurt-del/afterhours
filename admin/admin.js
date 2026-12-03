@@ -134,6 +134,7 @@
   "116_intro_hints.sql",
   "117_poster_uploads.sql",
   "118_cities_offered.sql",
+  "119_spark_kinds_3.sql",
   ];
 
   /* A tool, not the site: its words live here, in the three languages. */

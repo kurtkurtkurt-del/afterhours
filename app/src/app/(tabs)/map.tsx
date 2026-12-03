@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Tips from '@/components/Tips';
 import { useTabReset } from '@/hooks/useTabReset';
 import RangeSlider from '@/components/RangeSlider';
@@ -19,7 +19,9 @@ import { router, useFocusEffect } from 'expo-router';
 import * as Location from 'expo-location';
 import Animated, { Easing, interpolate, runOnJS, useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import { Image } from 'expo-image';
 import MapWeb, { type PeoplePin, type Pin } from '@/components/MapWeb';
+import NightThumb from '@/components/NightThumb';
 import { peoplePlaces, type Places } from '@/data/peoplePlaces';
 import { friendPhotos } from '@/data/photo';
 import { friendsLive } from '@/data/checkin';
@@ -32,7 +34,7 @@ import { isNetworkError, useShelf } from '@/lib/offline';
 import { friendsKept } from '@/data/friends';
 import { sparksNear, type NearSpark } from '@/data/sparks';
 import { sparkOf } from '@/content/sparks';
-import { upperData, useLang } from '@/i18n';
+import { useLang } from '@/i18n';
 import { colors, fonts, radius, ground, barStyle } from '@/theme/tokens';
 import { brand } from '@/theme/layout';
 
@@ -49,6 +51,7 @@ const CENTRES: Record<string, [number, number]> = {
 const two = (n: number) => String(n).padStart(2, '0');
 const kmText = (v: number) => (v < 10 ? v.toFixed(1) : String(Math.round(v)));
 const distText = (km: number) => (km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(1)} km`);
+
 
 // Map: location permission, Leaflet in a WebView, red radius circle, nights as small squares
 // (red when a friend kept it). Tapping a square hides the slider and slides a card up in 300 ms.
@@ -69,6 +72,15 @@ export default function MapScreen() {
   // the last fetch failed for want of a network: say so instead of "0 nights" (D1)
   const [cutOff, setCutOff] = useState(false);
   const [picked, setPicked] = useState<NearNight | null>(null);
+  // The opening pick (see armed below): its id while the user has not touched the card yet, so a
+  // location fix that moves the circle can still move it to the new nearest night.
+  const autoId = useRef<string | null>(null);
+  const autoGone = useRef(false);
+  // Every time the map tab opens, the nearest night opens as if its pin had been tapped (owner,
+  // 03.12.2026: "haritaya basınca"). Armed on focus and only while focused: the tab is mounted
+  // in the background at start, and a pick made there was wiped by the focus reset.
+  const armed = useRef(false);
+  const [focused, setFocused] = useState(false);
   // Sparks you can see (your own, and those of your waves): gold diamonds; picked like a night.
   const [sparks, setSparks] = useState<NearSpark[]>([]);
   const [pickedSpark, setPickedSpark] = useState<NearSpark | null>(null);
@@ -139,7 +151,15 @@ export default function MapScreen() {
       setPicked(null);
       setPickedSpark(null);
       setRecenter((n) => n + 1);
-      return locate();
+      armed.current = true;
+      autoId.current = null;
+      autoGone.current = false;
+      setFocused(true);
+      const stop = locate();
+      return () => {
+        setFocused(false);
+        stop();
+      };
     }, [locate]),
   );
 
@@ -217,12 +237,46 @@ export default function MapScreen() {
         setCutOff(r.cut);
         setRows(r.rows);
         setMissing(r.missing);
+        // the opening pick fell out of the new list (the location fix moved the circle): pick again
+        if (autoId.current && !r.rows.some((x) => x.id === autoId.current)) autoGone.current = true;
         setPicked((p) => (p && r.rows.some((x) => x.id === p.id) ? p : null));
       });
     return () => {
       cancelled = true;
     };
   }, [lat, lng, km, freshNear]);
+
+  // Opening pick: the nearest night in view (the list is sorted by distance from the circle's
+  // centre: you, or the city without a location) opens as if its pin were tapped; the pin
+  // lights up and the map pans to it the same way. Waits a moment so the circle's fit animation
+  // ends before the pan. Not in the friends view; nothing to pick: stays as it was.
+  useEffect(() => {
+    if (!focused || friendsView) return;
+    if (autoId.current) {
+      const stillAuto = picked ? picked.id === autoId.current : !pickedSpark && autoGone.current;
+      if (!stillAuto) {
+        // the user tapped another pin, swiped, closed the card or changed a filter: theirs now
+        autoId.current = null;
+        autoGone.current = false;
+        return;
+      }
+    } else if (!armed.current) return;
+    else if (picked || pickedSpark) {
+      // the user opened something before the opening pick came: leave it
+      armed.current = false;
+      return;
+    }
+    const nearest = shown[0];
+    if (!nearest || nearest.id === picked?.id) return;
+    const timer = setTimeout(() => {
+      armed.current = false;
+      autoId.current = nearest.id;
+      autoGone.current = false;
+      setPickedSpark(null);
+      setPicked(nearest);
+    }, 450);
+    return () => clearTimeout(timer);
+  }, [shown, picked, pickedSpark, friendsView, focused]);
 
   // On tap: slider fades, card slides in (300 ms, ease-out); reversed on close.
   const open = useSharedValue(0);
@@ -273,13 +327,15 @@ export default function MapScreen() {
   const whenLabel = when ? whenName(when, tx) : t('when.any');
   const typeLabel = type ? tx('type.' + type, types.find((ty) => ty.id === type)?.label ?? type) : t('type.all');
   const bigKm = dragKm ?? km;
-  const pickedIndex = picked ? shown.findIndex((n) => n.id === picked.id) : -1;
   const pickedFriends = picked ? (keptBy.get(picked.id) ?? []) : [];
   const time = (iso: string | null) => {
     if (!iso) return t('deck.tba');
     const d = new Date(iso);
     return isNaN(d.getTime()) ? t('deck.tba') : `${two(d.getHours())}:${two(d.getMinutes())}`;
   };
+  // on foot at 5 km/h, at least a minute
+  // distance and walk only from you: measured from the city centre they would say "0 m" (03.12.2026)
+  const walkText = (km: number) => t('map.walk', { n: Math.max(1, Math.round((km / 5) * 60)) });
 
   const toggleFriends = () => {
     const on = !friendsView;
@@ -420,74 +476,85 @@ export default function MapScreen() {
       </Animated.View>
       ) : null}
 
-      {/* Selected night: caption with the red GO strip on the right. */}
+      {/* Selected night: a calm card (owner, 03.12.2026) — photo left, the name on top, the
+          details in plain words under it, close and go on the right. A swipe still walks to
+          the next / previous pin; the "1 of 6" counter is gone from sight. */}
       {picked ? (
         <GestureDetector gesture={walkPan}>
-        <Animated.View style={[styles.caption, { bottom: tabSpace + 4 }, cardStyle, walkStyle]}>
-          <View style={styles.block}>
-            <View style={styles.capTop}>
-              <Text style={styles.jetMeta}>
-                {shown.length > 1 ? '‹ ' : ''}{up(t('map.of', { i: pickedIndex + 1, n: shown.length }))}{shown.length > 1 ? ' ›' : ''} · {upperData(distText(picked.distance_km))}
-              </Text>
-              <Pressable onPress={() => setPicked(null)} hitSlop={10}>
-                <Text style={styles.change}>{t('word.close')}</Text>
-              </Pressable>
-            </View>
-            <Text style={styles.capTitle} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.6}>
-              {(picked.venue_name ?? picked.title).toLowerCase()}
-            </Text>
-            <Text style={styles.jet} numberOfLines={1}>{upperData(picked.title)} · {tx('type.' + picked.type_slug, '') ? up(tx('type.' + picked.type_slug, '')) : upperData(picked.type_name)}</Text>
-            <Text style={styles.jet}>
-              {up(time(picked.starts_at))} · {upperData(distText(picked.distance_km))} · {up(t('map.walk', { n: Math.max(1, Math.round((picked.distance_km / 5) * 60)) }))}
-            </Text>
-            {pickedFriends.length ? <Text style={styles.jet} numberOfLines={1}>{up(tn('map.keptBy', pickedFriends.length, { names: upperData(pickedFriends.join(', ')) }))}</Text> : null}
+        <Animated.View style={[styles.caption, { bottom: tabSpace + 8 }, cardStyle, walkStyle]}>
+          <View style={styles.capPhoto}>
+            <NightThumb night={picked} />
           </View>
-          <Pressable
-            style={({ pressed }) => [styles.strip, pressed && { opacity: 0.75 }]}
-            onPress={() => router.push(`/night/${picked.slug}`)}
-            accessibilityRole="button"
-            accessibilityLabel={t('map.goLabel')}
-          >
-            <Text style={styles.stripText}>{up(t('map.go'))} →</Text>
-          </Pressable>
+          <View style={styles.capText}>
+            <Text style={styles.capName} numberOfLines={2}>{picked.title.toLowerCase()}</Text>
+            <Text style={styles.capLine} numberOfLines={1}>
+              {[picked.venue_name?.toLowerCase(), (tx('type.' + picked.type_slug, '') || picked.type_name || '').toLowerCase()].filter(Boolean).join(' · ')}
+            </Text>
+            <Text style={styles.capLine} numberOfLines={1}>
+              <Text style={styles.capStrong}>{time(picked.starts_at)}</Text>
+              {atCity ? '' : ` · ${distText(picked.distance_km)} · ${walkText(picked.distance_km)}`}
+            </Text>
+            {pickedFriends.length ? (
+              <Text style={[styles.capNote, { color: colors.spotText }]} numberOfLines={1}>
+                {tn('map.keptBy', pickedFriends.length, { names: pickedFriends.join(', ').toLowerCase() })}
+              </Text>
+            ) : null}
+          </View>
+          <View style={styles.capSide}>
+            <Pressable onPress={() => setPicked(null)} hitSlop={12} accessibilityRole="button">
+              <Text style={styles.capClose}>{t('word.close')}</Text>
+            </Pressable>
+            <Pressable
+              style={({ pressed }) => [styles.capGo, pressed && { opacity: 0.75 }]}
+              onPress={() => router.push(`/night/${picked.slug}`)}
+              hitSlop={6}
+              accessibilityRole="button"
+              accessibilityLabel={t('map.goLabel')}
+            >
+              <Text style={styles.capGoText}>{t('map.go')} →</Text>
+            </Pressable>
+          </View>
         </Animated.View>
         </GestureDetector>
       ) : null}
 
-      {/* Selected spark: the same caption, gold where a night is red. */}
+      {/* Selected spark: the same card, gold where a night is red. */}
       {pickedSpark ? (
-        <Animated.View style={[styles.caption, { bottom: tabSpace + 4 }, cardStyle]}>
-          <View style={styles.block}>
-            <View style={styles.capTop}>
-              <Text style={styles.jetMeta}>
-                {upperData('spark')} · {upperData(distText(pickedSpark.distance_km))}
-              </Text>
-              <Pressable onPress={() => setPickedSpark(null)} hitSlop={10}>
-                <Text style={styles.change}>{t('word.close')}</Text>
-              </Pressable>
-            </View>
-            <Text style={[styles.capTitle, styles.capGold]} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.6}>
-              {pickedSpark.title.toLowerCase()}
-            </Text>
-            <Text style={styles.jet} numberOfLines={1}>
-              {up(t(sparkOf(pickedSpark.kind).label))} · {up(pickedSpark.mine ? t('map.yourSpark') : t('spark.hosting', { name: (pickedSpark.host_name ?? pickedSpark.host_handle ?? '').toLowerCase() }))}
-            </Text>
-            <Text style={styles.jet} numberOfLines={1}>
-              {up(time(pickedSpark.starts_at))}
-              {pickedSpark.place ? ` · ${upperData(pickedSpark.place)}` : ''} · {up(t('spark.going', { n: pickedSpark.going }))}
-            </Text>
-            {pickedSpark.my_answer === 'in' || pickedSpark.my_answer === 'out' ? (
-              <Text style={styles.jetGold}>{up(t(pickedSpark.my_answer === 'in' ? 'spark.answered.in' : 'spark.answered.out'))}</Text>
-            ) : null}
+        <Animated.View style={[styles.caption, { bottom: tabSpace + 8 }, cardStyle]}>
+          <View style={[styles.capPhoto, styles.capPhotoGold]}>
+            <Image source={sparkOf(pickedSpark.kind).thumb} style={StyleSheet.absoluteFill} contentFit="cover" />
           </View>
-          <Pressable
-            style={({ pressed }) => [styles.strip, styles.stripGold, pressed && { opacity: 0.75 }]}
-            onPress={() => router.push(`/spark/${pickedSpark.kind}?invite=${pickedSpark.id}`)}
-            accessibilityRole="button"
-            accessibilityLabel={t('map.goLabel')}
-          >
-            <Text style={styles.stripText}>{up(t('map.go'))} →</Text>
-          </Pressable>
+          <View style={styles.capText}>
+            <Text style={[styles.capName, styles.capGold]} numberOfLines={2}>{pickedSpark.title.toLowerCase()}</Text>
+            <Text style={styles.capLine} numberOfLines={1}>
+              {[t(sparkOf(pickedSpark.kind).label), pickedSpark.place?.toLowerCase()].filter(Boolean).join(' · ')}
+            </Text>
+            <Text style={styles.capLine} numberOfLines={1}>
+              <Text style={styles.capStrong}>{time(pickedSpark.starts_at)}</Text>
+              {atCity ? '' : ` · ${distText(pickedSpark.distance_km)} · ${walkText(pickedSpark.distance_km)}`}
+            </Text>
+            <Text style={[styles.capNote, styles.capGold]} numberOfLines={1}>
+              {pickedSpark.mine ? t('map.yourSpark') : t('spark.hosting', { name: (pickedSpark.host_name ?? pickedSpark.host_handle ?? '').toLowerCase() })}
+              {' · '}
+              {pickedSpark.my_answer === 'in' || pickedSpark.my_answer === 'out'
+                ? t(pickedSpark.my_answer === 'in' ? 'spark.answered.in' : 'spark.answered.out').replace(/\.$/, '')
+                : t('spark.going', { n: pickedSpark.going })}
+            </Text>
+          </View>
+          <View style={styles.capSide}>
+            <Pressable onPress={() => setPickedSpark(null)} hitSlop={12} accessibilityRole="button">
+              <Text style={styles.capClose}>{t('word.close')}</Text>
+            </Pressable>
+            <Pressable
+              style={({ pressed }) => [styles.capGo, styles.capGoGold, pressed && { opacity: 0.75 }]}
+              onPress={() => router.push(`/spark/${pickedSpark.kind}?invite=${pickedSpark.id}`)}
+              hitSlop={6}
+              accessibilityRole="button"
+              accessibilityLabel={t('map.goLabel')}
+            >
+              <Text style={[styles.capGoText, styles.capGoTextGold]}>{t('map.go')} →</Text>
+            </Pressable>
+          </View>
         </Animated.View>
       ) : null}
 
@@ -557,22 +624,28 @@ const styles = StyleSheet.create({
   title: { position: 'absolute', top: brand.top - 8, left: brand.left, fontFamily: fonts.semibold, fontSize: 30, lineHeight: 32, letterSpacing: -0.9, color: colors.paper },
   subRow: { position: 'absolute', top: brand.top + 32, left: brand.left, flexDirection: 'row', alignItems: 'baseline', gap: 10 },
   sub: { fontFamily: fonts.regular, fontSize: 13, color: colors.paper },
-  change: { fontFamily: fonts.regular, fontSize: 12, color: colors.paper, textDecorationLine: 'underline' },
   rest: { position: 'absolute', left: brand.left, right: brand.left },
   restRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 2 },
   big: { fontFamily: fonts.logo, fontSize: 64, lineHeight: 60, letterSpacing: -1.5, color: colors.paper },
   bigUnit: { fontSize: 28, letterSpacing: -0.5 },
   counts: { alignItems: 'flex-end', gap: 4, paddingBottom: 6 },
-  jet: { fontFamily: fonts.jet, fontSize: 10.5, letterSpacing: 1.2, color: colors.paper },
   jetMeta: { fontFamily: fonts.jet, fontSize: 10, letterSpacing: 1.2, color: colors.meta },
   jetGold: { fontFamily: fonts.jet, fontSize: 10, letterSpacing: 1.2, color: GOLD },
-  capGold: { color: GOLD },
-  stripGold: { backgroundColor: GOLD },
   jetRed: { fontFamily: fonts.jet, fontSize: 10, letterSpacing: 1.2, color: colors.spotText },
-  caption: { position: 'absolute', left: 8, right: 8, flexDirection: 'row', alignItems: 'stretch', borderRadius: radius.lg, overflow: 'hidden' },
-  block: { flex: 1, backgroundColor: colors.ink, paddingHorizontal: brand.left, paddingTop: 14, paddingBottom: 14, gap: 3 },
-  capTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
-  capTitle: { fontFamily: fonts.logo, fontSize: 54, lineHeight: 46, letterSpacing: -1, color: colors.spotText, marginBottom: 10 },
-  strip: { width: 56, backgroundColor: colors.spot, alignItems: 'center', justifyContent: 'center' },
-  stripText: { fontFamily: fonts.jet, fontSize: 11, letterSpacing: 2, color: colors.ink, transform: [{ rotate: '-90deg' }], width: 120, textAlign: 'center' },
+  // the picked night / spark card (03.12.2026): photo · words · close over go
+  caption: { position: 'absolute', left: 12, right: 12, flexDirection: 'row', alignItems: 'stretch', gap: 12, padding: 12, backgroundColor: colors.card, borderRadius: radius.lg, shadowColor: '#000', shadowOpacity: 0.14, shadowRadius: 14, shadowOffset: { width: 0, height: 4 }, elevation: 5 },
+  capPhoto: { width: 68, height: 68, borderRadius: radius.md, overflow: 'hidden', backgroundColor: colors.sleeve, alignSelf: 'center' },
+  capPhotoGold: { borderWidth: 1.5, borderColor: GOLD },
+  capText: { flex: 1, minWidth: 0, justifyContent: 'center', gap: 3 },
+  capName: { fontFamily: fonts.semibold, fontSize: 16, lineHeight: 20, letterSpacing: -0.3, color: colors.paper, marginBottom: 1 },
+  capGold: { color: GOLD },
+  capLine: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 17, color: colors.mute },
+  capStrong: { fontFamily: fonts.medium, color: colors.paper },
+  capNote: { fontFamily: fonts.medium, fontSize: 12.5, lineHeight: 16, marginTop: 1 },
+  capSide: { alignItems: 'flex-end', justifyContent: 'space-between', paddingVertical: 2 },
+  capClose: { fontFamily: fonts.medium, fontSize: 13, color: colors.mute },
+  capGo: { flexDirection: 'row', alignItems: 'center', height: 36, paddingHorizontal: 16, borderRadius: radius.pill, backgroundColor: colors.spot },
+  capGoGold: { backgroundColor: GOLD },
+  capGoText: { fontFamily: fonts.semibold, fontSize: 14, letterSpacing: -0.1, color: colors.onSpot },
+  capGoTextGold: { color: colors.poster },
 });

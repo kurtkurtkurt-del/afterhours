@@ -2,10 +2,9 @@ import { useEffect, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import Scrim from '@/components/Scrim';
-import { Image } from 'expo-image';
 import KeyboardSafe from '@/components/KeyboardSafe';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Avatar from '@/components/Avatar';
+import { Face } from '@/components/Avatar';
 import Svg, { Path } from 'react-native-svg';
 import Input from '@/components/Input';
 import PillAction from '@/components/PillAction';
@@ -130,7 +129,7 @@ export default function NudgeSheet({ open, night, onClose, onSent, seed }: { ope
                 <Pressable key={f.other_id} onPress={() => pick(f)} accessibilityRole="button" accessibilityLabel={`${t('night.nudge.verb')} ${name}`} accessibilityState={{ disabled: done, busy: busy === f.other_id }} style={({ pressed }) => [styles.face, pressed && styles.pressed]}>
                   <View style={[styles.ringWrap, out && styles.ringLive, done && styles.ringDone]}>
                     <View style={styles.photo}>
-                      {photo ? <Image source={{ uri: photo }} style={StyleSheet.absoluteFill} contentFit="cover" /> : <Avatar name={f.handle ?? name} size={FACE} />}
+                      <Face uri={photo} size={FACE} />
                     </View>
                     {done ? (
                       <View style={styles.tick}>

@@ -18,7 +18,8 @@ process.on("unhandledRejection", (e) => {
 const db = new PGlite();
 for (const d of ["../test/supabase-shim.sql", "../sql/01_schema.sql", "../sql/02_rls.sql",
                  "../sql/03_seed_catalog.sql", "../sql/06_views.sql", "../sql/07_friends.sql",
-                 "../sql/12_profiles.sql", "../sql/27_sparks.sql", "../sql/39_spark_kinds.sql", "../sql/56_spark_kinds_2.sql"]) {
+                 "../sql/12_profiles.sql", "../sql/27_sparks.sql", "../sql/39_spark_kinds.sql", "../sql/56_spark_kinds_2.sql",
+                 "../sql/119_spark_kinds_3.sql"]) {
   await db.exec(await read(d));
 }
 /* a second run must not trip over the first */
@@ -159,6 +160,19 @@ console.log("\n— the twenty of 56 —");
         "a kind added in 56 (karaoke) is taken");
   check(!(await fails(`select public.spark_create('walk', 'walk the city', now() + interval '1 day', null, array['${B}']::uuid[])`)),
         "and the last of them (walk)");
+}
+
+console.log("\n— the sixty-one of 119 —");
+{
+  await asUser(A);
+  check(!(await fails(`select public.spark_create('run', 'a run, then breakfast', now() + interval '1 day', null, array['${B}']::uuid[])`)),
+        "a kind added in 119 (run) is taken");
+  check(!(await fails(`select public.spark_create('study', 'study together', now() + interval '1 day', null, array['${B}']::uuid[])`)),
+        "and the last of them (study)");
+  check(!(await fails(`select public.spark_create('karaoke', 'karaoke again', now() + interval '2 days', null, array['${B}']::uuid[])`)),
+        "the kinds of 56 still are");
+  check(Boolean(await fails(`select public.spark_create('zumba', 'x', now() + interval '1 day', null, array['${B}']::uuid[])`)),
+        "an unknown kind is still refused");
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

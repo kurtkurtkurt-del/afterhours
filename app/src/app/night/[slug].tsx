@@ -33,7 +33,7 @@ import { commentCode, commentErrors, fetchComments, postComment, whenText, type 
 import { isSyncedBody, upperData, useLang } from '@/i18n';
 import NudgeSheet from '@/components/NudgeSheet';
 import { colors, fonts, radius, ground, barStyle, tint } from '@/theme/tokens';
-import Avatar from '@/components/Avatar';
+import { Face } from '@/components/Avatar';
 import { friendsList, type FriendRow } from '@/data/friends';
 import { friendPhotos } from '@/data/photo';
 import { brand } from '@/theme/layout';
@@ -391,7 +391,7 @@ export default function NightScreen() {
                     const photo = friendPhotoOf(f.other_id);
                     return (
                       <View key={f.other_id} style={[styles.nudgeFace, i > 0 && styles.nudgeOverlap, isOut(f.other_id) && styles.nudgeLive]}>
-                        {photo ? <Image source={{ uri: photo }} style={StyleSheet.absoluteFill} contentFit="cover" /> : <Avatar name={f.handle ?? f.display_name ?? '?'} size={34} />}
+                        <Face uri={photo} size={34} />
                       </View>
                     );
                   })}

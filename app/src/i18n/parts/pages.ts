@@ -542,4 +542,9 @@ export const pages = {
     de: 'nächte mit ticket kommen über die ticketmaster discovery api; szene-nächte werden von hand eingetragen.',
     tr: 'biletli geceler ticketmaster discovery api ile listelenir; szene geceleri elle girilir.',
   },
+  // the search on top of the spark list and wall (components/SparkSearch.tsx)
+  'flow.find': { en: 'find a spark', de: 'spark finden', tr: 'spark bul' },
+  'flow.find.clear': { en: 'clear', de: 'leeren', tr: 'temizle' },
+  'flow.find.none': { en: 'no spark like that.', de: 'so einen spark gibt es nicht.', tr: 'böyle bir spark yok.' },
+  'flow.find.own': { en: 'start your own?', de: 'eigenen starten?', tr: 'kendin başlat?' },
 } as const;

@@ -60,7 +60,7 @@ function Specials() {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.ink },
   body: { paddingHorizontal: brand.left },
-  title: { fontFamily: fonts.semibold, fontSize: 30, lineHeight: 32, letterSpacing: -0.9, color: colors.paper, marginBottom: 14 },
+  title: { fontFamily: fonts.semibold, fontSize: 30, lineHeight: 32, letterSpacing: -0.9, color: colors.paper, marginBottom: 14, overflow: 'visible' },
   field: { height: 48, borderRadius: radius.md, borderWidth: 1, borderColor: colors.edge, paddingHorizontal: 16, fontFamily: fonts.medium, fontSize: 16, color: colors.paper, marginBottom: 14 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   square: { borderRadius: radius.md, overflow: 'hidden' },

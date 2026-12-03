@@ -235,7 +235,7 @@ const styles = StyleSheet.create({
   pager: { flex: 1, marginTop: brand.top + 30 },
   step: { paddingHorizontal: brand.left, paddingTop: 10 },
   demo: { height: 280, alignItems: 'center', justifyContent: 'center', marginBottom: 26 },
-  h: { fontFamily: fonts.medium, fontSize: 30, lineHeight: 32, letterSpacing: -0.9, color: colors.paper },
+  h: { fontFamily: fonts.medium, fontSize: 30, lineHeight: 32, letterSpacing: -0.9, color: colors.paper, overflow: 'visible' },
   p: { fontFamily: fonts.regular, fontSize: 15, lineHeight: 22, color: colors.mute, marginTop: 10 },
   dots: { flexDirection: 'row', justifyContent: 'center', gap: 6, marginBottom: 18 },
   dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.ink3 },

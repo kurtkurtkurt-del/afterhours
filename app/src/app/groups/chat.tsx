@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import BackButton from '@/components/BackButton';
 import { useReport } from '@/components/ReportSheet';
 import { Said } from '@/components/StaffPage';
+import Avatar from '@/components/Avatar';
 import { groupGet, groupSay, groupThread, groupUnsay, why, type Line } from '@/data/groups';
 import { markGroupSeen } from '@/data/messages';
 import { useLang } from '@/i18n';
@@ -98,7 +99,7 @@ export default function GroupChat() {
             ) : (
               <View key={l.id} style={styles.theirsWrap}>
                 <View style={[styles.face, !first && styles.faceHidden]}>
-                  <Text style={styles.faceText}>{name.charAt(0).toUpperCase()}</Text>
+                  <Avatar size={28} />
                 </View>
                 <View style={styles.theirsCol}>
                   {first ? <Text style={styles.meta}>{name}</Text> : null}
@@ -146,9 +147,8 @@ const styles = StyleSheet.create({
   quiet: { fontFamily: fonts.regular, fontSize: 13, color: colors.mute, textAlign: 'center', marginTop: 40 },
   theirsWrap: { flexDirection: 'row', alignItems: 'flex-end', gap: 8, maxWidth: '86%' },
   theirsCol: { flexShrink: 1, gap: 3 },
-  face: { width: 28, height: 28, borderRadius: 14, backgroundColor: '#3a3632', alignItems: 'center', justifyContent: 'center', marginBottom: 16 },
+  face: { width: 28, height: 28, borderRadius: 14, backgroundColor: '#3a3632', overflow: 'hidden', alignItems: 'center', justifyContent: 'center', marginBottom: 16 },
   faceHidden: { opacity: 0 },
-  faceText: { fontFamily: fonts.semibold, fontSize: 12, color: colors.paper },
   bubble: { alignSelf: 'flex-start', backgroundColor: colors.ink3, borderRadius: 18, borderBottomLeftRadius: 5, paddingHorizontal: 13, paddingVertical: 9 },
   mineWrap: { alignSelf: 'flex-end', alignItems: 'flex-end', gap: 3, maxWidth: '80%' },
   bubbleMine: { backgroundColor: colors.spot, borderRadius: 18, borderBottomRightRadius: 5, paddingHorizontal: 13, paddingVertical: 9 },

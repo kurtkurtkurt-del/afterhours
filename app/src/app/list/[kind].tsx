@@ -7,6 +7,7 @@ import BackButton from '@/components/BackButton';
 import PullDownScroll from '@/components/PullDownScroll';
 import SoundCorner from '@/components/SoundCorner';
 import { openPerson } from '@/components/People';
+import Avatar from '@/components/Avatar';
 import { friendsList, kept, personKept, personPeople, type PersonPerson } from '@/data/friends';
 import type { Night } from '@/data/deck';
 import { dayLabel } from '@/data/when';
@@ -76,7 +77,7 @@ export default function ListScreen() {
           people!.map((p, i) => (
             <Pressable key={p.handle ?? i} disabled={!p.handle} onPress={() => p.handle && openPerson(p.handle)} style={({ pressed }) => [styles.line, pressed && styles.pressed]}>
               <View style={styles.face}>
-                <Text style={styles.faceText}>{(p.display_name ?? p.handle ?? '·').charAt(0).toLowerCase()}</Text>
+                <Avatar size={34} />
               </View>
               <View style={styles.main}>
                 <Text style={styles.lineTitle} numberOfLines={1}>{(p.display_name ?? p.handle ?? '').toLowerCase()}</Text>
@@ -95,7 +96,7 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.ink },
   band: { position: 'absolute', top: 0, left: 0, right: 0, height: brand.top + 36, backgroundColor: colors.ink, zIndex: 2 },
   body: { paddingTop: brand.top + 48, paddingHorizontal: brand.left },
-  title: { fontFamily: fonts.medium, fontSize: 30, lineHeight: 32, letterSpacing: -0.9, color: colors.paper },
+  title: { fontFamily: fonts.medium, fontSize: 30, lineHeight: 32, letterSpacing: -0.9, color: colors.paper, overflow: 'visible' },
   meta: { fontFamily: fonts.regular, fontSize: 11, letterSpacing: 1.4, color: colors.mute, marginTop: 6 },
   note: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 21, color: colors.mute, marginTop: 22 },
   line: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 13, borderBottomWidth: 1, borderBottomColor: colors.ink3 },
@@ -103,7 +104,6 @@ const styles = StyleSheet.create({
   lineTitle: { fontFamily: fonts.medium, fontSize: 16, letterSpacing: -0.3, color: colors.paper },
   small: { fontFamily: fonts.regular, fontSize: 11, letterSpacing: 1.4, color: colors.mute },
   arrow: { fontFamily: fonts.medium, fontSize: 16, color: colors.mute },
-  face: { width: 36, height: 36, borderRadius: 18, borderWidth: 1, borderColor: colors.ink3, alignItems: 'center', justifyContent: 'center' },
-  faceText: { fontFamily: fonts.medium, fontSize: 15, color: colors.paper },
+  face: { width: 36, height: 36, borderRadius: 18, borderWidth: 1, borderColor: colors.ink3, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   pressed: { opacity: 0.7 },
 });

@@ -57,6 +57,7 @@ import { useLang } from '@/i18n';
 import { colors, fonts, radius, tint, barStyle, scrim, paperTint } from '@/theme/tokens';
 import { brand } from '@/theme/layout';
 import { usePullRefresh } from '@/components/Refresh';
+import Avatar from '@/components/Avatar';
 import { ALBUM_ON } from '@/content/flags';
 
 type Tab = 'trip' | 'swipe' | 'matches' | 'plan' | 'live';
@@ -199,7 +200,7 @@ export default function GroupScreen() {
           <Pressable onPress={() => go('/groups/add')} style={styles.headFaces} accessibilityRole="button" accessibilityLabel={t('groups.friend.add')}>
             {(group?.members ?? []).slice(0, 4).map((m, i) => (
               <View key={m.id} style={[styles.face, i > 0 && styles.faceOverlap]}>
-                <Text style={styles.faceText}>{(m.name ?? m.handle ?? '?').charAt(0).toUpperCase()}</Text>
+                <Avatar size={22} />
               </View>
             ))}
           </Pressable>
@@ -798,9 +799,8 @@ const styles = StyleSheet.create({
   round: { width: 34, height: 34, borderRadius: 17, borderWidth: 1, borderColor: colors.ink3, alignItems: 'center', justifyContent: 'center' },
   roundText: { fontFamily: fonts.medium, fontSize: 18, lineHeight: 20, color: colors.paper },
   headFaces: { flexDirection: 'row' },
-  face: { width: 26, height: 26, borderRadius: 13, backgroundColor: colors.ink3, borderWidth: 2, borderColor: colors.ink, alignItems: 'center', justifyContent: 'center' },
+  face: { width: 26, height: 26, borderRadius: 13, backgroundColor: colors.ink3, borderWidth: 2, borderColor: colors.ink, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   faceOverlap: { marginLeft: -8 },
-  faceText: { fontFamily: fonts.semibold, fontSize: 11, color: colors.paper },
   where: { alignSelf: 'flex-start', marginTop: 8, height: 30, paddingHorizontal: 12, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.edge, justifyContent: 'center' },
   whereText: { fontFamily: fonts.medium, fontSize: 13, color: colors.paper },
   whereDot: { color: colors.mute },

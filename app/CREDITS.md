@@ -131,3 +131,67 @@ Spark photos, the other twenty-eight kinds (assets/sparks/<kind>.jpg, 20.10.2026
 - tram.jpg — https://images.unsplash.com/photo-1606152535347-ddf675903712
 - jazz.jpg — https://images.unsplash.com/photo-1781447062707-4b1371d0e62f
 - walk.jpg — https://images.unsplash.com/photo-1608776934153-5857dde89c57
+
+Spark photos, the sixty-one kinds added 03.12.2026 (assets/sparks/<kind>.jpg and thumb/<kind>.jpg): Unsplash, Unsplash License (free to use, no attribution required — credited anyway), free photos only (no Unsplash+), cropped to 2:3 at 900×1350, thumbs 280×420.
+
+- run.jpg — Jefferson Sees, "a group of runners on a sunlit road" — https://unsplash.com/photos/gilCd9_Jjv0
+- basketball.jpg — Kseniia Lobko, "men playing basketball on an outdoor court" — https://unsplash.com/photos/i2aqCZf5fas
+- volleyball.jpg — Micah McKerlich, "a group of people playing a game of volleyball" — https://unsplash.com/photos/WNMfEYSlyUY
+- tennis.jpg — Segi Waktu, "two men playing tennis by an orange wall" — https://unsplash.com/photos/ns9HdfOvBmY
+- badminton.jpg — Ainur Iman, "two people with badminton rackets in a park at sunset" — https://unsplash.com/photos/jEKZl3Ja-Ds
+- frisbee.jpg — Alina Chernovolova, "a person in a camouflage hoodie throwing a green frisbee in a park" — https://unsplash.com/photos/rNbXPotfEdI
+- yoga.jpg — Amau Mexia, "a group doing yoga on a lawn at sunset" — https://unsplash.com/photos/GvF7RkA-E9Q
+- gym.jpg — Ashford Marx, "three women giving each other a high five" — https://unsplash.com/photos/LIs-2xpMOHA
+- swimpool.jpg — Stephen Ventura, "underwater view of swimming pool lanes" — https://unsplash.com/photos/A8NLiV14aFE
+- kayak.jpg — Katie Mont, "people kayaking on a wide river with mountains behind" — https://unsplash.com/photos/_xqVaXperc0
+- boat.jpg — Yikai Sun, "people in small rowboats wearing orange life vests on a lake near city buildings" — https://unsplash.com/photos/hHY6J25HSMI
+- iceskate.jpg — Anton Kotlovskii, "people ice skating at night with illuminated building" — https://unsplash.com/photos/l7qyfSMOz7E
+- sled.jpg — Justin Malandac, "people sledding and climbing a snowy hill" — https://unsplash.com/photos/6z_DEGRukRI
+- snow.jpg — Zach Lucero, "two friends laughing in the snow" — https://unsplash.com/photos/tfe4njt92fU
+- kite.jpg — this life's illusions, "a person in a field flying a kite" — https://unsplash.com/photos/nGBi9klmdhY
+- roadtrip.jpg — Richard Jaimes, "two women in hatchback compartment" — https://unsplash.com/photos/k4dT8x2--gI
+- camping.jpg — Evan Wise, "a group of people sitting around a campfire" — https://unsplash.com/photos/4FPqmXURTZU
+- fishing.jpg — Michael Hystead, "two people fishing on a dock surrounded by autumn trees" — https://unsplash.com/photos/C4aRiyvJWRE
+- beach.jpg — Vadim Yefremov, "two young women making peace signs in the water" — https://unsplash.com/photos/bSpdXSN5S0o
+- sunset.jpg — Kris Tian, "five friends watch the sunset over a city skyline" — https://unsplash.com/photos/qrs6vFA6U24
+- bowling.jpg — David Iannace, "a bowler and a ball rolling down the lane" — https://unsplash.com/photos/bAjSXgq_qJM
+- minigolf.jpg — Markus Spiske, "a person putting on a mini golf course" — https://unsplash.com/photos/0kv-xqtCcIo
+- darts.jpg — Stefan Vibes, "a person in a tan shirt throwing a dart at an electronic dartboard" — https://unsplash.com/photos/6QZ8HRKAD8g
+- billiards.jpg — Nima Mohammadi, "a man leaning over a pool table with a cue in his hand" — https://unsplash.com/photos/cR6qzVEhW78
+- escaperoom.jpg — Marco J Haenssgen, "red exit sign illuminated in darkness" — https://unsplash.com/photos/J_bP9SuY6tM
+- lasertag.jpg — Tom Labri, "dark room lit with purple and red neon" — https://unsplash.com/photos/vqL1B2W8Bvw
+- gokart.jpg — Mahmoud Amer, "go-kart racer on a track with tire barriers" — https://unsplash.com/photos/NPHo1FjTFok
+- arcade.jpg — Kyle Nieber, "arcade machines lot" — https://unsplash.com/photos/siMO8TWzLYM
+- hideseek.jpg — Andrey K, "a person peeking through holes in a wooden fence" — https://unsplash.com/photos/1jVZk8G8C8Q
+- scavenger.jpg — Abyan Athif, "old map, notes and books spread on a table" — https://unsplash.com/photos/Ri8t9fJ3WLY
+- charades.jpg — Andrii Solok, "friends in a room with red and blue lighting, one standing" — https://unsplash.com/photos/MxqEEFDLGs0
+- monopoly.jpg — Robert Coelho, "six assorted-color dice" — https://unsplash.com/photos/laNNTAth9vs
+- cards.jpg — Yash Parashar, "a woman sitting at a table with a card in her hand" — https://unsplash.com/photos/gkbVbba9Kv8
+- chess.jpg — Oleksandra Kyrleiza, "three older men playing chess on a park bench" — https://unsplash.com/photos/Qejuzyil39s
+- videogames.jpg — mohsen ameri, "two friends playing video games on a sofa" — https://unsplash.com/photos/cqeQDVOChe8
+- mafia.jpg — sander traa, "candle illuminates a board game setup at night" — https://unsplash.com/photos/Hp9VEbhcFE8
+- puzzle.jpg — Reid Naaykens, "jigsaw puzzle pieces on a wooden table" — https://unsplash.com/photos/X688PUDV7BU
+- theatre.jpg — Giusi Borrasi, "red and gold theater seats" — https://unsplash.com/photos/eH-IOSeI0Yk
+- standup.jpg — Rendy Novantino, "a woman laughing and clapping in a dark audience" — https://unsplash.com/photos/iwQtG4uramo
+- museum.jpg — charles escat, "visitors walking through a museum hall" — https://unsplash.com/photos/3HOd0D7Rtc8
+- gallery.jpg — Adrien Olichon, "visitors in a white gallery space" — https://unsplash.com/photos/AcLG4W3dXUA
+- bookclub.jpg — Toa Heftiba, "a book club poster on a sunlit wall" — https://unsplash.com/photos/2NZQmMLo_7Q
+- painting.jpg — Leo Liu, "colourful paintings on easels outdoors" — https://unsplash.com/photos/Q_XxSqdr0Sc
+- pottery.jpg — Vicky Hladynets, "a woman shaping clay on a pottery wheel" — https://unsplash.com/photos/Bb7c5J3sHD0
+- photowalk.jpg — Petar Avramoski, "people with cameras on a city street" — https://unsplash.com/photos/fTqqyLYpoVI
+- movienight.jpg — Roberto Nickson, "outdoor projector screen under palm trees at night" — https://unsplash.com/photos/9ISAqlNk93o
+- dance.jpg — Kyle Hinkson, "a couple of people that are dancing in the street" — https://unsplash.com/photos/2FFqMRdGeHw
+- language.jpg — tommao wang, "two women sitting at a small table with drinks under a warm pendant light" — https://unsplash.com/photos/IkjAE2juOrs
+- potluck.jpg — Andrew Amelianovich, "friends are enjoying a delicious meal together" — https://unsplash.com/photos/DRTqdLhJe9E
+- bake.jpg — Hamideh Jafari, "person sifting flour into a bowl" — https://unsplash.com/photos/974x2guatCs
+- brunch.jpg — Danielle Bailey, "a group of women sitting around a table" — https://unsplash.com/photos/JCwOW4oXENc
+- coffee.jpg — Brianna Sanders, "woman with coffee and phone by city bus" — https://unsplash.com/photos/wIqoUxYdVeg
+- icecream.jpg — Mark Cruz, "three people holding ice cream cones in their hands" — https://unsplash.com/photos/Ov0u44CyGdM
+- streetfood.jpg — Paul Bill, "a man at a night street food counter" — https://unsplash.com/photos/464wIqxhDXw
+- tasting.jpg — Chelsea Pridham, "wine glasses and cheese on a table in a vineyard" — https://unsplash.com/photos/Pj1JHHRqD3c
+- wintermarket.jpg — Matt Seymour, "people walking past lit market stalls at night" — https://unsplash.com/photos/Vg5UtOYawqM
+- citytour.jpg — Jorge Queipul, "a crowd of people looking at Sugarloaf Mountain in Rio de Janeiro, Brazil" — https://unsplash.com/photos/rMeK8pm1dcQ
+- volunteer.jpg — Deep tak, "people with gloves and bags at an outdoor cleanup" — https://unsplash.com/photos/iMWHrFZ57Rk
+- thrift.jpg — Koen Sweers, "racks of clothes in a vintage shop" — https://unsplash.com/photos/81DQ_k6v2EI
+- zoo.jpg — Xie Jian, "a couple of giraffe standing next to each other" — https://unsplash.com/photos/Ka7RBnVlwKs
+- study.jpg — Kyle Hinkson, "people studying at tables in a large library" — https://unsplash.com/photos/qSaloP67DCA

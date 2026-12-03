@@ -11,6 +11,7 @@ import type { Key } from '@/i18n/dict';
 import { colors, fonts, radius } from '@/theme/tokens';
 import { brand } from '@/theme/layout';
 import { SAMPLES as SAMPLES_ON } from '@/content/samples';
+import Avatar from '@/components/Avatar';
 
 // Finding friends on yours: a search field on top with results while typing; when empty,
 // three suggestion cards. Requests, accepts and the friend page all start here; yours reloads afterwards.
@@ -109,10 +110,12 @@ export function ActionButton({ relation, busy, onPress, compact, wide }: { relat
   );
 }
 
-export function Initial({ name, small }: { name: string; small?: boolean }) {
+// A person without a photo: the shared default face (components/Avatar). name is kept
+// for the callers; there is one face for everyone.
+export function Initial({ small }: { name?: string; small?: boolean }) {
   return (
     <View style={[styles.initial, small && styles.initialSmall]}>
-      <Text style={[styles.initialText, small && styles.initialTextSmall]}>{name.charAt(0)}</Text>
+      <Avatar size={small ? 31 : 43} />
     </View>
   );
 }
@@ -221,7 +224,7 @@ export function SuggestedInRow() {
               <View key={p.id} style={styles.mini}>
                 <Pressable onPress={() => openPerson(p.handle, sample)} accessibilityRole="button" accessibilityLabel={name} style={({ pressed }) => pressed && styles.pressed}>
                   <View style={styles.miniSquare}>
-                    <Text style={styles.miniInitial}>{name.charAt(0)}</Text>
+                    <Avatar size={35} />
                   </View>
                 </Pressable>
                 <Pressable
@@ -257,10 +260,8 @@ const styles = StyleSheet.create({
   rowText: { flex: 1, gap: 3 },
   rowName: { fontFamily: fonts.semibold, fontSize: 17, letterSpacing: -0.4, color: colors.paper },
   rowMeta: { fontFamily: fonts.jet, fontSize: 10, letterSpacing: 0.8, color: colors.mute },
-  initial: { width: 46, height: 46, borderRadius: radius.sm, borderWidth: 1.5, borderColor: colors.paper, alignItems: 'center', justifyContent: 'center' },
-  initialText: { fontFamily: fonts.medium, fontSize: 18, color: colors.paper },
+  initial: { width: 46, height: 46, borderRadius: radius.sm, borderWidth: 1.5, borderColor: colors.paper, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   initialSmall: { width: 34, height: 34, borderRadius: radius.xs + 2 },
-  initialTextSmall: { fontSize: 14 },
   btnRed: { paddingVertical: 8, paddingHorizontal: 14, backgroundColor: colors.spot, borderRadius: radius.pill, minWidth: 64, alignItems: 'center' },
   btnLine: { paddingVertical: 7, paddingHorizontal: 13, borderWidth: 1, borderColor: colors.paper, borderRadius: radius.pill, minWidth: 64, alignItems: 'center' },
   btnCompact: { alignSelf: 'stretch', minWidth: 0, paddingVertical: 5, paddingHorizontal: 8 },
@@ -270,8 +271,7 @@ const styles = StyleSheet.create({
   rowWord: { position: 'absolute', width: 110, textAlign: 'center', transform: [{ rotate: '-90deg' }], fontFamily: fonts.regular, fontSize: 8.5, letterSpacing: 1.4, color: colors.meta },
   rowCol: { gap: 14, paddingTop: 4 },
   mini: { width: 42, alignItems: 'center', gap: 4 },
-  miniSquare: { width: 38, height: 38, borderRadius: radius.sm, borderWidth: 1.5, borderColor: colors.mute, borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center' },
-  miniInitial: { fontFamily: fonts.medium, fontSize: 15, color: colors.mute },
+  miniSquare: { width: 38, height: 38, borderRadius: radius.sm, borderWidth: 1.5, borderColor: colors.mute, borderStyle: 'dashed', overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   badge: { position: 'absolute', top: -5, right: -3, width: 17, height: 17, borderRadius: 9, backgroundColor: colors.spot, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: colors.ink },
   badgeDone: { backgroundColor: colors.paper },
   badgeText: { fontFamily: fonts.semibold, fontSize: 11, lineHeight: 13, color: colors.paper },

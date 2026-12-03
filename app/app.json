@@ -137,6 +137,14 @@
       "eas": {
         "projectId": "34222e72-1878-4555-9293-daeaf33dfd88"
       }
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/34222e72-1878-4555-9293-daeaf33dfd88",
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 3000
     }
   }
 }

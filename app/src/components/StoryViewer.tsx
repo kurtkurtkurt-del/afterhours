@@ -8,6 +8,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, { Easing, cancelAnimation, runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { FRAME_MS, type Story } from '@/content/stories';
+import Avatar from '@/components/Avatar';
 import { useLang } from '@/i18n';
 import { colors, fonts } from '@/theme/tokens';
 
@@ -168,7 +169,7 @@ function Frames({ item, onEnd, onBackPast, onClose, onDelete }: { item: StoryIte
         </View>
         <View style={styles.head}>
           <Pressable onPress={openDj} hitSlop={8} accessibilityRole="button" accessibilityLabel={name} style={({ pressed }) => [styles.who, pressed && styles.pressed]}>
-            {avatar ? <Image source={avatar} style={styles.avatar} /> : null}
+            {avatar ? <Image source={avatar} style={styles.avatar} /> : <View style={[styles.avatar, styles.avatarNone]}><Avatar size={29} /></View>}
             <Text style={styles.name}>{name}</Text>
             <Text style={styles.ago}>{up(t('story.hours', { n: story.hoursAgo }))}</Text>
           </Pressable>
@@ -229,6 +230,7 @@ const styles = StyleSheet.create({
   who: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10 },
   pressed: { opacity: 0.7 },
   avatar: { width: 32, height: 32, borderRadius: 16, borderWidth: 1.5, borderColor: colors.paper },
+  avatarNone: { overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   name: { fontFamily: fonts.semibold, fontSize: 15, color: colors.onPhoto },
   ago: { fontFamily: fonts.jet, fontSize: 10, letterSpacing: 0.8, color: colors.onPhotoMute },
   close: { paddingHorizontal: 6 },

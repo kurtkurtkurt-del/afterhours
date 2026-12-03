@@ -126,4 +126,5 @@ export const EXPECTED_SQL = [
   "116_intro_hints.sql",
   "117_poster_uploads.sql",
   "118_cities_offered.sql",
+  "119_spark_kinds_3.sql",
 ];

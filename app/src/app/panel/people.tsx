@@ -4,6 +4,7 @@ import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 
 import PickerSheet from '@/components/PickerSheet';
 import CodeSheet from '@/components/CodeSheet';
 import StaffPage, { Quiet, Said } from '@/components/StaffPage';
+import Avatar from '@/components/Avatar';
 import { ACCOUNT_TYPES, type AccountType } from '@/data/settings';
 import { banPerson, peopleBy, roleCounts, setAdmin, setPersonType, unbanPerson, why, type PersonRow, type RoleCounts } from '@/data/staff';
 import { useLang } from '@/i18n';
@@ -115,7 +116,7 @@ export default function People() {
         return (
           <Pressable key={p.id} onPress={() => (p.role === 'community_manager' ? setWho(p) : choose(p))} style={({ pressed }) => [styles.row, pressed && styles.pressed]}>
             <View style={styles.face}>
-              <Text style={styles.faceText}>{name.charAt(0).toUpperCase()}</Text>
+              <Avatar size={40} />
             </View>
             <View style={styles.text}>
               <View style={styles.nameRow}>
@@ -176,8 +177,7 @@ const styles = StyleSheet.create({
   chipTextOn: { color: colors.ink },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 11, borderBottomWidth: 1, borderBottomColor: colors.ink3 },
   pressed: { opacity: 0.6 },
-  face: { width: 40, height: 40, borderRadius: 20, backgroundColor: '#3a3632', alignItems: 'center', justifyContent: 'center' },
-  faceText: { fontFamily: fonts.semibold, fontSize: 16, color: colors.paper },
+  face: { width: 40, height: 40, borderRadius: 20, backgroundColor: '#3a3632', overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   text: { flex: 1, gap: 3 },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   name: { flexShrink: 1, fontFamily: fonts.medium, fontSize: 16, color: colors.paper },

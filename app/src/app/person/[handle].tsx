@@ -5,6 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AfterhoursCard from '@/components/AfterhoursCard';
+import Avatar from '@/components/Avatar';
 import BackButton from '@/components/BackButton';
 import LinkMarks from '@/components/LinkMarks';
 import ProfileCounts from '@/components/ProfileCounts';
@@ -166,7 +167,7 @@ export default function PersonScreen() {
                   <Text style={styles.tappedText}>{up(t('tap.banner'))}</Text>
                 </View>
               ) : null}
-              <Sleeve width={inner} photo={photo} name={name} meta={meta} disc={up(tn('account.nNights', collection.length))} city={card.city_name} onPhotoError={() => setPhoto(null)} />
+              <Sleeve width={inner} photo={photo} name={name} meta={meta} disc={up(tn('account.nNights', collection.length))} city={card.city_name} empty={<View style={[styles.bust, { top: Math.round(inner * 0.08) }]}><Avatar bare size={Math.round(inner * 0.3)} /></View>} onPhotoError={() => setPhoto(null)} />
 
               {runs.length ? <Text style={styles.runs}>{up(t('desk.runs', { rooms: runs.map((r) => `${r.name} · ${r.city_name}`.toLowerCase()).join(', ') }))}</Text> : null}
               {card.bio ? <Text style={styles.bio}>{card.bio}</Text> : null}
@@ -274,6 +275,7 @@ export default function PersonScreen() {
 }
 
 const styles = StyleSheet.create({
+  bust: { position: 'absolute', alignSelf: 'center' }, // the default face on an empty cover, above the name
   root: { flex: 1, backgroundColor: colors.ink },
   message: { marginTop: 10, alignItems: 'center', borderRadius: 999, paddingVertical: 14, backgroundColor: colors.spot },
   messageText: { fontFamily: fonts.semibold, fontSize: 15, color: colors.onSpot },
@@ -294,7 +296,7 @@ const styles = StyleSheet.create({
   dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.spot },
   small: { flexShrink: 1, fontFamily: fonts.regular, fontSize: 11, letterSpacing: 1.4, color: colors.mute },
   deckScroll: { flexGrow: 0, marginTop: 12 },
-  hidden: { fontFamily: fonts.medium, fontSize: 30, lineHeight: 32, letterSpacing: -0.9, color: colors.paper },
+  hidden: { fontFamily: fonts.medium, fontSize: 30, lineHeight: 32, letterSpacing: -0.9, color: colors.paper, overflow: 'visible' },
   note: { fontFamily: fonts.regular, fontSize: 10, letterSpacing: 1.6, color: colors.meta },
   pressed: { opacity: 0.7 },
   dim: { flex: 1, backgroundColor: ground(0.92), alignItems: 'center', justifyContent: 'center', gap: 18 },

@@ -91,7 +91,10 @@ export const fonts = {
   regular: 'InterTight_400Regular',
   medium: 'InterTight_500Medium',
   semibold: 'InterTight_600SemiBold',
-  jet: 'JetBrainsMono_400Regular',  // mono details: poster captions, the map card (10–11 px)
+  // the small uppercase details (poster captions, dates, "next · in n days", the map card) were
+  // JetBrains Mono; since 03.12.2026 they take the "coming up" face, Inter Tight, everywhere
+  // (owner: the mono looked bad). The name stays so the 120-odd styles need no edit.
+  jet: 'InterTight_400Regular',
   mono: 'InterTight_400Regular',    // small uppercase lines use the same family
   logo: 'ArchivoLogo',              // the name only: Archivo, width 62, weight 900 (assets/fonts)
 } as const;

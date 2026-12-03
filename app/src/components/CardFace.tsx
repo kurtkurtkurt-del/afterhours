@@ -7,7 +7,7 @@ import { upperData, useLang } from '@/i18n';
 import { colors, ground, fonts, radius, themeId } from '@/theme/tokens';
 import { posterUrl, type Night } from '@/data/deck';
 import { dayName } from '@/data/when';
-import Avatar from '@/components/Avatar';
+import { Face } from '@/components/Avatar';
 
 const fallback = require('../../assets/intro/concert.jpg');
 
@@ -253,7 +253,7 @@ function KeptBy({ friends, shown }: { friends: DeckFriend[]; shown: DeckFriend[]
       <View style={styles.faces}>
         {shown.map((f, i) => (
           <View key={f.name} style={[styles.face, i > 0 && styles.faceOver, f.live && styles.faceLive]}>
-            {f.photo ? <Image source={{ uri: f.photo }} style={styles.facePhoto} contentFit="cover" /> : <Avatar name={f.name} size={FACE} />}
+            <Face uri={f.photo} size={FACE} style={styles.facePhoto} />
           </View>
         ))}
       </View>

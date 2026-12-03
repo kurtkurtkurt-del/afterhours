@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import Avatar from '@/components/Avatar';
+import { Face } from '@/components/Avatar';
 import { useProfileExtra } from '@/data/profile';
 import { LINKS } from '@/content/links';
 import { dayLabel } from '@/data/when';
@@ -124,11 +124,9 @@ export default function FriendScreen() {
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + 40 }} style={{ flex: 1 }}>
         {/* Poster: their photo (or their drawn face) full-bleed, the name set large. */}
         <View style={[styles.poster, { height: Math.round(height * 0.62) }]}>
-          {face ? <Image source={{ uri: face }} style={StyleSheet.absoluteFill} contentFit="cover" /> : (
-            <View style={StyleSheet.absoluteFill}>
-              <Avatar name={f.handle || f.name} size={Math.max(width, height * 0.62)} />
-            </View>
-          )}
+          <View style={StyleSheet.absoluteFill}>
+            <Face uri={face} size={Math.max(width, height * 0.62)} />
+          </View>
           <LinearGradient colors={[scrim(0.55), scrim(0.0)]} style={styles.shadeTop} pointerEvents="none" />
           <LinearGradient colors={[scrim(0.0), scrim(0.92)]} style={styles.shadeBottom} pointerEvents="none" />
           <View style={styles.who} pointerEvents="none">
@@ -242,7 +240,7 @@ const styles = StyleSheet.create({
   initialLive: { borderColor: colors.spot },
   initialText: { fontFamily: fonts.medium, fontSize: 30, color: colors.paper },
   liveText: { color: colors.spot },
-  big: { fontFamily: fonts.medium, fontSize: 30, lineHeight: 32, letterSpacing: -0.9, color: colors.paper },
+  big: { fontFamily: fonts.medium, fontSize: 30, lineHeight: 32, letterSpacing: -0.9, color: colors.paper, overflow: 'visible' },
   mono: { fontFamily: fonts.regular, fontSize: 11, letterSpacing: 1.4, color: colors.mute, marginTop: 6 },
   note: { fontFamily: fonts.regular, fontSize: 14, color: colors.mute, marginTop: 8, marginBottom: 16 },
   pressed: { opacity: 0.7 },

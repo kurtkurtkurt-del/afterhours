@@ -1,10 +1,9 @@
 import { forwardRef, useImperativeHandle, useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Image } from 'expo-image';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withDecay, withTiming } from 'react-native-reanimated';
 import Svg, { Circle, Defs, Line, RadialGradient, Stop } from 'react-native-svg';
-import Avatar from '@/components/Avatar';
+import { Face } from '@/components/Avatar';
 import type { Layout, Placed } from '@/lib/islands';
 import { colors, fonts } from '@/theme/tokens';
 
@@ -144,7 +143,7 @@ const PeopleMap = forwardRef<PeopleMapHandle, Props>(function PeopleMap({ layout
           <View key={n.id} style={[s.face, { left: X(n) - n.r - 3, top: Y(n) - n.r - 3, width: n.r * 2 + 6 }, n.dim && { opacity: 0.4 }]}>
             <View style={[s.ring, { width: n.r * 2 + 6, height: n.r * 2 + 6, borderRadius: n.r + 3 }, (n.w === 0 || out) && s.ringRed]}>
               <View style={[s.clip, { width: n.r * 2, height: n.r * 2, borderRadius: n.r }]}>
-                {photo ? <Image source={{ uri: photo }} style={StyleSheet.absoluteFill} contentFit="cover" /> : <Avatar name={name || 'you'} size={n.r * 2} />}
+                <Face uri={photo} size={n.r * 2} />
               </View>
             </View>
             {name ? <Text style={s.name} numberOfLines={1}>{name}</Text> : null}

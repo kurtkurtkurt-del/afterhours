@@ -273,7 +273,7 @@ export default function AccountScreen() {
                 })}
                 </>
               ) : (
-                <Text style={[styles.prompt, styles.promptInk, styles.promptTight, styles.plain]}>{t('account.sparks.empty')}</Text>
+                <StartSpark height={tileH} />
               )}
 
               <View style={styles.underHead}>
@@ -404,7 +404,7 @@ export default function AccountScreen() {
                 })}
                 </>
               ) : (
-                <Text style={[styles.prompt, styles.promptInk, styles.promptTight, styles.plain]}>{t('account.sparks.empty')}</Text>
+                <StartSpark height={tileH} />
               )}
 
                 </>
@@ -554,6 +554,30 @@ export default function AccountScreen() {
   );
 }
 
+// No sparks yet: one wide tile in the sparks' gold frame, a spark photo with the ink band,
+// and a tap opens the flow on its spark panel (owner, 03.12.2026: the plain line looked bare).
+const START_PHOTO = sparkOf('rooftop').photo; // the large one: the tile is full width
+function StartSpark({ height }: { height: number }) {
+  const { t, up } = useLang();
+  return (
+    <View style={styles.pair}>
+      <Pressable
+        onPress={() => router.navigate('/flow?panel=spark')}
+        style={({ pressed }) => [styles.tile, styles.tileGold, { height: Math.round(height * 0.8) }, pressed && styles.pressed]}
+        accessibilityRole="button"
+        accessibilityLabel={t('account.sparks.start')}
+        accessibilityHint={t('account.sparks.empty')}
+      >
+        <Image source={START_PHOTO} style={StyleSheet.absoluteFill} contentFit="cover" />
+        <Text style={[styles.posterDate, styles.posterGold]}>{`+ ${up(t('account.sparks.new'))}`}</Text>
+        <View style={styles.tileText}>
+          <Text style={styles.tileTitle} numberOfLines={1}>{t('account.sparks.start')}</Text>
+          <Text style={[styles.posterMono, styles.goldText]} numberOfLines={1}>{up(t('account.sparks.start.line'))}</Text>
+        </View>
+      </Pressable>
+    </View>
+  );
+}
 
 const GOLD = '#E8B04B'; // sparks (as on the map)
 

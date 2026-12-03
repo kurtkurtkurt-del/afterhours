@@ -3,6 +3,7 @@ import { StyleSheet } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { leafletCss, leafletJs } from '@/vendor/leaflet';
 import { colors, tint, themeId } from '@/theme/tokens';
+import { FACE_SVG } from '@/components/Avatar';
 
 export type Pin = { id: string; lat: number; lng: number; friends: boolean; spark?: boolean };
 // The friends view (owner, 28.10.2026): a face for a friend, a soft disc with a count for a wave.
@@ -71,15 +72,15 @@ const html = `<!doctype html><html><head><meta charset="utf-8">
      background, not an <img>: Leaflet's own CSS gives every image in the marker pane its natural
      size (width:auto), and a friend's photo came out huge, cut in half by the round frame. */
   .pp,.pc{position:relative;width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 2.5px #fbfaf7,0 2px 6px rgba(0,0,0,.25)}
-  .pp{background:#e9e5dd center/cover no-repeat}
+  /* no photo, or one that will not load: the shared default face (components/Avatar) shows from under it */
+  .pp{--face:url("${FACE_SVG}");background:#e9e5dd var(--face) center/cover no-repeat}
   .pp.live{box-shadow:0 0 0 2.5px ${colors.spot},0 2px 6px rgba(0,0,0,.25)}
-  .pp i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 14px Inter,system-ui,sans-serif;font-style:normal;color:#1f1d1a}
   .pc{display:flex;align-items:center;justify-content:center;font:700 12px Inter,system-ui,sans-serif;color:#fff}
   .pc.w2{background:${colors.spot}}
   .pc.w3{background:#7a766e}
   .pn,.pc b{position:absolute;top:40px;left:50%;transform:translateX(-50%);white-space:nowrap;text-shadow:0 0 3px ${M.ground},0 0 3px ${M.ground},0 0 3px ${M.ground}}
   .pn{font:600 10.5px Inter,system-ui,sans-serif;color:${M.pin}}
-  .pc b{font:500 8px 'JetBrains Mono',monospace;letter-spacing:.6px;text-transform:uppercase;color:${M.pin}}
+  .pc b{font:500 8px 'Inter Tight',system-ui,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:${M.pin}}
 </style></head><body><div id="m"></div><script>
   var map=L.map('m',{zoomControl:false,attributionControl:true,zoomSnap:1,doubleClickZoom:false,fadeAnimation:false}).setView([48.137,11.575],13);
   map.attributionControl.setPrefix(false);
@@ -168,7 +169,7 @@ const html = `<!doctype html><html><head><meta charset="utf-8">
   window.update=function(s){
     if(s.people){people.clearLayers();peopleLL=[];s.people.forEach(function(p){
       var html=p.w===1
-        ? '<div class="pp'+(p.live?' live':'')+'"'+(p.photo?' style="background-image:url(&quot;'+esc(p.photo)+'&quot;)"':'')+'>'+(p.photo?'':'<i>'+esc(p.label.charAt(0))+'</i>')+'<div class="pn">'+esc(p.label)+'</div></div>'
+        ? '<div class="pp'+(p.live?' live':'')+'"'+(p.photo?' style="background-image:url(&quot;'+esc(p.photo)+'&quot;),var(--face)"':'')+'><div class="pn">'+esc(p.label)+'</div></div>'
         : '<div class="pc w'+p.w+'">'+p.n+'<b>'+esc(p.label)+'</b></div>';
       var sz=36, ic=L.divIcon({className:'',html:html,iconSize:[sz,sz],iconAnchor:[sz/2-p.dx,sz/2-p.dy]});
       var mk=L.marker([p.lat,p.lng],{icon:ic,zIndexOffset:p.w===1?500:0}).addTo(people);

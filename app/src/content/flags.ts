@@ -24,8 +24,11 @@ export const ALL_CITY_RECORDS = __DEV__;
 export const LISTEN_ON = false;
 // who is this: the written lines about the act (40_event_about.sql, Wikipedia + a model).
 export const ABOUT_ON = false;
-// the agent's sparks of the day and of the week per city (98, 99); the 31 plain kinds stay.
+// the agent's sparks of the day and of the week per city (98, 99); the plain kinds stay.
 export const CITY_SPARKS_ON = false;
+// a city's own spark words (LOCAL in content/sparks.ts: munich and berlin titles, lines and
+// real places). Off since 03.12.2026: one generic list of 92 for every city.
+export const CITY_SPARK_TEXT_ON = false;
 // the venue desk, community managers, featured nights and the "runs X" badge (97).
 export const DESK_ON = false;
 // dj pages, following a dj, dj stories, the staff's dj forms (20, 83).
