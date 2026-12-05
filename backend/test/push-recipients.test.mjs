@@ -25,7 +25,7 @@ await db.exec(await read("../sql/130_push_recipients.sql"));
 /* 131 joins the packages and lays over what the runs above took back */
 await db.exec(await read("../sql/131_alignment_joins.sql"));
 /* the fixes after the review lay over 131 */
-for (const f of ["132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close"]) await db.exec(await read(`../sql/${f}.sql`));
+for (const f of ["132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close", "135_alignment_owner_calls"]) await db.exec(await read(`../sql/${f}.sql`));
 
 const id = (c) => `${c.repeat(8)}-6666-6666-6666-666666666666`;
 const [ADA, LENA, TOBI, KAI, GUS, ZED, UMA, VAL] = ["a", "b", "c", "d", "e", "9", "8", "7"].map(id);
@@ -81,7 +81,7 @@ console.log("\n— the phones —");
   await db.exec(`insert into public.push_tokens (token, user_id, platform) values ('${tok("old-guest")}', '${GUS}', 'ios')`);
   await db.exec(await read("../sql/130_push_recipients.sql"));
   await db.exec(await read("../sql/131_alignment_joins.sql"));
-  for (const f of ["132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close"]) await db.exec(await read(`../sql/${f}.sql`));
+  for (const f of ["132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close", "135_alignment_owner_calls"]) await db.exec(await read(`../sql/${f}.sql`));
   check((await rows(`select 1 from public.push_tokens where user_id = '${GUS}'`)).length === 0, "an old guest phone is dropped");
 }
 

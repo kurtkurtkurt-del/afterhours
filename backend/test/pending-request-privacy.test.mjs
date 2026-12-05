@@ -17,7 +17,7 @@ await db.exec(await read("../sql/104_pending_request_privacy.sql"));
 await db.exec(await read("../sql/104_pending_request_privacy.sql"));
 /* the setup holds the files after 104; the two runs above took their friends_list, profiles_read
    and people_suggested back to 104's, so the later ones are laid over again (122, 123, 131) */
-for (const f of ["122_person_card", "123_bonds", "131_alignment_joins", "132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close"]) await db.exec(await read(`../sql/${f}.sql`));
+for (const f of ["122_person_card", "123_bonds", "131_alignment_joins", "132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close", "135_alignment_owner_calls"]) await db.exec(await read(`../sql/${f}.sql`));
 
 const id = (c) => `${c.repeat(8)}-4444-4444-4444-444444444444`;
 const [A, B, C, D, E] = ["a", "b", "c", "d", "e"].map(id);

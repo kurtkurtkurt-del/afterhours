@@ -105,7 +105,7 @@ await db.exec(file); /* a second run must not trip over the first */
 /* 131 joins the packages and lays over what the runs above took back */
 await db.exec(await read("../sql/131_alignment_joins.sql"));
 /* the fixes after the review lay over 131 */
-for (const f of ["132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close"]) await db.exec(await read(`../sql/${f}.sql`));
+for (const f of ["132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close", "135_alignment_owner_calls"]) await db.exec(await read(`../sql/${f}.sql`));
 
 console.log("\n— the rows an earlier deletion left as someone —");
 {
@@ -297,7 +297,7 @@ console.log("\n— a hidden topic keeps its replies readable —");
   await db.exec(`insert into public.blocks (blocker_id, blocked_id) values ('${A}', '${C}'), ('${A}', '${M}')`);
   await as(A);
   const seen = await twoStep();
-  check(!seen.some((r) => r.id === h), "for someone who blocked everyone who answered, the placeholder stays away");
+  check(seen.some((r) => r.id === h && r.body === ""), "for someone who blocked everyone who answered, the replies and so the placeholder stay (135, K5′)");
   await asService();
   await db.exec(`delete from public.blocks where blocker_id = '${A}'`);
   await as(B);
@@ -320,7 +320,7 @@ console.log("\n— the count is what you see —");
   await as(M);
   const seen = (await twoStep()).filter((r) => /^mira /.test(r.body));
   const n = (await one(`select public.my_comment_count() as n`)).n;
-  check(n === seen.length && n === 3, "my_comment_count is the number of her lines mira reads", `${n} vs ${seen.length}: ${seen.map((r) => r.body).join(" | ")}`);
+  check(n === seen.length && n === 4, "my_comment_count is the number of her lines mira reads, her reply to tobi too (135, K5′)", `${n} vs ${seen.length}: ${seen.map((r) => r.body).join(" | ")}`);
   await as(A);
   check((await one(`select public.my_comment_count() as n`)).n === (await twoStep()).filter((r) => /^ada /.test(r.body)).length, "and for ada too");
   await asAnon();

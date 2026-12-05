@@ -142,6 +142,7 @@ const structure = [
   ["132_alignment_fixes_people.sql", "THE PERSON SIDE, AFTER A SECOND PAIR OF EYES"],
   ["133_alignment_fixes_safety.sql", "THE SAFETY SIDE, AFTER A SECOND PAIR OF EYES"],
   ["134_alignment_close.sql", "THE ALIGNMENT CLOSED"],
+  ["135_alignment_owner_calls.sql", "TWO CALLS OF THE OWNER: COMMENTS ACROSS A BLOCK, A LINE IN A CLOSED CONVERSATION"],
 ];
 
 /* The Supabase editor splits a paste with a naive parser that counts quotes, comments

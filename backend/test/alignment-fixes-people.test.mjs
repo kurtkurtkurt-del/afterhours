@@ -128,7 +128,7 @@ console.log("\n— 132 runs on a live-like database, and runs again —");
   check((await rows(`select 1 from public.dm_threads where started_by is null`)).length === 1, "and clears no opener of a conversation opened since");
 }
 /* the setup holds 133 and 134 after 132: the two runs above took their part of the comments rule back */
-for (const f of ["133_alignment_fixes_safety", "134_alignment_close"]) await db.exec(await read(`../sql/${f}.sql`));
+for (const f of ["133_alignment_fixes_safety", "134_alignment_close", "135_alignment_owner_calls"]) await db.exec(await read(`../sql/${f}.sql`));
 
 console.log("\n— the full answers are the database's own (R1-03, R2-01) —");
 {
@@ -208,17 +208,17 @@ console.log("\n— inside, the full answers still hold —");
   check(!room.includes("room line of blk") && !room.includes("room line of blkd") && !room.includes("room line of sus"),
     "room_list leaves out both sides of a block and the closed account", JSON.stringify(room));
   const cm = (await rows(`select body from public.comments where event_id = '${ev.id}'`)).map((r) => r.body);
-  check(!cm.includes("comment of blk") && !cm.includes("comment of blkd") && cm.includes("comment of mut"),
-    "the comments table hides both sides of a block (K5, the rule asks private.hidden_by_block)", JSON.stringify(cm));
+  check(cm.includes("comment of blk") && cm.includes("comment of blkd") && cm.includes("comment of mut") && !cm.includes("comment of sus"),
+    "the comments table shows both sides of a block, as on KULA, and still hides the closed account (135, K5′)", JSON.stringify(cm));
   const cr = (await rows(`select body, author from public.comments_read where event_id = '${ev.id}' and body <> ''`));
-  check(!cr.some((r) => r.body === "comment of blk" || r.body === "comment of blkd") && cr.some((r) => r.author === "mut"),
+  check(cr.some((r) => r.body === "comment of blk" && r.author === "blk") && cr.some((r) => r.author === "mut"),
     "and so does comments_read, with the author's handle as before", JSON.stringify(cr.map((r) => r.author)));
   await asAnon();
   const anonRead = await rows(`select author from public.comments_read where event_id = '${ev.id}' and author = 'hid'`);
   check(anonRead.length === 1, "a signed-out reader still sees the handle of every author, as before");
   await as(P.blk);
   const cm2 = (await rows(`select body from public.comments where event_id = '${ev.id}'`)).map((r) => r.body);
-  check(!cm2.includes("comment of ada"), "and the blocker does not see the blocked one either");
+  check(cm2.includes("comment of ada"), "and the blocker reads the blocked one too (135, K5′)");
   await as(P.desk);
   check((await rows(`select 1 from public.comments where body = 'comment of blk'`)).length === 1, "the admin sees every comment");
   await as(P.ada);

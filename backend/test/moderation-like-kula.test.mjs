@@ -23,7 +23,7 @@ for (const d of ["../test/supabase-shim.sql", "../sql/setup-1-structure.sql",
   await db.exec(await read(d));
 }
 /* the fixes after the review lay over 126 and 127 (133 holds the gate and the door now) */
-for (const f of ["132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close"]) await db.exec(await read(`../sql/${f}.sql`));
+for (const f of ["132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close", "135_alignment_owner_calls"]) await db.exec(await read(`../sql/${f}.sql`));
 
 const id = (c) => `${c.repeat(8)}-2222-2222-2222-222222222222`;
 const [A, B, C, T, L, CM, CM2, AD, G] = ["a", "b", "c", "d", "e", "9", "8", "6", "5"].map(id);

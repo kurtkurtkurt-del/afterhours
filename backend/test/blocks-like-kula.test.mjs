@@ -15,7 +15,7 @@ const db = new PGlite();
 for (const d of ["../test/supabase-shim.sql", "../sql/setup-1-structure.sql"]) await db.exec(await read(d));
 // 131 again last: it redefines objects of 123 (the merge), and is the state the database ends in
 for (const f of ["123_bonds.sql", "124_blocks.sql", "123_bonds.sql", "124_blocks.sql", "131_alignment_joins.sql",
-                  "132_alignment_fixes_people.sql", "133_alignment_fixes_safety.sql", "134_alignment_close.sql"]) await db.exec(await read("../sql/" + f));
+                  "132_alignment_fixes_people.sql", "133_alignment_fixes_safety.sql", "134_alignment_close.sql", "135_alignment_owner_calls.sql"]) await db.exec(await read("../sql/" + f));
 
 const id = (c) => `${c.repeat(8)}-5555-5555-5555-555555555555`;
 const people = { ada: "a", lena: "b", tobi: "c", cem: "d", kai: "e", gus: "f", hal: "1", ivo: "2", jan: "3", zoe: "4", max: "5" };

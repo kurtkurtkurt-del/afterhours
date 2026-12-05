@@ -25,7 +25,7 @@ for (const d of ["../test/supabase-shim.sql", "../sql/setup-1-structure.sql"]) {
 /* a second run must not trip over the first */
 await db.exec(await read("../sql/84_report_snapshot.sql"));
 /* the setup holds 126 and 127, which lay their report door and staff pile over 84's; the run above took them back */
-for (const f of ["126_reports", "127_moderation", "131_alignment_joins", "132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close"]) await db.exec(await read(`../sql/${f}.sql`));
+for (const f of ["126_reports", "127_moderation", "131_alignment_joins", "132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close", "135_alignment_owner_calls"]) await db.exec(await read(`../sql/${f}.sql`));
 
 const [A, B, CM] = ["aaaaaaaa-1111-1111-1111-111111111111", "bbbbbbbb-2222-2222-2222-222222222222", "dddddddd-4444-4444-4444-444444444444"];
 const as = (id) => db.exec(`set role authenticated; set request.jwt.claims = '{"sub":"${id}"}';`);

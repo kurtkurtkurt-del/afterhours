@@ -60,7 +60,7 @@ await db.exec(`alter table public.reports enable trigger reports_state`);
 for (const f of ["../sql/126_reports.sql", "../sql/126_reports.sql"]) await db.exec(await read(f));
 await db.exec(await read("../sql/131_alignment_joins.sql"));  // 131 lays over what 126 redefines again
 /* and the fixes after the review lay over 131 (133 holds the report door now) */
-for (const f of ["132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close"]) await db.exec(await read(`../sql/${f}.sql`));
+for (const f of ["132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close", "135_alignment_owner_calls"]) await db.exec(await read(`../sql/${f}.sql`));
 
 console.log("\n— the rows already there —");
 {
@@ -180,8 +180,9 @@ console.log("\n— the reporter must see it —");
   await as(C);
   check(await nothing(`select public.report('comment', '${cHidden}', null)`), "a comment the staff hid");
   await as(A);
-  check(await nothing(`select public.report('comment', '${cD}', null)`), "a comment of someone who blocked you");
-  check(await nothing(`select public.report('comment', '${cE}', null)`), "a comment of someone you blocked (neither side sees it, K5)");
+  /* 135 (K5′): a comment across a block is read, so it may be reported, as on KULA */
+  check(Number(await val(`select public.report('comment', '${cD}', null)`)) > 0, "a comment of someone who blocked you is reported (135, K5′)");
+  check(Number(await val(`select public.report('comment', '${cE}', null)`)) > 0, "and one of someone you blocked (135, K5′)");
   await as(C);
   check(await nothing(`select public.report('room_post', '${room}', null)`), "a room line, not checked in to the night");
   check(await nothing(`select public.report('spark', '${spark}', null)`), "a spark out of your reach");

@@ -153,7 +153,7 @@ console.log("\n· M-9 sparks");
 console.log("\n· L-1 comments, the table itself");
 {
   await as(A);
-  check((await rows(`select 1 from public.comments where author_id = '${B}'`)).length === 0, "ada reads no comment of berk from the table");
+  check((await rows(`select 1 from public.comments where author_id = '${B}'`)).length === 1, "ada reads berk's comment from the table, as on KULA (135, K5′)");
   await as(C);
   check((await rows(`select 1 from public.comments where author_id = '${B}'`)).length === 1, "cansu still does");
   await asAnon();

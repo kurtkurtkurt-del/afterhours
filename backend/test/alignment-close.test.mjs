@@ -72,7 +72,7 @@ console.log("\n— the three files run again, in order, on a populated database 
   /* a block from before 124: no kept name. Live before 132 had no stamp of 132. */
   await db.exec(`insert into public.blocks (blocker_id, blocked_id, created_at) values ('${P.gus}', '${P.zed}', now() - interval '30 days')`);
   await db.exec(`delete from public.migrations where name = '132_alignment_fixes_people.sql'`);
-  for (const f of ["132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close"]) {
+  for (const f of ["132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close", "135_alignment_owner_calls"]) {
     check(!(await fails(await read(`../sql/${f}.sql`))), `${f} pastes`);
   }
   check((await one(`select kept_name from public.blocks where blocker_id = '${P.gus}' and blocked_id = '${P.zed}'`)).kept_name === NAME("zed"),

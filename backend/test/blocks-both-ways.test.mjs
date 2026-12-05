@@ -20,7 +20,7 @@ for (const d of ["../test/supabase-shim.sql", "../sql/setup-1-structure.sql"]) a
 for (const f of ["120_person_status.sql", "121_kula_door.sql", "122_person_card.sql", "123_bonds.sql", "124_blocks.sql",
                  "125_dms.sql", "126_reports.sql", "127_moderation.sql", "128_comments.sql", "129_notifications.sql",
                  "130_push_recipients.sql", "131_alignment_joins.sql",
-                 "132_alignment_fixes_people.sql", "133_alignment_fixes_safety.sql", "134_alignment_close.sql"]) await db.exec(await read("../sql/" + f));
+                 "132_alignment_fixes_people.sql", "133_alignment_fixes_safety.sql", "134_alignment_close.sql", "135_alignment_owner_calls.sql"]) await db.exec(await read("../sql/" + f));
 
 const id = (c) => `${c.repeat(8)}-6666-6666-6666-666666666666`;
 const U = { ada: id("a"), lena: id("b"), tobi: id("c"), kai: id("d") };

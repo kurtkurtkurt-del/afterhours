@@ -27,7 +27,7 @@ end $$;`);
 await db.exec(await read("../sql/setup-1-structure.sql"));
 /* the fixes after the review (132, 133) lay over what this file checks; once the setup holds them this
    is a second paste, which they allow */
-for (const f of ["132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close"]) await db.exec(await read(`../sql/${f}.sql`));
+for (const f of ["132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close", "135_alignment_owner_calls"]) await db.exec(await read(`../sql/${f}.sql`));
 
 const id = (c, n) => `${c.repeat(8)}-${n}${n}${n}${n}-${n}${n}${n}${n}-${n}${n}${n}${n}-${n}${n}${n}${n}${n}${n}${n}${n}${n}${n}${n}${n}`;
 const [ADA, LENA, TOBI, MIA, JAN, PIA, BEN, GUS, ZOE, CEM, AD] =

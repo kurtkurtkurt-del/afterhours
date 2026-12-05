@@ -150,6 +150,7 @@
   "132_alignment_fixes_people.sql",
   "133_alignment_fixes_safety.sql",
   "134_alignment_close.sql",
+  "135_alignment_owner_calls.sql",
   ];
 
   /* A tool, not the site: its words live here, in the three languages. */

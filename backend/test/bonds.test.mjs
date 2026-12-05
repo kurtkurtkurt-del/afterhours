@@ -60,7 +60,7 @@ await db.exec(await read("../sql/123_bonds.sql"));
 await db.exec(await read("../sql/123_bonds.sql"));
 /* and 131, which redefines objects of 123, last: the state the database ends in */
 await db.exec(await read("../sql/131_alignment_joins.sql"));
-for (const f of ["132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close"]) await db.exec(await read(`../sql/${f}.sql`));
+for (const f of ["132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close", "135_alignment_owner_calls"]) await db.exec(await read(`../sql/${f}.sql`));
 
 console.log("\n— one row per pair (B-009) —");
 {

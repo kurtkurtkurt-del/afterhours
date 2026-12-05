@@ -155,9 +155,11 @@ What changed in the model, in short:
   you on every reader. Every staff decision goes through one door and is logged, the
   failed ones too.
 - **A comment** can be edited for fifteen minutes; a topic with replies leaves a
-  placeholder when it goes; one without replies goes with its author.
+  placeholder when it goes; one without replies goes with its author. Since 135 a block
+  does not hide comments (as on KULA): the blocked pair read each other under a night like
+  anybody else, but neither answers the other and nothing of the other reaches the bell.
 - **Notifications** are a record of what reached you, kept 90 days.
-- Two deliberate departures from KULA, K5 and K12, are written under the promises.
+- One deliberate departure from KULA, K12, is written under the promises (K5 was taken back by the owner in 135).
 
 ## Two schemas, two answers (132–134, 2026-12)
 
@@ -168,7 +170,8 @@ API serves `public` only (Supabase: *Exposed schemas* = `public`, `graphql_publi
 browser can call a `private` function by its name over REST; it is reached only from inside
 the database. A few `private` functions (`hidden_by_block`, `author_name` and the narrow four)
 are granted to the browser roles, because the comments rule and the `comments_read` view run
-as the caller and need them; that is safe only while the API does not serve `private`. So
+as the caller and need them (since 135 they ask `author_name` only; a block no longer hides a
+comment); that is safe only while the API does not serve `private`. So
 `private` must never be added to the exposed schemas on the live project.
 
 **A narrow answer to the browser, the full answer inside.** The old public names

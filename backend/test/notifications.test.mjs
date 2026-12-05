@@ -26,7 +26,7 @@ await db.exec(await read("../sql/130_push_recipients.sql"));
 /* 131 joins the packages and lays over what the runs above took back */
 await db.exec(await read("../sql/131_alignment_joins.sql"));
 /* the fixes after the review lay over 131 */
-for (const f of ["132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close"]) await db.exec(await read(`../sql/${f}.sql`));
+for (const f of ["132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close", "135_alignment_owner_calls"]) await db.exec(await read(`../sql/${f}.sql`));
 
 const id = (c) => `${c.repeat(8)}-7777-7777-7777-777777777777`;
 const [ADA, LENA, TOBI, KAI, GUS, MOD, ZED, UMA] = ["a", "b", "c", "d", "e", "f", "9", "8"].map(id);

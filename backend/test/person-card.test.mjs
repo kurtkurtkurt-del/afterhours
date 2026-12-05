@@ -39,7 +39,7 @@ await db.exec(await read("../sql/122_person_card.sql"));
 await db.exec(await read("../sql/122_person_card.sql"));
 /* 131 joins the packages and lays over what the runs above took back */
 await db.exec(await read("../sql/131_alignment_joins.sql"));
-for (const f of ["132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close"]) await db.exec(await read(`../sql/${f}.sql`));
+for (const f of ["132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close", "135_alignment_owner_calls"]) await db.exec(await read(`../sql/${f}.sql`));
 
 const id = (c) => `${c.repeat(8)}-2222-4222-8222-222222222222`;
 const A = id("a"), F = id("f"), L = id("1"), H = id("4"), B = id("b"), K = id("c"), C = id("d"), X = id("e"), G = id("0"),

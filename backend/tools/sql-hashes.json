@@ -127,5 +127,6 @@
   "131_alignment_joins.sql": "0bd6b1ac59088e35395daf94889decdd029a787a3808238cc0bb07975aabf490",
   "132_alignment_fixes_people.sql": "d12870ad72579c3a187175f1568f4f40f688c662cde4e45aff187232f64bf86d",
   "133_alignment_fixes_safety.sql": "47320a7700af4a261709ff77272f469f38cac1607555ded1b0817c977acab90d",
-  "134_alignment_close.sql": "4f8b03f70c4920a54c532c9bb5fcecce23fb99d4510d0f31cb6d5aa1f4859c9a"
+  "134_alignment_close.sql": "4f8b03f70c4920a54c532c9bb5fcecce23fb99d4510d0f31cb6d5aa1f4859c9a",
+  "135_alignment_owner_calls.sql": "644eb13f0e2b57281e6d6b59839eaacd21d2265c012d1930bd5ec380a8755024"
 }
