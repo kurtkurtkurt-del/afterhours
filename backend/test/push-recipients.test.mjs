@@ -22,6 +22,8 @@ for (const d of ["../test/supabase-shim.sql", "../sql/setup-1-structure.sql",
 }
 /* a second run must not trip over the first */
 await db.exec(await read("../sql/130_push_recipients.sql"));
+/* 131 joins the packages and lays over what the runs above took back */
+await db.exec(await read("../sql/131_alignment_joins.sql"));
 
 const id = (c) => `${c.repeat(8)}-6666-6666-6666-666666666666`;
 const [ADA, LENA, TOBI, KAI, GUS, ZED, UMA, VAL] = ["a", "b", "c", "d", "e", "9", "8", "7"].map(id);
@@ -76,6 +78,7 @@ console.log("\n— the phones —");
   /* a guest that had a phone before this file loses it when the file runs */
   await db.exec(`insert into public.push_tokens (token, user_id, platform) values ('${tok("old-guest")}', '${GUS}', 'ios')`);
   await db.exec(await read("../sql/130_push_recipients.sql"));
+  await db.exec(await read("../sql/131_alignment_joins.sql"));
   check((await rows(`select 1 from public.push_tokens where user_id = '${GUS}'`)).length === 0, "an old guest phone is dropped");
 }
 

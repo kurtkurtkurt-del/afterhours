@@ -271,7 +271,9 @@ revoke execute on function public.transfer_status() from public, anon;
 grant execute on function public.transfer_status() to authenticated;
 
 do $$ begin
-  if to_regprocedure('public.migration_done(text)') is not null then
+  if to_regprocedure('public.migration_done(text, text)') is not null then
+    perform public.migration_done('121_kula_door.sql', '46809c40c16c67c379e95ddd359c368f77552d3a8d402f68db3aadde671961dd');
+  elsif to_regprocedure('public.migration_done(text)') is not null then
     perform public.migration_done('121_kula_door.sql');
   end if;
 end $$;

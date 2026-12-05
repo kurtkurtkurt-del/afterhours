@@ -37,6 +37,8 @@ const before = await shapes();
 /* a second run must not trip over the first */
 await db.exec(await read("../sql/122_person_card.sql"));
 await db.exec(await read("../sql/122_person_card.sql"));
+/* 131 joins the packages and lays over what the runs above took back */
+await db.exec(await read("../sql/131_alignment_joins.sql"));
 
 const id = (c) => `${c.repeat(8)}-2222-4222-8222-222222222222`;
 const A = id("a"), F = id("f"), L = id("1"), H = id("4"), B = id("b"), K = id("c"), C = id("d"), X = id("e"), G = id("0"),
@@ -133,7 +135,8 @@ console.log("\n— the calls the site and the app make keep working —");
   check(menu.length === 1 && menu[0].handle === "ada" && menu[0].is_admin === false,
     "the menu's own-row read (handle, display_name, is_admin) still works", JSON.stringify(menu));
   const card = await rows(`select id, handle, display_name, bio, about, city_id, created_at from public.profiles where id = '${F}'`);
-  check(card.length === 1 && card[0].handle === "fen", "a friend's card columns stay readable (friends_kept joins them)");
+  /* 131 (P2 §1, A-040): the row is for its owner and the admin; friends_kept is a definer now and names fen itself */
+  check(card.length === 0, "a friend's row is not read through the table any more (131); friends_kept names them below", JSON.stringify(card));
   const fk = await rows(`select friend, slug from public.friends_kept(60)`);
   check(fk.some((r) => r.friend === "fen"), "friends_kept still names fen on what fen kept", JSON.stringify(fk));
   check(!fk.some((r) => r.friend === "kai" || r.friend === "cem"),

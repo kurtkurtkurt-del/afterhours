@@ -23,6 +23,8 @@ for (const d of ["../test/supabase-shim.sql", "../sql/setup-1-structure.sql",
 /* a second run must not trip over the first */
 await db.exec(await read("../sql/129_notifications.sql"));
 await db.exec(await read("../sql/130_push_recipients.sql"));
+/* 131 joins the packages and lays over what the runs above took back */
+await db.exec(await read("../sql/131_alignment_joins.sql"));
 
 const id = (c) => `${c.repeat(8)}-7777-7777-7777-777777777777`;
 const [ADA, LENA, TOBI, KAI, GUS, MOD, ZED, UMA] = ["a", "b", "c", "d", "e", "f", "9", "8"].map(id);

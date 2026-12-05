@@ -44,6 +44,9 @@ const night = (await one(`select id, title from public.events where is_published
 const comment = async (who, body) => (await one(`insert into public.comments (event_id, author_id, author_name, body) values ('${night.id}', '${who}', 'x', '${body}') returning id`)).id;
 
 /* ------------------------------------------------------------ rows from before 126 */
+/* 126 is in the setup since the merge: its state trigger would settle these rows as they go in.
+   Rows from before 126 had no state yet, so the trigger rests while they are written. */
+await db.exec(`alter table public.reports disable trigger reports_state`);
 const c0 = await comment(B, "an old rude line");
 const cOld = await comment(B, "another old line");
 await db.exec(`insert into public.reports (reporter_id, kind, target, reason) values ('${C}', 'comment', '${c0}', 'insults')`);
@@ -53,7 +56,9 @@ await db.exec(`insert into public.reports (reporter_id, kind, target, reason, ha
 const watched = (await one(`select word from public.watch_words where word = 'siktir'`)).word;
 const cWatch = await comment(B, `oh ${watched} off`);
 
+await db.exec(`alter table public.reports enable trigger reports_state`);
 for (const f of ["../sql/126_reports.sql", "../sql/126_reports.sql"]) await db.exec(await read(f));
+await db.exec(await read("../sql/131_alignment_joins.sql"));  // 131 lays over what 126 redefines again
 
 console.log("\n— the rows already there —");
 {

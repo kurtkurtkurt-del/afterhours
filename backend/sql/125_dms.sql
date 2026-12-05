@@ -578,7 +578,9 @@ revoke execute on function public.dm_state(uuid) from public, anon;
 grant execute on function public.dm_state(uuid) to authenticated;
 
 do $$ begin
-  if to_regprocedure('public.migration_done(text)') is not null then
+  if to_regprocedure('public.migration_done(text, text)') is not null then
+    perform public.migration_done('125_dms.sql', '458b94ab946508905dece48e79310a49f6b464f8470b9ce329d437bea6322cba');
+  elsif to_regprocedure('public.migration_done(text)') is not null then
     perform public.migration_done('125_dms.sql');
   end if;
 end $$;

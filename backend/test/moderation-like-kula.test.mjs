@@ -136,7 +136,9 @@ console.log("\n— REMOVE_CONTENT —");
   const rd = await report(A, "dm_message", dm, "Scam or fraud");
   await decide(CM, rd, "REMOVE_CONTENT");
   await asService();
-  check(!(await one(`select 1 as x from public.dm_messages where id = ${dm}`)), "a direct message is deleted");
+  /* 125 is in the setup since the merge: the line is not deleted, it stays empty, marked by the staff */
+  { const m1 = await one(`select body, unsent_by from public.dm_messages where id = ${dm}`);
+    check(m1 && m1.body === "" && m1.unsent_by === "staff", "a direct message is removed: the line stays, empty, marked by the staff"); }
   check((await one(`select snapshot ->> 'chat_id' as c from public.reports where id = ${rd}`)).c === "33333333-0000-0000-0000-000000000002",
     "a message report's copy names its thread (chat_id)");
 
@@ -159,10 +161,7 @@ console.log("\n— REMOVE_CONTENT —");
   const un = await fails(`select public.report('dm_message', '${dm3}', 'Other')`);
   check(un && un.includes("nothing to report"), "a message taken back cannot be reported", un);
   await asService();
-  await db.exec(`delete from public.dm_messages where unsent_at is not null;
-                 alter table public.dm_messages drop constraint dm_messages_body_check;
-                 alter table public.dm_messages drop column unsent_at; alter table public.dm_messages drop column unsent_by;
-                 alter table public.dm_messages add constraint dm_messages_body_check check (length(body) between 1 and 1000)`);
+  /* (before the merge the columns of 125 were taken away again here; they are in the setup now and stay) */
 
   /* a comment left as a placeholder (128's removed_at) cannot be reported */
   await db.exec(`alter table public.comments add column if not exists removed_at timestamptz`);
@@ -175,7 +174,7 @@ console.log("\n— REMOVE_CONTENT —");
   const sc = await rows(`select id from public.staff_comments(300)`);
   check(!sc.some((x) => x.id === cPh) && sc.some((x) => x.id === c1), "staff_comments() leaves the placeholder out, keeps the rest");
   await asService();
-  await db.exec(`delete from public.comments where id = '${cPh}'; alter table public.comments drop column removed_at`);
+  await db.exec(`delete from public.comments where id = '${cPh}'`);  // 128 is in the setup: removed_at stays
   const rp = await report(A, "profile", "berk", "Inappropriate or offensive content");
   await decide(CM, rp, "REMOVE_CONTENT");
   await asService();
@@ -370,8 +369,15 @@ console.log("\n— the lists —");
 console.log("\n— the staff clear words, they do not write them —");
 {
   await as(AD);
-  check(/clear words/.test(await fails(`update public.profiles set display_name = 'king of berlin' where id = '${A}'`) ?? ""), "the admin cannot write someone else's name (A-035)");
-  check(/clear words/.test(await fails(`update public.profiles set bio = 'i am ada and i am wrong' where id = '${A}'`) ?? ""), "nor their bio");
+  /* 122 is in the setup since the merge: its update policy no longer lets the admin reach someone else's row,
+     so the write is refused before 127's trigger speaks. The words are still not written. */
+  { const e1 = await fails(`update public.profiles set display_name = 'king of berlin' where id = '${A}'`);
+    const e2 = await fails(`update public.profiles set bio = 'i am ada and i am wrong' where id = '${A}'`);
+    await asService();
+    const pa = await one(`select display_name, bio from public.profiles where id = '${A}'`);
+    await as(AD);
+    check((e1 === null || /clear words/.test(e1)) && pa.display_name !== "king of berlin", "the admin cannot write someone else's name (A-035)");
+    check((e2 === null || /clear words/.test(e2)) && pa.bio !== "i am ada and i am wrong", "nor their bio"); }
   check(await fails(`update public.profiles set bio = null where id = '${A}'`) === null, "clearing the bio is fine");
   await as(CM);
   await db.exec(`select public.staff_clear_name('${A}')`);
@@ -382,13 +388,14 @@ console.log("\n— the staff clear words, they do not write them —");
   check(/staff only/.test(await fails(`select public.staff_clear_name('${B}')`) ?? ""), "a member cannot");
   check(await fails(`update public.profiles set display_name = 'ada again' where id = '${A}'`) === null, "a person writes their own name");
   await as(AD);
-  check(await fails(`update public.profiles set display_name = 'admin one' where id = '${AD}'`) === null, "and so does the admin, their own");
+  check(await fails(`update public.profiles set display_name = 'desk one' where id = '${AD}'`) === null, "and so does the admin, their own (a name 122 does not reserve)");
 }
 
 console.log("\n— the verified mark (A-010) —");
 {
   await as(AD);
-  check(/not there yet/.test(await fails(`select public.staff_verify('${A}', true)`) ?? ""), "without 122's column it says so");
+  /* 122 is in the setup since the merge: the column is there and the door does not say "not there yet" */
+  check(!/not there yet/.test(await fails(`select public.staff_verify('${A}', false)`) ?? ""), "with 122's column in the setup the door works");
   await asService();
   await db.exec(`alter table public.profiles add column if not exists is_verified boolean not null default false`);
   await as(AD);
@@ -405,7 +412,7 @@ console.log("\n— the verified mark (A-010) —");
   await db.exec(`select public.staff_verify('${A}', false)`);
   await asService();
   check((await one(`select is_verified from public.profiles where id = '${A}'`)).is_verified === false, "and lifts it");
-  await db.exec(`alter table public.profiles drop column is_verified`);
+  // (before the merge 122's column was taken away again here; it is in the setup now and stays)
 }
 
 console.log("\n— the staff's report lines are read once it is decided (129) —");
@@ -415,11 +422,11 @@ console.log("\n— the staff's report lines are read once it is decided (129) �
   const cN = await comment(B, "a line for the bell");
   const rN = await report(A, "comment", cN, "Other");
   await asService();
-  await db.exec(`insert into public.notifications (user_id, report_id) values ('${CM}', ${rN}), ('${AD}', ${rN})`);
+  await db.exec(`insert into public.notifications (user_id, kind, report_id) values ('${CM}', 'report_new', ${rN}), ('${AD}', 'report_new', ${rN})`);
   await decide(CM, rN, "DISMISS");
   await asService();
   check((await one(`select count(*)::int as n from public.notifications where report_id = ${rN} and read_at is null`)).n === 0, "both staff lines for the report are marked read");
-  await db.exec(`drop table public.notifications`);
+  await db.exec(`delete from public.notifications where report_id = ${rN}`);  // 129 is in the setup: the table stays
 }
 
 console.log("\n— an owner who is gone —");

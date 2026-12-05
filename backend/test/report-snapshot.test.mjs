@@ -24,6 +24,8 @@ for (const d of ["../test/supabase-shim.sql", "../sql/setup-1-structure.sql"]) {
 }
 /* a second run must not trip over the first */
 await db.exec(await read("../sql/84_report_snapshot.sql"));
+/* the setup holds 126 and 127, which lay their report door and staff pile over 84's; the run above took them back */
+for (const f of ["126_reports", "127_moderation", "131_alignment_joins"]) await db.exec(await read(`../sql/${f}.sql`));
 
 const [A, B, CM] = ["aaaaaaaa-1111-1111-1111-111111111111", "bbbbbbbb-2222-2222-2222-222222222222", "dddddddd-4444-4444-4444-444444444444"];
 const as = (id) => db.exec(`set role authenticated; set request.jwt.claims = '{"sub":"${id}"}';`);
@@ -61,12 +63,13 @@ console.log("\n— the reporter goes —");
   await as(A);
   await db.exec(`${fresh} select public.delete_account()`);
   await asService();
+  /* 126 is in the setup since the merge: a report goes with the one who made it (export and deletion, K7) */
   const r = (await rows(`select reporter_id, handled from public.reports where target = '${c}'`))[0];
-  check(r && r.reporter_id === null && r.handled === false, "the report stays, with no reporter");
+  check(r === undefined, "the report goes with its reporter (126)");
   await as(CM);
-  await db.exec(`select public.staff_report_settle('comment', '${c}', false)`);
+  const settle = await db.exec(`select public.staff_report_settle('comment', '${c}', false)`).then(() => null, (e) => e.message);
   await asService();
-  check((await rows(`select handled from public.reports where target = '${c}'`))[0].handled === true, "the staff can still settle it");
+  check((await rows(`select 1 from public.reports where target = '${c}'`)).length === 0, "settling it after finds nothing to bring back", String(settle));
 }
 
 console.log("\n— the author goes —");
@@ -78,7 +81,8 @@ console.log("\n— the author goes —");
   await as(B);
   await db.exec(`${fresh} select public.delete_account()`);
   const o = (await open()).find((r) => r.target === c2);
-  check(o && o.preview === "again" && o.author === "berk", "a deleted author's words and handle are still on file");
+  /* 126/127 are in the setup since the merge: the words stay on file, the gone author is not named (K7) */
+  check(o && o.preview === "again" && o.author === null, "a deleted author's words are still on file, the handle is not", JSON.stringify(o));
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

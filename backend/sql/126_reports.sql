@@ -762,7 +762,9 @@ revoke execute on function public.log_error(text, text, text, text, text, boolea
 grant execute on function public.log_error(text, text, text, text, text, boolean) to anon, authenticated;
 
 do $$ begin
-  if to_regprocedure('public.migration_done(text)') is not null then
+  if to_regprocedure('public.migration_done(text, text)') is not null then
+    perform public.migration_done('126_reports.sql', 'e2571b37f45dce6cf46288c54abbe8eca499b635ecf79bf077a34cf78487b6ec');
+  elsif to_regprocedure('public.migration_done(text)') is not null then
     perform public.migration_done('126_reports.sql');
   end if;
 end $$;

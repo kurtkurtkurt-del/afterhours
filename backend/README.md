@@ -64,6 +64,18 @@ sql/52_bans.sql          closing an account: staff_ban / staff_unban (not staff)
 sql/53_trust.sql         trust: djs.verified (staff_djs_waiting, staff_dj_verify; renaming or leaving dj takes it down), admin_set_admin (never the last), notices (my_notices, notices_seen; triggers on hide, removal, cleared profile, role), guard_rate limits, no group across a block
 sql/54_upkeep.sql        upkeep: guests_prune (guests unseen 30 days, nightly cron), staff push (kind staff in 48) when a report, reported post, night sent in or dj page starts waiting, one an hour; staff_waiting()
 sql/55_post_social.sql   likes and comments on posts: post_likes, post_comments; post_like, post_likers, post_comment_add / _delete, post_comments_of; posts_feed with likes, liked, comments, first two; push post_like / post_comment; reports, bans, notices, limits cover comments
+sql/120_person_status.sql one status per person (ACTIVE, SUSPENDED, DELETED) that follows the ban; host_status; a deletion leaves only a hash and a day (account_deletions, account_gone), swept after 30 days
+sql/121_kula_door.sql    the door to KULA, built and shut: identity_links, transfer_jobs and parts, kula_door / kula_link (refused today) / kula_link_apply (server only) / kula_unlink
+sql/122_person_card.sql  the person card: one list of fields (person_view, profile_cards), display name rules (name_status, reserved words), is_verified; the profile row closes to the REST reader
+sql/123_bonds.sql        the bond: one row per pair, one way, a note of 300; are_friends / is_friend / friends_of / bond_edges are the only doors a reader asks
+sql/124_blocks.sql       a block cuts contact and the bond stays (K4): block_from (a comment, a room line, a message), the kept name, 500 at most; nothing says block
+sql/125_dms.sql          a conversation stays: closed (blocked, inactive, left), on the shelf (dm_archive), answered (reply_to), taken back (dm_unsay leaves a trace)
+sql/126_reports.sql      a report: four states, seven reasons, details, a snapshot; what you reported is hidden from you (report_hides, hidden_by_report); it goes with the reporter
+sql/127_moderation.sql   one door for every staff decision (moderate_report), a log that keeps the failed ones, staff_verify, staff_clear_name, the staff clear words and do not write them
+sql/128_comments.sql     a comment: fifteen minutes to edit (edited), a topic with replies leaves a placeholder, no reply across a block, guests write none, my_comment_count
+sql/129_notifications.sql a record of what reached you: notifications (kind, actor, where a tap goes), the last fifty, read one or all; nothing across a block or to a closed account
+sql/130_push_recipients.sql one gate for every push (push_enqueue with an actor): the name only if the reader may see it, once until read, no phone for a guest
+sql/131_alignment_joins.sql the seven packages joined: every friend reader asks the doors of 123, the profile row is yours and the admin's, what you reported is gone on every reader, the shelf pushes nothing, records go after 90 days, a closed account can delete itself, the export grows
 sql/fix-clipboard-text.sql  ONE-SHOT, plain ASCII: repairs text that pbcopy turned into Mac Roman garbage on its way to the SQL editor
 sql/about-munich.sql     ONE-SHOT: the texts for 18 Munich nights in en · de · tr, from Wikipedia summaries, by slug
 sql/cleanup-seed-events.sql  ONE-SHOT for the live project: drops the invented nights and the out-of-coverage cities

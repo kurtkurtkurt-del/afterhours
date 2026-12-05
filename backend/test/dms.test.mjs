@@ -70,12 +70,14 @@ console.log("\n— writing —");
   check(list.length === 1 && list[0].handle === "berk" && list[0].last_body === "yes, 23:00" && list[0].last_mine === false, "the list: berk, his last line", JSON.stringify(list));
   check(Boolean(await fails(`select public.dm_send('${thread}', '')`)), "an empty line is refused");
   await db.exec(`select public.dm_unsay(${id})`);
-  check((await rows(`select * from public.dm_thread('${thread}')`)).length === 1, "taking your own line back");
+  /* 125 is in the setup since the merge: a line taken back stays in the thread, empty and marked */
+  { const tb = await rows(`select * from public.dm_thread('${thread}')`);
+    check(tb.length === 2 && tb.find((m) => Number(m.id) === Number(id))?.unsent === true, "taking your own line back", JSON.stringify(tb)); }
   await as(B);
-  const yes = (await rows(`select * from public.dm_thread('${thread}')`))[0].id;
+  const yes = (await rows(`select * from public.dm_thread('${thread}')`)).find((m) => m.mine).id;  // berk's own line (ada's taken-back one stays first since 125)
   await as(A);
   await db.exec(`select public.dm_unsay(${yes})`);
-  check((await rows(`select * from public.dm_thread('${thread}')`)).length === 1, "not someone else's");
+  check((await rows(`select * from public.dm_thread('${thread}')`)).find((m) => Number(m.id) === Number(yes))?.unsent === false, "not someone else's");
 }
 
 console.log("\n— the push —");
@@ -84,7 +86,8 @@ console.log("\n— the push —");
   const o = await rows(`select kind, data from public.push_outbox where kind = 'dm' and user_id = '${B}'`);
   check(o.length >= 1 && o[0].data.name && !("text" in o[0].data), "berk's outbox got a dm with a name and no words", JSON.stringify(o));
   const w = await one(`select * from public.push_text('dm', 'en', '${JSON.stringify(o[0].data)}'::jsonb)`);
-  check(w.title === "ada" && w.body === "a new message", "the words: the name, a fixed sentence", JSON.stringify(w));
+  /* 130 is in the setup since the merge: the push names the display name first (ada's is "owner" here) */
+  check(w.title === "owner" && w.body === "a new message", "the words: the name, a fixed sentence", JSON.stringify(w));
   check((await one(`select public.push_wants('${B}', 'dm') as w`)).w === true, "wanted by default");
   await db.exec(`update public.profile_settings set notify_dms = false where user_id = '${B}'`);
   check((await one(`select public.push_wants('${B}', 'dm') as w`)).w === false, "switched off");
@@ -95,7 +98,9 @@ console.log("\n— a block, a ban —");
   await as(B);
   await db.exec(`select public.block_user('${A}')`);
   await as(A);
-  check((await rows(`select * from public.dm_list()`)).length === 0, "blocked: the thread leaves the list");
+  /* 125 is in the setup since the merge: for the one blocked the thread stays, closed, and reads like any ended one */
+  { const bl = await rows(`select * from public.dm_list()`);
+    check(bl.length === 1 && bl[0].closed === true && bl[0].can_write === false && bl[0].closed_reason === "inactive", "blocked: the thread stays, closed, written as inactive", JSON.stringify(bl)); }
   check(Boolean(await fails(`select public.dm_send('${thread}', 'still there?')`)), "and takes no line");
   check(Boolean(await fails(`select public.dm_start('berk')`)), "nor a new one");
 }

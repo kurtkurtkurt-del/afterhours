@@ -21,6 +21,8 @@ await db.exec(await read("../sql/setup-1-structure.sql"));
 await db.exec(await read("../sql/125_dms.sql"));
 /* a second run must not trip over the first */
 await db.exec(await read("../sql/125_dms.sql"));
+/* 131 joins the packages: what 125 redefines again above, 131 lays over once more */
+await db.exec(await read("../sql/131_alignment_joins.sql"));
 
 const id = (n) => `${String(n).repeat(8)}-0000-0000-0000-00000000000${n}`;
 const [ADA, LENA, TOBI, MIA, NOA, OLE, GAST, ZED] = [1, 2, 3, 4, 5, 6, 7, 8].map(id);
@@ -134,7 +136,8 @@ const blockWorld = async (label, blocker, blocked, handleOfBlocked, handleOfBloc
   else { await asService(); await db.exec(`insert into public.blocks (blocker_id, blocked_id) values ('${blocker}', '${blocked}')`); }
   await asService();
   const friendRow = (await one(`select count(*)::int as n from public.friendships where (requester_id = '${blocker}' and addressee_id = '${blocked}') or (requester_id = '${blocked}' and addressee_id = '${blocker}')`)).n;
-  check(how === "block_user" ? friendRow === 0 : friendRow === 1, how === "block_user" ? "block_user took the friendship (today)" : "the friendship row still stands (as P3 will have it)");
+  /* 124 is in the setup since the merge: block_user keeps the friendship row too (K4) */
+  check(friendRow === 1, how === "block_user" ? "block_user keeps the friendship row (124, K4)" : "the friendship row still stands (as P3 will have it)");
 
   /* the one who blocked */
   check((await list(blocker)).every((r) => r.id !== t) && (await list(blocker, true)).every((r) => r.id !== t), "the one who blocked: gone from the list (and from the shelf)");

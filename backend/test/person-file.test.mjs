@@ -21,6 +21,8 @@ for (const d of ["../test/supabase-shim.sql", "../sql/setup-1-structure.sql"]) {
 }
 /* a second run must not trip over the first */
 await db.exec(await read("../sql/86_person_file.sql"));
+/* the setup holds 127, which lays its own staff_person over 86's; the run above took it back */
+for (const f of ["127_moderation", "131_alignment_joins"]) await db.exec(await read(`../sql/${f}.sql`));
 
 const [AD, CM, X, Y, Z] = ["aaaaaaaa-1111-1111-1111-111111111111", "dddddddd-4444-4444-4444-444444444444",
                            "bbbbbbbb-2222-2222-2222-222222222222", "cccccccc-3333-3333-3333-333333333333", "eeeeeeee-5555-5555-5555-555555555555"];
@@ -39,6 +41,11 @@ await db.exec(`update public.profiles set handle = 'yara' where id = '${Y}'`);
 await db.exec(`update public.profiles set handle = 'zed' where id = '${Z}'`);
 const night = (await rows(`select id from public.events where is_published limit 1`))[0];
 const c = (await rows(`insert into public.comments (event_id, author_id, author_name, body) values ('${night.id}', '${X}', 'xavi', 'go away') returning id`))[0].id;
+/* 126 is in the setup since the merge: what a closed account wrote cannot be reported, so zed reports it
+   before the bans below (the file reads it the same way) */
+await as(Z);
+await db.exec(`select public.report('comment', '${c}', 'rude')`);
+await asService();
 
 console.log("\n— the tier —");
 {
@@ -71,12 +78,11 @@ console.log("\n— through an objection —");
 console.log("\n— the file —");
 {
   await as(Z);
-  await db.exec(`select public.report('comment', '${c}', 'rude')`);
   check(Boolean(await fails(`select public.staff_person('${X}')`)), "not for everyone");
   await as(CM);
   const f = (await rows(`select public.staff_person('${X}') as f`))[0].f;
   check(f.who.handle === "xavi" && f.who.banned_reason === "threats again" && f.who.banned_by === "admin_ada" && f.who.banned_by_admin === true, "who, and who closed them", JSON.stringify(f.who));
-  check(f.reports_about.length === 1 && f.reports_about[0].text === "go away" && f.reports_about[0].reason === "rude", "what they were reported for, with the copy", JSON.stringify(f.reports_about));
+  check(f.reports_about.length === 1 && f.reports_about[0].text === "go away" && f.reports_about[0].reason === "Other" && f.reports_about[0].details === "rude", "what they were reported for, with the copy (126: free words are the details)", JSON.stringify(f.reports_about));
   check(f.appeals.length === 1 && f.appeals[0].outcome === "keep", "their objection and its answer");
   const actions = f.log.map((l) => l.action);
   check(actions.includes("ban") && actions.includes("unban") && actions.includes("appeal-keep") && f.log[0].by, "the staff log on them, with names", actions.join(","));

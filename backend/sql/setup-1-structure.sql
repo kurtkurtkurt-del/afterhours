@@ -1,6 +1,6 @@
 -- ============================================================
 --  afterhours — SETUP 1 / 2 : THE STRUCTURE
---  VERSION: 2026-12-03 10:06   ← if the editor shows this line, it is the right copy
+--  VERSION: 2026-12-05 17:28   ← if the editor shows this line, it is the right copy
 --
 --  In the Supabase panel: SQL Editor → New query → paste this file
 --  IN FULL → Run.
@@ -22383,5 +22383,7706 @@ do $$ begin
     perform public.migration_done('119_spark_kinds_3.sql', '7bee922e4e77c13893c8c68e5075b4f4ba2b659415205b3da6220e8f93edf8cb');
   elsif to_regprocedure('public.migration_done(text)') is not null then
     perform public.migration_done('119_spark_kinds_3.sql');
+  end if;
+end $$;
+
+
+-- ============================================================
+--  A PERSON HAS ONE STATUS, A DELETION LEAVES A MARK THAT NAMES NOBODY   (120_person_status.sql)
+-- ============================================================
+
+-- afterhours — a person has one status, and a deletion leaves a mark that names nobody (120)
+--
+-- The sister app (KULA) keeps the state of a person in one word, and a shared reader of
+-- both apps will ask that word. afterhours keeps the same truth in banned_at (52). This
+-- file adds the word beside it and holds the two together; nothing that reads banned_at
+-- changes (is_banned, assert_member, guard_banned stay as they are).
+--
+--   profiles.status        ACTIVE / SUSPENDED / DELETED, letter for letter as KULA
+--                          writes it (design K3). A closed (banned) account is SUSPENDED.
+--                          DELETED lives only inside delete_account(): the person is marked
+--                          leaving before anything of theirs is touched, so a trigger of
+--                          another table that fires during the deletion can tell a person
+--                          who leaves from a row that is merely edited.
+--   status_follows_ban     before insert or update on profiles. banned_at set → SUSPENDED,
+--                          banned_at cleared → ACTIVE (staff_ban, staff_unban, ban_returns
+--                          and every later ban function keep working untouched). The other
+--                          way too: SUSPENDED written by the server stamps banned_at, ACTIVE
+--                          clears it. Only the staff move it (the same afterhours.ban
+--                          switch as 52) or the server itself (no auth.uid()); a person
+--                          moves only themself, only to DELETED, only from delete_account.
+--                          The browser has no column grant on it in the first place (12).
+--   profiles.host_status   NONE / PENDING / APPROVED, and host_id: who let a person in.
+--   profiles.host_id       KULA is entered by invitation; afterhours is open, so everyone is
+--                          born APPROVED with no host. Columns only, nothing reads them
+--                          (design K14); a shared reader finds the field it looks for.
+--                          host_id is set null when the host deletes the account.
+--
+--   account_deletions      the tombstone (KULA keeps one for 30 days). An old token of a
+--                          deleted account still carries its id for up to an hour; this is
+--                          how the server knows that id is gone. It holds no id, no name,
+--                          no email: only the sha256 of a fixed prefix and the id, and the
+--                          day. Nothing can be read back from it; only a caller who already
+--                          holds the id can ask, and only the server asks. Closed table, no
+--                          key to profiles: the sweep of delete-account.test.mjs ("no row of
+--                          any table still points at the person") stays green by design.
+--                          Swept after 30 days (cron, and at every deletion).
+--   account_gone(id)       true when that id was deleted in the last 30 days. Not a button:
+--                          for definer functions (the doors) only.
+--
+--   handle_new_user        that of 107, with one change (design K8): the name of a new person
+--                          comes from the name the sign-in gave, never from the front of
+--                          the email. No name, no display name (the app shows the handle).
+--                          A name the profile rules refuse is dropped instead of failing
+--                          the sign-up, whatever those rules are by then.
+--   delete_account         that of 111: the same gates and steps, plus the person marked
+--                          DELETED first and the tombstone written last. The session is
+--                          not revoked anywhere here, nor on a ban (design K12).
+--
+-- For the other packets of this alignment: a deletion can be caught by a BEFORE DELETE
+-- trigger on public.profiles (every row of the person still exists then), or by any
+-- trigger that sees profiles.status = DELETED for the person.
+
+-- ------------------------------------------------------------ the columns
+
+alter table public.profiles
+  add column if not exists status text not null default 'ACTIVE';
+alter table public.profiles drop constraint if exists profiles_status_known;
+alter table public.profiles
+  add constraint profiles_status_known check (status in ('ACTIVE', 'SUSPENDED', 'DELETED'));
+
+alter table public.profiles
+  add column if not exists host_status text not null default 'APPROVED';
+alter table public.profiles drop constraint if exists profiles_host_status_known;
+alter table public.profiles
+  add constraint profiles_host_status_known check (host_status in ('NONE', 'PENDING', 'APPROVED'));
+
+alter table public.profiles
+  add column if not exists host_id uuid references public.profiles (id) on delete set null;
+alter table public.profiles drop constraint if exists profiles_host_not_self;
+alter table public.profiles
+  add constraint profiles_host_not_self check (host_id is null or host_id <> id);
+
+-- the accounts that are already closed (the server writes: no auth.uid(), no guard)
+update public.profiles set status = 'SUSPENDED' where banned_at is not null and status = 'ACTIVE';
+update public.profiles set status = 'ACTIVE'    where banned_at is null and status = 'SUSPENDED';
+
+-- ------------------------------------------------------------ status and banned_at, one truth
+
+create or replace function public.status_follows_ban()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  staff   boolean := coalesce(current_setting('afterhours.ban', true), '') = 'on';
+  leaving boolean := coalesce(current_setting('afterhours.leaving', true), '') = new.id::text;
+begin
+  if tg_op = 'INSERT' then
+    if new.banned_at is not null then
+      new.status := 'SUSPENDED';
+    elsif new.status = 'SUSPENDED' then
+      new.banned_at := now();
+    elsif new.status = 'DELETED' then
+      new.status := 'ACTIVE';
+    end if;
+    return new;
+  end if;
+
+  if new.status is distinct from old.status then
+    if old.status = 'DELETED' then
+      raise exception 'this account is leaving' using errcode = '42501';
+    end if;
+    if new.status = 'DELETED' then
+      if not leaving then
+        raise exception 'only delete_account marks an account deleted' using errcode = '42501';
+      end if;
+    elsif auth.uid() is not null and not staff then
+      raise exception 'only the staff close an account' using errcode = '42501';
+    end if;
+  end if;
+
+  if new.banned_at is distinct from old.banned_at then
+    -- the ban moved (52 and its heirs): the word follows, unless the person is leaving
+    if new.status <> 'DELETED' then
+      new.status := case when new.banned_at is null then 'ACTIVE' else 'SUSPENDED' end;
+    end if;
+  elsif new.status is distinct from old.status then
+    -- the word moved: the ban follows
+    if new.status = 'SUSPENDED' and new.banned_at is null then
+      new.banned_at := now();
+      new.banned_by := auth.uid();
+    elsif new.status = 'ACTIVE' and new.banned_at is not null then
+      new.banned_at := null;
+      new.banned_reason := null;
+      new.banned_by := null;
+    end if;
+  end if;
+  return new;
+end;
+$$;
+revoke execute on function public.status_follows_ban() from public, anon, authenticated;
+
+-- named to run after guard_banned_profile (52), which judges the row as it was sent
+drop trigger if exists status_follows_ban on public.profiles;
+create trigger status_follows_ban
+  before insert or update on public.profiles
+  for each row execute function public.status_follows_ban();
+
+-- ------------------------------------------------------------ the tombstone
+
+create table if not exists public.account_deletions (
+  mark         text primary key check (mark ~ '^[0-9a-f]{64}$'),
+  deleted_at   timestamptz not null default now(),
+  purge_after  timestamptz not null default now() + interval '30 days'
+);
+alter table public.account_deletions enable row level security;
+-- no policy: written by delete_account, read by account_gone, swept by the job below
+revoke all on public.account_deletions from public, anon, authenticated;
+
+create or replace function public.account_mark(p_user uuid)
+returns text
+language sql
+stable
+set search_path = public
+as $$
+  select encode(sha256(convert_to('afterhours.account.gone:' || p_user::text, 'UTF8')), 'hex');
+$$;
+revoke execute on function public.account_mark(uuid) from public, anon, authenticated;
+
+create or replace function public.account_gone(p_user uuid default auth.uid())
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select p_user is not null and exists (
+    select 1 from public.account_deletions d
+     where d.mark = public.account_mark(p_user) and d.purge_after > now());
+$$;
+revoke execute on function public.account_gone(uuid) from public, anon, authenticated;
+
+create or replace function public.account_deletions_prune()
+returns integer
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  n int;
+begin
+  delete from public.account_deletions where purge_after <= now();
+  get diagnostics n = row_count;
+  return n;
+end;
+$$;
+revoke execute on function public.account_deletions_prune() from public, anon, authenticated;
+
+do $$
+begin
+  if exists (select 1 from pg_extension where extname = 'pg_cron') then
+    perform cron.unschedule(jobid) from cron.job where jobname = 'afterhours-deletions-prune';
+    perform cron.schedule('afterhours-deletions-prune', '55 4 * * *', $q$select public.account_deletions_prune()$q$);
+  end if;
+end $$;
+
+-- ------------------------------------------------------------ the birth
+
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  wanted text := lower(btrim(coalesce(new.raw_user_meta_data ->> 'handle', '')));
+  city_slug_in   text := lower(btrim(coalesce(new.raw_user_meta_data ->> 'city', '')));
+  -- the name the sign-in gave (Google, Apple), never the front of the email (K8)
+  given     text := nullif(btrim(coalesce(new.raw_user_meta_data ->> 'name', '')), '');
+  city_uuid uuid;
+begin
+  if wanted !~ '^[a-z0-9_]{3,20}$'
+     or public.handle_reserved(wanted)
+     or exists (select 1 from public.profiles where handle = wanted)
+     or exists (select 1 from public.banned_marks where handle = wanted) then
+    wanted := null;
+  end if;
+
+  if city_slug_in <> '' then
+    select id into city_uuid from public.cities where slug = city_slug_in;
+  end if;
+
+  begin
+    insert into public.profiles (id, display_name, handle, city_id, onboarded_at)
+    values (new.id, given, wanted, city_uuid, case when wanted is null then null else now() end)
+    on conflict (id) do nothing;
+  exception when check_violation or invalid_parameter_value or string_data_right_truncation or raise_exception then
+    -- the name broke a profile rule (length, characters, a reserved first word): the
+    -- account is born without it. A second failure is a real one and stops the sign-up.
+    if given is null then raise; end if;
+    insert into public.profiles (id, display_name, handle, city_id, onboarded_at)
+    values (new.id, null, wanted, city_uuid, case when wanted is null then null else now() end)
+    on conflict (id) do nothing;
+  end;
+
+  insert into public.profile_settings (user_id)
+  values (new.id)
+  on conflict (user_id) do nothing;
+
+  return new;
+end;
+$$;
+
+-- ------------------------------------------------------------ the deletion
+
+create or replace function public.delete_account()
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me uuid := auth.uid();
+  g  uuid;
+begin
+  if me is null or public.account_gone(me) or not exists (select 1 from auth.users where id = me) then
+    raise exception 'sign in first';
+  end if;
+
+  if not public.signed_in_recently() then
+    raise exception 'sign in again first';
+  end if;
+
+  if exists (select 1 from public.profiles where id = me and is_admin)
+     and not exists (select 1 from public.profiles where is_admin and id <> me) then
+    raise exception 'the last admin stays an admin';
+  end if;
+
+  -- from here on the person is leaving: every trigger that fires below can see it
+  perform set_config('afterhours.leaving', me::text, true);
+  update public.profiles set status = 'DELETED' where id = me;
+
+  for g in select group_id from public.group_members where user_id = me loop
+    delete from public.group_members where group_id = g and user_id = me;
+    if not exists (select 1 from public.group_members where group_id = g) then
+      delete from public.groups where id = g;
+    elsif not exists (select 1 from public.group_members where group_id = g and role = 'owner') then
+      update public.group_members set role = 'owner'
+       where group_id = g and user_id = (select user_id from public.group_members
+                                          where group_id = g order by joined_at, user_id limit 1);
+    end if;
+  end loop;
+
+  -- what the person said in rooms and groups leaves with them
+  delete from public.room_posts where user_id = me;
+  delete from public.group_messages where user_id = me;
+
+  update public.comments
+     set author_id = null, author_name = 'someone'
+   where author_id = me;
+
+  -- a banned person who deletes their account is remembered by a hash of the email
+  -- and keeps their handle: the same address comes back banned, the name stays taken
+  if exists (select 1 from public.profiles where id = me and banned_at is not null) then
+    insert into public.banned_marks (mark, handle)
+    select md5(lower(u.email)), p.handle from auth.users u join public.profiles p on p.id = u.id
+    where u.id = me and u.email is not null
+    on conflict (mark) do nothing;
+  end if;
+
+  -- the tombstone: a hash and a day, nothing that names the person
+  delete from public.account_deletions where purge_after <= now();
+  insert into public.account_deletions (mark) values (public.account_mark(me))
+  on conflict (mark) do update set deleted_at = now(), purge_after = now() + interval '30 days';
+
+  delete from auth.users where id = me;
+  perform set_config('afterhours.leaving', '', true);
+end;
+$$;
+
+revoke execute on function public.delete_account() from public, anon;
+grant execute on function public.delete_account()  to authenticated;
+
+do $$ begin
+  if to_regprocedure('public.migration_done(text, text)') is not null then
+    perform public.migration_done('120_person_status.sql', '6d74ac7f194235a3ed7ec67a0e5a23cb15aa093ec348a32c3e2c7b8fcd56fd7f');
+  elsif to_regprocedure('public.migration_done(text)') is not null then
+    perform public.migration_done('120_person_status.sql');
+  end if;
+end $$;
+
+
+-- ============================================================
+--  THE DOOR TO KULA, BUILT AND SHUT   (121_kula_door.sql)
+-- ============================================================
+
+-- afterhours — the door to KULA, built and shut (121)
+--
+-- "Sign in with kula" is on the way (design K15). KULA is the sister app; today it can
+-- prove only that a session belongs to one of its sign-ins (a Firebase ID token), and
+-- that proof is checked by a server function that is not written yet. What is built now
+-- is where the proof will land: who is linked to whom, and the move of their things,
+-- in parts, each of which can fail and be tried again. Nothing here moves anything yet.
+--
+--   identity_links        one afterhours person ↔ one KULA account (external_id is the
+--                         KULA uid: text, not a uuid). One KULA account links to one
+--                         person, one person to one KULA account. Closed: no policy, no
+--                         grant; a person sees their own link only through kula_door().
+--   transfer_jobs         one move per link: waiting → running → done / failed / cancelled;
+--                         at most one open (waiting, running) per person.
+--   transfer_parts        the four parts of a move, in this order: person (1), blocks (2),
+--                         network (3), messages (4). Blocks go before the network and the
+--                         messages, so a blocked person never comes back through a move.
+--                         moved / kept / skipped count rows; note is a short code, never
+--                         free text.
+--   All three hang off auth.users on delete cascade: a deleted account leaves no link,
+--   no job, no part (the KULA account itself is not touched).
+--
+--   kula_door()                 → open, linked, job_status. Open to everyone, because the
+--                                 sign-in screen asks before there is a session; a
+--                                 signed-out caller or a guest learns only that the door
+--                                 is shut. A closed account is refused (assert_member).
+--   kula_link(proof)            the way in from a browser: refused for a visitor, a guest, a
+--                                 closed or deleted account, and for everybody else
+--                                 "kula sign-in is not open yet". The proof is never read
+--                                 here; when the door opens, a server function checks it.
+--   kula_link_apply(user, external_id, verified_by)
+--                               the way in from the server, for the service role only (the
+--                                 coming server function, after it checked the proof).
+--                                 Writes the link and opens a job with its four parts,
+--                                 waiting. Refused with one and the same sentence for
+--                                 every reason (no such person, a guest, a closed or
+--                                 deleted account, the KULA account linked to someone
+--                                 else, the person linked to another KULA account, a
+--                                 malformed id), so the answer never says who is linked.
+--                                 The same link again is no new link: it returns the open
+--                                 job, or opens a new one.
+--   kula_unlink()               a member drops their own link and every move of it.
+--   transfer_status()           a member reads the parts of their latest move.
+--
+-- Rules for the move itself (I notes §3.c: the afterhours card of the member wins, a block is
+-- never lifted by a move, nothing is silently deleted) belong to the server function and
+-- the parts; only the rules that can be judged at the door are judged here.
+
+-- ------------------------------------------------------------ the tables
+
+create table if not exists public.identity_links (
+  provider     text not null check (provider in ('kula')),
+  external_id  text not null check (external_id ~ '^[!-~]{1,128}$'),
+  user_id      uuid not null references auth.users (id) on delete cascade,
+  linked_at    timestamptz not null default now(),
+  verified_by  text not null check (verified_by in ('firebase_id_token')),
+  primary key (provider, external_id),
+  unique (user_id, provider)
+);
+alter table public.identity_links enable row level security;
+revoke all on public.identity_links from public, anon, authenticated;
+
+create table if not exists public.transfer_jobs (
+  id           uuid primary key default gen_random_uuid(),
+  user_id      uuid not null references auth.users (id) on delete cascade,
+  provider     text not null check (provider in ('kula')),
+  status       text not null default 'waiting'
+               check (status in ('waiting', 'running', 'done', 'failed', 'cancelled')),
+  created_at   timestamptz not null default now(),
+  started_at   timestamptz,
+  finished_at  timestamptz
+);
+create unique index if not exists transfer_jobs_one_open
+  on public.transfer_jobs (user_id, provider) where status in ('waiting', 'running');
+alter table public.transfer_jobs enable row level security;
+revoke all on public.transfer_jobs from public, anon, authenticated;
+
+create table if not exists public.transfer_parts (
+  job_id      uuid not null references public.transfer_jobs (id) on delete cascade,
+  part        text not null check (part in ('person', 'blocks', 'network', 'messages')),
+  step        smallint not null,
+  status      text not null default 'waiting'
+              check (status in ('waiting', 'running', 'done', 'failed', 'skipped')),
+  moved       int not null default 0 check (moved >= 0),
+  kept        int not null default 0 check (kept >= 0),
+  skipped     int not null default 0 check (skipped >= 0),
+  note        text check (note is null or note ~ '^[a-z_]{1,40}$'),
+  updated_at  timestamptz not null default now(),
+  primary key (job_id, part),
+  check ((part, step) in (('person', 1), ('blocks', 2), ('network', 3), ('messages', 4)))
+);
+alter table public.transfer_parts enable row level security;
+revoke all on public.transfer_parts from public, anon, authenticated;
+
+-- ------------------------------------------------------------ who may ask
+
+-- A member at the door: signed in, not a guest, not closed, not deleted.
+create or replace function public.kula_member()
+returns uuid
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  me uuid := auth.uid();
+begin
+  if me is null or public.account_gone(me) then
+    raise exception 'sign in first' using errcode = '42501';
+  end if;
+  if public.is_guest() then
+    raise exception 'make an account first' using errcode = '42501';
+  end if;
+  perform public.assert_member();
+  return me;
+end;
+$$;
+revoke execute on function public.kula_member() from public, anon, authenticated;
+
+-- ------------------------------------------------------------ the door
+
+create or replace function public.kula_door()
+returns table (open boolean, linked boolean, job_status text)
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  me uuid := auth.uid();
+begin
+  if me is null or public.is_guest() then
+    return query select false, false, null::text;
+    return;
+  end if;
+  me := public.kula_member();
+  return query
+    select false,
+           exists (select 1 from public.identity_links l where l.user_id = me and l.provider = 'kula'),
+           (select j.status from public.transfer_jobs j
+             where j.user_id = me and j.provider = 'kula'
+             order by j.created_at desc, j.id limit 1);
+end;
+$$;
+revoke execute on function public.kula_door() from public;
+grant execute on function public.kula_door() to anon, authenticated;
+
+create or replace function public.kula_link(p_proof text)
+returns text
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  perform public.kula_member();
+  raise exception 'kula sign-in is not open yet' using errcode = '0A000';
+end;
+$$;
+revoke execute on function public.kula_link(text) from public, anon;
+grant execute on function public.kula_link(text) to authenticated;
+
+-- ------------------------------------------------------------ the way in from the server
+
+create or replace function public.kula_link_apply(p_user uuid, p_external text, p_verified_by text)
+returns uuid
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  refused constant text := 'this kula account cannot be linked here';
+  job uuid;
+begin
+  -- a token of a member is never the service: the grant below is the door, this is the lock
+  if auth.uid() is not null then
+    raise exception '%', refused using errcode = '42501';
+  end if;
+
+  if p_user is null or p_external is null or p_external !~ '^[!-~]{1,128}$'
+     or p_verified_by is null or p_verified_by not in ('firebase_id_token') then
+    raise exception '%', refused using errcode = '42501';
+  end if;
+
+  -- the person: an account (not a guest), alive, open
+  if not exists (select 1 from auth.users u where u.id = p_user and not coalesce(u.is_anonymous, false))
+     or not exists (select 1 from public.profiles p
+                     where p.id = p_user and p.banned_at is null and p.status = 'ACTIVE')
+     or public.account_gone(p_user) then
+    raise exception '%', refused using errcode = '42501';
+  end if;
+
+  -- the KULA account belongs to someone else, or the person has another KULA account
+  if exists (select 1 from public.identity_links l
+              where l.provider = 'kula'
+                and ((l.external_id = p_external and l.user_id <> p_user)
+                  or (l.user_id = p_user and l.external_id <> p_external))) then
+    raise exception '%', refused using errcode = '42501';
+  end if;
+
+  begin
+    insert into public.identity_links (provider, external_id, user_id, verified_by)
+    values ('kula', p_external, p_user, p_verified_by)
+    on conflict (provider, external_id) do nothing;   -- the same link again: no new link
+
+    select j.id into job from public.transfer_jobs j
+     where j.user_id = p_user and j.provider = 'kula' and j.status in ('waiting', 'running');
+    if job is null then
+      insert into public.transfer_jobs (user_id, provider) values (p_user, 'kula') returning id into job;
+      insert into public.transfer_parts (job_id, part, step)
+      values (job, 'person', 1), (job, 'blocks', 2), (job, 'network', 3), (job, 'messages', 4);
+    end if;
+  exception when unique_violation or foreign_key_violation then
+    -- a race with another link of either side: the same sentence
+    raise exception '%', refused using errcode = '42501';
+  end;
+  return job;
+end;
+$$;
+revoke execute on function public.kula_link_apply(uuid, text, text) from public, anon, authenticated;
+do $$
+begin
+  if exists (select 1 from pg_roles where rolname = 'service_role') then
+    grant execute on function public.kula_link_apply(uuid, text, text) to service_role;
+  end if;
+end $$;
+
+-- ------------------------------------------------------------ what a member does with their own
+
+create or replace function public.kula_unlink()
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me uuid := public.kula_member();
+  n  int;
+begin
+  delete from public.identity_links where user_id = me and provider = 'kula';
+  get diagnostics n = row_count;
+  delete from public.transfer_jobs where user_id = me and provider = 'kula';
+  return n > 0;
+end;
+$$;
+revoke execute on function public.kula_unlink() from public, anon;
+grant execute on function public.kula_unlink() to authenticated;
+
+create or replace function public.transfer_status()
+returns table (part text, step int, status text, moved int, kept int, skipped int, note text,
+               job_status text, updated_at timestamptz)
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  me  uuid := public.kula_member();
+  job uuid;
+begin
+  select j.id into job from public.transfer_jobs j
+   where j.user_id = me and j.provider = 'kula'
+   order by j.created_at desc, j.id limit 1;
+  return query
+    select t.part, t.step::int, t.status, t.moved, t.kept, t.skipped, t.note, j.status, t.updated_at
+      from public.transfer_parts t join public.transfer_jobs j on j.id = t.job_id
+     where t.job_id = job
+     order by t.step;
+end;
+$$;
+revoke execute on function public.transfer_status() from public, anon;
+grant execute on function public.transfer_status() to authenticated;
+
+do $$ begin
+  if to_regprocedure('public.migration_done(text, text)') is not null then
+    perform public.migration_done('121_kula_door.sql', '46809c40c16c67c379e95ddd359c368f77552d3a8d402f68db3aadde671961dd');
+  elsif to_regprocedure('public.migration_done(text)') is not null then
+    perform public.migration_done('121_kula_door.sql');
+  end if;
+end $$;
+
+
+-- ============================================================
+--  THE PERSON CARD — ONE DOOR, ONE LIST OF FIELDS, A NAME THAT OBEYS   (122_person_card.sql)
+-- ============================================================
+
+-- afterhours — the person card, as KULA keeps it (122, after 12, 25, 29, 36, 38, 104, 106, 107, 108, 115)
+--
+-- KULA never lets one member read another member’s record. Everything another member
+-- sees comes out of one door and one list of fields, and a person who may not be seen
+-- is simply absent: blocked, closed, deleted, hidden and unknown all look the same.
+-- afterhours had the door (visible_to, 57) but not the list, and a confirmed friend could
+-- read the whole profiles row over the REST table path: is_admin, account_type, the ban
+-- columns, the terms columns, adult, and last_seen_at to the second.
+--
+-- Now:
+--
+--   the private columns   closed to every browser role (A-040, A-015). A REST read of
+--                         profiles may name only the card columns: id, handle,
+--                         display_name, bio, about, city_id, created_at, is_verified,
+--                         is_admin. account_type, onboarded_at, last_seen_at, terms_*,
+--                         adult, banned_* (and any column added later) are read only by
+--                         definer functions: the owner through profile_me / account_status
+--                         / terms_status, the staff through their files. is_admin stays
+--                         readable because the site’s menu reads its own row with
+--                         select=handle,display_name,is_admin; it closes once the menu asks
+--                         a function (see the request for the merge).
+--   profiles_read         own row, admin, or a confirmed friend who can still reach you
+--                         (no block either way, neither closed). The friend’s row stays
+--                         readable only for friends_kept, which joins it as the caller;
+--                         once that function is definer the friend branch goes.
+--   profiles_update_own   your own row only. The staff never wrote names through it;
+--                         their definer functions do (A-035).
+--   guard_profile_others  a write to somebody else’s row may only CLEAR their name, bio or
+--                         about (to null), never write a word into them, and never touch
+--                         their handle (A-035, A-036, K8). is_verified only by the staff.
+--   the name rule (K8)    1-80, counted in UTF-16 units as KULA counts them; a closed set of
+--                         characters (letters and their marks, digits, the plain space,
+--                         fifteen signs, emoji); the first word may not be one of KULA’s and
+--                         afterhours’ reserved words. name_tidy cleans before the rule:
+--                         what draws as a space becomes one, what draws nothing goes, runs of
+--                         spaces collapse, the ends are trimmed. guard_display_name applies
+--                         it on every road (A-028, A-029, A-030, A-032, A-033): a write that
+--                         breaks it is refused (’name: long|reserved|character|empty’); at
+--                         birth a name that breaks it is dropped (null), never refused, so
+--                         signing up cannot fail on it. A stored name nobody rewrites stays.
+--                         The server itself (no session) may write a reserved word on an
+--                         existing row, as it may a reserved handle (107).
+--   name_status(text)     ok | empty | long | reserved | character, for the name box (A-034).
+--   is_verified           a column only the staff set (A-010); on the card.
+--   person_level(v, o)    the one door: self | friend | open | asker | null. null for a
+--                         guest or closed viewer, a closed, deleting or deleted person, a
+--                         block either way, and a hidden stranger.
+--   person_view(v, o)     the one list of fields, masked by that level (A-049). profile_card,
+--                         profile_cards, profile_extra, person_photo, people_search,
+--                         people_suggested and person_people now take their fields from it.
+--   profile_cards(text[]) up to 30 cards in one call, the same rows profile_card gives (A-050).
+--   people_search         a guest gets nothing; a term past 80 characters finds nothing
+--                         (A-056, A-060). people_suggested: a guest gets nothing (A-060).
+--   person_people         every name on a friend’s list passes the door for YOU: who blocked
+--                         you, who is closed, who hid themselves is not named (B-036).
+--   person_kept, person_cards   the same door: a blocked or closed friend shows nothing.
+--   people_mutual, people_relation   a friend across a block or a ban does not count (K4).
+--   profile_me            definer: it reads the private columns of the caller’s own row.
+--   profile_setup         answers ’name:<reason>’ for a refused name and leaves a stored name
+--                         that is sent back unchanged alone.
+--
+-- What the reply to a person you may not see looks like: no row (profile_card,
+-- profile_cards, profile_extra, people_search), null (person_photo), the name missing from
+-- a list (person_people). The same for every reason.
+
+-- ------------------------------------------------------------ is_verified
+
+alter table public.profiles add column if not exists is_verified boolean not null default false;
+
+-- ------------------------------------------------------------ the name rule
+
+-- What one character is to a name, by its code point. KULA’s rule, written again here:
+--   space     the plain space
+--   blank     draws as white space: a tidy makes it a space, the rule refuses it
+--   joiner    the zero-width joiner and non-joiner and the two emoji selectors: emoji and
+--             some scripts need them; the reserved reading looks past them
+--   drop      draws nothing or means nothing (controls, format and direction marks,
+--             private use, tags, noncharacters): a tidy takes it out, the rule refuses it
+--   letter    an ASCII letter, or any character the lists below do not catch (the letters
+--             of every other script)
+--   digit     0-9
+--   sign      & ’ ( ) , - . / _ · – — ‘ ’ ・
+--   emoji     the emoji blocks and the BMP emoji, and the keycap
+--   mark      a combining mark (or a letter that draws like one): only after a letter
+--   modifier  a modifier letter (ʰ ʼ ー …): part of a word, looked past before the first letter
+--   bad       every other sign and symbol, ASCII or not
+create or replace function public.name_char(p_cp int)
+returns text
+language sql
+immutable
+parallel safe
+set search_path = public
+as $$
+  select case
+    when p_cp is null then 'drop'
+    when p_cp = 32 then 'space'
+    when p_cp in (9, 10, 11, 12, 13, 133, 160, 4447, 4448, 5760, 8232, 8233, 8239, 8287, 12288, 12644, 65440)
+      or p_cp between 8192 and 8202 then 'blank'
+    when p_cp in (8204, 8205, 65038, 65039) then 'joiner'
+    when p_cp < 32 or p_cp between 127 and 159
+      or p_cp in (173, 847, 1564, 1807, 6068, 6069, 8203, 8206, 8207, 65279)
+      or p_cp between 6155 and 6159 or p_cp between 8234 and 8238 or p_cp between 8288 and 8303
+      or p_cp between 65024 and 65037 or p_cp between 65529 and 65532 or p_cp between 64976 and 65007
+      or p_cp between 113824 and 113827 or p_cp between 119155 and 119162
+      or p_cp between 55296 and 57343 or p_cp between 57344 and 63743
+      or p_cp between 917504 and 921599 or p_cp >= 983040
+      or (p_cp & 65534) = 65534 then 'drop'
+    when p_cp between 65 and 90 or p_cp between 97 and 122 then 'letter'
+    when p_cp between 48 and 57 then 'digit'
+    when p_cp in (38, 39, 40, 41, 44, 45, 46, 47, 95, 183, 8211, 8212, 8216, 8217, 12539) then 'sign'
+    when p_cp < 128 then 'bad'
+    when p_cp in (169, 174, 8252, 8265, 8419, 8482, 8505, 9000, 9167, 9410, 9654, 9664,
+                  11088, 11093, 12336, 12349, 12951, 12953)
+      or p_cp between 8596 and 8601 or p_cp between 8617 and 8618 or p_cp between 8986 and 8987
+      or p_cp between 9193 and 9203 or p_cp between 9208 and 9210 or p_cp between 9642 and 9643
+      or p_cp between 9723 and 9726 or p_cp between 9728 and 10175 or p_cp between 10548 and 10549
+      or p_cp between 11013 and 11015 or p_cp between 11035 and 11036
+      or p_cp between 126976 and 129791 or p_cp between 130048 and 131069 then 'emoji'
+    when p_cp between 768 and 879 or p_cp between 1155 and 1161
+      or p_cp between 1425 and 1469 or p_cp in (1471, 1473, 1474, 1476, 1477, 1479, 1648, 1809, 3633, 3761)
+      or p_cp between 1552 and 1562 or p_cp between 1611 and 1631
+      or p_cp between 1750 and 1756 or p_cp between 1759 and 1764 or p_cp between 1767 and 1768
+      or p_cp between 1770 and 1773 or p_cp between 1840 and 1866
+      or p_cp between 3635 and 3642 or p_cp between 3655 and 3662
+      or p_cp between 3763 and 3772 or p_cp between 3784 and 3790
+      or p_cp between 6832 and 6911 or p_cp between 7616 and 7679 or p_cp between 8400 and 8447
+      or p_cp between 12330 and 12335 or p_cp between 12441 and 12442 or p_cp between 65056 and 65071 then 'mark'
+    when p_cp between 688 and 705 or p_cp between 710 and 721 or p_cp between 736 and 740
+      or p_cp in (748, 750, 12540, 65392)
+      or p_cp between 12337 and 12341 then 'modifier'
+    when p_cp in (170, 181, 186) then 'letter'
+    when p_cp < 192 or p_cp in (215, 247) or p_cp between 706 and 767 then 'bad'
+    -- general punctuation, super- and subscripts, currency, letterlike and number forms,
+    -- arrows, mathematics, technical, boxes, shapes, symbols, dingbats (their emoji, the four
+    -- signs and the joiners are caught above); supplemental punctuation; CJK radicals and
+    -- description characters; CJK punctuation but its letters; CJK strokes, enclosed and
+    -- compatibility symbols; hexagrams; Yi radicals; tone letters; vertical, small and
+    -- fullwidth punctuation and symbols; musical symbols; legacy computing
+    when p_cp between 8192 and 11263 or p_cp between 11776 and 12287
+      or p_cp between 12289 and 12292 or p_cp between 12295 and 12329
+      or p_cp between 12342 and 12346 or p_cp between 12350 and 12351
+      or p_cp between 12443 and 12444 or p_cp = 12448 or p_cp between 12688 and 12703
+      or p_cp between 12736 and 12783 or p_cp between 12800 and 13311 or p_cp between 19904 and 19967
+      or p_cp between 42128 and 42191 or p_cp between 42752 and 42774 or p_cp between 42784 and 42785
+      or p_cp between 65040 and 65055 or p_cp between 65072 and 65135
+      or p_cp between 65281 and 65295 or p_cp between 65306 and 65312 or p_cp between 65339 and 65344
+      or p_cp between 65371 and 65381 or p_cp between 65504 and 65519
+      or p_cp between 118784 and 119375 or p_cp between 129792 and 130047 then 'bad'
+    else 'letter'
+  end;
+$$;
+
+-- The length KULA counts: UTF-16 units, so an emoji outside the first plane is two.
+create or replace function public.name_units(p text)
+returns int
+language sql
+immutable
+parallel safe
+set search_path = public
+as $$
+  select coalesce(sum(case when ascii(c) > 65535 then 2 else 1 end), 0)::int
+  from regexp_split_to_table(coalesce(p, ''), '') c
+  where c <> '';
+$$;
+
+-- What a name box makes of what was typed or pasted: composed (NFC), what draws as white
+-- space becomes a plain space, what draws nothing goes, and so does a mark with no letter
+-- before it; runs of spaces become one, the ends are trimmed. Nothing is cut.
+create or replace function public.name_tidy(p text)
+returns text
+language plpgsql
+immutable
+set search_path = public
+as $$
+declare
+  s    text;
+  c    text;
+  k    text;
+  prev text := 'start';
+  kept text := '';
+begin
+  if p is null then return null; end if;
+  begin
+    s := normalize(p, nfc);
+  exception when others then
+    s := p;
+  end;
+  if s = '' then return ''; end if;
+  foreach c in array regexp_split_to_array(s, '') loop
+    k := public.name_char(ascii(c));
+    if k in ('space', 'blank') then
+      kept := kept || ' ';
+      prev := 'space';
+    elsif k = 'drop' then
+      continue;
+    elsif k = 'mark' then
+      if prev in ('letter', 'mark', 'modifier') then
+        kept := kept || c;
+        prev := 'mark';
+      end if;
+    else
+      kept := kept || c;
+      prev := k;
+    end if;
+  end loop;
+  return btrim(regexp_replace(kept, ' {2,}', ' ', 'g'), ' ');
+end;
+$$;
+
+-- The first word as the reserved check reads it: everything before the first letter is
+-- looked past (a sign, a digit, an emoji, a mark, a modifier letter); then the word runs
+-- over letters and modifier letters, reading past marks and joiners (they draw nothing of
+-- their own inside a word), and ends at anything else. The four letters capitals turn into
+-- a reserved word’s letters are folded (ı İ → i, ſ → s, ﬅ ﬆ → st). Capitals are folded in
+-- plain ASCII, never through a locale’s lower case.
+create or replace function public.name_first_word(p text)
+returns text
+language plpgsql
+stable
+set search_path = public
+as $$
+declare
+  c       text;
+  cp      int;
+  k       text;
+  letter  boolean;
+  started boolean := false;
+  word    text := '';
+begin
+  if p is null or p = '' then return ''; end if;
+  foreach c in array regexp_split_to_array(p, '') loop
+    cp := ascii(c);
+    k := public.name_char(cp);
+    letter := k = 'letter' and (cp < 128 or c ~ '^[[:alpha:]]$');
+    if not started then
+      if not letter then continue; end if;
+      started := true;
+    end if;
+    if k in ('mark', 'joiner') then
+      continue;
+    elsif letter or k = 'modifier' then
+      word := word || case cp when 305 then 'i' when 304 then 'i' when 383 then 's'
+                              when 64261 then 'st' when 64262 then 'st' else c end;
+    else
+      exit;
+    end if;
+  end loop;
+  return translate(word, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz');
+end;
+$$;
+
+-- The words a name may not begin with: KULA’s four and afterhours’ own.
+create or replace function public.name_reserved_words()
+returns text[]
+language sql
+immutable
+parallel safe
+as $$
+  select array['kula', 'system', 'guardian', 'admin', 'afterhours', 'support', 'staff', 'moderator'];
+$$;
+
+-- Why a name is refused, or null when it is taken; in KULA’s order: empty, long,
+-- character, reserved. Asked of the name as it would be stored (tidy it first).
+create or replace function public.name_refusal(p text)
+returns text
+language plpgsql
+stable
+set search_path = public
+as $$
+declare
+  c    text;
+  k    text;
+  prev text := 'start';
+  seen boolean := false;
+begin
+  if p is null then return 'empty'; end if;
+  foreach c in array regexp_split_to_array(p, '') loop
+    if c <> '' and public.name_char(ascii(c)) not in ('space', 'blank', 'drop') then
+      seen := true;
+      exit;
+    end if;
+  end loop;
+  if not seen then return 'empty'; end if;
+  if public.name_units(p) > 80 then return 'long'; end if;
+  foreach c in array regexp_split_to_array(p, '') loop
+    k := public.name_char(ascii(c));
+    if k in ('blank', 'drop', 'bad') then return 'character'; end if;
+    if k = 'mark' and prev not in ('letter', 'mark', 'modifier') then return 'character'; end if;
+    prev := k;
+  end loop;
+  if public.name_first_word(p) = any (public.name_reserved_words()) then return 'reserved'; end if;
+  return null;
+end;
+$$;
+
+-- For the name box: what the server would say about this name once tidied.
+create or replace function public.name_status(p_name text)
+returns text
+language sql
+stable
+set search_path = public
+as $$
+  select coalesce(public.name_refusal(public.name_tidy(p_name)), 'ok');
+$$;
+
+-- A name cut to 80 UTF-16 units at a character, then tidied: for a name given at birth.
+create or replace function public.name_cut(p text)
+returns text
+language plpgsql
+immutable
+set search_path = public
+as $$
+declare
+  c    text;
+  n    int := 0;
+  w    int;
+  kept text := '';
+begin
+  if p is null then return null; end if;
+  foreach c in array regexp_split_to_array(p, '') loop
+    w := case when ascii(c) > 65535 then 2 else 1 end;
+    exit when n + w > 80;
+    kept := kept || c;
+    n := n + w;
+  end loop;
+  return public.name_tidy(kept);
+end;
+$$;
+
+revoke execute on function public.name_char(int)      from public, anon, authenticated;
+revoke execute on function public.name_units(text)    from public, anon, authenticated;
+revoke execute on function public.name_tidy(text)     from public, anon, authenticated;
+revoke execute on function public.name_first_word(text) from public, anon, authenticated;
+revoke execute on function public.name_reserved_words() from public, anon, authenticated;
+revoke execute on function public.name_refusal(text)  from public, anon, authenticated;
+revoke execute on function public.name_cut(text)      from public, anon, authenticated;
+-- name_status calls the helpers as its caller, so it is definer to keep them closed.
+alter function public.name_status(text) security definer;
+revoke execute on function public.name_status(text)   from public;
+grant execute on function public.name_status(text)    to anon, authenticated;
+
+-- The length rule of 12 (1-40) gives way to the rule above, which the trigger keeps. A
+-- check constraint would re-judge a stored name on every unrelated update of its row.
+alter table public.profiles drop constraint if exists profiles_name_length;
+
+create or replace function public.guard_display_name()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  tidy   text;
+  reason text;
+begin
+  if new.display_name is null then return new; end if;
+  if tg_op = 'UPDATE' and new.display_name is not distinct from old.display_name then return new; end if;
+  tidy := public.name_tidy(new.display_name);
+  if tg_op = 'INSERT' then
+    -- at birth: a name that breaks the rule is dropped, never refused
+    if public.name_refusal(tidy) = 'long' then tidy := public.name_cut(tidy); end if;
+    new.display_name := case when public.name_refusal(tidy) is null then tidy end;
+    return new;
+  end if;
+  if tidy is not distinct from old.display_name then
+    new.display_name := old.display_name;
+    return new;
+  end if;
+  reason := public.name_refusal(tidy);
+  -- the server itself (no session: a migration, a seed, the SQL editor) may give a reserved
+  -- word, as guard_handle lets it give a reserved handle. Never at birth: a sign-up has no
+  -- session either, and the INSERT branch above already dropped such a name.
+  if reason = 'reserved' and auth.uid() is null then reason := null; end if;
+  if reason is not null then
+    raise exception 'name: %', reason using errcode = '22023';
+  end if;
+  new.display_name := tidy;
+  return new;
+end;
+$$;
+revoke execute on function public.guard_display_name() from public, anon, authenticated;
+
+drop trigger if exists guard_display_name on public.profiles;
+create trigger guard_display_name
+  before insert or update of display_name on public.profiles
+  for each row execute function public.guard_display_name();
+
+-- ------------------------------------------------------------ somebody else’s row
+
+-- Only the person writes their handle, name, bio and about. Anyone else (the staff, through
+-- their definer functions) may only clear name, bio and about. is_verified: staff only.
+-- No auth.uid() is the server itself (migrations, the SQL editor, the service role).
+create or replace function public.guard_profile_others()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if auth.uid() is null then return new; end if;
+  if new.is_verified is distinct from old.is_verified and not public.is_admin() then
+    raise exception 'profile: only the staff verify' using errcode = '42501';
+  end if;
+  if auth.uid() = old.id then return new; end if;
+  if new.handle is distinct from old.handle
+     or (new.display_name is distinct from old.display_name and new.display_name is not null)
+     or (new.bio is distinct from old.bio and new.bio is not null)
+     or (new.about is distinct from old.about and new.about is not null) then
+    raise exception 'profile: only its owner writes this; the staff may only clear it' using errcode = '42501';
+  end if;
+  return new;
+end;
+$$;
+revoke execute on function public.guard_profile_others() from public, anon, authenticated;
+
+drop trigger if exists guard_profile_others on public.profiles;
+create trigger guard_profile_others
+  before update on public.profiles
+  for each row execute function public.guard_profile_others();
+
+-- ------------------------------------------------------------ the one door
+
+-- self | friend | open | asker | null — what p_viewer may know of p_other.
+--   self    always, closed or not (a closed account still sees its own card)
+--   friend  a confirmed friend, both reachable
+--   open    a stranger who left discoverable on
+--   asker   a hidden stranger with a request open to you: name and face only (104, 115)
+--   null    signed out, a guest or a closed viewer; a closed, deleting or deleted person;
+--           a block either way; a hidden stranger. One answer for all of them.
+-- The person status P1 adds (profiles.status) is read through the row as json, so this
+-- file does not depend on that column being there.
+create or replace function public.person_level(p_viewer uuid, p_other uuid)
+returns text
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  st    text;
+  guest boolean;
+begin
+  if p_viewer is null or p_other is null then return null; end if;
+  select coalesce(to_jsonb(p) ->> 'status', 'ACTIVE') into st from public.profiles p where p.id = p_other;
+  if not found then return null; end if;
+  if p_other = p_viewer then return 'self'; end if;
+  if st in ('DELETED', 'SUSPENDED') then return null; end if;
+  guest := case when p_viewer = auth.uid() then public.is_guest()
+                else coalesce((select u.is_anonymous from auth.users u where u.id = p_viewer), false) end;
+  if guest then return null; end if;
+  if public.is_banned(p_viewer) then return null; end if;
+  if not public.reachable(p_viewer, p_other) then return null; end if;
+  if public.are_friends(p_viewer, p_other) then return 'friend'; end if;
+  if coalesce((select s.discoverable from public.profile_settings s where s.user_id = p_other), true) then
+    return 'open';
+  end if;
+  if exists (select 1 from public.friendships f
+             where f.status = 'pending' and f.requester_id = p_other and f.addressee_id = p_viewer) then
+    return 'asker';
+  end if;
+  return null;
+end;
+$$;
+revoke execute on function public.person_level(uuid, uuid) from public, anon, authenticated;
+
+-- The one list of fields another person gets, masked by the level. No row when the level
+-- is null. Never spread a profile row into a reply: take the fields from here.
+--   handle, display_name, photo        self, friend, open, asker
+--   bio, about, city_name, created_at,
+--   is_verified                         self, friend, open
+--   last_seen_day (a day, never a time) self, friend
+--   kept_count                          self; a friend when their setting shows it
+--   links                               self, friend ({} otherwise)
+create or replace function public.person_view(p_viewer uuid, p_other uuid)
+returns table (
+  id            uuid,
+  level         text,
+  handle        text,
+  display_name  text,
+  bio           text,
+  about         text,
+  city_name     text,
+  created_at    timestamptz,
+  is_verified   boolean,
+  last_seen_day date,
+  is_friend     boolean,
+  kept_count    int,
+  photo         text,
+  links         jsonb
+)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  with l as (select public.person_level(p_viewer, p_other) as level)
+  select p.id, l.level, p.handle, p.display_name,
+         case when l.level in ('self', 'friend', 'open') then p.bio end,
+         case when l.level in ('self', 'friend', 'open') then p.about end,
+         case when l.level in ('self', 'friend', 'open') then c.name end,
+         case when l.level in ('self', 'friend', 'open') then p.created_at end,
+         case when l.level in ('self', 'friend', 'open') then p.is_verified end,
+         case when l.level in ('self', 'friend') then p.last_seen_at::date end,
+         l.level = 'friend',
+         case when l.level = 'self' or (l.level = 'friend' and public.kept_visible(p.id))
+              then (select count(*)::int from public.swipes w
+                    where w.user_id = p.id and w.direction = 'right') end,
+         (select ph.path from public.profile_photos ph where ph.user_id = p.id),
+         case when l.level in ('self', 'friend')
+              then coalesce((select jsonb_object_agg(k.kind, k.value) from public.profile_links k
+                             where k.user_id = p.id), '{}'::jsonb)
+              else '{}'::jsonb end
+  from l
+  join public.profiles p on p.id = p_other
+  left join public.cities c on c.id = p.city_id
+  where l.level is not null;
+$$;
+revoke execute on function public.person_view(uuid, uuid) from public, anon, authenticated;
+
+-- ------------------------------------------------------------ the table itself
+
+-- May the caller read this row through the REST table path: their own, an admin, or a
+-- confirmed friend both can still reach (the policy below). It says no more than the
+-- policy itself shows, and the policy runs as the caller, so the browser roles call it.
+create or replace function public.profile_row_open(other uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select auth.uid() is not null and other is not null
+     and (other = auth.uid()
+          or public.is_admin()
+          or (public.is_linked(other)
+              and not public.is_banned(auth.uid())
+              and public.reachable(auth.uid(), other)));
+$$;
+revoke execute on function public.profile_row_open(uuid) from public;
+grant execute on function public.profile_row_open(uuid) to anon, authenticated;
+
+drop policy if exists profiles_read on public.profiles;
+create policy profiles_read on public.profiles for select
+  using (id = auth.uid() or public.profile_row_open(id));
+
+drop policy if exists profiles_update_own on public.profiles;
+create policy profiles_update_own on public.profiles for update
+  using (id = auth.uid()) with check (id = auth.uid());
+
+-- The columns a REST read may name. Any other column, today’s private ones and any added
+-- later, is read by definer functions only. The UPDATE grant of 12 stays as it was.
+revoke select on public.profiles from anon, authenticated;
+grant select (id, handle, display_name, bio, about, city_id, created_at, is_verified, is_admin)
+  on public.profiles to anon, authenticated;
+
+-- ------------------------------------------------------------ your own
+
+-- As in 12, definer now: the private columns of your own row are no longer open to you
+-- through the table, only through here. friend_count counts the bonds that count (K4).
+create or replace function public.profile_me()
+returns table (
+  id              uuid,
+  handle          text,
+  display_name    text,
+  bio             text,
+  city_slug       text,
+  city_name       text,
+  is_admin        boolean,
+  onboarded       boolean,
+  created_at      timestamptz,
+  last_seen_at    timestamptz,
+  kept_count      int,
+  friend_count    int,
+  comment_count   int,
+  kept_visibility text,
+  discoverable    boolean,
+  notify_email    boolean,
+  locale          text
+)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select p.id, p.handle, p.display_name, p.bio,
+         c.slug, c.name,
+         p.is_admin, p.onboarded_at is not null,
+         p.created_at, p.last_seen_at,
+         (select count(*)::int from public.swipes s
+           where s.user_id = p.id and s.direction = 'right'),
+         (select count(*)::int from public.friendships f
+           where f.status = 'accepted'
+             and (f.requester_id = p.id or f.addressee_id = p.id)
+             and public.reachable(p.id, case when f.requester_id = p.id then f.addressee_id else f.requester_id end)),
+         (select count(*)::int from public.comments m
+           where m.author_id = p.id and not m.is_hidden),
+         coalesce(s.kept_visibility, 'friends'),
+         coalesce(s.discoverable, true),
+         coalesce(s.notify_email, true),
+         coalesce(s.locale, 'en')
+  from public.profiles p
+  left join public.cities c on c.id = p.city_id
+  left join public.profile_settings s on s.user_id = p.id
+  where p.id = auth.uid();
+$$;
+revoke execute on function public.profile_me() from public, anon;
+grant execute on function public.profile_me() to authenticated;
+
+-- As in 12, with the name rule: a refused name answers ’name:<reason>’ and nothing is
+-- written. A name sent back as it is stored (or as it tidies to) counts as unchanged, so
+-- a person whose name predates the rule can still save the rest of the page.
+create or replace function public.profile_setup(
+  p_handle       text,
+  p_display_name text default null,
+  p_city_slug    text default null,
+  p_bio          text default null
+)
+returns text
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  handle_state text := public.handle_status(p_handle);
+  city_uuid    uuid;
+  stored       text;
+  wanted       text := public.name_tidy(p_display_name);
+  reason       text;
+begin
+  if auth.uid() is null then return 'signedout'; end if;
+  if handle_state not in ('ok', 'yours') then return handle_state; end if;
+
+  select p.display_name into stored from public.profiles p where p.id = auth.uid();
+  if coalesce(wanted, '') = '' or wanted = stored or wanted = public.name_tidy(stored) then
+    wanted := null;                        -- unchanged: the stored name stays as it is
+  else
+    reason := public.name_refusal(wanted);
+    if reason is not null then return 'name:' || reason; end if;
+  end if;
+
+  if coalesce(btrim(p_city_slug), '') <> '' then
+    select id into city_uuid from public.cities where slug = lower(btrim(p_city_slug));
+    if city_uuid is null then return 'nocity'; end if;
+  end if;
+
+  update public.profiles set
+    handle       = lower(btrim(p_handle)),
+    display_name = coalesce(wanted, display_name),
+    city_id      = coalesce(city_uuid, city_id),
+    bio          = case when p_bio is null then bio
+                        else nullif(btrim(p_bio), '') end,
+    onboarded_at = coalesce(onboarded_at, now())
+  where id = auth.uid();
+
+  insert into public.profile_settings (user_id)
+  values (auth.uid()) on conflict (user_id) do nothing;
+
+  return 'ok';
+end;
+$$;
+revoke execute on function public.profile_setup(text, text, text, text) from public, anon;
+grant execute on function public.profile_setup(text, text, text, text) to authenticated;
+
+-- ------------------------------------------------------------ the card of another
+
+-- As in 107: the same columns, the same ceiling, signed-out callers still welcome (they
+-- get no row). The fields come from person_view.
+create or replace function public.profile_card(p_handle text)
+returns table (
+  handle        text,
+  display_name  text,
+  bio           text,
+  city_name     text,
+  created_at    timestamptz,
+  last_seen_day date,
+  is_friend     boolean,
+  kept_count    int
+)
+language plpgsql
+volatile
+security definer
+set search_path = public
+as $$
+begin
+  perform public.read_rate('profile_card', 300);
+  return query
+  select v.handle, v.display_name, v.bio, v.city_name, v.created_at,
+         v.last_seen_day, v.is_friend, v.kept_count
+  from public.profiles p
+  cross join lateral public.person_view(auth.uid(), p.id) v
+  where p.handle = lower(btrim(p_handle))
+    and v.level in ('self', 'friend', 'open');
+end;
+$$;
+revoke execute on function public.profile_card(text) from public;
+grant execute on function public.profile_card(text) to anon, authenticated;
+
+-- Up to 30 cards in one call (a list of chats, a list of names): the rows profile_card
+-- would give one by one, in the order asked, plus the handle and the face. Each handle
+-- counts against the same hourly ceiling. Members only; a guest gets none.
+create or replace function public.profile_cards(p_handles text[])
+returns table (
+  handle        text,
+  display_name  text,
+  bio           text,
+  city_name     text,
+  created_at    timestamptz,
+  last_seen_day date,
+  is_friend     boolean,
+  kept_count    int,
+  is_verified   boolean,
+  photo         text
+)
+language plpgsql
+volatile
+security definer
+set search_path = public
+as $$
+declare
+  me     uuid := public.assert_member();
+  wanted text[];
+  h      text;
+begin
+  if public.is_guest() then return; end if;
+  wanted := array(
+    select x.h from (
+      select lower(btrim(regexp_replace(t, '^@', ''))) as h, min(o) as o
+      from unnest(coalesce(p_handles, '{}'::text[])) with ordinality as u(t, o)
+      where t is not null and btrim(t) <> ''
+      group by 1
+    ) x order by x.o limit 30);
+  foreach h in array wanted loop
+    perform public.read_rate('profile_card', 300);
+  end loop;
+  return query
+  select v.handle, v.display_name, v.bio, v.city_name, v.created_at,
+         v.last_seen_day, v.is_friend, v.kept_count, v.is_verified, v.photo
+  from unnest(wanted) with ordinality as w(h, o)
+  join public.profiles p on p.handle = w.h
+  cross join lateral public.person_view(me, p.id) v
+  where v.level in ('self', 'friend', 'open')
+  order by w.o;
+end;
+$$;
+revoke execute on function public.profile_cards(text[]) from public, anon;
+grant execute on function public.profile_cards(text[]) to authenticated;
+
+-- As in 29: about to whoever sees the card, links to yourself and confirmed friends.
+create or replace function public.profile_extra(p_handle text default null)
+returns table (about text, links jsonb)
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  target uuid;
+begin
+  if auth.uid() is null then
+    return;
+  end if;
+  if p_handle is null then
+    target := auth.uid();
+  else
+    select p.id into target from public.profiles p
+    where p.handle = lower(btrim(regexp_replace(p_handle, '^@', '')));
+  end if;
+  return query
+    select v.about, v.links
+    from public.person_view(auth.uid(), target) v
+    where v.level in ('self', 'friend', 'open');
+end;
+$$;
+revoke execute on function public.profile_extra(text) from public, anon;
+grant execute on function public.profile_extra(text) to authenticated;
+
+-- As in 115: the face of a card you may see, or of someone who asked you; else null.
+create or replace function public.person_photo(p_handle text)
+returns text
+language plpgsql
+volatile
+security definer
+set search_path = public
+as $$
+declare
+  me    uuid := public.assert_member();
+  found text;
+begin
+  if public.is_guest() then return null; end if;
+  perform public.read_rate('person_photo', 300);
+  select v.photo into found
+  from public.profiles p
+  cross join lateral public.person_view(me, p.id) v
+  where p.handle = lower(btrim(p_handle))
+    and v.level in ('self', 'friend', 'open', 'asker');
+  return found;
+end;
+$$;
+revoke execute on function public.person_photo(text) from public, anon;
+grant execute on function public.person_photo(text) to authenticated;
+
+-- ------------------------------------------------------------ finding people
+
+-- A friend across a block or a ban does not count as a mutual friend (K4).
+create or replace function public.people_mutual(other uuid)
+returns int
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  with mine as (
+    select case when f.requester_id = auth.uid() then f.addressee_id else f.requester_id end as id
+    from public.friendships f
+    where f.status = 'accepted' and auth.uid() in (f.requester_id, f.addressee_id)
+  ),
+  theirs as (
+    select case when f.requester_id = other then f.addressee_id else f.requester_id end as id
+    from public.friendships f
+    where f.status = 'accepted' and other in (f.requester_id, f.addressee_id)
+  )
+  select count(*)::int
+  from mine join theirs using (id)
+  where public.reachable(auth.uid(), mine.id)
+    and public.reachable(other, mine.id);
+$$;
+revoke execute on function public.people_mutual(uuid) from public, anon;
+grant execute on function public.people_mutual(uuid) to authenticated;
+
+-- As in 25; an accepted bond across a block or a ban reads ’none’ (K4).
+create or replace function public.people_relation(other uuid)
+returns text
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select coalesce(
+    (select case
+              when f.status = 'accepted' and public.reachable(auth.uid(), other)
+                   and not public.is_banned(auth.uid()) then 'friend'
+              when f.status = 'accepted' then 'none'
+              when f.requester_id = auth.uid() then 'outgoing'
+              else 'incoming'
+            end
+     from public.friendships f
+     where (f.requester_id = auth.uid() and f.addressee_id = other)
+        or (f.addressee_id = auth.uid() and f.requester_id = other)
+     limit 1),
+    'none');
+$$;
+revoke execute on function public.people_relation(uuid) from public, anon;
+grant execute on function public.people_relation(uuid) to authenticated;
+
+-- As in 107: same columns, same order, same ceiling. A guest finds nobody (A-060); a term
+-- must be 2 to 80 characters (A-056). The door is person_level, the fields person_view.
+create or replace function public.people_search(p_query text, p_limit int default 12)
+returns table (
+  id            uuid,
+  handle        text,
+  display_name  text,
+  city_name     text,
+  mutual        int,
+  relation      text
+)
+language plpgsql
+volatile
+security definer
+set search_path = public
+as $$
+declare
+  me   uuid := public.assert_member();
+  q    text := lower(btrim(regexp_replace(coalesce(p_query, ''), '^@', '')));
+  safe text;
+begin
+  if public.is_guest() then return; end if;
+  if length(q) < 2 or length(q) > 80 then
+    return;
+  end if;
+  perform public.read_rate('people_search', 200);
+  safe := replace(replace(replace(q, '\', '\\'), '%', '\%'), '_', '\_');
+  return query
+    with hits as (
+      select p.id, p.handle, public.people_mutual(p.id) as mutual
+      from public.profiles p
+      where p.handle is not null
+        and p.id <> me
+        and (p.handle like safe || '%' or lower(coalesce(p.display_name, '')) like '%' || safe || '%')
+        and public.person_level(me, p.id) in ('friend', 'open')
+      order by (p.handle = q) desc,
+               (p.handle like safe || '%') desc,
+               3 desc,
+               p.handle
+      limit least(greatest(coalesce(p_limit, 12), 1), 20)
+    )
+    select v.id, v.handle, v.display_name, v.city_name, h.mutual, public.people_relation(h.id)
+    from hits h
+    cross join lateral public.person_view(me, h.id) v
+    order by (h.handle = q) desc,
+             (h.handle like safe || '%') desc,
+             h.mutual desc,
+             h.handle;
+end;
+$$;
+revoke execute on function public.people_search(text, int) from public, anon;
+grant execute on function public.people_search(text, int) to authenticated;
+
+-- As in 108: same columns, same order. A guest gets no suggestions (A-060).
+create or replace function public.people_suggested(p_limit int default 3)
+returns table (
+  id            uuid,
+  handle        text,
+  display_name  text,
+  city_name     text,
+  mutual        int,
+  reason        text
+)
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  me uuid := public.assert_member();
+begin
+  if public.is_guest() then return; end if;
+  return query
+  with mine as (
+    select p.city_id from public.profiles p where p.id = me
+  ),
+  pool as (
+    select p.id, p.handle,
+           public.people_mutual(p.id) as mutual,
+           (p.city_id is not null and p.city_id = (select city_id from mine)) as same_city
+    from public.profiles p
+    where p.handle is not null
+      and p.id <> me
+      and not public.has_any_link(p.id)
+      and public.person_level(me, p.id) in ('friend', 'open')
+    order by 3 desc, 4 desc, p.handle
+    limit least(greatest(coalesce(p_limit, 3), 1), 12)
+  )
+  select v.id, v.handle, v.display_name, v.city_name, pool.mutual,
+         case when pool.mutual > 0 then 'mutual' when pool.same_city then 'city' else 'new' end
+  from pool
+  cross join lateral public.person_view(me, pool.id) v
+  order by pool.mutual desc, pool.same_city desc, pool.handle;
+end;
+$$;
+revoke execute on function public.people_suggested(int) from public, anon;
+grant execute on function public.people_suggested(int) to authenticated;
+
+-- ------------------------------------------------------------ the lists under a profile
+
+-- As in 38: yours, or a confirmed friend’s. Every name on it passes the door for the
+-- CALLER: who blocked you, who is closed, who hid themselves and is not your friend is
+-- left out (B-036).
+create or replace function public.person_people(p_handle text)
+returns table (handle text, display_name text)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  with target as (
+    select p.id from public.profiles p
+    where p.handle = lower(btrim(p_handle))
+      and public.person_level(auth.uid(), p.id) in ('self', 'friend')
+  ),
+  others as (
+    select case when f.requester_id = t.id then f.addressee_id else f.requester_id end as id
+    from public.friendships f, target t
+    where f.status = 'accepted'
+      and (f.requester_id = t.id or f.addressee_id = t.id)
+      and public.reachable(t.id, case when f.requester_id = t.id then f.addressee_id else f.requester_id end)
+  )
+  select v.handle, v.display_name
+  from others o
+  cross join lateral public.person_view(auth.uid(), o.id) v
+  where v.level in ('self', 'friend', 'open')
+  order by coalesce(v.handle, v.display_name);
+$$;
+revoke execute on function public.person_people(text) from public, anon;
+grant execute on function public.person_people(text) to authenticated;
+
+-- As in 106: yours, or a confirmed friend’s when they show it. The friend must pass the
+-- door: blocked or closed, nothing.
+create or replace function public.person_kept(p_handle text)
+returns setof public.events_public
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select e.*
+  from public.profiles p
+  join public.swipes s on s.user_id = p.id and s.direction = 'right'
+  join public.events_public e on e.id = s.event_id
+  where p.handle = lower(btrim(p_handle))
+    and (p.id = auth.uid()
+         or (public.person_level(auth.uid(), p.id) = 'friend' and public.kept_visible(p.id)))
+  order by s.created_at desc;
+$$;
+revoke execute on function public.person_kept(text) from public, anon;
+grant execute on function public.person_kept(text) to authenticated;
+
+-- As in 108, word for word, but the target passes the door: yours, or a confirmed friend
+-- you can still reach.
+create or replace function public.person_cards(p_handle text)
+returns table (
+  card_no     bigint,
+  checked_at  timestamptz,
+  freeze_at   timestamptz,
+  frozen      boolean,
+  slug        text,
+  title       text,
+  type_name   text,
+  venue_name  text,
+  city_name   text,
+  starts_at   timestamptz,
+  image_url   text,
+  crew        text[],
+  crew_more   int,
+  who_count   int,
+  post_count  int,
+  q1_body     text,
+  q1_who      text,
+  q1_at       timestamptz,
+  q2_body     text,
+  q2_who      text,
+  q2_at       timestamptz
+)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  with target as (
+    select p.id from public.profiles p
+    where p.handle = lower(btrim(p_handle))
+      and public.person_level(auth.uid(), p.id) in ('self', 'friend')
+  ),
+  mine as (
+    select c.*, public.room_freeze_at(c.event_id) as freeze_at
+    from public.checkins c
+    where c.user_id = (select id from target)
+      and (c.user_id = auth.uid() or c.show_friends)
+  ),
+  -- the rooms of those nights the caller was in too: only these open their lines and initials.
+  -- The number of lines stays on every card: the card reads an open room with no lines
+  -- as a night not begun, and the count says nothing of who wrote what.
+  inside as (
+    select m.event_id from mine m
+    where exists (select 1 from public.checkins c where c.event_id = m.event_id and c.user_id = auth.uid())
+  ),
+  others as (
+    select c.event_id,
+           array_agg(lower(left(coalesce(p.display_name, p.handle, 's'), 1)) order by c.checked_at) as initials,
+           count(*)::int as n
+    from public.checkins c
+    join public.profiles p on p.id = c.user_id
+    where c.user_id <> (select id from target) and c.event_id in (select event_id from mine)
+    group by c.event_id
+  ),
+  posts as (
+    select r.event_id, r.body, lower(left(coalesce(p.display_name, p.handle, 's'), 1)) as who, r.created_at,
+           row_number() over (partition by r.event_id order by r.created_at) as rn,
+           count(*) over (partition by r.event_id)::int as total
+    from public.room_posts r
+    left join public.profiles p on p.id = r.user_id
+    where r.event_id in (select event_id from mine)
+  )
+  select m.card_no, m.checked_at, m.freeze_at, now() >= m.freeze_at,
+         e.slug, e.title, t.name, v.name, ci.name, e.starts_at, e.image_url,
+         case when i.event_id is null then '{}' else coalesce(o.initials[1:4], '{}') end,
+         case when i.event_id is null then 0 else greatest(coalesce(o.n, 0) - 4, 0) end,
+         coalesce(o.n, 0) + 1,
+         coalesce((select total from posts p where p.event_id = m.event_id limit 1), 0),
+         (select body from posts p where p.event_id = i.event_id and rn = 1),
+         (select who  from posts p where p.event_id = i.event_id and rn = 1),
+         (select created_at from posts p where p.event_id = i.event_id and rn = 1),
+         (select body from posts p where p.event_id = i.event_id and rn = 2),
+         (select who  from posts p where p.event_id = i.event_id and rn = 2),
+         (select created_at from posts p where p.event_id = i.event_id and rn = 2)
+  from mine m
+  join public.events e on e.id = m.event_id
+  join public.event_types t on t.id = e.type_id
+  join public.cities ci on ci.id = e.city_id
+  left join public.venues v on v.id = e.venue_id
+  left join others o on o.event_id = m.event_id
+  left join inside i on i.event_id = m.event_id
+  order by m.checked_at desc;
+$$;
+revoke execute on function public.person_cards(text) from public, anon;
+grant execute on function public.person_cards(text) to authenticated;
+
+do $$ begin
+  if to_regprocedure('public.migration_done(text, text)') is not null then
+    perform public.migration_done('122_person_card.sql', 'a1f5b6ada76861fe1b54925862aef84926522645a9b2398485f362a44811eafd');
+  elsif to_regprocedure('public.migration_done(text)') is not null then
+    perform public.migration_done('122_person_card.sql');
+  end if;
+end $$;
+
+
+-- ============================================================
+--  THE BOND — ONE ROW, ONE WAY, A NOTE   (123_bonds.sql)
+-- ============================================================
+
+-- afterhours — the bond between two people, as KULA keeps it (123, after 07, 17, 19, 33, 50, 57, 104)
+--
+-- A friendship row was a pair of ids and a status. It now carries what KULA’s bond carries,
+-- and it counts only while the two can reach each other:
+--
+--   friendships.id        one id for the bond (B-001); the pair stays the primary key
+--   friendships.note      a few words with a request, at most 300 characters, written only
+--                         when the request is born (B-006). Nothing acts on it; it goes only
+--                         to the two people on the row (friends_list), never into a push
+--   one row per pair      A→B and B→A can no longer stand together (B-009). Pairs that did
+--                         are merged once here: an accepted row wins, else the older one
+--   a handle first        an account without a handle cannot ask anyone (B-013)
+--   one way only          pending → accepted, never back (B-025); an accept across a block or
+--                         a closed account changes nothing (D-010)
+--   a closed account      cannot be asked (B-017); its requests are not deleted, they are
+--                         simply not listed while it is closed (B-062, the list side)
+--
+-- The bond counts only while each side can reach the other (reachable, 57: no block either
+-- way, nobody closed). The row is not touched: a block or a ban that is lifted gives the bond
+-- back exactly as it was (K4, K12). The readers that say "friend":
+--
+--   are_friends(a, b)     accepted, and reachable both ways
+--   is_friend(other)      are_friends(me, other); every rule and read built on it follows
+--                         (kept nights, check-ins, cards, messages, spark invites …)
+--   friends_of(uid)       the friends that count, as ids
+--   friends_list()        the bonds and requests that count, plus id, note, created_at
+--   bond_edges()          the edges a walk may take: accepted, reachable both ways. A closed
+--                         account carries no wave (B-041) and a blocked pair is no edge
+--   wave_paths, spark_waves   walk bond_edges()
+--
+-- Every surface that asks friendships directly instead of these (people_map, crowd_drawn,
+-- past_feed, people_places, profile_me, people_mutual/relation, person_people, is_linked,
+-- push_edges, push_on_post, staff_ban) is listed for the packages that own them.
+
+-- ------------------------------------------------------------ the record
+
+alter table public.friendships add column if not exists id uuid not null default gen_random_uuid();
+create unique index if not exists friendships_id_key on public.friendships (id);
+
+alter table public.friendships add column if not exists note text;
+alter table public.friendships drop constraint if exists friendships_note_length;
+alter table public.friendships add constraint friendships_note_length
+  check (note is null or char_length(note) <= 300);
+
+-- One row per pair. Where both directions stand, keep the accepted one; between two of the
+-- same status keep the older (then the smaller requester id, so the choice is fixed).
+delete from public.friendships f
+using public.friendships g
+where g.requester_id = f.addressee_id
+  and g.addressee_id = f.requester_id
+  and (
+    (g.status = 'accepted' and f.status <> 'accepted')
+    or (g.status = f.status
+        and (g.created_at < f.created_at
+             or (g.created_at = f.created_at and g.requester_id < f.requester_id)))
+  );
+create unique index if not exists friendships_pair_key on public.friendships
+  (least(requester_id, addressee_id), greatest(requester_id, addressee_id));
+
+-- The note may be written with the row, like the two ids (02 granted only those).
+grant insert (requester_id, addressee_id, note) on public.friendships to authenticated;
+
+-- ------------------------------------------------------------ how a row is born
+
+-- As in 50 (no row across a block), plus: the one who asks has a handle, nobody asks a
+-- closed account, and an empty note is no note. A guest and a closed account are left to
+-- guard_guest and guard_banned, which answer them in their own words.
+create or replace function public.friendships_not_blocked()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if auth.uid() is not null and (public.is_guest() or public.is_banned(auth.uid())) then
+    return new;
+  end if;
+  if auth.uid() is not null
+     and not exists (select 1 from public.profiles p where p.id = new.requester_id and p.handle is not null) then
+    raise exception 'choose a handle first' using errcode = '42501';
+  end if;
+  if not public.reachable(new.requester_id, new.addressee_id)
+     or not public.reachable(new.addressee_id, new.requester_id) then
+    raise exception 'not possible';
+  end if;
+  new.note := nullif(btrim(new.note), '');
+  return new;
+end;
+$$;
+revoke execute on function public.friendships_not_blocked() from public, anon, authenticated;
+drop trigger if exists friendships_not_blocked on public.friendships;
+create trigger friendships_not_blocked before insert on public.friendships
+  for each row execute function public.friendships_not_blocked();
+
+-- ------------------------------------------------------------ how a row changes
+
+-- The status goes one way: pending → accepted. Across a block or a closed account the
+-- accept is skipped without a word (the row stays pending, nothing is told), so a request
+-- that waits through a block can still be accepted once it is lifted.
+create or replace function public.friendships_one_way()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new.status is distinct from old.status then
+    if old.status <> 'pending' or new.status <> 'accepted' then
+      raise exception 'not possible' using errcode = '42501';
+    end if;
+    if not public.reachable(new.addressee_id, new.requester_id)
+       or not public.reachable(new.requester_id, new.addressee_id) then
+      return null;
+    end if;
+  end if;
+  return new;
+end;
+$$;
+revoke execute on function public.friendships_one_way() from public, anon, authenticated;
+drop trigger if exists friendships_one_way on public.friendships;
+create trigger friendships_one_way before update on public.friendships
+  for each row execute function public.friendships_one_way();
+
+-- ------------------------------------------------------------ who counts as a friend
+
+create or replace function public.are_friends(p_a uuid, p_b uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select p_a is not null and p_b is not null
+     and exists (
+       select 1 from public.friendships f
+       where f.status = 'accepted'
+         and ((f.requester_id = p_a and f.addressee_id = p_b)
+           or (f.requester_id = p_b and f.addressee_id = p_a)))
+     and public.reachable(p_a, p_b)
+     and public.reachable(p_b, p_a);
+$$;
+revoke execute on function public.are_friends(uuid, uuid) from public, anon, authenticated;
+
+create or replace function public.is_friend(other uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select public.are_friends(auth.uid(), other);
+$$;
+-- the grants stay as 19 left them (rules evaluated for any role call it)
+grant execute on function public.is_friend(uuid) to authenticated;
+
+create or replace function public.friends_of(uid uuid)
+returns setof uuid
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select x.other
+  from (select case when f.requester_id = uid then f.addressee_id else f.requester_id end as other
+        from public.friendships f
+        where f.status = 'accepted'
+          and (f.requester_id = uid or f.addressee_id = uid)) x
+  where public.reachable(uid, x.other)
+    and public.reachable(x.other, uid);
+$$;
+revoke execute on function public.friends_of(uuid) from public, anon, authenticated;
+
+-- Both directions of every bond that counts. Other walks (the people map, the crowd, the
+-- push fan-out) can read this instead of the table and get the same answer.
+create or replace function public.bond_edges()
+returns table (a uuid, b uuid)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select x.a, x.b
+  from (select requester_id as a, addressee_id as b from public.friendships where status = 'accepted'
+        union all
+        select addressee_id, requester_id from public.friendships where status = 'accepted') x
+  where public.reachable(x.a, x.b)
+    and public.reachable(x.b, x.a);
+$$;
+revoke execute on function public.bond_edges() from public, anon, authenticated;
+
+-- ------------------------------------------------------------ the walks (33, 57)
+
+-- As in 33, over bond_edges: a closed account and a blocked pair carry no chain.
+create or replace function public.wave_paths(p_me uuid)
+returns table (person uuid, hops int, path uuid[])
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  with recursive f as (
+    select e.a, e.b from public.bond_edges() e
+  ),
+  walk(person, hops, path) as (
+    select b, 1, array[b] from f where a = p_me
+    union all
+    select f.b, w.hops + 1, w.path || f.b
+    from walk w join f on f.a = w.person
+    where w.hops < 3 and f.b <> p_me and not f.b = any (w.path)
+  )
+  select distinct on (person) person, hops, path
+  from walk
+  order by person, hops, path;
+$$;
+revoke execute on function public.wave_paths(uuid) from public, anon, authenticated;
+
+-- As in 57, over bond_edges; the host still reaches nobody across a block of their own.
+create or replace function public.spark_waves(p_me uuid)
+returns table (person uuid, hops int)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  with recursive f as (
+    select e.a, e.b from public.bond_edges() e
+  ),
+  walk(person, hops) as (
+    select b, 1 from f where a = p_me
+    union
+    select f.b, w.hops + 1 from walk w join f on f.a = w.person where w.hops < 3
+  )
+  select w.person, min(w.hops)::int from walk w
+  where w.person <> p_me
+    and public.reachable(p_me, w.person)
+  group by w.person;
+$$;
+revoke execute on function public.spark_waves(uuid) from public, anon, authenticated;
+
+-- ------------------------------------------------------------ the calls (07, 50, 104)
+
+-- As in 50, plus: a few words may go with it (p_note, at most 300 characters), the one who
+-- asks needs a handle, and a closed account is as unknown as a handle that does not exist.
+-- Every refusal about the other person is the same ’notfound’.
+drop function if exists public.friend_request(text);
+drop function if exists public.friend_request(text, text);
+create or replace function public.friend_request(p_handle text, p_note text default null)
+returns text
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me     uuid := public.assert_member();
+  target uuid;
+  words  text := nullif(btrim(coalesce(p_note, '')), '');
+begin
+  if public.is_guest() then
+    raise exception 'make an account first' using errcode = '42501';
+  end if;
+  if not exists (select 1 from public.profiles p where p.id = me and p.handle is not null) then
+    raise exception 'choose a handle first' using errcode = '42501';
+  end if;
+  if char_length(coalesce(words, '')) > 300 then
+    raise exception 'a note is at most 300 characters' using errcode = '22001';
+  end if;
+
+  target := public.handle_to_id(p_handle);
+  if target is null or (target <> me and not public.reachable(me, target)) then
+    return 'notfound';
+  end if;
+  if target = me then
+    return 'yourself';
+  end if;
+
+  if exists (select 1 from public.friendships
+             where requester_id = target and addressee_id = me) then
+    update public.friendships set status = 'accepted'
+    where requester_id = target and addressee_id = me;
+    return 'accepted';
+  end if;
+
+  insert into public.friendships (requester_id, addressee_id, note)
+  values (me, target, words)
+  on conflict do nothing;
+  return 'sent';
+end;
+$$;
+revoke execute on function public.friend_request(text, text) from public, anon;
+grant execute on function public.friend_request(text, text) to authenticated;
+
+-- As in 07, as a door: only the one who was asked, only a request that counts. Across a
+-- block or a closed account the answer is the same as for a request that is not there.
+create or replace function public.friend_accept(p_other uuid)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me uuid := public.assert_member();
+  ok boolean;
+begin
+  if public.is_guest() then
+    raise exception 'make an account first' using errcode = '42501';
+  end if;
+  if p_other is null or not public.reachable(me, p_other) then
+    return null;
+  end if;
+  update public.friendships set status = 'accepted'
+  where requester_id = p_other and addressee_id = me
+  returning true into ok;
+  return ok;
+end;
+$$;
+revoke execute on function public.friend_accept(uuid) from public, anon;
+grant execute on function public.friend_accept(uuid) to authenticated;
+
+-- As in 104, plus the bond’s id, the note and when it was asked. A row whose other side is
+-- blocked either way or closed is not listed; it is still there, and comes back with them.
+drop function if exists public.friends_list();
+create or replace function public.friends_list()
+returns table (
+  other_id      uuid,
+  handle        text,
+  display_name  text,
+  status        text,
+  direction     text,
+  id            uuid,
+  note          text,
+  created_at    timestamptz
+)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select x.other_id, x.handle, x.display_name, x.status, x.direction, x.id, x.note, x.created_at
+  from (
+    select f.addressee_id as other_id, p.handle, p.display_name, f.status, 'outgoing'::text as direction,
+           f.id, f.note, f.created_at
+    from public.friendships f
+    join public.profiles p on p.id = f.addressee_id
+    where auth.uid() is not null
+      and f.requester_id = auth.uid()
+    union all
+    select f.requester_id, p.handle, p.display_name, f.status, 'incoming', f.id, f.note, f.created_at
+    from public.friendships f
+    join public.profiles p on p.id = f.requester_id
+    where auth.uid() is not null
+      and f.addressee_id = auth.uid()
+  ) x
+  where public.reachable(auth.uid(), x.other_id)
+    and public.reachable(x.other_id, auth.uid())
+  order by x.status, x.handle;
+$$;
+revoke execute on function public.friends_list() from public, anon;
+grant execute on function public.friends_list() to authenticated;
+
+do $$ begin
+  if to_regprocedure('public.migration_done(text, text)') is not null then
+    perform public.migration_done('123_bonds.sql', '5e26594ab0132061ad10e95294393c6b9dd48e8584c99792a8b9dc1c80e257ff');
+  elsif to_regprocedure('public.migration_done(text)') is not null then
+    perform public.migration_done('123_bonds.sql');
+  end if;
+end $$;
+
+
+-- ============================================================
+--  A BLOCK CUTS CONTACT, THE BOND STAYS   (124_blocks.sql)
+-- ============================================================
+
+-- afterhours — a block cuts contact, it does not end the bond (124, after 50, 70, 109, 123)
+--
+-- As KULA does it: a block keeps both people apart, both ways, for as long as it stands, and
+-- destroys nothing. Since 123 every reader of a friendship asks reachable() first, so the
+-- block no longer has to delete anything to close the friend-only doors:
+--
+--   block_user(other)     writes the block, nothing else. The friendship, a pending request
+--                         and the spark invites between the two stay where they are (D-009,
+--                         D-010, D-060); while the block stands no reader counts them, a
+--                         pending request cannot be accepted but can still be declined or
+--                         taken back (friend_remove). Lifting the block gives everything back
+--                         as it was, unless the other side has a block of their own (D-012).
+--                         The same answer, true, for an id that is nobody (D-005), and at
+--                         most 500 blocks a person (D-004).
+--   blocks.kept_name      the name the blocker saw at that moment, kept and never refreshed;
+--                         only when the card was visible to them then, else none (D-006,
+--                         D-007, D-008)
+--   my_blocks()           the same four columns as in 50: id, handle (always empty now),
+--                         display_name (the kept name, or empty), created_at
+--   block_from(kind, target)   block the writer of something you can see without holding
+--                         their card or id: a comment, a line in a night’s room, a direct
+--                         message. Found the way report_author finds them; the answer is
+--                         true whatever was found, and no id comes back (D-047)
+--
+-- Nothing here tells the blocked person: their list is empty, their requests answer
+-- ’notfound’ as for a handle that does not exist, an accept across the block answers as for
+-- a request that is not there.
+
+-- ------------------------------------------------------------ the record
+
+alter table public.blocks add column if not exists kept_name text;
+alter table public.blocks drop constraint if exists blocks_kept_name_length;
+alter table public.blocks add constraint blocks_kept_name_length
+  check (kept_name is null or char_length(kept_name) <= 120);
+
+-- ------------------------------------------------------------ writing a block
+
+-- The one writer. The caller has passed the door; p_other is a person or nobody.
+create or replace function public.block_put(p_me uuid, p_other uuid)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  shown text;
+begin
+  if p_other is null or p_other = p_me then
+    return;
+  end if;
+  if exists (select 1 from public.blocks where blocker_id = p_me and blocked_id = p_other) then
+    return;
+  end if;
+  if (select count(*) from public.blocks where blocker_id = p_me) >= 500 then
+    raise exception 'five hundred blocks is the most' using errcode = '54000';
+  end if;
+  if not exists (select 1 from public.profiles where id = p_other) then
+    return;
+  end if;
+  -- the name as the blocker could see it now, before the block itself hides it
+  if public.visible_to(p_me, p_other) then
+    select left(coalesce(nullif(btrim(p.display_name), ''), p.handle), 120) into shown
+    from public.profiles p where p.id = p_other;
+  end if;
+  insert into public.blocks (blocker_id, blocked_id, kept_name)
+  values (p_me, p_other, shown)
+  on conflict do nothing;
+end;
+$$;
+revoke execute on function public.block_put(uuid, uuid) from public, anon, authenticated;
+
+create or replace function public.block_user(p_other uuid)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me uuid := public.assert_member();
+begin
+  if p_other is null or p_other = me then raise exception 'not yourself'; end if;
+  perform public.block_put(me, p_other);
+  return true;
+end;
+$$;
+revoke execute on function public.block_user(uuid) from public, anon;
+grant execute on function public.block_user(uuid) to authenticated;
+
+create or replace function public.block_from(p_kind text, p_target text)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me uuid := public.assert_member();
+  a  uuid;
+begin
+  if p_kind is null or p_kind not in ('comment', 'room_post', 'dm_message') then
+    raise exception 'unknown kind' using errcode = '22023';
+  end if;
+  -- the ceiling first, so the answer never depends on whether the target exists
+  if (select count(*) from public.blocks where blocker_id = me) >= 500 then
+    raise exception 'five hundred blocks is the most' using errcode = '54000';
+  end if;
+  a := public.report_author(p_kind, btrim(coalesce(p_target, '')));
+  if a is not null and a <> me then
+    perform public.block_put(me, a);
+  end if;
+  return true;
+end;
+$$;
+revoke execute on function public.block_from(text, text) from public, anon;
+grant execute on function public.block_from(text, text) to authenticated;
+
+-- ------------------------------------------------------------ the list
+
+-- Same shape as 50, so the app and the site read it unchanged: handle is always empty, the
+-- name is the one kept at the moment of the block.
+create or replace function public.my_blocks()
+returns table (id uuid, handle text, display_name text, created_at timestamptz)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select b.blocked_id, null::text, b.kept_name, b.created_at
+  from public.blocks b
+  where b.blocker_id = auth.uid()
+  order by b.created_at desc;
+$$;
+revoke execute on function public.my_blocks() from public, anon;
+grant execute on function public.my_blocks() to authenticated;
+
+do $$ begin
+  if to_regprocedure('public.migration_done(text, text)') is not null then
+    perform public.migration_done('124_blocks.sql', '0c98e558680ffc8d9308a41558f4dbb8588a7b0082f740accf29d6d03afa480b');
+  elsif to_regprocedure('public.migration_done(text)') is not null then
+    perform public.migration_done('124_blocks.sql');
+  end if;
+end $$;
+
+
+-- ============================================================
+--  A CONVERSATION STAYS — CLOSED, SHELVED, ANSWERED, TAKEN BACK   (125_dms.sql)
+-- ============================================================
+
+-- afterhours — direct messages, the way KULA keeps them (125, after 59, 90, 109)
+--
+-- The person side of afterhours is made the same as KULA’s (owner, 05.12.2026). For the
+-- direct conversation that means (decisions K6, K7, K13 of the alignment design):
+--
+--   who writes          only confirmed friends, as before (promise 11): dm_start and
+--                       dm_send ask are_friends and reachable on every call
+--   a block             the conversation stays. Reading is for the two people in it,
+--                       nothing else: both read the old lines (dm_thread), whoever blocked
+--                       or was blocked. Writing is closed both ways. The one who blocked
+--                       no longer sees it in dm_list; the one who was blocked still does.
+--                       Every row says closed; the reason is ’you_blocked’ only to the one
+--                       who blocked, ’inactive’ to everyone else (a block, a closed
+--                       account and an ended friendship read the same), so no answer
+--                       tells anyone they were blocked. The other’s name and handle come
+--                       only while their card is visible to you (visible_to, 57).
+--   an account deleted  the conversation stays with the one who is left and closes:
+--                       closed_reason ’left’. The lines of the person who left go with
+--                       them (dm_messages.user_id still cascades); the other side’s lines
+--                       stay. dm_threads.a / b and started_by now go to null instead of
+--                       taking the thread with them, so no row names the person who left
+--                       (delete-account.test.mjs walks every key). When both have left the
+--                       thread itself goes. a < b and unique (a, b) stay: one thread a pair.
+--   the record (K13)    dm_threads: type ’DIRECT’, started_by, archived_a / archived_b,
+--                       left_at. dm_messages: uid (an opaque id for the outside), type
+--                       (’TEXT’, ’NIGHT’, ’SYSTEM’; nothing writes SYSTEM yet), client_id
+--                       (a retry with the same id gets the same line back, not a second
+--                       one), reply_to (a line of the same thread), event_id (a NIGHT line
+--                       carries the night), unsent_at / unsent_by (a line taken back keeps
+--                       its place: the words go, the mark stays).
+--   the calls           dm_send(thread, body, client_id, reply_to, night)
+--                       dm_thread(thread, after, before)   before: the 50 lines before it
+--                       dm_list() / dm_shelf()             the inbox, and the shelf apart
+--                       dm_archive(thread, on)             your own shelf; it silences push
+--                       dm_state(thread)                   the head of one conversation,
+--                                                          also when it has no lines
+--                       dm_unsay(id)                       empties the line, keeps the mark
+--   kept as they were   20 lines a minute (53), the preview and the unread count made on
+--                       the server, one thread a pair, the word watch that reports and
+--                       does not refuse (79). Every old call works with its old arguments
+--                       and still gets the columns it reads; new arguments have defaults.
+--
+-- Not here (other packages): the push filter (dm_archived is given for it), the report
+-- copy and the staff removal (P5, see istekler/P4.md).
+
+-- ------------------------------------------------------------ the thread
+
+alter table public.dm_threads alter column a drop not null;
+alter table public.dm_threads alter column b drop not null;
+alter table public.dm_threads drop constraint if exists dm_threads_a_fkey;
+alter table public.dm_threads drop constraint if exists dm_threads_b_fkey;
+alter table public.dm_threads add constraint dm_threads_a_fkey foreign key (a) references public.profiles(id) on delete set null;
+alter table public.dm_threads add constraint dm_threads_b_fkey foreign key (b) references public.profiles(id) on delete set null;
+
+alter table public.dm_threads add column if not exists type       text not null default 'DIRECT';
+alter table public.dm_threads add column if not exists started_by uuid;
+alter table public.dm_threads add column if not exists archived_a boolean not null default false;
+alter table public.dm_threads add column if not exists archived_b boolean not null default false;
+alter table public.dm_threads add column if not exists left_at    timestamptz;
+alter table public.dm_threads drop constraint if exists dm_threads_type_check;
+alter table public.dm_threads add constraint dm_threads_type_check check (type = 'DIRECT');
+alter table public.dm_threads drop constraint if exists dm_threads_started_by_fkey;
+alter table public.dm_threads add constraint dm_threads_started_by_fkey foreign key (started_by) references public.profiles(id) on delete set null;
+
+-- who opened the threads already there: the writer of the first line, when there is one
+update public.dm_threads t
+   set started_by = (select m.user_id from public.dm_messages m where m.thread_id = t.id order by m.id limit 1)
+ where t.started_by is null and t.a is not null and t.b is not null;
+
+-- A side that leaves: its marks go, the time is kept. Both gone: the thread goes.
+create or replace function public.dm_thread_left()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if tg_op = 'UPDATE' and tg_when = 'BEFORE' then
+    if old.a is not null and new.a is null then
+      new.seen_a := 0; new.archived_a := false; new.left_at := coalesce(new.left_at, now());
+    end if;
+    if old.b is not null and new.b is null then
+      new.seen_b := 0; new.archived_b := false; new.left_at := coalesce(new.left_at, now());
+    end if;
+    return new;
+  end if;
+  if new.a is null and new.b is null then
+    delete from public.dm_threads where id = new.id;
+  end if;
+  return null;
+end;
+$$;
+revoke execute on function public.dm_thread_left() from public, anon, authenticated;
+drop trigger if exists dm_thread_left on public.dm_threads;
+create trigger dm_thread_left before update of a, b on public.dm_threads for each row execute function public.dm_thread_left();
+drop trigger if exists dm_thread_gone on public.dm_threads;
+create trigger dm_thread_gone after update of a, b on public.dm_threads for each row execute function public.dm_thread_left();
+
+-- ------------------------------------------------------------ the line
+
+alter table public.dm_messages add column if not exists uid       uuid not null default gen_random_uuid();
+alter table public.dm_messages add column if not exists type      text not null default 'TEXT';
+alter table public.dm_messages add column if not exists client_id uuid;
+alter table public.dm_messages add column if not exists reply_to  bigint;
+alter table public.dm_messages add column if not exists event_id  uuid;
+alter table public.dm_messages add column if not exists unsent_at timestamptz;
+alter table public.dm_messages add column if not exists unsent_by text;
+alter table public.dm_messages drop constraint if exists dm_messages_type_check;
+alter table public.dm_messages add constraint dm_messages_type_check check (type in ('TEXT', 'NIGHT', 'SYSTEM'));
+alter table public.dm_messages drop constraint if exists dm_messages_unsent_by_check;
+alter table public.dm_messages add constraint dm_messages_unsent_by_check
+  check ((unsent_at is null and unsent_by is null) or (unsent_at is not null and unsent_by in ('author', 'staff')));
+alter table public.dm_messages drop constraint if exists dm_messages_event_id_fkey;
+alter table public.dm_messages add constraint dm_messages_event_id_fkey foreign key (event_id) references public.events(id) on delete set null;
+-- the door says 1 to 1000 (dm_send); the column holds what may come from outside, up to
+-- 4000, and the empty mark of a line taken back
+alter table public.dm_messages drop constraint if exists dm_messages_body_check;
+alter table public.dm_messages add constraint dm_messages_body_check
+  check (length(body) <= 4000 and (unsent_at is not null or length(btrim(body)) >= 1));
+create unique index if not exists dm_messages_uid on public.dm_messages (uid);
+create unique index if not exists dm_messages_client on public.dm_messages (user_id, client_id);
+
+-- ------------------------------------------------------------ helpers (closed to callers)
+
+-- why a conversation is closed for me: null (open), ’you_blocked’, ’inactive’, ’left’.
+-- ’you_blocked’ only to the one who blocked; a block the other way, a closed account and
+-- an ended friendship all read ’inactive’. Writing is the same question dm_send asks.
+create or replace function public.dm_closed(p_me uuid, p_other uuid)
+returns text
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select case
+    when p_other is null then 'left'
+    when exists (select 1 from public.blocks k where k.blocker_id = p_me and k.blocked_id = p_other) then 'you_blocked'
+    when not public.reachable(p_me, p_other) then 'inactive'
+    when not public.are_friends(p_me, p_other) then 'inactive'
+  end;
+$$;
+revoke execute on function public.dm_closed(uuid, uuid) from public, anon, authenticated;
+
+-- is the thread on this person’s shelf: the push filter (P7) asks this
+create or replace function public.dm_archived(p_thread uuid, p_user uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select coalesce((select case when t.a = p_user then t.archived_a when t.b = p_user then t.archived_b end
+                     from public.dm_threads t where t.id = p_thread), false);
+$$;
+revoke execute on function public.dm_archived(uuid, uuid) from public, anon, authenticated;
+
+-- ------------------------------------------------------------ dm_start (59)
+
+create or replace function public.dm_start(p_handle text)
+returns uuid
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me    uuid := public.assert_member();
+  other uuid;
+  t     uuid;
+begin
+  if public.is_guest() then raise exception 'sign up to write to someone'; end if;
+  select p.id into other from public.profiles p where p.handle = lower(btrim(regexp_replace(coalesce(p_handle, ''), '^@', '')));
+  if other is null or other = me then raise exception 'no such person'; end if;
+  if not public.are_friends(me, other) then raise exception 'friends only'; end if;
+  if not public.reachable(me, other) then raise exception 'no such person'; end if;
+  insert into public.dm_threads (a, b, started_by) values (least(me, other), greatest(me, other), me)
+  on conflict (a, b) do update set last_at = public.dm_threads.last_at
+  returning id into t;
+  -- opening it again takes it off my shelf, never off the other’s
+  update public.dm_threads
+     set archived_a = case when a = me then false else archived_a end,
+         archived_b = case when b = me then false else archived_b end
+   where id = t;
+  return t;
+end;
+$$;
+revoke execute on function public.dm_start(text) from public, anon;
+grant execute on function public.dm_start(text) to authenticated;
+
+-- ------------------------------------------------------------ dm_send (59)
+
+drop function if exists public.dm_send(uuid, text);
+create or replace function public.dm_send(
+  p_thread    uuid,
+  p_body      text,
+  p_client_id uuid   default null,
+  p_reply_to  bigint default null,
+  p_night     text   default null
+)
+returns bigint
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me    uuid := public.assert_member();
+  other uuid;
+  r     bigint;
+  ev    uuid;
+  rt    bigint;
+begin
+  if public.is_guest() then raise exception 'sign up to write to someone'; end if;
+  other := public.dm_other(p_thread, me);
+  if other is null then raise exception 'no such conversation'; end if;
+  -- the same line again (a retry after a lost answer): the line already written
+  if p_client_id is not null then
+    select m.id into r from public.dm_messages m where m.user_id = me and m.client_id = p_client_id;
+    if r is not null then
+      if not exists (select 1 from public.dm_messages m where m.id = r and m.thread_id = p_thread) then
+        raise exception 'no such conversation';
+      end if;
+      return r;
+    end if;
+  end if;
+  if not public.are_friends(me, other) or not public.reachable(me, other) then raise exception 'no such conversation'; end if;
+  if length(btrim(coalesce(p_body, ''))) not between 1 and 1000 then raise exception '1 to 1000 characters'; end if;
+  if p_reply_to is not null then
+    select m.id into rt from public.dm_messages m
+     where m.id = p_reply_to and m.thread_id = p_thread and m.unsent_at is null;
+    if rt is null then raise exception 'no such message'; end if;
+  end if;
+  if p_night is not null then
+    select e.id into ev from public.events e where e.slug = btrim(p_night) and e.is_published;
+    if ev is null then raise exception 'no such night'; end if;
+  end if;
+  insert into public.dm_messages (thread_id, user_id, body, client_id, reply_to, event_id, type)
+  values (p_thread, me, btrim(p_body), p_client_id, rt, ev, case when ev is null then 'TEXT' else 'NIGHT' end)
+  on conflict (user_id, client_id) do nothing
+  returning id into r;
+  if r is null then
+    -- the same client id arrived twice at once: the other call wrote it
+    select m.id into r from public.dm_messages m where m.user_id = me and m.client_id = p_client_id;
+    return r;
+  end if;
+  update public.dm_threads set last_at = now() where id = p_thread;
+  -- a thread on the other’s shelf is silent (KULA: the shelf takes push away)
+  if not public.dm_archived(p_thread, other)
+     and to_regprocedure('public.push_enqueue(uuid, text, text, jsonb)') is not null then
+    perform public.push_enqueue(other, 'dm', format('dm:%s', r),
+      jsonb_build_object('name', public.push_name(me), 'url', '/dm/' || p_thread));
+  end if;
+  return r;
+end;
+$$;
+revoke execute on function public.dm_send(uuid, text, uuid, bigint, text) from public, anon;
+grant execute on function public.dm_send(uuid, text, uuid, bigint, text) to authenticated;
+
+-- ------------------------------------------------------------ dm_unsay (59)
+
+-- Your own line, taken back: the words and the night go, the line keeps its place with
+-- unsent set, so the other sees that something was said and taken back. In a closed
+-- conversation nothing is written, this neither: what was said stays as it was.
+create or replace function public.dm_unsay(p_id bigint)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me    uuid := public.assert_member();
+  th    uuid;
+begin
+  select m.thread_id into th from public.dm_messages m where m.id = p_id and m.user_id = me and m.unsent_at is null;
+  if th is null then return; end if;
+  if public.dm_closed(me, public.dm_other(th, me)) is not null then raise exception 'no such conversation'; end if;
+  update public.dm_messages
+     set body = '', event_id = null, unsent_at = now(), unsent_by = 'author'
+   where id = p_id;
+end;
+$$;
+revoke execute on function public.dm_unsay(bigint) from public, anon;
+grant execute on function public.dm_unsay(bigint) to authenticated;
+
+-- ------------------------------------------------------------ dm_archive (new)
+
+create or replace function public.dm_archive(p_thread uuid, p_on boolean default true)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me uuid := public.assert_member();
+begin
+  update public.dm_threads
+     set archived_a = case when a = me then coalesce(p_on, true) else archived_a end,
+         archived_b = case when b = me then coalesce(p_on, true) else archived_b end
+   where id = p_thread and me in (a, b);
+  if not found then raise exception 'no such conversation'; end if;
+end;
+$$;
+revoke execute on function public.dm_archive(uuid, boolean) from public, anon;
+grant execute on function public.dm_archive(uuid, boolean) to authenticated;
+
+-- ------------------------------------------------------------ dm_thread (109)
+
+-- The lines of a conversation you are in, oldest first. after = 0 and no before: the
+-- last 80, as before. after > 0: up to 500 after it (the page polling for new lines).
+-- before: the 50 before it (scrolling back), and after then is a floor.
+drop function if exists public.dm_thread(uuid, bigint);
+create or replace function public.dm_thread(p_thread uuid, p_after bigint default 0, p_before bigint default null)
+returns table (
+  id            bigint,
+  user_id       uuid,
+  name          text,
+  body          text,
+  created_at    timestamptz,
+  mine          boolean,
+  uid           uuid,
+  sender_id     uuid,
+  sender_name   text,
+  text          text,
+  type          text,
+  night_slug    text,
+  night_title   text,
+  reply_to      bigint,
+  reply_to_text text,
+  reply_to_name text,
+  reply_to_gone boolean,
+  unsent        boolean,
+  closed        boolean,
+  closed_reason text,
+  can_write     boolean
+)
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  me     uuid := public.assert_member();
+  other  uuid;
+  why    text;
+  shown  boolean;
+  mine_n text;
+  his_n  text;
+begin
+  if not exists (select 1 from public.dm_threads t where t.id = p_thread and me in (t.a, t.b)) then
+    raise exception 'no such conversation';
+  end if;
+  other := public.dm_other(p_thread, me);
+  why   := public.dm_closed(me, other);
+  shown := other is not null and public.visible_to(me, other);
+  select coalesce(p.display_name, p.handle) into mine_n from public.profiles p where p.id = me;
+  if shown then
+    select coalesce(p.display_name, p.handle) into his_n from public.profiles p where p.id = other;
+  end if;
+  return query
+  select * from (
+    select m.id, m.user_id,
+           case when m.user_id = me then mine_n else his_n end,
+           m.body, m.created_at, m.user_id = me,
+           m.uid, m.user_id,
+           case when m.user_id = me then mine_n else his_n end,
+           m.body, m.type,
+           e.slug, e.title,
+           m.reply_to,
+           case when q.id is not null and q.unsent_at is null then left(q.body, 200) end,
+           case when q.id is not null and q.unsent_at is null then (case when q.user_id = me then mine_n else his_n end) end,
+           m.reply_to is not null and (q.id is null or q.unsent_at is not null),
+           m.unsent_at is not null,
+           why is not null, why, why is null
+    from public.dm_messages m
+    left join public.events e on e.id = m.event_id and e.is_published
+    left join public.dm_messages q on q.id = m.reply_to and q.thread_id = m.thread_id
+    where m.thread_id = p_thread
+      and m.id > coalesce(p_after, 0)
+      and (p_before is null or m.id < p_before)
+    order by m.id desc
+    limit case when p_before is not null then 50 when coalesce(p_after, 0) = 0 then 80 else 500 end
+  ) last order by last.id;
+end;
+$$;
+revoke execute on function public.dm_thread(uuid, bigint, bigint) from public, anon;
+grant execute on function public.dm_thread(uuid, bigint, bigint) to authenticated;
+
+-- ------------------------------------------------------------ dm_list (90), dm_shelf (new)
+
+-- Your conversations, newest first: dm_list the inbox, dm_shelf what you shelved
+-- (dm_archive). A conversation with someone you blocked is in neither. The last line
+-- and the unread count leave out lines taken back, as when they were deleted. dm_list
+-- keeps its old call, no arguments: a second overload would make the old call ambiguous
+-- the day 90 is run again.
+create or replace function public.dm_rows(p_me uuid, p_archived boolean)
+returns table (
+  id            uuid,
+  other_id      uuid,
+  handle        text,
+  name          text,
+  last_body     text,
+  last_mine     boolean,
+  last_id       bigint,
+  last_at       timestamptz,
+  unread        int,
+  type          text,
+  created_at    timestamptz,
+  updated_at    timestamptz,
+  last_message  text,
+  unread_by_me  boolean,
+  archived      boolean,
+  started_by_me boolean,
+  closed        boolean,
+  closed_reason text,
+  can_write     boolean
+)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select x.id,
+         case when x.shown then x.other end,
+         case when x.shown then o.handle end,
+         case when x.shown then coalesce(o.display_name, o.handle) end,
+         l.body, l.user_id = p_me, l.id, x.last_at,
+         x.unread,
+         x.type, x.created_at, x.last_at, l.body, x.unread > 0,
+         x.archived, x.started_by is not distinct from p_me,
+         x.why is not null, x.why, x.why is null
+  from (
+    select t.id, t.type, t.created_at, t.last_at, t.started_by,
+           y.other, y.why,
+           y.other is not null and public.visible_to(p_me, y.other) as shown,
+           case when t.a = p_me then t.archived_a else t.archived_b end as archived,
+           (select count(*)::int from public.dm_messages u
+             where u.thread_id = t.id and u.user_id <> p_me and u.unsent_at is null
+               and u.id > case when t.a = p_me then t.seen_a else t.seen_b end) as unread
+    from public.dm_threads t
+    cross join lateral (select case when t.a = p_me then t.b else t.a end as other) z
+    cross join lateral (select z.other, public.dm_closed(p_me, z.other) as why) y
+    where p_me in (t.a, t.b)
+  ) x
+  left join public.profiles o on o.id = x.other
+  left join lateral (select m.id, m.body, m.user_id from public.dm_messages m
+                      where m.thread_id = x.id and m.unsent_at is null
+                      order by m.id desc limit 1) l on true
+  where x.why is distinct from 'you_blocked'
+    and x.archived = p_archived
+  order by x.last_at desc;
+$$;
+revoke execute on function public.dm_rows(uuid, boolean) from public, anon, authenticated;
+
+drop function if exists public.dm_list();
+drop function if exists public.dm_list(boolean);
+create or replace function public.dm_list()
+returns table (
+  id            uuid,
+  other_id      uuid,
+  handle        text,
+  name          text,
+  last_body     text,
+  last_mine     boolean,
+  last_id       bigint,
+  last_at       timestamptz,
+  unread        int,
+  type          text,
+  created_at    timestamptz,
+  updated_at    timestamptz,
+  last_message  text,
+  unread_by_me  boolean,
+  archived      boolean,
+  started_by_me boolean,
+  closed        boolean,
+  closed_reason text,
+  can_write     boolean
+)
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  me uuid := public.assert_member();
+begin
+  return query select * from public.dm_rows(me, false);
+end;
+$$;
+revoke execute on function public.dm_list() from public, anon;
+grant execute on function public.dm_list() to authenticated;
+
+drop function if exists public.dm_shelf();
+create or replace function public.dm_shelf()
+returns table (
+  id            uuid,
+  other_id      uuid,
+  handle        text,
+  name          text,
+  last_body     text,
+  last_mine     boolean,
+  last_id       bigint,
+  last_at       timestamptz,
+  unread        int,
+  type          text,
+  created_at    timestamptz,
+  updated_at    timestamptz,
+  last_message  text,
+  unread_by_me  boolean,
+  archived      boolean,
+  started_by_me boolean,
+  closed        boolean,
+  closed_reason text,
+  can_write     boolean
+)
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  me uuid := public.assert_member();
+begin
+  return query select * from public.dm_rows(me, true);
+end;
+$$;
+revoke execute on function public.dm_shelf() from public, anon;
+grant execute on function public.dm_shelf() to authenticated;
+
+-- ------------------------------------------------------------ dm_state (new)
+
+-- The head of one conversation, the same columns as a row of dm_list: the page of a
+-- thread with no lines yet, or one the one who blocked opens from elsewhere.
+create or replace function public.dm_state(p_thread uuid)
+returns table (
+  id            uuid,
+  other_id      uuid,
+  handle        text,
+  name          text,
+  type          text,
+  created_at    timestamptz,
+  updated_at    timestamptz,
+  archived      boolean,
+  started_by_me boolean,
+  closed        boolean,
+  closed_reason text,
+  can_write     boolean
+)
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  me    uuid := public.assert_member();
+  other uuid;
+  why   text;
+  shown boolean;
+begin
+  if not exists (select 1 from public.dm_threads t where t.id = p_thread and me in (t.a, t.b)) then
+    raise exception 'no such conversation';
+  end if;
+  other := public.dm_other(p_thread, me);
+  why   := public.dm_closed(me, other);
+  shown := other is not null and public.visible_to(me, other);
+  return query
+  select t.id,
+         case when shown then other end,
+         case when shown then o.handle end,
+         case when shown then coalesce(o.display_name, o.handle) end,
+         t.type, t.created_at, t.last_at,
+         case when t.a = me then t.archived_a else t.archived_b end,
+         t.started_by is not distinct from me,
+         why is not null, why, why is null
+  from public.dm_threads t
+  left join public.profiles o on o.id = other
+  where t.id = p_thread;
+end;
+$$;
+revoke execute on function public.dm_state(uuid) from public, anon;
+grant execute on function public.dm_state(uuid) to authenticated;
+
+do $$ begin
+  if to_regprocedure('public.migration_done(text, text)') is not null then
+    perform public.migration_done('125_dms.sql', '458b94ab946508905dece48e79310a49f6b464f8470b9ce329d437bea6322cba');
+  elsif to_regprocedure('public.migration_done(text)') is not null then
+    perform public.migration_done('125_dms.sql');
+  end if;
+end $$;
+
+
+-- ============================================================
+--  A REPORT — FOUR STATES, SEVEN REASONS, HIDDEN FROM WHO REPORTED IT   (126_reports.sql)
+-- ============================================================
+
+-- afterhours — a report as the sister app keeps one, and what a member sends in (126)
+--
+-- Alignment with the sister app (KULA), people side, packet P5 (design K3, K7, K10). The
+-- sister app keeps a report the cleaner way: a closed list of reasons, four states, one row
+-- per report, the thing named by type, id, context and owner, and a copy of the evidence.
+-- afterhours keeps the human side the better way (the reporter and the owner hear, the
+-- objection, the person file, the backlog alarm, retention, the word watch). This file
+-- moves the record to the sister app’s shape and keeps every one of those working; the
+-- staff side (the one decision gate, the audit, the ban) is 127.
+--
+-- reports, new columns beside the old ones (kind, target, reason, handled, snapshot stay):
+--   type              USER / ITEM / COMMENT / MESSAGE (profile → USER; spark, group → ITEM;
+--                     comment, post_comment → COMMENT; dm_message, room_post, group_message
+--                     → MESSAGE). kind stays as the afterhours sub-kind.
+--   target_id         the id of the thing (= target; the sister app’s name for it)
+--   context_id        where it lives: the night of a comment or room line, the thread of a
+--                     direct message, the post of a post comment, the group of a group line
+--   parent_id         the comment a reply answers; the message a message quotes (when the
+--                     message table has a reply_to column)
+--   target_owner_id   who wrote it (an index, so the person file reads it straight)
+--   target_name       "Comment by x", the spark title, the member’s name (≤160)
+--   reason            now the closed list of seven, written as the sister app writes them,
+--                     plus "filter" for the word watch (79). An older app sends free words:
+--                     they become the details and the reason "Other".
+--   details           ≤2000, the reporter’s own words
+--   evidence          the copy, in the sister app’s field names (excerpt, authorName,
+--                     displayName, bio, photoURL, title, parentItemId, parentItemTitle, chatId,
+--                     chatType, messageType, parentMessageId); text ≤1500. snapshot (84) is
+--                     still written and still read, its text now ≤1500 too.
+--   status            PENDING / IN_REVIEW / RESOLVED / DISMISSED. handled stays a real
+--                     column and follows it (closed = handled), so every older reader and
+--                     the retention (94) and the backlog (93) keep working. A closed report
+--                     never opens again: RESOLVED and DISMISSED are final, and handled cannot
+--                     go back to false.
+--   resolution        {action, note, guardianId, outcome}, resolved_at, resolved_by (127)
+--   updated_at, processing_action / processing_by / processing_at (the decision lock, 127),
+--   last_action_error (a decision that failed, 127)
+--
+-- One open report per reporter and thing, not one ever: the old unique (reporter, kind,
+-- target) goes, a unique index on the open ones takes its place. A second report on the
+-- same thing while the first is open is refused ("already reported"); once the first is
+-- closed, a new report is a new row and the old one keeps its history.
+--
+--   report(kind, target, reason, details default null) → the new report id
+--                     The call of today keeps working with its three arguments. The door:
+--                     an account (not a guest), not closed. The reporter must be able to
+--                     see the thing, on every kind (report_author below); an own thing is
+--                     refused ("that is yours"); a profile whose owner blocked the reporter
+--                     is "nothing to report", as a thing that is not there (D-044). Ten an
+--                     hour (the sister app’s number, through read_rate of 107) and thirty a
+--                     day (as before).
+--   report_hides      what a member reported is hidden from them for good, whatever the
+--                     staff decide (design K10; the sister app does it for posts). Every
+--                     kind but a profile (a profile is blocked, not hidden).
+--   hidden_by_report(kind, id)
+--                     true when the caller reported that thing. The readers ask it; they
+--                     belong to other packets (istekler/P5.md says which reader adds what).
+--
+-- A deleted account (design K7, H-026): reports the person made go, as in the sister app
+-- (the word watch’s own rows are about the person, not by them, and stay); reports about
+-- the person stay, with the name, handle and id scraped from the copy and a mark that the
+-- account was deleted; a profile report’s target (the person’s id) becomes gone:<report>.
+-- A trigger on profiles does it, before the row goes (and when a deletion marks the person
+-- DELETED first). The guard_banned trigger (52) leaves this table: report() asks the door
+-- itself, the table is closed to every browser role, and the guard made a closed account’s
+-- deletion fail on the foreign key that empties its reporter_id.
+--
+-- Asked by the other packets and done here with their columns read through to_jsonb, so the
+-- file works with or without them: a direct message taken back (125 unsent_at) and a comment
+-- left as a placeholder (128 removed_at) cannot be reported; a message report’s copy names
+-- its thread (chat_id).
+--
+-- What a member sends besides a report (design K10, H-041, H-042, E-076, E-080, E-082, E-083):
+--   feedback          status NEW / SEEN / DONE beside handled (DONE = handled), screen,
+--                     build, platform from closed lists; five a day for a signed-in writer
+--                     (the signed-out form keeps its sixty an hour for everyone); goes with
+--                     the account; a DONE note is pruned a year after it was written.
+--   feedback_mark(id, status)   the admin sets the state
+--   log_error         as 51, and ten a day per signed-in person (the hundred an hour for
+--                     everyone stays).
+--
+-- Not done here, on purpose: refusing the heaviest patterns on the server (E-032, question
+-- 5) and the shape of the error log (E-085, question 6), as the owner decided for this round.
+
+-- ------------------------------------------------------------ the record
+
+alter table public.reports add column if not exists type              text;
+alter table public.reports add column if not exists target_id         text;
+alter table public.reports add column if not exists context_id        text;
+alter table public.reports add column if not exists parent_id         text;
+alter table public.reports add column if not exists target_owner_id   uuid references public.profiles (id) on delete set null;
+alter table public.reports add column if not exists target_name       text;
+alter table public.reports add column if not exists details           text;
+alter table public.reports add column if not exists evidence          jsonb;
+alter table public.reports add column if not exists status            text not null default 'PENDING';
+alter table public.reports add column if not exists resolution        jsonb;
+alter table public.reports add column if not exists resolved_at       timestamptz;
+alter table public.reports add column if not exists resolved_by       uuid references public.profiles (id) on delete set null;
+alter table public.reports add column if not exists updated_at        timestamptz not null default now();
+alter table public.reports add column if not exists processing_action text;
+alter table public.reports add column if not exists processing_by     uuid references public.profiles (id) on delete set null;
+alter table public.reports add column if not exists processing_at     timestamptz;
+alter table public.reports add column if not exists last_action_error text;
+
+alter table public.reports drop constraint if exists reports_type_known;
+alter table public.reports add constraint reports_type_known
+  check (type is null or type in ('USER', 'ITEM', 'COMMENT', 'MESSAGE'));
+alter table public.reports drop constraint if exists reports_status_known;
+alter table public.reports add constraint reports_status_known
+  check (status in ('PENDING', 'IN_REVIEW', 'RESOLVED', 'DISMISSED'));
+alter table public.reports drop constraint if exists reports_details_length;
+alter table public.reports add constraint reports_details_length check (details is null or length(details) <= 2000);
+alter table public.reports drop constraint if exists reports_target_name_length;
+alter table public.reports add constraint reports_target_name_length check (target_name is null or length(target_name) <= 160);
+alter table public.reports drop constraint if exists reports_error_length;
+alter table public.reports add constraint reports_error_length check (last_action_error is null or length(last_action_error) <= 500);
+
+-- The seven reasons, letter for letter as the sister app writes them.
+create or replace function public.report_reasons()
+returns text[]
+language sql
+immutable
+as $$
+  select array['Spam or fake content', 'Harassment or bullying', 'Hate speech or discrimination',
+               'Inappropriate or offensive content', 'Scam or fraud', 'Impersonation', 'Other'];
+$$;
+grant execute on function public.report_reasons() to anon, authenticated;
+
+-- One of the seven, whatever its case; null when the words are not one of them.
+create or replace function public.report_reason(p_text text)
+returns text
+language sql
+immutable
+as $$
+  select r from unnest(public.report_reasons()) r where lower(r) = lower(btrim(coalesce(p_text, ''))) limit 1;
+$$;
+revoke execute on function public.report_reason(text) from public, anon, authenticated;
+
+create or replace function public.report_type(p_kind text)
+returns text
+language sql
+immutable
+as $$
+  select case p_kind
+    when 'profile'       then 'USER'
+    when 'spark'         then 'ITEM'
+    when 'group'         then 'ITEM'
+    when 'comment'       then 'COMMENT'
+    when 'post_comment'  then 'COMMENT'
+    when 'dm_message'    then 'MESSAGE'
+    when 'room_post'     then 'MESSAGE'
+    when 'group_message' then 'MESSAGE'
+  end;
+$$;
+revoke execute on function public.report_type(text) from public, anon, authenticated;
+
+-- What the staff read as the reason, in one line (staff_reports keeps its reasons[]):
+-- the free words of an older app read as before, the word watch as "filter: word".
+create or replace function public.report_reason_text(p_reason text, p_details text)
+returns text
+language sql
+immutable
+as $$
+  select case
+    when p_reason = 'filter'                         then 'filter: ' || coalesce(p_details, '')
+    when p_reason = 'Other' and p_details is not null then p_details
+    when p_details is not null                       then p_reason || ' — ' || p_details
+    else p_reason
+  end;
+$$;
+revoke execute on function public.report_reason_text(text, text) from public, anon, authenticated;
+
+-- Everything the record wants to know about the thing, read from the live rows:
+-- {owner, context, parent, name, text, evidence}. The staff’s view, no visibility test.
+create or replace function public.report_facts(p_kind text, p_target text)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  who    uuid;
+  body   text;
+  ctx    text;
+  par    text;
+  ttl    text;
+  extra  text;
+  nm     text;
+  ev     jsonb := '{}';
+  label  text;
+  mtype  text;
+begin
+  if p_kind = 'comment' then
+    select c.author_id, c.body, c.event_id::text, c.parent_id::text, e.title
+      into who, body, ctx, par, ttl
+      from public.comments c left join public.events e on e.id = c.event_id
+     where c.id::text = p_target;
+  elsif p_kind = 'post_comment' and to_regclass('public.post_comments') is not null then
+    execute 'select author_id, body, post_id::text from public.post_comments where id::text = $1'
+      into who, body, ctx using p_target;
+  elsif p_kind = 'room_post' then
+    select r.user_id, r.body, r.event_id::text into who, body, ctx from public.room_posts r where r.id::text = p_target;
+  elsif p_kind = 'group_message' then
+    select m.user_id, m.body, m.group_id::text into who, body, ctx from public.group_messages m where m.id::text = p_target;
+  elsif p_kind = 'dm_message' then
+    select m.user_id, m.body, m.thread_id::text, to_jsonb(m) ->> 'reply_to', coalesce(to_jsonb(m) ->> 'type', 'TEXT')
+      into who, body, ctx, par, mtype
+      from public.dm_messages m where m.id::text = p_target;
+  elsif p_kind = 'spark' then
+    select s.host_id, s.title, s.place into who, ttl, extra from public.sparks s where s.id::text = p_target;
+    body := concat_ws(' · ', ttl, extra);
+  elsif p_kind = 'group' then
+    select g.created_by, g.name into who, ttl from public.groups g where g.id::text = p_target;
+    body := ttl;
+  elsif p_kind = 'profile' then
+    select p.id into who from public.profiles p where p.id::text = p_target;
+  end if;
+
+  nm := (select coalesce(p.handle, p.display_name) from public.profiles p where p.id = who);
+
+  if p_kind in ('comment', 'post_comment') then
+    label := 'Comment by ' || coalesce(nm, 'someone');
+    ev := jsonb_build_object('excerpt', left(body, 1500), 'authorName', nm,
+                             'parentItemId', ctx, 'parentItemTitle', left(ttl, 300));
+  elsif p_kind in ('room_post', 'group_message', 'dm_message') then
+    label := 'Message by ' || coalesce(nm, 'someone');
+    ev := jsonb_build_object('excerpt', left(body, 1500), 'authorName', nm,
+                             'messageType', coalesce(mtype, 'TEXT'), 'chatId', ctx,
+                             'chatType', case p_kind when 'dm_message' then 'DIRECT' when 'room_post' then 'ROOM' else 'GROUP' end,
+                             'parentMessageId', par);
+  elsif p_kind in ('spark', 'group') then
+    label := ttl;
+    ev := jsonb_build_object('title', left(ttl, 300), 'excerpt', left(extra, 1500), 'contentType', p_kind, 'authorName', nm);
+  elsif p_kind = 'profile' then
+    select coalesce(p.display_name, p.handle), concat_ws(' · ', p.handle, p.display_name, p.bio, p.about),
+           jsonb_build_object('displayName', p.display_name, 'handle', p.handle, 'bio', left(p.bio, 1500),
+                              'about', left(p.about, 1500),
+                              'photoURL', (select f.path from public.profile_photos f where f.user_id = p.id limit 1))
+      into label, body, ev
+      from public.profiles p where p.id = who;
+  end if;
+
+  return jsonb_build_object('owner', who, 'context', ctx, 'parent', par, 'name', left(label, 160),
+                            'text', left(body, 1500), 'evidence', jsonb_strip_nulls(coalesce(ev, '{}')));
+end;
+$$;
+revoke execute on function public.report_facts(text, text) from public, anon, authenticated;
+
+-- The copy (84), now the whole record: every writer of a report row passes here, the
+-- word watch (79) and a hand in the editor included.
+create or replace function public.report_snapshot()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  f    jsonb := public.report_facts(new.kind, new.target);
+  hit  text;
+begin
+  if new.reason is null or btrim(new.reason) = '' then
+    new.reason := 'Other';
+  elsif new.reason like 'filter: %' then
+    new.details := coalesce(new.details, substr(new.reason, 9));
+    new.reason := 'filter';
+  elsif new.reason <> 'filter' then
+    hit := public.report_reason(new.reason);
+    if hit is null then
+      new.details := left(concat_ws(' — ', btrim(new.reason), nullif(btrim(coalesce(new.details, '')), '')), 2000);
+      new.reason := 'Other';
+    else
+      new.reason := hit;
+    end if;
+  end if;
+  new.type            := coalesce(new.type, public.report_type(new.kind));
+  new.target_id       := coalesce(new.target_id, new.target);
+  new.context_id      := coalesce(new.context_id, f ->> 'context');
+  new.parent_id       := coalesce(new.parent_id, f ->> 'parent');
+  new.target_owner_id := coalesce(new.target_owner_id, (f ->> 'owner')::uuid);
+  new.target_name     := coalesce(new.target_name, f ->> 'name');
+  new.evidence        := coalesce(new.evidence, f -> 'evidence');
+  if new.snapshot is null then
+    new.snapshot := jsonb_build_object(
+      'text', f ->> 'text',
+      'author_id', f ->> 'owner',
+      'author', (select coalesce(p.handle, p.display_name) from public.profiles p where p.id = (f ->> 'owner')::uuid),
+      'at', now())
+      -- a message names its thread (an opaque id, no name), so the staff find the context (C-076)
+      || case when new.kind = 'dm_message' then jsonb_build_object('chat_id', f ->> 'context') else '{}'::jsonb end;
+  end if;
+  return new;
+end;
+$$;
+revoke execute on function public.report_snapshot() from public, anon, authenticated;
+drop trigger if exists report_snapshot on public.reports;
+create trigger report_snapshot before insert on public.reports
+  for each row execute function public.report_snapshot();
+
+-- ------------------------------------------------------------ the rows already there
+
+-- The reason: free words become the details; the word watch’s "filter: word" its two parts.
+alter table public.reports drop constraint if exists reports_reason_check;
+update public.reports
+   set details = substr(reason, 9), reason = 'filter'
+ where reason like 'filter: %';
+update public.reports
+   set details = coalesce(details, nullif(btrim(reason), '')), reason = 'Other'
+ where reason is null or (reason <> 'filter' and public.report_reason(reason) is null);
+update public.reports set reason = public.report_reason(reason)
+ where reason <> 'filter' and reason is distinct from public.report_reason(reason);
+alter table public.reports alter column reason set not null;
+alter table public.reports drop constraint if exists reports_reason_known;
+alter table public.reports add constraint reports_reason_known
+  check (reason = 'filter' or reason = any (public.report_reasons()));
+
+-- The shape. A thing that is gone keeps what the copy of 84 knew.
+update public.reports r
+   set type = public.report_type(r.kind),
+       target_id = r.target,
+       context_id = coalesce(r.context_id, f ->> 'context'),
+       parent_id = coalesce(r.parent_id, f ->> 'parent'),
+       target_owner_id = coalesce(
+         (select p.id from public.profiles p where p.id::text = coalesce(f ->> 'owner', r.snapshot ->> 'author_id'))),
+       target_name = coalesce(f ->> 'name', left(r.snapshot ->> 'author', 160)),
+       evidence = case when f ->> 'owner' is not null then f -> 'evidence'
+                       else jsonb_strip_nulls(jsonb_build_object('excerpt', r.snapshot ->> 'text', 'authorName', r.snapshot ->> 'author')) end
+  from (select x.id, public.report_facts(x.kind, x.target) as f from public.reports x where x.type is null) q(id, f)
+ where r.id = q.id;
+
+-- The state: a settled report was kept (DISMISSED) or acted on (RESOLVED); the staff log
+-- of 51/68 says which.
+update public.reports r
+   set status = case when exists (
+                  select 1 from public.staff_log l
+                   where l.target = 'report:' || r.kind and l.target_id = r.target and l.action = 'keep'
+                     and not exists (select 1 from public.staff_log m
+                                      where m.target = l.target and m.target_id = l.target_id
+                                        and m.action = 'remove' and m.at > l.at))
+                then 'DISMISSED' else 'RESOLVED' end
+ where r.handled and r.status = 'PENDING';
+
+-- One open report per reporter and thing (was: one ever).
+alter table public.reports drop constraint if exists reports_reporter_id_kind_target_key;
+create unique index if not exists reports_one_open on public.reports (reporter_id, kind, target)
+  where status in ('PENDING', 'IN_REVIEW');
+create index if not exists reports_owner on public.reports (target_owner_id) where target_owner_id is not null;
+create index if not exists reports_by on public.reports (reporter_id, created_at desc) where reporter_id is not null;
+
+-- ------------------------------------------------------------ the four states
+
+-- handled follows status. A legacy writer that flips handled moves status the same way;
+-- nobody moves a closed report back.
+create or replace function public.reports_state()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if tg_op = 'INSERT' then
+    if new.handled and new.status in ('PENDING', 'IN_REVIEW') then new.status := 'RESOLVED'; end if;
+  elsif new.status is distinct from old.status then
+    if old.status in ('RESOLVED', 'DISMISSED')
+       or (old.status = 'PENDING' and new.status not in ('IN_REVIEW', 'RESOLVED', 'DISMISSED'))
+       or (old.status = 'IN_REVIEW' and new.status not in ('PENDING', 'RESOLVED', 'DISMISSED')) then
+      raise exception 'a report cannot go from % to %', old.status, new.status using errcode = '22023';
+    end if;
+  elsif new.handled is distinct from old.handled then
+    if old.status in ('RESOLVED', 'DISMISSED') then
+      raise exception 'a closed report stays closed' using errcode = '22023';
+    end if;
+    new.status := 'RESOLVED';
+  end if;
+  new.handled := new.status in ('RESOLVED', 'DISMISSED');
+  if new.handled and (tg_op = 'INSERT' or not old.handled) then
+    new.resolved_at := coalesce(new.resolved_at, now());
+    new.resolved_by := coalesce(new.resolved_by, auth.uid());
+  end if;
+  if new.status <> 'IN_REVIEW' then
+    new.processing_action := null;
+    new.processing_by := null;
+    new.processing_at := null;
+  end if;
+  new.updated_at := now();
+  return new;
+end;
+$$;
+revoke execute on function public.reports_state() from public, anon, authenticated;
+drop trigger if exists reports_state on public.reports;
+create trigger reports_state before insert or update on public.reports
+  for each row execute function public.reports_state();
+
+-- report() asks the door itself; see the head of this file.
+drop trigger if exists guard_banned on public.reports;
+
+-- ------------------------------------------------------------ hidden from the reporter
+
+create table if not exists public.report_hides (
+  user_id  uuid not null references public.profiles (id) on delete cascade,
+  kind     text not null,
+  target   text not null,
+  at       timestamptz not null default now(),
+  primary key (user_id, kind, target)
+);
+alter table public.report_hides enable row level security;
+revoke all on public.report_hides from public, anon, authenticated;
+
+create or replace function public.hidden_by_report(p_kind text, p_id text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select auth.uid() is not null and p_id is not null and exists (
+    select 1 from public.report_hides h
+     where h.user_id = auth.uid() and h.kind = p_kind and h.target = p_id);
+$$;
+revoke execute on function public.hidden_by_report(text, text) from public;
+grant execute on function public.hidden_by_report(text, text) to anon, authenticated;
+
+-- ------------------------------------------------------------ making one
+
+-- Who wrote it, as the reporter can see it: null when it is not there for them. Every kind
+-- asks the reader’s own question (E-022, F-050). A comment hidden by the staff or by a block
+-- either way (K5) is not there; a room line only for someone checked in to the night, and
+-- not from a closed account (74); a profile not of a closed or departing account, and not
+-- of someone who blocked the reporter (D-044; one the reporter blocked may be reported);
+-- a spark only for its host’s reach (an invite, or the wave of spark_rows). What the
+-- reporter hid by reporting it is still theirs to see here: they know it is there.
+create or replace function public.report_author(p_kind text, p_target text)
+returns uuid
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  me uuid := auth.uid();
+  a  uuid;
+begin
+  if me is null then return null; end if;
+  if p_kind = 'comment' then
+    select c.author_id into a from public.comments c
+     where c.id::text = p_target and not c.is_hidden
+       and to_jsonb(c) ->> 'removed_at' is null            -- a placeholder (128) is not a comment
+       and (c.author_id = me or not public.hidden_by_block(c.author_id));
+  elsif p_kind = 'room_post' then
+    select r.user_id into a from public.room_posts r
+     where r.id::text = p_target and public.checked_in(r.event_id)
+       and (r.user_id = me or (not public.hidden_by_block(r.user_id) and not public.is_banned(r.user_id)));
+  elsif p_kind = 'group_message' then
+    select m.user_id into a from public.group_messages m
+     where m.id::text = p_target and m.kind = 'say' and public.in_group(m.group_id)
+       and (m.user_id = me or not public.hidden_by_block(m.user_id));
+  elsif p_kind = 'profile' then
+    select p.id into a from public.profiles p
+     where (p.id::text = p_target or p.handle = lower(btrim(p_target)))
+       and coalesce(to_jsonb(p) ->> 'status', 'ACTIVE') <> 'DELETED'
+       and (p.id = me
+            or (p.banned_at is null
+                and not exists (select 1 from public.blocks b where b.blocker_id = p.id and b.blocked_id = me)));
+  elsif p_kind = 'group' then
+    select g.created_by into a from public.groups g where g.id::text = p_target and public.in_group(g.id);
+  elsif p_kind = 'spark' then
+    select s.host_id into a from public.sparks s
+     where s.id::text = p_target
+       and (s.host_id = me
+            or (public.reachable(me, s.host_id)
+                and (exists (select 1 from public.spark_invites i where i.spark_id = s.id and i.user_id = me)
+                     or exists (select 1 from public.spark_rows() w where w.id = s.id))));
+  elsif p_kind = 'post_comment' and to_regclass('public.post_comments') is not null then
+    execute 'select c.author_id from public.post_comments c join public.posts p on p.id = c.post_id
+             where c.id::text = $1 and not c.is_hidden and public.can_see_post(p.author_id)
+               and (c.author_id = $2 or not public.hidden_by_block(c.author_id))' into a using p_target, me;
+  elsif p_kind = 'dm_message' then
+    select m.user_id into a from public.dm_messages m
+      join public.dm_threads t on t.id = m.thread_id
+     where m.id::text = p_target and me in (t.a, t.b)
+       and to_jsonb(m) ->> 'unsent_at' is null;            -- a line taken back (125) is not there
+  end if;
+  return a;
+end;
+$$;
+revoke all on function public.report_author(text, text) from public, anon, authenticated;
+
+drop function if exists public.report(text, text, text);
+create or replace function public.report(p_kind text, p_target text, p_reason text, p_details text default null)
+returns bigint
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me    uuid;
+  a     uuid;
+  t     text := btrim(coalesce(p_target, ''));
+  why   text := public.report_reason(p_reason);
+  more  text;
+  rid   bigint;
+begin
+  if auth.uid() is null or public.is_guest() then raise exception 'make an account first'; end if;
+  me := public.assert_member();
+  if length(coalesce(p_details, '')) > 2000 then
+    raise exception 'at most 2000 characters' using errcode = '22001';
+  end if;
+  -- an older app sends its own words as the reason: they are the details, the reason Other
+  if why is null then
+    more := nullif(btrim(coalesce(p_reason, '')), '');
+    why := 'Other';
+  end if;
+  more := nullif(left(concat_ws(' — ', more, nullif(btrim(coalesce(p_details, '')), '')), 2000), '');
+
+  a := public.report_author(p_kind, t);
+  if a is null then raise exception 'nothing to report'; end if;
+  if a = me then raise exception 'that is yours'; end if;
+  -- a profile is stored by its id, whichever way it was named
+  if p_kind = 'profile' then t := a::text; end if;
+
+  perform pg_advisory_xact_lock(hashtext('report:' || me::text));
+  if exists (select 1 from public.reports r
+              where r.reporter_id = me and r.kind = p_kind and r.target = t
+                and r.status in ('PENDING', 'IN_REVIEW')) then
+    raise exception 'already reported; the staff have it' using errcode = '23505';
+  end if;
+  if (select count(*) from public.reports r
+       where r.reporter_id = me and r.reason <> 'filter' and r.created_at > now() - interval '1 day') >= 30 then
+    raise exception 'thirty today is enough; the staff are on it';
+  end if;
+  perform public.read_rate('report', 10);
+
+  insert into public.reports (reporter_id, kind, target, reason, details)
+  values (me, p_kind, t, why, more)
+  returning id into rid;
+  if p_kind <> 'profile' then
+    insert into public.report_hides (user_id, kind, target) values (me, p_kind, t) on conflict do nothing;
+  end if;
+  return rid;
+end;
+$$;
+revoke execute on function public.report(text, text, text, text) from public, anon;
+grant execute on function public.report(text, text, text, text) to authenticated;
+
+-- ------------------------------------------------------------ an account deleted
+
+create or replace function public.reports_person_gone()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  who uuid := case when tg_op = 'DELETE' then old.id else new.id end;
+begin
+  -- what the person reported goes with them (the word watch’s rows are about them: they stay)
+  delete from public.reports where reporter_id = who and reason <> 'filter';
+  -- what was reported about them stays, without their name, handle or id
+  update public.reports r
+     set snapshot = (coalesce(r.snapshot, '{}'::jsonb) - 'author' - 'author_id')
+                    || jsonb_build_object('deleted_account', true)
+                    || case when r.kind = 'profile'
+                            then jsonb_build_object('text', nullif(concat_ws(' · ', r.evidence ->> 'bio', r.evidence ->> 'about'), ''))
+                            else '{}'::jsonb end,
+         evidence = (coalesce(r.evidence, '{}'::jsonb) - 'authorName' - 'displayName' - 'handle' - 'photoURL')
+                    || jsonb_build_object('deletedAccount', true),
+         target_name = null,
+         target_owner_id = null,
+         target = case when r.kind = 'profile' then 'gone:' || r.id else r.target end,
+         target_id = case when r.kind = 'profile' then 'gone:' || r.id else r.target_id end
+   where r.target_owner_id = who
+      or r.snapshot ->> 'author_id' = who::text
+      or (r.kind = 'profile' and r.target = who::text);
+  -- a member of the staff who decided: their id leaves the decision too
+  update public.reports r set resolution = r.resolution - 'guardianId'
+   where r.resolution ->> 'guardianId' = who::text;
+  if tg_op = 'DELETE' then return old; end if;
+  return new;
+end;
+$$;
+revoke execute on function public.reports_person_gone() from public, anon, authenticated;
+drop trigger if exists reports_person_gone on public.profiles;
+create trigger reports_person_gone before delete on public.profiles
+  for each row execute function public.reports_person_gone();
+-- a deletion that marks the person DELETED first (120) is caught at the mark already
+drop trigger if exists reports_person_leaving on public.profiles;
+create trigger reports_person_leaving after update on public.profiles
+  for each row
+  when (to_jsonb(new) ->> 'status' = 'DELETED' and to_jsonb(old) ->> 'status' is distinct from 'DELETED')
+  execute function public.reports_person_gone();
+
+-- ------------------------------------------------------------ feedback
+
+alter table public.feedback add column if not exists status   text not null default 'NEW';
+alter table public.feedback add column if not exists screen   text;
+alter table public.feedback add column if not exists build    text;
+alter table public.feedback add column if not exists platform text;
+alter table public.feedback drop constraint if exists feedback_status_known;
+alter table public.feedback add constraint feedback_status_known check (status in ('NEW', 'SEEN', 'DONE'));
+alter table public.feedback drop constraint if exists feedback_screen_known;
+alter table public.feedback add constraint feedback_screen_known
+  check (screen is null or screen in ('deck', 'map', 'people', 'sparks', 'messages', 'profile', 'settings', 'site', 'other'));
+alter table public.feedback drop constraint if exists feedback_build_length;
+alter table public.feedback add constraint feedback_build_length check (build is null or length(build) between 1 and 40);
+alter table public.feedback drop constraint if exists feedback_platform_known;
+alter table public.feedback add constraint feedback_platform_known check (platform is null or platform in ('ios', 'android', 'web'));
+update public.feedback set status = 'DONE' where handled and status <> 'DONE';
+
+-- The writer leaves, the notes leave (E-082). Signed-out notes have no writer and stay.
+alter table public.feedback drop constraint if exists feedback_author_id_fkey;
+alter table public.feedback add constraint feedback_author_id_fkey
+  foreign key (author_id) references public.profiles (id) on delete cascade;
+
+create or replace function public.feedback_state()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if tg_op = 'INSERT' then
+    new.status := case when new.handled then 'DONE' else 'NEW' end;
+  elsif new.status is distinct from old.status then
+    null;
+  elsif new.handled is distinct from old.handled then
+    new.status := case when new.handled then 'DONE' else 'SEEN' end;
+  end if;
+  new.handled := new.status = 'DONE';
+  return new;
+end;
+$$;
+revoke execute on function public.feedback_state() from public, anon, authenticated;
+drop trigger if exists feedback_state on public.feedback;
+create trigger feedback_state before insert or update on public.feedback
+  for each row execute function public.feedback_state();
+
+grant insert (screen, build, platform) on public.feedback to anon, authenticated;
+grant update (status) on public.feedback to authenticated;
+
+-- As 107, with the sister app’s number for a signed-in writer: five a day (H-041).
+create or replace function public.guard_feedback()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  n int;
+begin
+  if auth.uid() is not null then
+    new.author_id := auth.uid();
+    if coalesce(public.is_staff(), false) then return new; end if;
+  end if;
+  perform pg_advisory_xact_lock(hashtext('feedback:' || coalesce(new.author_id::text, 'anon')));
+  if new.author_id is not null then
+    select count(*) into n from public.feedback
+     where author_id = new.author_id and created_at > now() - interval '1 day';
+    if n >= 5 then
+      raise exception 'slow down: too many in a short time' using errcode = '54000';
+    end if;
+  else
+    select count(*) into n from public.feedback
+     where author_id is null and created_at > now() - interval '1 hour';
+    if n >= 60 then
+      raise exception 'slow down: too many in a short time' using errcode = '54000';
+    end if;
+  end if;
+  return new;
+end;
+$$;
+revoke execute on function public.guard_feedback() from public, anon, authenticated;
+
+drop function if exists public.feedback_list(int);
+create or replace function public.feedback_list(p_limit int default 100)
+returns table (
+  id         uuid,
+  kind       text,
+  body       text,
+  author     text,
+  contact    text,
+  handled    boolean,
+  created_at timestamptz,
+  status     text,
+  screen     text,
+  build      text,
+  platform   text
+)
+language sql
+stable
+as $$
+  select f.id, f.kind, f.body,
+         public.author_name(f.author_id, null),
+         f.contact, f.handled, f.created_at, f.status, f.screen, f.build, f.platform
+  from public.feedback f
+  order by f.created_at desc
+  limit greatest(1, least(coalesce(p_limit, 100), 500));
+$$;
+grant execute on function public.feedback_list(int) to authenticated;
+
+create or replace function public.feedback_mark(p_id uuid, p_status text)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  perform public.need_admin();
+  if p_status is null or p_status not in ('NEW', 'SEEN', 'DONE') then
+    raise exception 'which state?' using errcode = '22023';
+  end if;
+  update public.feedback set status = p_status where id = p_id;
+  if not found then raise exception 'no such note'; end if;
+end;
+$$;
+revoke execute on function public.feedback_mark(uuid, text) from public, anon;
+grant execute on function public.feedback_mark(uuid, text) to authenticated;
+
+-- A note that was dealt with leaves a year after it was written (E-083).
+create or replace function public.feedback_prune()
+returns integer
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  n int;
+begin
+  delete from public.feedback where status = 'DONE' and created_at < now() - interval '1 year';
+  get diagnostics n = row_count;
+  return n;
+end;
+$$;
+revoke execute on function public.feedback_prune() from public, anon, authenticated;
+do $$ begin
+  if exists (select 1 from pg_extension where extname = 'pg_cron') then
+    perform cron.unschedule(jobid) from cron.job where jobname = 'afterhours-feedback-prune';
+    perform cron.schedule('afterhours-feedback-prune', '50 4 * * *', $q$select public.feedback_prune()$q$);
+  end if;
+end $$;
+
+-- ------------------------------------------------------------ crash reports
+
+-- As 51, and ten a day for one signed-in person (H-042); the hundred an hour stays.
+create or replace function public.log_error(p_message text, p_stack text, p_where text, p_platform text, p_version text, p_fatal boolean)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if (select count(*) from public.client_errors where at > now() - interval '1 hour') >= 100 then return; end if;
+  if auth.uid() is not null
+     and (select count(*) from public.client_errors where user_id = auth.uid() and at > now() - interval '1 day') >= 10 then
+    return;
+  end if;
+  insert into public.client_errors (user_id, message, stack, where_, platform, version, fatal)
+  values (auth.uid(), left(coalesce(nullif(btrim(p_message), ''), 'unknown'), 500), left(p_stack, 4000), left(p_where, 200),
+          left(p_platform, 20), left(p_version, 40), coalesce(p_fatal, false));
+end;
+$$;
+revoke execute on function public.log_error(text, text, text, text, text, boolean) from public;
+grant execute on function public.log_error(text, text, text, text, text, boolean) to anon, authenticated;
+
+do $$ begin
+  if to_regprocedure('public.migration_done(text, text)') is not null then
+    perform public.migration_done('126_reports.sql', 'e2571b37f45dce6cf46288c54abbe8eca499b635ecf79bf077a34cf78487b6ec');
+  elsif to_regprocedure('public.migration_done(text)') is not null then
+    perform public.migration_done('126_reports.sql');
+  end if;
+end $$;
+
+
+-- ============================================================
+--  ONE DOOR FOR EVERY DECISION, AND A LOG THAT KEEPS THE FAILED ONES   (127_moderation.sql)
+-- ============================================================
+
+-- afterhours — one door for every decision on a report, an audit that keeps the failures,
+-- and a ban that can be taken back whole (127)
+--
+-- Alignment with the sister app (KULA), people side, packet P5 (design K10, K12), on top of
+-- the record of 126.
+--
+--   moderate_report(report, action, note default null)
+--                     the one decision gate. Actions as the sister app names them:
+--                       DISMISS          nothing happens                      → DISMISSED
+--                       RESOLVE          seen, no action needed (a note)      → RESOLVED
+--                       REMOVE_CONTENT   the thing is taken away as 51/110 did: a comment
+--                                        or post comment hidden, a room line, group line,
+--                                        direct message, spark or group deleted, a profile
+--                                        cleared of its words, links and photo → RESOLVED
+--                       SUSPEND_USER     the owner is closed (staff_ban)       → RESOLVED
+--                       UNSUSPEND_USER   the owner is opened (staff_unban); on a closed
+--                                        report too, and then its state does not move
+--                     A decision on one report closes every open report on the same thing
+--                     with it (afterhours’ unit, E-038), and every reporter of those hears
+--                     (68: report_removed for REMOVE_CONTENT and SUSPEND_USER, report_kept
+--                     for DISMISS and RESOLVE). The report keeps resolution {action, note,
+--                     guardianId, outcome}, resolved_at, resolved_by. Note ≤1000.
+--                     The lock: the row is taken FOR UPDATE, so two staff deciding at once
+--                     go one after the other and the second finds it decided ("already
+--                     decided"). staff_report_claim(report) marks a report IN_REVIEW for the
+--                     one who opened it; for five minutes another staff member’s decision is
+--                     refused ("another staff member is handling this report"); after that the
+--                     claim is stale and the report is open to all again.
+--                     A decision that fails (the owner is staff, gone, already open...) does
+--                     not raise: its effects are rolled back, the report returns to the state
+--                     it had and keeps the error in last_action_error, and the call answers
+--                     result FAILED with the error. That is what lets the audit keep it.
+--                     Returns (report_id, status, result, error).
+--   staff_log         the audit is the staff log of 42 with the sister app’s columns beside:
+--                     report_id, prior_status, final_status, result (SUCCESS / FAILED),
+--                     outcome jsonb, error. Every decision writes one line, failed or not,
+--                     before the report moves. Still closed to every browser role.
+--   staff_audit(report default null, limit)   the decision lines, for the staff only
+--   staff_report_claim(report)                 IN_REVIEW for five minutes
+--   staff_report_list(view, limit)             one row per report, OPEN / CLOSED / ALL (E-039)
+--   staff_reports()   as 84, one row per thing, the same seven columns (84 and 70 define it
+--                     without a drop, so a wider row would break pasting them again); the
+--                     reasons now read with their details. Per report, with the report id,
+--                     type, owner_status (ACTIVE / SUSPENDED / DELETED, E-040) and who holds
+--                     it: staff_report_list
+--   staff_report_settle(kind, target, remove)  thin wrapper: REMOVE_CONTENT or DISMISS on
+--                     the oldest open report of that thing
+--   staff_ban_author(kind, target, reason)     thin wrapper: SUSPEND_USER with the content
+--                     taken away too, on the oldest open report of that thing
+--   staff_person(user)  as 86, the reports about a person read by target_owner_id (E-004),
+--                     with their state, reason and details
+--
+-- The ban (design K12; A-074, A-075, B-062). The session is not revoked and nothing about the
+-- objection (85), the data download or the deletion changes: a closed account still reads
+-- why, objects, downloads and leaves. What changes is that a ban can be taken back whole,
+-- as in the sister app:
+--   staff_ban         as 52, but what it hides it remembers (ban_hidden): the comments and
+--                     posts it hides come back when the ban is lifted. Upcoming sparks are
+--                     no longer deleted: a closed host is out of everyone’s reach already
+--                     (reachable, 57), so the sparks are invisible while the ban stands and
+--                     back after it. Pending friend requests the person sent are no longer
+--                     deleted (B-062); the friends lists not showing a closed requester is
+--                     packet P3’s (istekler/P5.md). Open reports about the person are closed
+--                     with the account, as before (E-069), now with a resolution.
+--   staff_unban       as 86 (an admin’s ban is lifted by an admin), and what the ban hid is
+--                     shown again. Something the staff removed on a report stays removed.
+--   staff_verify(user, on)   new: an admin sets or lifts the verified mark of 122 (A-010).
+--   staff_comments    as 42, less 128’s placeholders (removed_at).
+--
+-- A direct message the staff remove: when dm_messages has the unsent columns of 125, the
+-- line is emptied and marked unsent_by "staff" (the other side sees a trace) instead of
+-- deleted; without them it is deleted as before (asked by P4, C-057/C-079).
+--
+-- The staff and other people’s words (A-035, K8): the staff may clear a person’s name, handle,
+-- bio and about, never write them. guard_staff_words stands on profiles for every road (the
+-- admin’s table write of 02 included). staff_clear_name(user) clears a name (E-043).
+
+-- ------------------------------------------------------------ the audit
+
+alter table public.staff_log add column if not exists report_id    bigint;
+alter table public.staff_log add column if not exists prior_status text;
+alter table public.staff_log add column if not exists final_status text;
+alter table public.staff_log add column if not exists result       text;
+alter table public.staff_log add column if not exists outcome      jsonb;
+alter table public.staff_log add column if not exists error        text;
+alter table public.staff_log drop constraint if exists staff_log_result_known;
+alter table public.staff_log add constraint staff_log_result_known check (result is null or result in ('SUCCESS', 'FAILED'));
+create index if not exists staff_log_report on public.staff_log (report_id, at desc) where report_id is not null;
+
+create or replace function public.staff_audit(p_report bigint default null, p_limit int default 100)
+returns table (id bigint, at timestamptz, who text, report_id bigint, action text, target text, target_id text, note text,
+               prior_status text, final_status text, result text, outcome jsonb, error text)
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+begin
+  perform public.need_staff();
+  return query
+    select l.id, l.at, coalesce(p.handle, p.display_name, 'gone'), l.report_id, l.action, l.target, l.target_id, l.note,
+           l.prior_status, l.final_status, l.result, l.outcome, l.error
+    from public.staff_log l left join public.profiles p on p.id = l.actor_id
+    where l.report_id is not null and (p_report is null or l.report_id = p_report)
+    order by l.at desc, l.id desc
+    limit greatest(1, least(coalesce(p_limit, 100), 500));
+end;
+$$;
+revoke execute on function public.staff_audit(bigint, int) from public, anon;
+grant execute on function public.staff_audit(bigint, int) to authenticated;
+
+-- ------------------------------------------------------------ what a ban hides
+
+create table if not exists public.ban_hidden (
+  user_id  uuid not null references public.profiles (id) on delete cascade,
+  kind     text not null check (kind in ('comment', 'post')),
+  id       uuid not null,
+  at       timestamptz not null default now(),
+  primary key (kind, id)
+);
+create index if not exists ban_hidden_user on public.ban_hidden (user_id);
+alter table public.ban_hidden enable row level security;
+revoke all on public.ban_hidden from public, anon, authenticated;
+
+-- ------------------------------------------------------------ taking a thing away
+
+-- The remove branch of 51/68/70/84/110, in one place. Internal: the gate calls it.
+create or replace function public.moderate_remove(p_kind text, p_target text)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if p_kind = 'comment' then
+    update public.comments set is_hidden = true where id::text = p_target;
+    -- removed on a report, it stays away when a ban on its author is lifted
+    delete from public.ban_hidden where kind = 'comment' and id::text = p_target;
+  elsif p_kind = 'room_post' then
+    delete from public.room_posts where id::text = p_target;
+  elsif p_kind = 'group_message' then
+    delete from public.group_messages where id::text = p_target;
+  elsif p_kind = 'dm_message' then
+    -- with the columns of 125 the line stays as a trace the other side sees ("removed by the
+    -- staff"); without them it is deleted, as in 110
+    if exists (select 1 from information_schema.columns
+                where table_schema = 'public' and table_name = 'dm_messages' and column_name = 'unsent_by') then
+      execute format('update public.dm_messages set body = %L, unsent_at = now(), unsent_by = %L%s where id::text = $1',
+                     '', 'staff',
+                     case when exists (select 1 from information_schema.columns
+                                        where table_schema = 'public' and table_name = 'dm_messages' and column_name = 'event_id')
+                          then ', event_id = null' else '' end)
+        using p_target;
+    else
+      delete from public.dm_messages where id::text = p_target;
+    end if;
+  elsif p_kind = 'spark' then
+    delete from public.sparks where id::text = p_target;
+  elsif p_kind = 'group' then
+    delete from public.groups where id::text = p_target;
+  elsif p_kind = 'post_comment' then
+    execute 'update public.post_comments set is_hidden = true where id::text = $1' using p_target;
+  elsif p_kind = 'profile' then
+    update public.profiles set bio = null, about = null where id::text = p_target;
+    delete from public.profile_links where user_id::text = p_target;
+    delete from public.profile_photos where user_id::text = p_target;
+  else
+    raise exception 'which kind?';
+  end if;
+end;
+$$;
+revoke execute on function public.moderate_remove(text, text) from public, anon, authenticated;
+
+-- ------------------------------------------------------------ the ban
+
+create or replace function public.staff_ban(p_user uuid, p_reason text)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me uuid := auth.uid();
+  p  public.profiles%rowtype;
+begin
+  perform public.need_staff();
+  select * into p from public.profiles where id = p_user;
+  if p.id is null or coalesce(to_jsonb(p) ->> 'status', 'ACTIVE') = 'DELETED' then raise exception 'no such person'; end if;
+  if p.id = me then raise exception 'not yourself'; end if;
+  if p.is_admin or p.account_type in ('admin', 'community_manager') then
+    raise exception 'staff cannot be banned; take the role first';
+  end if;
+  perform set_config('afterhours.ban', 'on', true);
+  update public.profiles
+     set banned_at = coalesce(banned_at, now()), banned_reason = left(nullif(btrim(p_reason), ''), 300), banned_by = me
+   where id = p_user;
+  perform set_config('afterhours.ban', '', true);
+  -- hidden while closed, remembered so that lifting the ban shows it again
+  insert into public.ban_hidden (user_id, kind, id)
+  select p_user, 'comment', c.id from public.comments c where c.author_id = p_user and not c.is_hidden
+  on conflict do nothing;
+  update public.comments set is_hidden = true where author_id = p_user and not is_hidden;
+  insert into public.ban_hidden (user_id, kind, id)
+  select p_user, 'post', x.id from public.posts x where x.author_id = p_user and not x.is_hidden
+  on conflict do nothing;
+  update public.posts set is_hidden = true where author_id = p_user and not is_hidden;
+  -- open reports about the person close with the account (E-069)
+  update public.reports r
+     set status = 'RESOLVED',
+         resolution = jsonb_build_object('action', 'SUSPEND_USER', 'note', left(nullif(btrim(p_reason), ''), 1000),
+                                         'guardianId', me, 'outcome', 'closed with the account'),
+         resolved_at = now(), resolved_by = me
+   where r.status in ('PENDING', 'IN_REVIEW')
+     and coalesce(r.target_owner_id, public.report_author_any(r.kind, r.target)) = p_user;
+  perform public.staff_note('ban', 'person', p_user::text, p_reason);
+end;
+$$;
+revoke execute on function public.staff_ban(uuid, text) from public, anon;
+grant execute on function public.staff_ban(uuid, text) to authenticated;
+
+create or replace function public.staff_unban(p_user uuid)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  by_admin boolean;
+begin
+  perform public.need_staff();
+  select coalesce(b.is_admin or b.account_type = 'admin', false) into by_admin
+    from public.profiles p left join public.profiles b on b.id = p.banned_by
+   where p.id = p_user;
+  if coalesce(by_admin, false) and not coalesce(public.is_admin(), false) then
+    raise exception 'an admin closed this account; only an admin opens it' using errcode = '42501';
+  end if;
+  perform set_config('afterhours.ban', 'on', true);
+  update public.profiles set banned_at = null, banned_reason = null, banned_by = null where id = p_user;
+  perform set_config('afterhours.ban', '', true);
+  -- what the ban hid comes back (A-074)
+  update public.comments c set is_hidden = false
+    from public.ban_hidden h
+   where h.user_id = p_user and h.kind = 'comment' and h.id = c.id and c.is_hidden;
+  update public.posts x set is_hidden = false
+    from public.ban_hidden h
+   where h.user_id = p_user and h.kind = 'post' and h.id = x.id and x.is_hidden;
+  delete from public.ban_hidden where user_id = p_user;
+  perform public.staff_note('unban', 'person', p_user::text, null);
+end;
+$$;
+revoke execute on function public.staff_unban(uuid) from public, anon;
+grant execute on function public.staff_unban(uuid) to authenticated;
+
+-- ------------------------------------------------------------ the gate
+
+create or replace function public.moderate_report_run(p_report bigint, p_action text, p_note text, p_also_remove boolean)
+returns table (report_id bigint, status text, result text, error text)
+language plpgsql
+security definer
+set search_path = public
+as $$
+#variable_conflict use_column
+declare
+  me       uuid := auth.uid();
+  r        public.reports%rowtype;
+  act      text := upper(btrim(coalesce(p_action, '')));
+  why      text := nullif(btrim(coalesce(p_note, '')), '');
+  prior    text;
+  fin    text;
+  own    uuid;
+  ok       boolean := true;
+  err      text;
+  done     jsonb := '{}'::jsonb;
+  sibs     bigint[];
+  said     text;
+  who      record;
+begin
+  perform public.need_staff();
+  if act not in ('DISMISS', 'RESOLVE', 'REMOVE_CONTENT', 'SUSPEND_USER', 'UNSUSPEND_USER') then
+    raise exception 'which action?' using errcode = '22023';
+  end if;
+  if length(coalesce(why, '')) > 1000 then
+    raise exception 'at most 1000 characters' using errcode = '22001';
+  end if;
+
+  select * into r from public.reports x where x.id = p_report for update;
+  if r.id is null then raise exception 'no such report'; end if;
+  prior := r.status;
+  if prior in ('RESOLVED', 'DISMISSED') and act <> 'UNSUSPEND_USER' then
+    raise exception 'already decided';
+  end if;
+  if prior = 'IN_REVIEW' and r.processing_by is distinct from me
+     and r.processing_at > now() - interval '5 minutes' then
+    raise exception 'another staff member is handling this report' using errcode = '55P03';
+  end if;
+  own := coalesce(r.target_owner_id, public.report_author_any(r.kind, r.target));
+
+  -- the open reports on the same thing go with this one
+  select array_agg(x.id) into sibs from public.reports x
+   where x.kind = r.kind and x.target = r.target and x.status in ('PENDING', 'IN_REVIEW');
+  sibs := coalesce(sibs, array[]::bigint[]);
+  if prior in ('PENDING', 'IN_REVIEW') then
+    update public.reports x
+       set status = 'IN_REVIEW', processing_action = act, processing_by = me, processing_at = now()
+     where x.id = r.id;
+  end if;
+
+  -- what the decision does; a failure rolls back here and is kept below
+  begin
+    if act = 'REMOVE_CONTENT' or coalesce(p_also_remove, false) then
+      perform public.moderate_remove(r.kind, r.target);
+      done := done || jsonb_build_object('removed', true);
+    end if;
+    if act = 'SUSPEND_USER' then
+      if own is null then raise exception 'nobody to suspend'; end if;
+      perform public.staff_ban(own, coalesce(why, 'report: ' || r.kind));
+      done := done || jsonb_build_object('suspended', true);
+    elsif act = 'UNSUSPEND_USER' then
+      if own is null then raise exception 'nobody to open'; end if;
+      perform public.staff_unban(own);
+      done := done || jsonb_build_object('unsuspended', true);
+    end if;
+  exception when others then
+    ok := false;
+    err := left(sqlerrm, 500);
+    done := '{}'::jsonb;
+  end;
+
+  fin := case when not ok or prior in ('RESOLVED', 'DISMISSED') then prior
+                when act = 'DISMISS' then 'DISMISSED'
+                else 'RESOLVED' end;
+  said := case act when 'DISMISS' then 'kept' when 'RESOLVE' then 'no action'
+                   when 'REMOVE_CONTENT' then 'removed'
+                   when 'SUSPEND_USER' then case when coalesce(p_also_remove, false) then 'removed and suspended' else 'suspended' end
+                   else 'unsuspended' end;
+
+  -- the audit line first, whatever happened
+  insert into public.staff_log (actor_id, action, target, target_id, note, report_id, prior_status, final_status, result, outcome, error)
+  values (me, act, 'report:' || r.kind, r.target, why, r.id, prior, fin,
+          case when ok then 'SUCCESS' else 'FAILED' end,
+          case when ok then done || jsonb_build_object('outcome', said) else null end, err);
+
+  if not ok then
+    update public.reports x
+       set status = prior,
+           processing_action = null,
+           processing_by = case when prior = 'IN_REVIEW' then r.processing_by end,
+           processing_at = case when prior = 'IN_REVIEW' then r.processing_at end,
+           last_action_error = err
+     where x.id = r.id;
+  elsif prior in ('PENDING', 'IN_REVIEW') then
+    for who in select distinct x.reporter_id from public.reports x
+                where x.id = any (sibs) and x.reporter_id is not null and x.reason <> 'filter' loop
+      perform public.notice(who.reporter_id,
+                            case when act in ('REMOVE_CONTENT', 'SUSPEND_USER') then 'report_removed' else 'report_kept' end,
+                            jsonb_build_object('what', r.kind));
+    end loop;
+    update public.reports x
+       set status = fin,
+           resolution = jsonb_build_object('action', act, 'note', why, 'guardianId', me, 'outcome', said),
+           resolved_at = now(), resolved_by = me, last_action_error = null
+     where x.id = any (sibs);
+    -- the staff’s own "new report" lines for these reports are read now (asked by P7; the
+    -- notifications table comes with 129, so it is looked up by name)
+    if to_regclass('public.notifications') is not null then
+      execute 'update public.notifications set read_at = now() where report_id = any ($1) and read_at is null' using sibs;
+    end if;
+  end if;
+
+  return query select r.id, fin, case when ok then 'SUCCESS' else 'FAILED' end, err;
+end;
+$$;
+revoke execute on function public.moderate_report_run(bigint, text, text, boolean) from public, anon, authenticated;
+
+create or replace function public.moderate_report(p_report bigint, p_action text, p_note text default null)
+returns table (report_id bigint, status text, result text, error text)
+language sql
+security definer
+set search_path = public
+as $$
+  select * from public.moderate_report_run(p_report, p_action, p_note, false);
+$$;
+revoke execute on function public.moderate_report(bigint, text, text) from public, anon;
+grant execute on function public.moderate_report(bigint, text, text) to authenticated;
+
+create or replace function public.staff_report_claim(p_report bigint)
+returns text
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me uuid := auth.uid();
+  r  public.reports%rowtype;
+begin
+  perform public.need_staff();
+  select * into r from public.reports x where x.id = p_report for update;
+  if r.id is null then raise exception 'no such report'; end if;
+  if r.status in ('RESOLVED', 'DISMISSED') then return r.status; end if;
+  if r.status = 'IN_REVIEW' and r.processing_by is distinct from me
+     and r.processing_at > now() - interval '5 minutes' then
+    raise exception 'another staff member is handling this report' using errcode = '55P03';
+  end if;
+  update public.reports x
+     set status = 'IN_REVIEW', processing_action = null, processing_by = me, processing_at = now()
+   where x.id = r.id;
+  return 'IN_REVIEW';
+end;
+$$;
+revoke execute on function public.staff_report_claim(bigint) from public, anon;
+grant execute on function public.staff_report_claim(bigint) to authenticated;
+
+-- ------------------------------------------------------------ the older calls, through the gate
+
+create or replace function public.staff_report_settle(p_kind text, p_target text, p_remove boolean)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  rid  bigint;
+  res  record;
+begin
+  perform public.need_staff();
+  select x.id into rid from public.reports x
+   where x.kind = p_kind and x.target = p_target and x.status in ('PENDING', 'IN_REVIEW')
+   order by x.created_at, x.id limit 1;
+  if rid is null then
+    -- nothing open (settled twice, or no report at all): as before 127, the thing is still
+    -- removed when asked and the step is written down; nobody is told twice
+    if coalesce(p_remove, false) then perform public.moderate_remove(p_kind, p_target); end if;
+    perform public.staff_note(case when coalesce(p_remove, false) then 'remove' else 'keep' end, 'report:' || p_kind, p_target, null);
+    return;
+  end if;
+  select * into res from public.moderate_report_run(rid, case when coalesce(p_remove, false) then 'REMOVE_CONTENT' else 'DISMISS' end, null, false);
+  if res.result = 'FAILED' then raise exception '%', res.error; end if;
+end;
+$$;
+revoke execute on function public.staff_report_settle(text, text, boolean) from public, anon;
+grant execute on function public.staff_report_settle(text, text, boolean) to authenticated;
+
+create or replace function public.staff_ban_author(p_kind text, p_target text, p_reason text)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  rid  bigint;
+  res  record;
+  who  uuid;
+begin
+  perform public.need_staff();
+  who := public.report_author_any(p_kind, p_target);
+  if who is null then raise exception 'nobody to ban'; end if;
+  select x.id into rid from public.reports x
+   where x.kind = p_kind and x.target = p_target and x.status in ('PENDING', 'IN_REVIEW')
+   order by x.created_at, x.id limit 1;
+  if rid is null then
+    -- nothing open: as before 127, remove the thing and close the account
+    perform public.moderate_remove(p_kind, p_target);
+    perform public.staff_note('remove', 'report:' || p_kind, p_target, null);
+    perform public.staff_ban(who, coalesce(nullif(btrim(p_reason), ''), 'report: ' || p_kind));
+    return;
+  end if;
+  select * into res from public.moderate_report_run(rid, 'SUSPEND_USER',
+                                                    coalesce(nullif(btrim(p_reason), ''), 'report: ' || p_kind), true);
+  if res.result = 'FAILED' then raise exception '%', res.error; end if;
+end;
+$$;
+revoke execute on function public.staff_ban_author(text, text, text) from public, anon;
+grant execute on function public.staff_ban_author(text, text, text) to authenticated;
+
+-- ------------------------------------------------------------ what the staff read
+
+-- An owner’s state as the sister app names it; DELETED when nobody is behind the thing.
+create or replace function public.owner_status(p_user uuid)
+returns text
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select coalesce((select case when p.banned_at is not null then 'SUSPENDED'
+                               else coalesce(to_jsonb(p) ->> 'status', 'ACTIVE') end
+                     from public.profiles p where p.id = p_user), 'DELETED');
+$$;
+revoke execute on function public.owner_status(uuid) from public, anon, authenticated;
+
+create or replace function public.staff_reports()
+returns table (kind text, target text, preview text, author text, reports int, reasons text[], first_at timestamptz)
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+begin
+  perform public.need_staff();
+  return query
+    with open as (
+      select r.kind, r.target, count(*)::int as n,
+             array_remove(array_agg(public.report_reason_text(r.reason, r.details) order by r.created_at, r.id), null) as why,
+             min(r.created_at) as first_at,
+             (array_agg(r.snapshot order by r.created_at, r.id))[1] as snap,
+             (array_agg(r.target_owner_id order by r.created_at, r.id))[1] as own
+      from public.reports r where r.status in ('PENDING', 'IN_REVIEW')
+      group by r.kind, r.target
+    )
+    select o.kind, o.target,
+           coalesce(case o.kind
+             when 'comment'       then (select c.body from public.comments c where c.id::text = o.target)
+             when 'room_post'     then (select x.body from public.room_posts x where x.id::text = o.target)
+             when 'group_message' then (select x.body from public.group_messages x where x.id::text = o.target)
+             when 'profile'       then (select concat_ws(' · ', p.display_name, p.bio, p.about) from public.profiles p where p.id::text = o.target)
+             when 'group'         then (select g.name from public.groups g where g.id::text = o.target)
+             when 'spark'         then (select concat_ws(' · ', s.title, s.place) from public.sparks s where s.id::text = o.target)
+             when 'post_comment'  then public.post_comment_body(o.target)
+             when 'dm_message'    then (select x.body from public.dm_messages x where x.id::text = o.target)
+           end, o.snap ->> 'text'),
+           coalesce((select coalesce(p.handle, p.display_name) from public.profiles p
+                      where p.id = coalesce(o.own, public.report_author_any(o.kind, o.target))), o.snap ->> 'author'),
+           o.n, o.why, o.first_at
+    from open o
+    order by o.n desc, o.first_at;
+end;
+$$;
+revoke execute on function public.staff_reports() from public, anon;
+grant execute on function public.staff_reports() to authenticated;
+
+create or replace function public.staff_report_list(p_view text default 'OPEN', p_limit int default 100)
+returns table (id bigint, type text, kind text, target text, context_id text, parent_id text, target_name text,
+               owner text, owner_status text, reason text, details text, evidence jsonb, preview text,
+               status text, resolution jsonb, created_at timestamptz, updated_at timestamptz,
+               resolved_at timestamptz, resolved_by text, in_review_by text)
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  v text := upper(coalesce(p_view, 'OPEN'));
+begin
+  perform public.need_staff();
+  if v not in ('OPEN', 'CLOSED', 'ALL') then raise exception 'which view?' using errcode = '22023'; end if;
+  return query
+    select r.id, r.type, r.kind, r.target, r.context_id, r.parent_id, r.target_name,
+           coalesce((select coalesce(p.handle, p.display_name) from public.profiles p where p.id = r.target_owner_id),
+                    r.snapshot ->> 'author'),
+           case when r.target_owner_id is null and coalesce((r.snapshot ->> 'deleted_account')::boolean, false) then 'DELETED'
+                else public.owner_status(coalesce(r.target_owner_id, public.report_author_any(r.kind, r.target))) end,
+           r.reason, r.details, r.evidence, r.snapshot ->> 'text',
+           r.status, r.resolution, r.created_at, r.updated_at, r.resolved_at,
+           (select coalesce(p.handle, p.display_name) from public.profiles p where p.id = r.resolved_by),
+           case when r.status = 'IN_REVIEW' and r.processing_at > now() - interval '5 minutes'
+                then (select coalesce(p.handle, p.display_name) from public.profiles p where p.id = r.processing_by) end
+    from public.reports r
+    where (v = 'ALL'
+           or (v = 'OPEN' and r.status in ('PENDING', 'IN_REVIEW'))
+           or (v = 'CLOSED' and r.status in ('RESOLVED', 'DISMISSED')))
+    order by r.created_at desc, r.id desc
+    limit greatest(1, least(coalesce(p_limit, 100), 100));
+end;
+$$;
+revoke execute on function public.staff_report_list(text, int) from public, anon;
+grant execute on function public.staff_report_list(text, int) to authenticated;
+
+-- As 86, the reports about a person read by their owner column (with the copy of 84 for
+-- rows older than it), each with its state.
+create or replace function public.staff_person(p_user uuid)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  out jsonb;
+begin
+  perform public.need_staff();
+  select jsonb_build_object(
+    'who', (select jsonb_build_object('id', p.id, 'handle', p.handle, 'name', p.display_name, 'role',
+                     case when p.is_admin then 'admin' else p.account_type end, 'created_at', p.created_at,
+                     'banned_at', p.banned_at, 'banned_reason', p.banned_reason,
+                     'banned_by', (select coalesce(b.handle, b.display_name) from public.profiles b where b.id = p.banned_by),
+                     'banned_by_admin', (select coalesce(b.is_admin or b.account_type = 'admin', false) from public.profiles b where b.id = p.banned_by),
+                     'status', public.owner_status(p.id))
+            from public.profiles p where p.id = p_user),
+    'reports_about', coalesce((select jsonb_agg(jsonb_build_object('id', r.id, 'kind', r.kind, 'type', r.type, 'target', r.target,
+                                 'text', r.snapshot ->> 'text', 'reason', r.reason, 'details', r.details,
+                                 'handled', r.handled, 'status', r.status, 'resolution', r.resolution, 'at', r.created_at)
+                                 order by r.created_at desc)
+            from public.reports r
+            where r.target_owner_id = p_user or (r.snapshot ->> 'author_id') = p_user::text), '[]'::jsonb),
+    'reports_made', coalesce((select jsonb_agg(jsonb_build_object('kind', r.kind, 'reason', r.reason, 'handled', r.handled,
+                                 'status', r.status, 'at', r.created_at) order by r.created_at desc)
+            from public.reports r where r.reporter_id = p_user and r.reason <> 'filter'), '[]'::jsonb),
+    'appeals', coalesce((select jsonb_agg(jsonb_build_object('body', a.body, 'outcome', a.outcome, 'at', a.created_at, 'settled_at', a.settled_at) order by a.created_at desc)
+            from public.appeals a where a.user_id = p_user), '[]'::jsonb),
+    'log', coalesce((select jsonb_agg(jsonb_build_object('action', l.action, 'note', l.note, 'at', l.at,
+                                 'by', (select coalesce(x.handle, x.display_name) from public.profiles x where x.id = l.actor_id)) order by l.at desc)
+            from public.staff_log l where l.target = 'person' and l.target_id = p_user::text), '[]'::jsonb)
+  ) into out;
+  return out;
+end;
+$$;
+revoke execute on function public.staff_person(uuid) from public, anon;
+grant execute on function public.staff_person(uuid) to authenticated;
+
+-- ------------------------------------------------------------ other people’s words
+
+create or replace function public.guard_staff_words()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if auth.uid() is null or new.id = auth.uid() or not coalesce(public.is_staff(), false) then
+    return new;
+  end if;
+  if (new.handle is distinct from old.handle and new.handle is not null)
+     or (new.display_name is distinct from old.display_name and new.display_name is not null)
+     or (new.bio is distinct from old.bio and new.bio is not null)
+     or (new.about is distinct from old.about and new.about is not null) then
+    raise exception 'the staff clear words; they do not write them' using errcode = '42501';
+  end if;
+  return new;
+end;
+$$;
+revoke execute on function public.guard_staff_words() from public, anon, authenticated;
+drop trigger if exists guard_staff_words on public.profiles;
+create trigger guard_staff_words before update on public.profiles
+  for each row execute function public.guard_staff_words();
+
+create or replace function public.staff_clear_name(p_user uuid)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  perform public.need_staff();
+  if p_user = auth.uid() then raise exception 'not yourself'; end if;
+  update public.profiles set display_name = null where id = p_user;
+  if not found then raise exception 'no such person'; end if;
+  perform public.staff_note('clear name', 'person', p_user::text, null);
+end;
+$$;
+revoke execute on function public.staff_clear_name(uuid) from public, anon;
+grant execute on function public.staff_clear_name(uuid) to authenticated;
+
+-- The staff’s list of recent comments (42), less the placeholders 128 leaves where a comment
+-- with replies was taken down (asked by P6): "removed" with no author is not a comment to read.
+create or replace function public.staff_comments(p_limit int default 60)
+returns table (id uuid, body text, author text, night text, night_slug text, is_hidden boolean, created_at timestamptz)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select m.id, m.body, coalesce(p.display_name, m.author_name), e.title, e.slug, m.is_hidden, m.created_at
+  from public.comments m
+  join public.events e on e.id = m.event_id
+  left join public.profiles p on p.id = m.author_id
+  where public.is_staff()
+    and to_jsonb(m) ->> 'removed_at' is null
+  order by m.created_at desc
+  limit greatest(1, least(coalesce(p_limit, 60), 300));
+$$;
+revoke execute on function public.staff_comments(int) from public, anon;
+grant execute on function public.staff_comments(int) to authenticated;
+
+-- The verified mark (A-010, asked by P2): only an admin sets or lifts it, and the step is
+-- written down. The column comes with 122; without it the call says so and changes nothing.
+create or replace function public.staff_verify(p_user uuid, p_on boolean)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  n int;
+begin
+  perform public.need_admin();
+  if p_on is null then raise exception 'on or off?' using errcode = '22023'; end if;
+  if not exists (select 1 from information_schema.columns
+                  where table_schema = 'public' and table_name = 'profiles' and column_name = 'is_verified') then
+    raise exception 'the verified mark is not there yet' using errcode = '0A000';
+  end if;
+  execute 'update public.profiles set is_verified = $2 where id = $1'
+             || ' and coalesce(to_jsonb(profiles) ->> ''status'', ''ACTIVE'') <> ''DELETED'''
+    using p_user, p_on;
+  get diagnostics n = row_count;
+  if n = 0 then raise exception 'no such person'; end if;
+  perform public.staff_note(case when p_on then 'verify' else 'unverify' end, 'person', p_user::text, null);
+end;
+$$;
+revoke execute on function public.staff_verify(uuid, boolean) from public, anon;
+grant execute on function public.staff_verify(uuid, boolean) to authenticated;
+
+do $$ begin
+  if to_regprocedure('public.migration_done(text, text)') is not null then
+    perform public.migration_done('127_moderation.sql', 'a54353bff540b837e6be29a5193924b8c01f3e2834c1b2fe0086e1816a1eeaa2');
+  elsif to_regprocedure('public.migration_done(text)') is not null then
+    perform public.migration_done('127_moderation.sql');
+  end if;
+end $$;
+
+
+-- ============================================================
+--  A COMMENT — FIFTEEN MINUTES TO CHANGE, A PLACEHOLDER KEEPS THE REPLIES   (128_comments.sql)
+-- ============================================================
+
+-- afterhours — a comment, the KULA way (128, after 01, 02, 06, 12, 26, 37, 52, 54, 65, 70, 109, 111)
+--
+-- Beforehours comments get the rules KULA has for the words of a person (owner 05.12.2026,
+-- design K5, K7, K9; research note F, D-028):
+--
+--   reply to a blocked person   a reply under a topic whose author blocked you, or whom
+--                               you blocked, is refused. The refusal says the same as a
+--                               reply to a removed or hidden topic: this comment takes no
+--                               replies. It never says block.
+--   a guest writes nothing      a guest session reads, it does not write (insert or edit):
+--                               make an account first.
+--   15 minutes to change it     only the author changes the words, and only in the first
+--                               15 minutes, by the clock of the server. The staff hide,
+--                               they do not rewrite.
+--   edited                      a new column; true once the words changed. No time is
+--                               kept and the old words are not kept either.
+--   a topic goes, replies stay  the author (or an admin) deletes a topic that has replies:
+--                               the row stays as a placeholder (no words: the body is the
+--                               word removed and reads empty; no author; removed_at set) so the replies of other people stay where
+--                               they were. Without replies it is deleted as before. The
+--                               delete of the app and the site still works: a trigger turns
+--                               it into the placeholder. When the last reply under a
+--                               placeholder goes, the placeholder goes too.
+--   hidden topic, kept replies  a topic hidden by the staff comes to the reader as the same
+--                               placeholder (no words, no name) when a reply under it is
+--                               still there for that reader; the replies stay readable.
+--   a deleted account           its words go: a comment with replies becomes the
+--                               placeholder, every other comment is deleted. Until now the
+--                               words stayed, signed someone. Every path that empties the
+--                               author (delete_account, guests_prune, guest_merge, the
+--                               foreign key itself) ends the same way, by the trigger.
+--                               Rows an earlier deletion left as someone stay as they are
+--                               (see the end of the file).
+--   the count                   my_comment_count() counts your comments the way you see
+--                               them in comments_public (profile_me may use it).
+--
+-- Kept as it was (K5): two people with a block between them do not read each other. Two
+-- levels deep. No heart, no mention, no thread mute, no push to the others in a thread.
+--
+-- comments_public keeps its eight columns in their order (it cannot grow: see below) and
+-- shows the new rows. comments_read is the same view with two more columns at the end:
+--   edited       boolean   the words were changed by the author
+--   is_removed   boolean   a placeholder: body reads empty, author is null
+-- An old reader (the site, an old app) sees a placeholder as an empty comment of someone,
+-- with the replies under it. In both views only a placeholder has an empty body.
+
+-- ------------------------------------------------------------ the columns
+
+alter table public.comments add column if not exists edited     boolean not null default false;
+alter table public.comments add column if not exists removed_at timestamptz;
+
+-- A placeholder keeps none of the words: its body is the one word removed (the length
+-- checks of 01 stay as they are, so a second paste of 01 still finds every row valid), and
+-- comments_public and comments_read hand it out as an empty body. It has no author.
+alter table public.comments drop constraint if exists comments_removed_word;
+alter table public.comments add constraint comments_removed_word
+  check (removed_at is null or body = 'removed');
+
+alter table public.comments drop constraint if exists comments_author_var;
+alter table public.comments add constraint comments_author_var
+  check (author_id is not null or author_name is not null or removed_at is not null);
+
+create index if not exists comments_removed_idx on public.comments (parent_id) where removed_at is not null;
+create index if not exists comments_hidden_topics_idx on public.comments (event_id) where is_hidden and parent_id is null;
+
+-- ------------------------------------------------------------ writing (insert)
+
+-- Runs after comments_depth (triggers fire by name): a third level is refused first.
+-- The service role and the seed tools (no auth.uid()) are not asked, as with terms_gate.
+create or replace function public.comments_gate()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me     uuid := auth.uid();
+  parent record;
+begin
+  if me is null then
+    return new;
+  end if;
+  if public.is_guest() then
+    raise exception 'make an account first' using errcode = '42501';
+  end if;
+  if new.parent_id is not null then
+    select c.author_id, c.is_hidden, c.removed_at into parent
+      from public.comments c where c.id = new.parent_id;
+    -- one sentence for every reason: gone, removed, hidden, or a block either way
+    if not found
+       or parent.is_hidden
+       or parent.removed_at is not null
+       or (parent.author_id is not null and parent.author_id <> me
+           and not public.reachable(me, parent.author_id)) then
+      raise exception 'this comment takes no replies' using errcode = '42501';
+    end if;
+  end if;
+  new.edited := false;
+  new.removed_at := null;
+  return new;
+end;
+$$;
+revoke execute on function public.comments_gate() from public, anon, authenticated;
+
+drop trigger if exists comments_gate on public.comments;
+create trigger comments_gate
+  before insert on public.comments
+  for each row execute function public.comments_gate();
+
+-- ------------------------------------------------------------ changing (update)
+
+-- Two kinds of update reach a comment:
+--   the words change          only the author, only in the first 15 minutes, never a guest;
+--                             edited turns true. The service role is not asked.
+--   it becomes a placeholder  removed_at is set (comments_keep_replies, below) or the
+--                             author is emptied (an account going away). The words, the
+--                             name and the author go; the row stays for its replies, and
+--                             comments_tidy deletes it at the end of the statement when
+--                             nothing hangs under it.
+-- A placeholder never comes back: its words and author stay empty.
+-- Fires before guard_banned and terms_gate_edit (by name), so by the time terms_gate looks
+-- at a placeholder, nobody is its author any more.
+create or replace function public.comments_edit()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me uuid := auth.uid();
+begin
+  if old.removed_at is null
+     and (new.removed_at is not null or (old.author_id is not null and new.author_id is null)) then
+    new.body        := 'removed';
+    new.author_id   := null;
+    new.author_name := null;
+    new.edited      := false;
+    new.removed_at  := coalesce(new.removed_at, now());
+    return new;
+  end if;
+
+  if old.removed_at is not null then
+    if new.body is distinct from old.body or new.author_id is distinct from old.author_id
+       or new.author_name is distinct from old.author_name or new.removed_at is null then
+      raise exception 'this comment was removed' using errcode = '42501';
+    end if;
+    return new;
+  end if;
+
+  if new.body is distinct from old.body then
+    if me is not null then
+      if public.is_guest() then
+        raise exception 'make an account first' using errcode = '42501';
+      end if;
+      if old.author_id is distinct from me then
+        raise exception 'only the author changes a comment' using errcode = '42501';
+      end if;
+      if now() > old.created_at + interval '15 minutes' then
+        raise exception 'a comment can be changed for 15 minutes' using errcode = '42501';
+      end if;
+    end if;
+    new.edited := true;
+  else
+    new.edited := old.edited;
+  end if;
+  return new;
+end;
+$$;
+revoke execute on function public.comments_edit() from public, anon, authenticated;
+
+drop trigger if exists comments_edit on public.comments;
+create trigger comments_edit
+  before update on public.comments
+  for each row execute function public.comments_edit();
+
+-- ------------------------------------------------------------ deleting
+
+-- A topic with replies under it is not deleted: it becomes the placeholder and the delete
+-- of that row is skipped. Everything else is deleted as before. The one exception is the
+-- night itself going away (events cascade): then the row goes, and the replies with it.
+create or replace function public.comments_keep_replies()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if old.parent_id is not null
+     or not exists (select 1 from public.comments r where r.parent_id = old.id)
+     or not exists (select 1 from public.events e where e.id = old.event_id) then
+    return old;
+  end if;
+  if old.removed_at is null then
+    update public.comments set removed_at = now() where id = old.id;
+  end if;
+  return null;
+end;
+$$;
+revoke execute on function public.comments_keep_replies() from public, anon, authenticated;
+
+drop trigger if exists comments_keep_replies on public.comments;
+create trigger comments_keep_replies
+  before delete on public.comments
+  for each row execute function public.comments_keep_replies();
+
+-- At the end of a statement: a reply that became a placeholder has nothing under it and
+-- goes; a topic placeholder with no reply left goes. The deletes here fire the delete
+-- tidy again, which looks only at the parents of what it just deleted.
+create or replace function public.comments_tidy_update()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if exists (select 1 from changed c where c.removed_at is not null) then
+    delete from public.comments c
+     using changed x
+     where c.id = x.id and c.removed_at is not null and c.parent_id is not null;
+    delete from public.comments c
+     using changed x
+     where c.id = x.id and c.removed_at is not null and c.parent_id is null
+       and not exists (select 1 from public.comments r where r.parent_id = c.id);
+  end if;
+  return null;
+end;
+$$;
+revoke execute on function public.comments_tidy_update() from public, anon, authenticated;
+
+create or replace function public.comments_tidy_delete()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if exists (select 1 from gone g where g.parent_id is not null) then
+    delete from public.comments c
+     where c.id in (select g.parent_id from gone g where g.parent_id is not null)
+       and c.removed_at is not null
+       and not exists (select 1 from public.comments r where r.parent_id = c.id);
+  end if;
+  return null;
+end;
+$$;
+revoke execute on function public.comments_tidy_delete() from public, anon, authenticated;
+
+drop trigger if exists comments_tidy_update on public.comments;
+create trigger comments_tidy_update
+  after update on public.comments
+  referencing new table as changed
+  for each statement execute function public.comments_tidy_update();
+
+drop trigger if exists comments_tidy_delete on public.comments;
+create trigger comments_tidy_delete
+  after delete on public.comments
+  referencing old table as gone
+  for each statement execute function public.comments_tidy_delete();
+
+-- ------------------------------------------------------------ what the reader gets
+
+-- The hidden topics that still carry a reply this reader can read: id, night and time,
+-- nothing else. Definer, because the read rule of the table keeps hidden rows from
+-- everyone but the admin; it hands out no word and no name.
+create or replace function public.comment_holders()
+returns table (id uuid, event_id uuid, created_at timestamptz)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select t.id, t.event_id, t.created_at
+  from public.comments t
+  where t.is_hidden and t.parent_id is null
+    and not public.hidden_by_block(t.author_id)
+    and exists (select 1 from public.comments r
+                where r.parent_id = t.id and not r.is_hidden and r.removed_at is null
+                  and not public.hidden_by_block(r.author_id));
+$$;
+revoke execute on function public.comment_holders() from public;
+grant execute on function public.comment_holders() to anon, authenticated;
+
+-- comments_read: the eight columns of comments_public in the same order (06, 12, 70), two
+-- more at the end. A topic placeholder shows only while a reply under it is there for the
+-- reader (the table rule answers that inside the invoker view).
+--
+-- Why a second view and not two more columns on comments_public: the setup is pasted
+-- twice on purpose (setup.test, upgrade.test), and on the second paste 06, 12 and 70 run
+-- create or replace view comments_public with eight columns again; a view that had grown
+-- to ten cannot be narrowed back (cannot drop columns from view), and those files are
+-- applied and may not change. So comments_public keeps its eight columns and gets the new
+-- rows (placeholders, kept replies) through comments_read; a new reader that wants the two
+-- marks reads comments_read with the same filters.
+create or replace view public.comments_read
+with (security_invoker = true) as
+select
+  c.id,
+  c.event_id,
+  c.parent_id,
+  case when c.removed_at is null then c.body else '' end as body,
+  c.time_text,
+  c.created_at,
+  case when c.removed_at is null then public.author_name(c.author_id, c.author_name) end as author,
+  c.author_id is not null as is_real,
+  c.edited and c.removed_at is null as edited,
+  c.removed_at is not null as is_removed
+from public.comments c
+where not c.is_hidden
+  and not public.hidden_by_block(c.author_id)
+  and (c.removed_at is null
+       or exists (select 1 from public.comments r where r.parent_id = c.id))
+union all
+select h.id, h.event_id, null::uuid, ''::text, null::text, h.created_at, null::text, false, false, true
+from public.comment_holders() h;
+
+create or replace view public.comments_public
+with (security_invoker = true) as
+select r.id, r.event_id, r.parent_id, r.body, r.time_text, r.created_at, r.author, r.is_real
+from public.comments_read r;
+
+grant select on public.comments_read, public.comments_public to anon, authenticated;
+
+-- ------------------------------------------------------------ the count
+
+-- Your comments as you see them in comments_read: not hidden, not removed (a placeholder
+-- has no author), and not a reply under a topic that a block keeps from you.
+create or replace function public.my_comment_count()
+returns int
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select count(*)::int
+  from public.comments m
+  where m.author_id = auth.uid() and not m.is_hidden
+    and (m.parent_id is null
+         or not exists (select 1 from public.comments t
+                        where t.id = m.parent_id and public.hidden_by_block(t.author_id)));
+$$;
+revoke execute on function public.my_comment_count() from public, anon;
+grant execute on function public.my_comment_count() to authenticated;
+
+-- ------------------------------------------------------------ the rows left as someone
+
+-- Rows an earlier deletion left signed someone (author empty, author_name someone, no
+-- time_text) are NOT changed here: nothing in the table tells them apart from a row a tool
+-- wrote with that name (upgrade.test keeps one and expects it to survive a paste), and a
+-- delete on the live table cannot be taken back. Whether they follow the new rule is the
+-- owner to say; the one statement for it is in the report of this package (P6).
+
+do $$ begin
+  if to_regprocedure('public.migration_done(text, text)') is not null then
+    perform public.migration_done('128_comments.sql', '053dae367982968d92e042c31ddc439888866ac810b502a4aae7339c7cee168f');
+  elsif to_regprocedure('public.migration_done(text)') is not null then
+    perform public.migration_done('128_comments.sql');
+  end if;
+end $$;
+
+
+-- ============================================================
+--  A RECORD OF WHAT REACHED YOU   (129_notifications.sql)
+-- ============================================================
+
+-- afterhours — the bell: a record a member reads, under every push (129, after 26, 53, 57)
+--
+-- Until now there was only the push outbox, which nobody reads, and the narrow notices
+-- of 53 (what the staff did to your things). The sister app (KULA) works the other way
+-- round, and so does this file from here on: an event writes a record the person can
+-- read in a list, and the push rides on top of it as a courtesy (design K11). A record
+-- lands whether or not a push goes: a switch that is off, quiet hours or the daily cap
+-- stop the push, never the record.
+--
+--   notice_ok(user, from)   the one sieve. A record or a push reaches a person only when
+--                           the person is there (a profile, not closed, not leaving, not
+--                           a guest session) and, when someone caused it, that someone is
+--                           there too and no block stands between the two, either way
+--                           (reachable, 57). Every writer below and every push of 130 asks
+--                           it; nothing asks on its own any more.
+--   push_name(viewer, who)  the name a viewer may be shown: the display name, else the
+--                           handle, cleaned (no direction marks, no line breaks, nothing
+--                           made only of invisible letters, at most 150 bytes) — and only
+--                           when the viewer can see that person (visible_to, or a request
+--                           pending between the two, as friends_list shows it). Else null,
+--                           and the words say "someone" in the language of the reader.
+--   notifications           one row per thing that happened to you: the kind, who did it
+--                           (actor_id; null = the service itself), where a tap goes (dest_kind +
+--                           dest_id, always written here, never by a client), read or not.
+--                           The record carries no words of a member: the app makes the
+--                           sentence from the kind. Its ids come from the sequence of
+--                           notices, so the two lists can be read as one.
+--   the events              friend_request, friend_accepted (the person); match (a friend
+--                           keeps or answers in for a night you keep); reply (an answer to
+--                           your comment: ONE record per night until you read it — later
+--                           replies only count up, as KULA’s thread run); spark, spark_in;
+--                           night_changed; report_new (to every staff member, one per
+--                           report, no reporter named; the push stays the hourly count).
+--                           The triggers that write them are those of 130.
+--   my_notifications(n)     the last 50 (n at most 50), read ones too, newest first; the
+--                           notices of 53 among them (their read is their seen_at). A row
+--                           from across a block or from a closed account is held back
+--                           (kept, not shown) until that is lifted.
+--   notification_read(id), notifications_read_all(), notification_delete(id), my_unread()
+--                           your own rows only; someone else’s id is simply "not found".
+--   notice(user, kind, data, from)  53’s notice with an optional sender: given, the sieve
+--                           asks first (D-035). The three-argument notice stays as it was.
+--   my_notices(), notices_seen()  untouched: the app in the stores keeps reading them.
+--
+-- What goes away with what: a withdrawn or refused request takes its unread record and
+-- its unsent push with it; a reply that is deleted or hidden leaves the run (a run with
+-- nothing left goes, and its unsent push with it, F-041); a deleted person leaves no id
+-- and no name in anyone’s records (130, design K7). Records older than 90 days go with
+-- notice_prune() — the nightly retention job calls it (see the request of P7).
+
+-- ------------------------------------------------------------ the one sieve
+
+create or replace function public.notice_ok(p_user uuid, p_from uuid default null)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select p_user is not null
+     -- the person is there: not closed, not leaving, let in (the status words of KULA, when present)
+     and exists (select 1 from public.profiles p
+                  where p.id = p_user and p.banned_at is null
+                    and coalesce(to_jsonb(p) ->> 'status', 'ACTIVE') = 'ACTIVE'
+                    and coalesce(to_jsonb(p) ->> 'host_status', 'APPROVED') = 'APPROVED')
+     -- a guest session holds no bell and no phone
+     and not exists (select 1 from auth.users u where u.id = p_user and u.is_anonymous)
+     and (p_from is null or (
+           p_from <> p_user
+           and exists (select 1 from public.profiles p
+                        where p.id = p_from and p.banned_at is null
+                          and coalesce(to_jsonb(p) ->> 'status', 'ACTIVE') = 'ACTIVE')
+           -- no block either way (and the sender not banned)
+           and public.reachable(p_user, p_from)));
+$$;
+revoke execute on function public.notice_ok(uuid, uuid) from public, anon, authenticated;
+
+-- ------------------------------------------------------------ the name
+
+-- A name as it may stand in a sentence: no direction marks, no line breaks, not made of
+-- invisible letters only, at most 150 bytes. null when nothing is left.
+create or replace function public.push_clean_name(p_name text)
+returns text
+language plpgsql
+immutable
+as $$
+declare
+  s text := p_name;
+begin
+  if s is null then
+    return null;
+  end if;
+  s := regexp_replace(s, '[‪-‮⁦-⁩‎‏؜]', '', 'g');
+  s := regexp_replace(s, '[\r\n\t\u000B\u000C\u0085  ]+', ' ', 'g');
+  s := btrim(regexp_replace(s, '\s+', ' ', 'g'));
+  if regexp_replace(s, '[\s ­͏ᅟᅠ឴឵᠎​-‍⁠-⁤　ㅤ﻿ﾠ]', '', 'g') = '' then
+    return null;
+  end if;
+  while octet_length(s) > 150 loop
+    s := left(s, length(s) - 1);
+  end loop;
+  return btrim(s);
+end;
+$$;
+
+-- The name a viewer may be shown, read now (never a copy written earlier).
+create or replace function public.push_name(p_viewer uuid, p_actor uuid)
+returns text
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select coalesce(public.push_clean_name(p.display_name), public.push_clean_name(p.handle))
+  from public.profiles p
+  where p.id = p_actor and p_viewer is not null
+    and coalesce(to_jsonb(p) ->> 'status', 'ACTIVE') = 'ACTIVE'
+    and (public.visible_to(p_viewer, p_actor)
+         or (public.reachable(p_viewer, p_actor)
+             and exists (select 1 from public.friendships f
+                          where (f.requester_id = p_actor and f.addressee_id = p_viewer)
+                             or (f.requester_id = p_viewer and f.addressee_id = p_actor))));
+$$;
+revoke execute on function public.push_name(uuid, uuid) from public, anon, authenticated;
+
+-- ------------------------------------------------------------ the record
+
+create table if not exists public.notifications (
+  -- the sequence of notices (53): one id space for the two lists
+  id          bigint primary key default nextval('public.notices_id_seq'),
+  user_id     uuid not null references public.profiles on delete cascade,
+  -- who caused it; null = the service. A deleted person takes their records with them.
+  actor_id    uuid references public.profiles on delete cascade,
+  kind        text not null,
+  -- the same thing is never written twice
+  key         text unique,
+  -- no words of a member: counts and codes only
+  data        jsonb not null default '{}',
+  dest_kind   text,
+  dest_id     text,
+  event_id    uuid references public.events on delete cascade,
+  spark_id    uuid references public.sparks on delete cascade,
+  comment_id  uuid references public.comments on delete set null,
+  report_id   bigint references public.reports on delete cascade,
+  created_at  timestamptz not null default now(),
+  read_at     timestamptz
+);
+alter table public.notifications drop constraint if exists notifications_kind_check;
+alter table public.notifications add constraint notifications_kind_check check (kind in (
+  'friend_request', 'friend_accepted', 'match', 'reply', 'spark', 'spark_in', 'night_changed', 'report_new'));
+alter table public.notifications drop constraint if exists notifications_dest_check;
+alter table public.notifications add constraint notifications_dest_check check (
+  dest_kind is null or dest_kind in ('person', 'night', 'spark', 'report', 'account'));
+create index if not exists notifications_user on public.notifications (user_id, created_at desc);
+create index if not exists notifications_unread on public.notifications (user_id) where read_at is null;
+create index if not exists notifications_actor on public.notifications (actor_id) where actor_id is not null;
+create index if not exists notifications_event on public.notifications (event_id) where event_id is not null;
+create index if not exists notifications_spark on public.notifications (spark_id) where spark_id is not null;
+create index if not exists notifications_comment on public.notifications (comment_id) where comment_id is not null;
+create index if not exists notifications_report on public.notifications (report_id) where report_id is not null;
+create index if not exists notifications_run on public.notifications (user_id, event_id) where kind = 'reply' and read_at is null;
+
+-- Nobody reads or writes it directly; the functions below do.
+alter table public.notifications enable row level security;
+revoke all on public.notifications from public, anon, authenticated;
+
+-- Writes one record when the sieve lets it through. Returns its id, or null (sieved out,
+-- or already there). Words of a member are dropped whatever the caller passes.
+create or replace function public.notice_put(
+  p_user       uuid,
+  p_from       uuid,
+  p_kind       text,
+  p_key        text,
+  p_dest_kind  text,
+  p_dest_id    text,
+  p_data       jsonb  default '{}'::jsonb,
+  p_event      uuid   default null,
+  p_spark      uuid   default null,
+  p_comment    uuid   default null,
+  p_report     bigint default null
+)
+returns bigint
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  r bigint;
+begin
+  if not public.notice_ok(p_user, p_from) then
+    return null;
+  end if;
+  insert into public.notifications (user_id, actor_id, kind, key, data, dest_kind, dest_id,
+                                    event_id, spark_id, comment_id, report_id)
+  values (p_user, p_from, p_kind, p_key,
+          coalesce(p_data, '{}'::jsonb) - 'text' - 'title' - 'body' - 'name' - 'line' - 'via',
+          p_dest_kind, p_dest_id, p_event, p_spark, p_comment, p_report)
+  on conflict (key) do nothing
+  returning id into r;
+  return r;
+end;
+$$;
+revoke execute on function public.notice_put(uuid, uuid, text, text, text, text, jsonb, uuid, uuid, uuid, bigint)
+  from public, anon, authenticated;
+
+-- 53’s notice with a sender: given, the sieve asks first (D-035). The three-argument
+-- form stays exactly as it was for every caller that has none.
+create or replace function public.notice(p_user uuid, p_kind text, p_data jsonb, p_from uuid)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if p_from is not null and not public.notice_ok(p_user, p_from) then
+    return;
+  end if;
+  perform public.notice(p_user, p_kind, p_data);
+end;
+$$;
+revoke all on function public.notice(uuid, text, jsonb, uuid) from public, anon, authenticated;
+
+-- Where a tap goes, worked out when the list is read (a night may have a new slug).
+create or replace function public.notice_url(p_kind text, p_dest_kind text, p_dest_id text)
+returns text
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select case p_dest_kind
+    when 'person'  then '/friend/' || p_dest_id
+    when 'night'   then (select '/night/' || e.slug from public.events e where e.id::text = p_dest_id)
+    when 'spark'   then case when p_kind = 'spark_in' then '/account'
+                             else (select format('/spark/%s?invite=%s', s.kind, s.id) from public.sparks s
+                                    where s.id::text = p_dest_id) end
+    when 'report'  then '/panel'
+    when 'account' then '/account'
+  end;
+$$;
+revoke execute on function public.notice_url(text, text, text) from public, anon, authenticated;
+
+-- ------------------------------------------------------------ reading your own
+
+-- The last 50 (p_limit, at most 50), read ones too, newest first; the notices of 53
+-- among them. Who did it is named only when you can see that person now; a stranger you
+-- cannot see leaves the row nameless and without a way to the person. A row from someone
+-- across a block (either way) or from a closed account is not shown at all, and not
+-- counted, until that is lifted (P3’s request, B-062).
+create or replace function public.my_notifications(p_limit int default 50)
+returns table (
+  id          bigint,
+  kind        text,
+  actor_id    uuid,
+  actor_name  text,
+  data        jsonb,
+  dest_kind   text,
+  dest_id     text,
+  url         text,
+  created_at  timestamptz,
+  read_at     timestamptz
+)
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+#variable_conflict use_column
+declare
+  me  uuid := public.assert_member();
+  lim int  := least(greatest(coalesce(p_limit, 50), 1), 50);
+begin
+  return query
+  select x.id, x.kind, x.actor_id, x.actor_name, x.data, x.dest_kind, x.dest_id, x.url, x.created_at, x.read_at
+  from (
+    select n.id, n.kind,
+           case when nm.name is not null then n.actor_id end as actor_id,
+           nm.name as actor_name,
+           n.data - 'a' - 'c' as data,
+           case when n.dest_kind = 'person' and nm.name is null then null else n.dest_kind end as dest_kind,
+           case when n.dest_kind = 'person' and nm.name is null then null else n.dest_id end as dest_id,
+           case when n.dest_kind = 'person' and nm.name is null then null
+                else public.notice_url(n.kind, n.dest_kind, n.dest_id) end as url,
+           n.created_at, n.read_at
+    from public.notifications n
+    left join lateral (select public.push_name(me, n.actor_id) as name) nm on true
+    where n.user_id = me
+      -- across a block or from a closed account the row is not shown; it is kept, and
+      -- comes back when the block or the closing is lifted
+      and (n.actor_id is null or public.reachable(me, n.actor_id))
+    union all
+    select o.id, o.kind, null::uuid, null::text, o.data, null::text, null::text, null::text, o.created_at, o.seen_at
+    from public.notices o
+    where o.user_id = me
+  ) x
+  order by x.created_at desc, x.id desc
+  limit lim;
+end;
+$$;
+
+-- One row read. false: no such row of yours (the same answer for someone else’s).
+create or replace function public.notification_read(p_id bigint)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me uuid := public.assert_member();
+begin
+  update public.notifications set read_at = coalesce(read_at, now()) where id = p_id and user_id = me;
+  if found then
+    return true;
+  end if;
+  update public.notices set seen_at = coalesce(seen_at, now()) where id = p_id and user_id = me;
+  return found;
+end;
+$$;
+
+-- Everything unread, read. Returns how many.
+create or replace function public.notifications_read_all()
+returns integer
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me uuid := public.assert_member();
+  a  int;
+  b  int;
+begin
+  update public.notifications set read_at = now() where user_id = me and read_at is null;
+  get diagnostics a = row_count;
+  update public.notices set seen_at = now() where user_id = me and seen_at is null;
+  get diagnostics b = row_count;
+  return a + b;
+end;
+$$;
+
+-- One row of yours gone from the list.
+create or replace function public.notification_delete(p_id bigint)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me uuid := public.assert_member();
+begin
+  delete from public.notifications where id = p_id and user_id = me;
+  if found then
+    return true;
+  end if;
+  delete from public.notices where id = p_id and user_id = me;
+  return found;
+end;
+$$;
+
+-- The two numbers of a badge: unread records (and notices), and unread messages as the
+-- inbox counts them (dm_list, whoever shapes it).
+create or replace function public.my_unread()
+returns table (notifications int, dms int)
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+#variable_conflict use_column
+declare
+  me uuid := public.assert_member();
+  n  int;
+  d  int := 0;
+begin
+  n := (select count(*)::int from public.notifications x where x.user_id = me and x.read_at is null
+          and (x.actor_id is null or public.reachable(me, x.actor_id)))
+     + (select count(*)::int from public.notices o where o.user_id = me and o.seen_at is null);
+  begin
+    execute 'select coalesce(sum(l.unread), 0)::int from public.dm_list() l' into d;
+  exception when others then
+    d := 0;
+  end;
+  return query select n, d;
+end;
+$$;
+
+revoke execute on function public.my_notifications(int)       from public, anon;
+revoke execute on function public.notification_read(bigint)   from public, anon;
+revoke execute on function public.notifications_read_all()    from public, anon;
+revoke execute on function public.notification_delete(bigint) from public, anon;
+revoke execute on function public.my_unread()                 from public, anon;
+grant execute on function public.my_notifications(int)        to authenticated;
+grant execute on function public.notification_read(bigint)    to authenticated;
+grant execute on function public.notifications_read_all()     to authenticated;
+grant execute on function public.notification_delete(bigint)  to authenticated;
+grant execute on function public.my_unread()                  to authenticated;
+
+-- ------------------------------------------------------------ what goes away with what
+
+-- A reply run counts its comments (data.c) and who wrote them (data.a, side by side).
+-- A comment that goes, or a person who goes, leaves the run; a run with nothing left
+-- goes, and its unsent push with it (the outbox row hangs on the record, 130).
+create or replace function public.notice_run_prune(p_comment uuid, p_actor uuid)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  r  record;
+  kc jsonb;
+  ka jsonb;
+begin
+  for r in
+    select n.id, n.data from public.notifications n
+    where n.kind = 'reply'
+      and ((p_comment is not null and n.data -> 'c' ? p_comment::text)
+        or (p_actor is not null and n.data -> 'a' ? p_actor::text))
+    for update
+  loop
+    select coalesce(jsonb_agg(x.c order by x.i), '[]'::jsonb), coalesce(jsonb_agg(x.a order by x.i), '[]'::jsonb)
+      into kc, ka
+    from (
+      select e.value as c, e.i, coalesce(r.data -> 'a' -> (e.i::int - 1), 'null'::jsonb) as a
+      from jsonb_array_elements(coalesce(r.data -> 'c', '[]'::jsonb)) with ordinality as e(value, i)
+    ) x
+    where (p_comment is null or x.c <> to_jsonb(p_comment::text))
+      and (p_actor is null or x.a <> to_jsonb(p_actor::text));
+    if jsonb_array_length(kc) = 0 then
+      delete from public.notifications where id = r.id;
+    else
+      update public.notifications
+         set data = r.data || jsonb_build_object('c', kc, 'a', ka, 'n', jsonb_array_length(kc)),
+             comment_id = (kc ->> -1)::uuid,
+             actor_id = (ka ->> -1)::uuid
+       where id = r.id;
+    end if;
+  end loop;
+end;
+$$;
+revoke execute on function public.notice_run_prune(uuid, uuid) from public, anon, authenticated;
+
+-- A reply deleted, hidden or taken away (128’s removed_at, read by name so this file
+-- does not need it): out of the runs, and its unsent push out of the queue (F-041).
+create or replace function public.notice_comment_gone()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if tg_op = 'UPDATE' then
+    if not ((new.is_hidden and not old.is_hidden)
+            or ((to_jsonb(new) ->> 'removed_at') is not null and (to_jsonb(old) ->> 'removed_at') is null)) then
+      return new;
+    end if;
+  end if;
+  delete from public.push_outbox where sent_at is null and key = 'reply:' || old.id::text;
+  perform public.notice_run_prune(old.id, null);
+  return coalesce(new, old);
+exception when others then
+  raise warning 'notice skipped: %', sqlerrm;
+  return coalesce(new, old);
+end;
+$$;
+drop trigger if exists notice_comment_gone on public.comments;
+create trigger notice_comment_gone
+  after delete or update on public.comments
+  for each row execute function public.notice_comment_gone();
+
+-- A request taken back or refused (the row is deleted): its unread record and its
+-- unsent push go too (G-020). A read record stays, as any history does.
+create or replace function public.notice_friendship_gone()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if old.status = 'pending' then
+    delete from public.notifications
+     where kind = 'friend_request' and user_id = old.addressee_id and actor_id = old.requester_id and read_at is null;
+    delete from public.push_outbox
+     where kind = 'friend_request' and sent_at is null
+       and key like format('request:%s:%s:', old.requester_id, old.addressee_id) || '%';
+  end if;
+  return old;
+exception when others then
+  raise warning 'notice skipped: %', sqlerrm;
+  return old;
+end;
+$$;
+drop trigger if exists notice_friendship_gone on public.friendships;
+create trigger notice_friendship_gone
+  after delete on public.friendships
+  for each row execute function public.notice_friendship_gone();
+
+-- ------------------------------------------------------------ reports, for the staff
+
+-- One record per report for every staff member (not the one who reported): the kind of
+-- thing reported, nobody named (G-029). The push stays the hourly count (staff_ping, 54).
+-- Only the columns reports has had since 51 are read.
+create or replace function public.notice_on_report()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  s record;
+begin
+  for s in
+    select p.id from public.profiles p
+    where (p.is_admin or p.account_type = 'community_manager') and p.banned_at is null
+      and p.id is distinct from new.reporter_id
+  loop
+    perform public.notice_put(s.id, null, 'report_new', format('report:%s:%s', new.id, s.id),
+      'report', new.id::text, jsonb_build_object('type', new.kind), null, null, null, new.id);
+  end loop;
+  return new;
+exception when others then
+  raise warning 'notice skipped: %', sqlerrm;
+  return new;
+end;
+$$;
+drop trigger if exists notice_report on public.reports;
+create trigger notice_report
+  after insert on public.reports
+  for each row execute function public.notice_on_report();
+
+-- ------------------------------------------------------------ keeping
+
+-- Records older than 90 days go, read or not (the period of the privacy notice, as for
+-- notices). Returns how many, for the log of the nightly job.
+create or replace function public.notice_prune()
+returns integer
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  n int;
+begin
+  delete from public.notifications where created_at < now() - interval '90 days';
+  get diagnostics n = row_count;
+  return n;
+end;
+$$;
+revoke execute on function public.notice_prune() from public, anon, authenticated;
+
+-- every trigger function is for the triggers only
+revoke execute on function public.notice_comment_gone()    from public, anon, authenticated;
+revoke execute on function public.notice_friendship_gone() from public, anon, authenticated;
+revoke execute on function public.notice_on_report()       from public, anon, authenticated;
+
+do $$ begin
+  if to_regprocedure('public.migration_done(text, text)') is not null then
+    perform public.migration_done('129_notifications.sql', 'e32ce4df2f8ce0e13a89cb370c9bbd639d69fa4760cea89d15adcee76ff73807');
+  elsif to_regprocedure('public.migration_done(text)') is not null then
+    perform public.migration_done('129_notifications.sql');
+  end if;
+end $$;
+
+
+-- ============================================================
+--  ONE GATE FOR EVERY PUSH   (130_push_recipients.sql)
+-- ============================================================
+
+-- afterhours — who a push reaches, what it says, and what it leaves behind (130, after 26 to 129)
+--
+-- The push of 26 and its later files, brought under the record of 129 and the rules of
+-- the sister app (KULA), design K11. afterhours keeps what it already did better: three
+-- languages, quiet hours, the daily cap, a switch per kind, the way a tap goes decided
+-- by the server.
+--
+--   push_edges       the friends of a friend push leave out a pair a block stands
+--                    between (the friendship row stays under a block, K4).
+--   one sieve        push_enqueue asks notice_ok (129) for every row, whoever calls it: a
+--                    closed, leaving or guest recipient gets nothing, and a push someone
+--                    caused does not cross a block either way. push_send asks once more
+--                    when the row goes out (a block or a ban since quiet hours began).
+--                    The wave (26) did not ask at all; now it does, along the whole chain.
+--   the sender       a row knows who caused it (push_outbox.actor_id); the name is read
+--                    when the push is sent, and only if the reader can see that person
+--                    (push_name of 129), else "someone" / "jemand" / "biri".
+--                    push_name(uuid) — for the callers that still pass a name — is the
+--                    display name first now, cleaned the same way.
+--   one alert a run  a direct message buzzes once until the reader has read the thread
+--                    (dm_seen moves the mark); a reply buzzes once until the reader has
+--                    read the record of that night (129). The rest wait in the app.
+--   no words         the lock screen never shows what a member wrote. The title of a
+--                    spark goes too (G-036): "ada is starting something · grill · fri 20:00".
+--                    The line of a venue (97, 110) stays the one exception. Title and body
+--                    are cut at 150 and 300 characters; the payload carries the way in
+--                    (url) and the kind, nothing else. A kind with no words gets a plain
+--                    sentence and the home screen instead of an empty push.
+--   never in the way a push that fails (a bad row, a full table, a broken trigger)
+--                    is dropped with a warning: the request, the keep, the comment, the
+--                    message that caused it stays (G-052). push_enqueue swallows its own
+--                    errors; the triggers below swallow theirs.
+--   records          the triggers write the records of 129 beside the pushes, and the
+--                    push hangs on its record (push_outbox.notification_id): a record
+--                    that goes takes its unsent push.
+--   the phones       a guest session cannot register a phone (and loses the ones it
+--                    had); ten phones a person at most, the oldest makes room.
+--   push_enabled     one switch for all pushes of a person (profile_settings), on unless
+--                    turned off; the switches per kind stay as they are.
+--   a deletion       a person who deletes the account leaves no row, no id and no name
+--                    in anyone’s queue or records (push_forget_person, design K7).
+--
+-- Not here: the time to live and priority of a push (the field names of the Expo
+-- service are not verified), the archive of a conversation (dm_send of 125 asks it).
+
+-- ------------------------------------------------------------ the columns
+
+alter table public.push_outbox add column if not exists actor_id uuid references public.profiles on delete cascade;
+alter table public.push_outbox add column if not exists notification_id bigint references public.notifications on delete cascade;
+create index if not exists push_outbox_actor_idx on public.push_outbox (actor_id) where actor_id is not null;
+create index if not exists push_outbox_notice_idx on public.push_outbox (notification_id) where notification_id is not null;
+
+alter table public.profile_settings add column if not exists push_enabled boolean not null default true;
+
+-- guests hold no phone (a session from before this file)
+delete from public.push_tokens k using auth.users u where u.id = k.user_id and u.is_anonymous;
+-- ten phones a person at most
+delete from public.push_tokens k
+ where k.token in (select x.token from (
+         select t.token, row_number() over (partition by t.user_id order by t.updated_at desc, t.token) as r
+         from public.push_tokens t) x where x.r > 10);
+
+-- ------------------------------------------------------------ friends, for a push (26)
+
+-- That of 26, without the pairs a block stands between: a block keeps the friendship row
+-- (design K4), and the friend pushes (match, friend_live, the digest count, the wave)
+-- read their friends here. The sieve would stop most of them anyway; the digest counts.
+create or replace view public.push_edges
+with (security_invoker = true) as
+  select requester_id as who, addressee_id as friend from public.friendships
+   where status = 'accepted' and public.reachable(requester_id, addressee_id) and public.reachable(addressee_id, requester_id)
+  union all
+  select addressee_id, requester_id from public.friendships
+   where status = 'accepted' and public.reachable(requester_id, addressee_id) and public.reachable(addressee_id, requester_id);
+revoke all on public.push_edges from anon, authenticated;
+
+-- ------------------------------------------------------------ the phones (26)
+
+-- That of 26, with two doors: a guest session is refused, and the eleventh phone of a
+-- person pushes the oldest out.
+create or replace function public.push_register(p_token text, p_platform text, p_lang text default 'en', p_tz text default null)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  zone text := 'Europe/Berlin';
+  me   uuid := auth.uid();
+begin
+  if me is null then
+    raise exception 'not signed in';
+  end if;
+  if public.is_guest() then
+    raise exception 'sign up first' using errcode = '42501';
+  end if;
+  if p_tz is not null and exists (select 1 from pg_timezone_names where name = p_tz) then
+    zone := p_tz;
+  end if;
+  insert into public.push_tokens (token, user_id, platform, lang, tz)
+  values (p_token, me, p_platform, coalesce(p_lang, 'en'), zone)
+  on conflict (token) do update
+    set user_id = excluded.user_id, platform = excluded.platform,
+        lang = excluded.lang, tz = excluded.tz, updated_at = now();
+  delete from public.push_tokens k
+   where k.user_id = me
+     and k.token not in (select t.token from public.push_tokens t where t.user_id = me
+                         order by t.updated_at desc, t.token limit 10);
+  return true;
+end;
+$$;
+revoke execute on function public.push_register(text, text, text, text) from public, anon;
+grant execute on function public.push_register(text, text, text, text)  to authenticated;
+
+-- ------------------------------------------------------------ the switches (97)
+
+-- That of 97, under the one switch for everything.
+create or replace function public.push_wants(p_user uuid, p_kind text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select coalesce((select s.push_enabled from public.profile_settings s where s.user_id = p_user), true)
+     and coalesce((
+    select case
+             when p_kind = 'friend_request'  then s.notify_requests
+             when p_kind = 'friend_accepted' then s.notify_accepts
+             when p_kind = 'match'           then s.notify_matches
+             when p_kind = 'friend_live'     then s.notify_live
+             when p_kind in ('night_soon', 'night_changed', 'venue') then s.notify_nights
+             when p_kind in ('room_open', 'room_closing', 'room_message') then s.notify_rooms
+             when p_kind = 'reply'           then s.notify_replies
+             when p_kind = 'digest'          then s.notify_digest
+             when p_kind = 'dj_live'         then s.notify_djs
+             when p_kind = 'wave'            then s.notify_waves
+             when p_kind in ('spark', 'spark_in', 'spark_off', 'spark_changed') then s.notify_sparks
+             when p_kind like 'group\_%' then s.notify_groups
+             when p_kind in ('post', 'post_like', 'post_comment') then false
+             when p_kind = 'dm'              then s.notify_dms
+           end
+    from public.profile_settings s where s.user_id = p_user), true);
+$$;
+revoke execute on function public.push_wants(uuid, text) from public, anon, authenticated;
+
+-- ------------------------------------------------------------ names (26)
+
+-- For the callers that still pass a name of their own: the display name first now (as
+-- KULA), else the handle, cleaned; never empty.
+create or replace function public.push_name(p_user uuid)
+returns text
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select coalesce((select coalesce(public.push_clean_name(p.display_name), public.push_clean_name(p.handle))
+                   from public.profiles p where p.id = p_user), 'someone');
+$$;
+revoke execute on function public.push_name(uuid) from public, anon, authenticated;
+
+-- p_data with the name the reader may see, or without one.
+create or replace function public.push_named(p_user uuid, p_actor uuid, p_data jsonb)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select case when n is null then coalesce(p_data, '{}'::jsonb) - 'name'
+              else coalesce(p_data, '{}'::jsonb) || jsonb_build_object('name', n) end
+  from (select public.push_name(p_user, p_actor) as n) x;
+$$;
+revoke execute on function public.push_named(uuid, uuid, jsonb) from public, anon, authenticated;
+
+-- ------------------------------------------------------------ the queue (48)
+
+-- The whole way into the queue: the sieve, the switches, the daily cap, quiet hours
+-- (that of 48). A direct message is from the other side of its thread and buzzes once
+-- until the reader has read that thread. Never raises: a push is a courtesy.
+create or replace function public.push_enqueue(p_user uuid, p_kind text, p_key text, p_data jsonb, p_actor uuid, p_notice bigint)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  zone   text;
+  here   timestamp;
+  due    timestamptz := now();
+  k      text := p_key;
+  actor  uuid := p_actor;
+  thread uuid;
+  other  uuid;
+  mark   bigint;
+begin
+  if p_kind = 'dm' then
+    begin
+      thread := coalesce(p_data ->> 'thread', substring(p_data ->> 'url' from '^/dm/([0-9a-fA-F-]{36})'))::uuid;
+    exception when others then
+      thread := null;
+    end;
+    if thread is not null then
+      select case when t.a = p_user then t.b else t.a end,
+             case when t.a = p_user then t.seen_a else t.seen_b end
+        into other, mark
+      from public.dm_threads t where t.id = thread and p_user in (t.a, t.b);
+      actor := coalesce(actor, other);
+      k := format('dm:%s:%s:%s', thread, p_user, coalesce(mark, 0));
+    end if;
+  end if;
+
+  if not public.notice_ok(p_user, actor) then
+    return;
+  end if;
+  if not public.push_wants(p_user, p_kind) then
+    return;
+  end if;
+  -- the daily cap for the chattier kinds
+  if p_kind in ('room_message', 'digest', 'dj_live', 'wave', 'post', 'post_like')
+     and (select count(*) from public.push_outbox o
+          where o.user_id = p_user and o.created_at > now() - interval '1 day'
+            and o.kind in ('room_message', 'digest', 'dj_live', 'wave', 'post', 'post_like')) >= 10 then
+    return;
+  end if;
+  -- quiet hours: wait for 09:00 on the phone
+  if p_kind not in ('friend_live', 'room_open', 'room_closing', 'room_message', 'night_soon', 'dj_live', 'group_live') then
+    zone := public.push_zone(p_user);
+    here := now() at time zone zone;
+    if extract(hour from here) < 9 then
+      due := (date_trunc('day', here) + interval '9 hours') at time zone zone;
+    end if;
+  end if;
+  insert into public.push_outbox (user_id, kind, key, data, send_after, actor_id, notification_id)
+  values (p_user, p_kind, k, coalesce(p_data, '{}'::jsonb), due, actor, p_notice)
+  on conflict (key) do nothing;
+exception when others then
+  raise warning 'push skipped: %', sqlerrm;
+end;
+$$;
+revoke execute on function public.push_enqueue(uuid, text, text, jsonb, uuid, bigint) from public, anon, authenticated;
+
+-- The four-argument form every older caller uses (and asks for by name): the same way,
+-- with nobody named as the cause.
+create or replace function public.push_enqueue(p_user uuid, p_kind text, p_key text, p_data jsonb)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  perform public.push_enqueue(p_user, p_kind, p_key, p_data, null::uuid, null::bigint);
+end;
+$$;
+revoke execute on function public.push_enqueue(uuid, text, text, jsonb) from public, anon, authenticated;
+
+-- ------------------------------------------------------------ the words (114)
+
+-- That of 114, with three changes: a spark says its kind, never its title (G-036); a
+-- name the reader may not see becomes "someone" in the language of the phone; a kind
+-- with no words says something plain instead of nothing (G-005).
+create or replace function public.push_text(p_kind text, p_lang text, p_data jsonb)
+returns table (title text, body text)
+language plpgsql
+immutable
+as $$
+declare
+  pair record;
+  lng  text := case when p_lang in ('en', 'de', 'tr') then p_lang else 'en' end;
+  d    jsonb := coalesce(p_data, '{}'::jsonb) - 'text';
+begin
+  -- the title of a spark is the word of a member
+  if p_kind like 'spark%' then
+    d := d - 'title';
+  end if;
+
+  select x.title, x.body into title, body
+  from (values
+    ('friend_request',  'en', 'friend request',                '{name} wants to add you'),
+    ('friend_request',  'de', 'freundschaftsanfrage',          '{name} möchte dich hinzufügen'),
+    ('friend_request',  'tr', 'arkadaşlık isteği',             '{name} seni eklemek istiyor'),
+    ('friend_accepted', 'en', 'you are friends now',           '{name} accepted your request'),
+    ('friend_accepted', 'de', 'ihr seid jetzt freunde',        '{name} hat deine anfrage angenommen'),
+    ('friend_accepted', 'tr', 'artık arkadaşsınız',            '{name} isteğini kabul etti'),
+    ('match',           'en', '{name} is going too',           '{title}'),
+    ('match',           'de', '{name} geht auch hin',          '{title}'),
+    ('match',           'tr', '{name} de gidiyor',             '{title}'),
+    ('friend_live',     'en', '{name} is out now',             '{title}'),
+    ('friend_live',     'de', '{name} ist gerade unterwegs',   '{title}'),
+    ('friend_live',     'tr', '{name} şu an dışarıda',         '{title}'),
+    ('night_soon',      'en', 'tonight · {time}',              '{title}'),
+    ('night_soon',      'de', 'heute nacht · {time}',          '{title}'),
+    ('night_soon',      'tr', 'bu gece · {time}',              '{title}'),
+    ('room_open',       'en', 'your room is open',             '{title} · 48 hours to write'),
+    ('room_open',       'de', 'dein raum ist offen',           '{title} · 48 stunden zum schreiben'),
+    ('room_open',       'tr', 'odan açık',                     '{title} · 48 saat yazabilirsin'),
+    ('room_closing',    'en', 'your room closes soon',         '{title} · the last two hours'),
+    ('room_closing',    'de', 'dein raum schließt bald',       '{title} · die letzten zwei stunden'),
+    ('room_closing',    'tr', 'odan birazdan kapanıyor',       '{title} · son iki saat'),
+    ('room_message',    'en', '{name} in {title}',             'a new line in your room'),
+    ('room_message',    'de', '{name} in {title}',             'eine neue zeile in deinem raum'),
+    ('room_message',    'tr', '{title} · {name}',              'odanda yeni bir satır'),
+    ('reply',           'en', '{name} replied',                'a new reply'),
+    ('reply',           'de', '{name} hat geantwortet',        'eine neue antwort'),
+    ('reply',           'tr', '{name} cevap verdi',            'yeni bir cevap'),
+    ('digest',          'en', 'this weekend in {city}',        '{n} nights · {friends} kept by friends'),
+    ('digest',          'de', 'dieses wochenende in {city}',   '{n} nächte · {friends} von freunden behalten'),
+    ('digest',          'tr', 'bu hafta sonu {city}',          '{n} gece · {friends} tanesini arkadaşların sakladı'),
+    ('dj_live',         'en', '{name} plays soon',             '{where} · {time}'),
+    ('dj_live',         'de', '{name} legt bald auf',          '{where} · {time}'),
+    ('dj_live',         'tr', '{name} birazdan çalıyor',       '{where} · {time}'),
+    ('wave',            'en', '2nd wave',                      'a friend of {via} kept {title}'),
+    ('wave',            'de', '2. welle',                      'ein freund von {via} hat {title} behalten'),
+    ('wave',            'tr', '2. dalga',                      '{via} üzerinden biri {title} gecesini sakladı'),
+    -- a spark: who, what kind, when — never the title its host wrote (G-036)
+    ('spark',           'en', '{name} is starting something',  '{what} · {when}'),
+    ('spark',           'de', '{name} startet etwas',          '{what} · {when}'),
+    ('spark',           'tr', '{name} bir şey başlatıyor',     '{what} · {when}'),
+    ('spark_in',        'en', '{name} is in',                  'your spark · {what}'),
+    ('spark_in',        'de', '{name} ist dabei',              'dein spark · {what}'),
+    ('spark_in',        'tr', '{name} geliyor',                'spark''ın · {what}'),
+    ('group_ask',       'en', '{group}',                       '{name} invites you · say yes or no in groups'),
+    ('group_ask',       'de', '{group}',                       '{name} lädt dich ein · ja oder nein unter gruppen'),
+    ('group_ask',       'tr', '{group}',                       '{name} seni davet ediyor · gruplarda evet ya da hayır de'),
+    ('group_added',     'en', 'you are in {group}',            '{name} added you · swipe nights together'),
+    ('group_added',     'de', 'du bist in {group}',            '{name} hat dich hinzugefügt · wischt zusammen'),
+    ('group_added',     'tr', '{group} grubundasın',           '{name} seni ekledi · birlikte gece seçin'),
+    ('group_joined',    'en', '{group}',                       '{name} joined'),
+    ('group_joined',    'de', '{group}',                       '{name} ist dazugekommen'),
+    ('group_joined',    'tr', '{group}',                       '{name} gruba katıldı'),
+    ('group_match',     'en', '{group} · everyone is in',      '{title}'),
+    ('group_match',     'de', '{group} · alle sind dabei',     '{title}'),
+    ('group_match',     'tr', '{group} · herkes var',          '{title}'),
+    ('group_round',     'en', '{group} · vote',                '{name} put {title} to a vote'),
+    ('group_round',     'de', '{group} · abstimmung',          '{name} lässt abstimmen: {title}'),
+    ('group_round',     'tr', '{group} · oylama',              '{name} oylamaya sundu: {title}'),
+    ('group_won',       'en', '{group} · the vote is in',      '{title}'),
+    ('group_won',       'de', '{group} · abgestimmt',          '{title}'),
+    ('group_won',       'tr', '{group} · oylama bitti',        '{title}'),
+    ('group_plan',      'en', '{group} · the plan',            '{name}: {title}'),
+    ('group_plan',      'de', '{group} · der plan',            '{name}: {title}'),
+    ('group_plan',      'tr', '{group} · plan',                '{name}: {title}'),
+    ('group_message',   'en', '{group} · {name}',              'a new message'),
+    ('group_message',   'de', '{group} · {name}',              'eine neue nachricht'),
+    ('group_message',   'tr', '{group} · {name}',              'yeni bir mesaj'),
+    ('group_live',      'en', '{group} · live now',            '{name} wants to swipe together, now'),
+    ('group_live',      'de', '{group} · gerade live',         '{name} will jetzt zusammen wischen'),
+    ('group_live',      'tr', '{group} · şimdi canlı',         '{name} şimdi birlikte kaydırmak istiyor'),
+    ('group_ticket',    'en', '{group} · tomorrow',            'you are in for {title} but have no ticket yet'),
+    ('group_ticket',    'de', '{group} · morgen',              'du bist bei {title} dabei, hast aber noch kein ticket'),
+    ('group_ticket',    'tr', '{group} · yarın',               '{title} için geliyorsun ama henüz biletin yok'),
+    ('post',            'en', '{name} posted',                 'a new post'),
+    ('post',            'de', '{name} hat gepostet',           'ein neuer post'),
+    ('post',            'tr', '{name} paylaştı',               'yeni bir gönderi'),
+    ('post_like',       'en', '{name} likes your post',        'open yours to see it'),
+    ('post_like',       'de', '{name} gefällt dein post',      'in yours ansehen'),
+    ('post_like',       'tr', '{name} gönderini beğendi',      'yours sekmesinde'),
+    ('post_comment',    'en', '{name} commented',              'a new comment'),
+    ('post_comment',    'de', '{name} hat kommentiert',        'ein neuer kommentar'),
+    ('post_comment',    'tr', '{name} yorum yaptı',            'yeni bir yorum'),
+    -- 59_dms.sql: a direct message; the name, never the words
+    ('dm',              'en', '{name}',                        'a new message'),
+    ('dm',              'de', '{name}',                        'eine neue nachricht'),
+    ('dm',              'tr', '{name}',                        'yeni bir mesaj'),
+    ('staff',           'en', 'the panel',                     '{n} waiting: reports, nights sent in, dj pages'),
+    ('staff',           'de', 'das panel',                     '{n} warten: meldungen, eingesandte nächte, dj-seiten'),
+    ('staff',           'tr', 'panel',                         '{n} iş bekliyor: şikayetler, gönderilen geceler, dj sayfaları'),
+    -- 72_night_changed.sql: a night you kept, answered or hold a ticket for
+    ('night_changed',   'en', '{title}',                       '{what}'),
+    ('night_changed',   'de', '{title}',                       '{what}'),
+    ('night_changed',   'tr', '{title}',                       '{what}'),
+    -- 75_spark_off.sql: a spark you said in to was taken back by its host
+    ('spark_off',       'en', '{name} took it back',            'a spark you were in on'),
+    ('spark_off',       'de', '{name} hat es abgesagt',         'ein spark, bei dem du dabei warst'),
+    ('spark_off',       'tr', '{name} iptal etti',              'katıldığın bir spark'),
+    -- 96_spark_edit.sql: a spark you said in to was changed by its host
+    ('spark_changed',   'en', 'a spark you are in on',          '{name} changed it · {what}'),
+    ('spark_changed',   'de', 'ein spark, bei dem du dabei bist', '{name} hat es geändert · {what}'),
+    ('spark_changed',   'tr', 'katıldığın bir spark',           '{name} değiştirdi · {what}'),
+    -- 97_venue_desk.sql: a word from a room you keep nights at (the own line of the manager)
+    ('venue',           'en', '{venue}',                        '{line}'),
+    ('venue',           'de', '{venue}',                        '{line}'),
+    ('venue',           'tr', '{venue}',                        '{line}')
+  ) as x(kind, lang, title, body)
+  where x.kind = p_kind and x.lang = lng;
+
+  -- a kind without words: something plain, never an empty push
+  if title is null then
+    title := 'afterhours';
+    body  := case lng when 'de' then 'etwas neues für dich' when 'tr' then 'senin için yeni bir şey'
+                       else 'something new for you' end;
+  end if;
+
+  -- The words of a member never reach a lock screen (the decision of owner, 11.10.2026): what the
+  -- triggers still pass as text is dropped here, whatever the caller.
+  for pair in select * from jsonb_each_text(d) loop
+    title := replace(title, '{' || pair.key || '}', coalesce(pair.value, ''));
+    body  := replace(body,  '{' || pair.key || '}', coalesce(pair.value, ''));
+  end loop;
+
+  -- nobody the reader may see: "someone", in the language of the phone
+  title := replace(replace(title, '{name}', case lng when 'de' then 'jemand' when 'tr' then 'biri' else 'someone' end),
+                   '{via}', case lng when 'de' then 'jemandem' when 'tr' then 'birisi' else 'someone' end);
+  body  := replace(replace(body,  '{name}', case lng when 'de' then 'jemand' when 'tr' then 'biri' else 'someone' end),
+                   '{via}', case lng when 'de' then 'jemandem' when 'tr' then 'birisi' else 'someone' end);
+  -- whatever is still missing leaves no braces behind
+  title := btrim(regexp_replace(regexp_replace(title, '\{[a-z_]+\}', '', 'g'), '^( · )+|( · )+$', '', 'g'));
+  body  := btrim(regexp_replace(regexp_replace(body,  '\{[a-z_]+\}', '', 'g'), '^( · )+|( · )+$', '', 'g'));
+  return next;
+end;
+$$;
+
+-- ------------------------------------------------------------ delivery (26)
+
+-- That of 26: one request per row, one message per phone. Now the sieve asks again at
+-- this moment, the name is read now and only if the reader may see the sender, title and
+-- body are cut, and the payload carries the way in and the kind only.
+create or replace function public.push_send(p_id bigint)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  item      public.push_outbox;
+  messages  jsonb;
+  phones    text[];
+  request   bigint;
+  d         jsonb;
+  actor     uuid;
+  via       text;
+  url       text;
+begin
+  if to_regnamespace('net') is null then
+    return false;
+  end if;
+  select * into item from public.push_outbox where id = p_id and sent_at is null;
+  if not found then
+    return false;
+  end if;
+
+  actor := coalesce((select n.actor_id from public.notifications n where n.id = item.notification_id), item.actor_id);
+  -- a block, a ban or a closed account since the row was queued: it does not go
+  if not public.notice_ok(item.user_id, actor) then
+    update public.push_outbox set sent_at = now(), checked = true where id = p_id;
+    return false;
+  end if;
+
+  d := coalesce(item.data, '{}'::jsonb);
+  if actor is not null then
+    d := public.push_named(item.user_id, actor, d);
+  end if;
+  if d ? 'via_id' then
+    begin
+      via := public.push_name(item.user_id, (d ->> 'via_id')::uuid);
+    exception when others then
+      via := null;
+    end;
+    d := case when via is null then d - 'via_id' - 'via' else (d - 'via_id') || jsonb_build_object('via', via) end;
+  end if;
+  url := case when d ->> 'url' like '/%' and d ->> 'url' not like '//%' then d ->> 'url' else '/' end;
+
+  select jsonb_agg(jsonb_build_object(
+           'to', k.token, 'title', left(x.title, 150), 'body', left(x.body, 300), 'sound', 'default',
+           'channelId', 'default', 'data', jsonb_build_object('url', url, 'kind', item.kind)) order by k.token),
+         array_agg(k.token order by k.token)
+    into messages, phones
+  from public.push_tokens k
+  cross join lateral public.push_text(item.kind, k.lang, d) x
+  where k.user_id = item.user_id;
+
+  if messages is not null then
+    -- the endpoint path contains two dashes, spelled out so no tool reads them as a comment
+    execute 'select net.http_post(url := $1, body := $2, headers := $3)'
+      into request
+      using 'https://exp.host/' || repeat('-', 2) || '/api/v2/push/send', messages,
+            '{"Content-Type": "application/json", "Accept": "application/json"}'::jsonb;
+  end if;
+  update public.push_outbox set sent_at = now(), request_id = request, tokens = phones where id = p_id;
+  return messages is not null;
+end;
+$$;
+revoke execute on function public.push_send(bigint) from public, anon, authenticated;
+
+-- ------------------------------------------------------------ friends (26)
+
+-- A request arrives, or one is accepted: a record and a push. The record of the request
+-- is read once it is accepted.
+create or replace function public.push_on_friendship()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  nid bigint;
+  k   text;
+begin
+  if tg_op = 'INSERT' and new.status = 'pending' then
+    k := format('request:%s:%s:%s', new.requester_id, new.addressee_id, current_date);
+    begin
+      nid := public.notice_put(new.addressee_id, new.requester_id, 'friend_request', k, 'person', new.requester_id::text);
+    exception when others then
+      raise warning 'notice skipped: %', sqlerrm;
+      nid := null;
+    end;
+    perform public.push_enqueue(new.addressee_id, 'friend_request', k,
+      public.push_named(new.addressee_id, new.requester_id, jsonb_build_object('url', '/friend/' || new.requester_id)),
+      new.requester_id, nid);
+  elsif tg_op = 'UPDATE' and old.status = 'pending' and new.status = 'accepted' then
+    k := format('accepted:%s:%s', new.requester_id, new.addressee_id);
+    begin
+      nid := public.notice_put(new.requester_id, new.addressee_id, 'friend_accepted', k, 'person', new.addressee_id::text);
+      update public.notifications set read_at = now()
+       where user_id = new.addressee_id and kind = 'friend_request' and actor_id = new.requester_id and read_at is null;
+    exception when others then
+      raise warning 'notice skipped: %', sqlerrm;
+      nid := null;
+    end;
+    perform public.push_enqueue(new.requester_id, 'friend_accepted', k,
+      public.push_named(new.requester_id, new.addressee_id, jsonb_build_object('url', '/friend/' || new.addressee_id)),
+      new.addressee_id, nid);
+  end if;
+  return new;
+exception when others then
+  raise warning 'push skipped: %', sqlerrm;
+  return new;
+end;
+$$;
+
+-- A keep (26). Friends who kept the same night: a record and a push (match). Friends of
+-- friends in the city of the night: a push once a week, without the name of who kept it
+-- (wave) — now only along a chain with no block in it, and not to someone either end has
+-- blocked.
+create or replace function public.push_on_swipe()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  night record;
+  them  record;
+  nid   bigint;
+begin
+  if new.direction <> 'right' or (tg_op = 'UPDATE' and old.direction = 'right') then
+    return new;
+  end if;
+  if not public.kept_visible(new.user_id) then
+    return new;
+  end if;
+  select e.id, e.title, e.slug, e.city_id into night from public.events e where e.id = new.event_id;
+
+  for them in
+    select w.user_id
+    from public.swipes w
+    join public.push_edges f on f.who = new.user_id and f.friend = w.user_id
+    where w.event_id = new.event_id and w.direction = 'right'
+  loop
+    begin
+      nid := public.notice_put(them.user_id, new.user_id, 'match',
+        format('match:%s:%s:%s', them.user_id, new.user_id, new.event_id), 'night', new.event_id::text,
+        '{}'::jsonb, new.event_id);
+    exception when others then
+      raise warning 'notice skipped: %', sqlerrm;
+      nid := null;
+    end;
+    perform public.push_enqueue(them.user_id, 'match',
+      format('match:%s:%s:%s', them.user_id, new.user_id, new.event_id),
+      public.push_named(them.user_id, new.user_id, jsonb_build_object('title', night.title, 'url', '/night/' || night.slug)),
+      new.user_id, nid);
+  end loop;
+
+  for them in
+    select distinct on (second.friend) second.friend as user_id, first.friend as via_id
+    from public.push_edges first
+    join public.push_edges second on second.who = first.friend
+    join public.profiles p on p.id = second.friend
+    where first.who = new.user_id
+      and second.friend <> new.user_id
+      and p.city_id = night.city_id
+      -- the friend in the middle is named: not someone who keeps their keeps closed
+      and public.kept_visible(first.friend)
+      -- no block anywhere along the chain (K4: a block leaves the friendship row in place)
+      and public.reachable(new.user_id, first.friend)
+      and public.reachable(second.friend, first.friend)
+      and not exists (select 1 from public.push_edges d where d.who = new.user_id and d.friend = second.friend)
+    order by second.friend, first.friend
+  loop
+    perform public.push_enqueue(them.user_id, 'wave',
+      format('wave:%s:%s', them.user_id, to_char(now(), 'IYYY-IW')),
+      jsonb_build_object('via', coalesce(public.push_name(them.user_id, them.via_id), 'someone'),
+                         'via_id', them.via_id, 'title', night.title, 'url', '/night/' || night.slug),
+      new.user_id, null::bigint);
+  end loop;
+  return new;
+exception when others then
+  raise warning 'push skipped: %', sqlerrm;
+  return new;
+end;
+$$;
+
+-- "I am in" (69): the same record as a keep (one per friend, person and night), its own push.
+create or replace function public.push_on_rsvp()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  night record;
+  them  record;
+  nid   bigint;
+begin
+  if new.answer <> 'in' or (tg_op = 'UPDATE' and old.answer = 'in') then
+    return new;
+  end if;
+  if not public.kept_visible(new.user_id) then
+    return new;
+  end if;
+  select e.title, e.slug into night from public.events e where e.id = new.event_id;
+
+  for them in
+    select distinct f.friend as user_id
+    from public.push_edges f
+    where f.who = new.user_id
+      and (exists (select 1 from public.swipes w where w.user_id = f.friend and w.event_id = new.event_id and w.direction = 'right')
+        or exists (select 1 from public.rsvps r where r.user_id = f.friend and r.event_id = new.event_id and r.answer = 'in'))
+  loop
+    begin
+      nid := public.notice_put(them.user_id, new.user_id, 'match',
+        format('match:%s:%s:%s', them.user_id, new.user_id, new.event_id), 'night', new.event_id::text,
+        '{}'::jsonb, new.event_id);
+    exception when others then
+      raise warning 'notice skipped: %', sqlerrm;
+      nid := null;
+    end;
+    perform public.push_enqueue(them.user_id, 'match',
+      format('rsvp:%s:%s:%s', them.user_id, new.user_id, new.event_id),
+      public.push_named(them.user_id, new.user_id, jsonb_build_object('title', night.title, 'url', '/night/' || night.slug)),
+      new.user_id, nid);
+  end loop;
+  return new;
+exception when others then
+  raise warning 'push skipped: %', sqlerrm;
+  return new;
+end;
+$$;
+revoke execute on function public.push_on_rsvp() from public, anon, authenticated;
+
+-- ------------------------------------------------------------ nights and rooms (88, 109)
+
+-- A check-in (88): your room is open; friends hear you are out (when shared and live).
+create or replace function public.push_on_checkin()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  night  record;
+  friend uuid;
+begin
+  select e.title, e.slug, v.name as venue
+    into night
+  from public.events e left join public.venues v on v.id = e.venue_id
+  where e.id = new.event_id;
+
+  perform public.push_enqueue(new.user_id, 'room_open', format('room_open:%s', new.id),
+    jsonb_build_object('title', night.title, 'url', '/room/' || night.slug));
+
+  if new.show_friends and new.live then
+    for friend in select f.friend from public.push_edges f where f.who = new.user_id loop
+      perform public.push_enqueue(friend, 'friend_live',
+        format('live:%s:%s', friend, new.id),
+        public.push_named(friend, new.user_id,
+          jsonb_build_object('title', coalesce(night.venue || ' · ', '') || night.title, 'url', '/night/' || night.slug)),
+        new.user_id, null::bigint);
+    end loop;
+  end if;
+  return new;
+exception when others then
+  raise warning 'push skipped: %', sqlerrm;
+  return new;
+end;
+$$;
+
+-- A line in a room (109): everyone else checked in hears it, at most once per half hour
+-- per room; the sieve keeps it from crossing a block.
+create or replace function public.push_on_room_post()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  night record;
+  them  uuid;
+begin
+  select e.title, e.slug into night from public.events e where e.id = new.event_id;
+  for them in
+    select c.user_id from public.checkins c
+    where c.event_id = new.event_id and c.user_id is distinct from new.user_id
+  loop
+    perform public.push_enqueue(them, 'room_message',
+      format('room:%s:%s:%s', them, new.event_id, floor(extract(epoch from new.created_at) / 1800)),
+      public.push_named(them, new.user_id, jsonb_build_object('title', night.title, 'url', '/room/' || night.slug)),
+      new.user_id, null::bigint);
+  end loop;
+  return new;
+exception when others then
+  raise warning 'push skipped: %', sqlerrm;
+  return new;
+end;
+$$;
+
+-- A reply to your comment (109). One record per night until you read it: the first reply
+-- writes it and buzzes, later ones only count up (who, which). Writing on that night
+-- yourself counts as having caught up. The sieve keeps it from crossing a block.
+create or replace function public.push_on_comment()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  parent uuid;
+  night  record;
+  run    record;
+  nid    bigint;
+begin
+  -- the writer has caught up with the replies on this night
+  if new.author_id is not null then
+    begin
+      update public.notifications set read_at = now()
+       where user_id = new.author_id and kind = 'reply' and event_id = new.event_id and read_at is null;
+    exception when others then
+      raise warning 'notice skipped: %', sqlerrm;
+    end;
+  end if;
+
+  if new.parent_id is null or new.is_hidden then
+    return new;
+  end if;
+  select c.author_id into parent from public.comments c where c.id = new.parent_id;
+  if parent is null or parent is not distinct from new.author_id then
+    return new;
+  end if;
+  if not public.notice_ok(parent, new.author_id) then
+    return new;
+  end if;
+  select e.title, e.slug into night from public.events e where e.id = new.event_id;
+
+  begin
+    select n.id, n.data into run from public.notifications n
+     where n.user_id = parent and n.kind = 'reply' and n.event_id = new.event_id and n.read_at is null
+     order by n.id desc limit 1
+     for update;
+    if run.id is not null then
+      -- a run is open: count it in, no second buzz
+      update public.notifications
+         set data = run.data || jsonb_build_object(
+                      'c', coalesce(run.data -> 'c', '[]'::jsonb) || to_jsonb(new.id::text),
+                      'a', coalesce(run.data -> 'a', '[]'::jsonb) || coalesce(to_jsonb(new.author_id::text), 'null'::jsonb),
+                      'n', coalesce((run.data ->> 'n')::int, 0) + 1),
+             actor_id = new.author_id, comment_id = new.id, created_at = now()
+       where id = run.id;
+      return new;
+    end if;
+    nid := public.notice_put(parent, new.author_id, 'reply', format('reply:%s', new.id), 'night', new.event_id::text,
+      jsonb_build_object('n', 1, 'c', jsonb_build_array(new.id::text),
+                         'a', jsonb_build_array(coalesce(to_jsonb(new.author_id::text), 'null'::jsonb))),
+      new.event_id, null, new.id);
+  exception when others then
+    raise warning 'notice skipped: %', sqlerrm;
+    nid := null;
+  end;
+  perform public.push_enqueue(parent, 'reply', format('reply:%s', new.id),
+    case when new.author_id is not null
+         then public.push_named(parent, new.author_id, jsonb_build_object('title', night.title, 'url', '/night/' || night.slug))
+         else jsonb_build_object('title', night.title, 'url', '/night/' || night.slug) end,
+    new.author_id, nid);
+  return new;
+exception when others then
+  raise warning 'push skipped: %', sqlerrm;
+  return new;
+end;
+$$;
+
+-- A night that was cancelled, postponed or moved (72): a record and a push to everyone
+-- on it.
+create or replace function public.push_on_night_change()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  what text;
+  them record;
+  nid  bigint;
+  k    text;
+begin
+  if new.status in ('cancelled', 'postponed') and old.status is distinct from new.status then
+    what := new.status;
+  elsif new.starts_at is distinct from old.starts_at and not new.starts_at_estimated
+        and old.starts_at is not null and new.starts_at is not null
+        and new.starts_at > now() then
+    what := 'moved';
+  else
+    return new;
+  end if;
+  for them in
+    select distinct u.user_id from (
+      select w.user_id from public.swipes w where w.event_id = new.id and w.direction = 'right'
+      union select r.user_id from public.rsvps r where r.event_id = new.id and r.answer = 'in'
+      union select t.user_id from public.tickets t where t.event_id = new.id and t.answer = 'got'
+    ) u
+  loop
+    k := format('night_changed:%s:%s:%s:%s', them.user_id, new.id, what, to_char(new.starts_at, 'YYYY-MM-DD-HH24MI'));
+    begin
+      nid := public.notice_put(them.user_id, null, 'night_changed', k, 'night', new.id::text,
+        jsonb_build_object('what', what), new.id);
+    exception when others then
+      raise warning 'notice skipped: %', sqlerrm;
+      nid := null;
+    end;
+    perform public.push_enqueue(them.user_id, 'night_changed', k,
+      jsonb_build_object(
+        'title', new.title,
+        'what',  public.night_change_words(what, (select coalesce(nullif(s.locale, ''), 'en') from public.profile_settings s where s.user_id = them.user_id), public.push_when(them.user_id, new.starts_at)),
+        'url',   '/night/' || new.slug),
+      null::uuid, nid);
+  end loop;
+  return new;
+exception when others then
+  raise warning 'push skipped: %', sqlerrm;
+  return new;
+end;
+$$;
+revoke execute on function public.push_on_night_change() from public, anon, authenticated;
+
+-- ------------------------------------------------------------ sparks (34)
+
+-- A spark reaches a person: a record, and a push saying who, what kind and when — not
+-- the title (G-036). The 2nd and 3rd wave share the daily ten of the discovery kinds;
+-- the record lands either way.
+create or replace function public.push_spark_to(p_user uuid, p_spark public.sparks, p_wave int)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  nid bigint;
+  k   text := format('spark:%s:%s', p_spark.id, p_user);
+begin
+  if p_user = p_spark.host_id then
+    return;
+  end if;
+  begin
+    nid := public.notice_put(p_user, p_spark.host_id, 'spark', k, 'spark', p_spark.id::text,
+      jsonb_build_object('what', p_spark.kind), null, p_spark.id);
+  exception when others then
+    raise warning 'notice skipped: %', sqlerrm;
+    nid := null;
+  end;
+  if coalesce(p_wave, 1) > 1
+     and (select count(*) from public.push_outbox o
+          where o.user_id = p_user and o.created_at > now() - interval '1 day'
+            and o.kind in ('room_message', 'digest', 'dj_live', 'wave', 'spark')) >= 10 then
+    return;
+  end if;
+  perform public.push_enqueue(p_user, 'spark', k,
+    public.push_named(p_user, p_spark.host_id, jsonb_build_object(
+      'what',  p_spark.kind,
+      'when',  public.push_when(p_user, p_spark.starts_at),
+      'url',   format('/spark/%s?invite=%s', p_spark.kind, p_spark.id))),
+    p_spark.host_id, nid);
+end;
+$$;
+revoke execute on function public.push_spark_to(uuid, public.sparks, int) from public, anon, authenticated;
+
+-- An invite row (34): ticked by name → "spark"; an answer turning to "in" → the host
+-- hears it (a record and a push, without the title).
+create or replace function public.push_on_spark_invite()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  s   public.sparks;
+  nid bigint;
+  k   text;
+begin
+  select * into s from public.sparks where id = new.spark_id;
+  if not found then
+    return new;
+  end if;
+  if tg_op = 'INSERT' and new.answer = 'waiting' then
+    perform public.push_spark_to(new.user_id, s, 1);
+  end if;
+  if new.answer = 'in' and (tg_op = 'INSERT' or old.answer is distinct from 'in') then
+    k := format('spark_in:%s:%s', s.id, new.user_id);
+    begin
+      nid := public.notice_put(s.host_id, new.user_id, 'spark_in', k, 'spark', s.id::text,
+        jsonb_build_object('what', s.kind), null, s.id);
+    exception when others then
+      raise warning 'notice skipped: %', sqlerrm;
+      nid := null;
+    end;
+    perform public.push_enqueue(s.host_id, 'spark_in', k,
+      public.push_named(s.host_id, new.user_id, jsonb_build_object('what', s.kind, 'url', '/account')),
+      new.user_id, nid);
+  end if;
+  return new;
+exception when others then
+  raise warning 'spark push skipped: %', sqlerrm;
+  return new;
+end;
+$$;
+
+-- ------------------------------------------------------------ groups (109)
+
+-- That of 109: everyone in the group but the one who caused it; the sieve (with that
+-- one named) now does what the reachable test here did.
+create or replace function public.push_group(p_group uuid, p_skip uuid, p_kind text, p_key text, p_data jsonb)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  m record;
+  g public.groups%rowtype;
+begin
+  select * into g from public.groups where id = p_group;
+  if g.id is null then return; end if;
+  for m in select gm.user_id from public.group_members gm
+           where gm.group_id = p_group and gm.user_id is distinct from p_skip loop
+    perform public.push_enqueue(m.user_id, p_kind, replace(p_key, '{user}', m.user_id::text),
+      jsonb_build_object('group', g.emoji || ' ' || g.name, 'url', '/groups/' || g.id) || coalesce(p_data, '{}'),
+      p_skip, null::bigint);
+  end loop;
+end;
+$$;
+revoke execute on function public.push_group(uuid, uuid, text, text, jsonb) from public, anon, authenticated;
+
+-- ------------------------------------------------------------ a deletion (K7)
+
+-- Before a profile goes (delete_account, or a cascade from auth.users): nothing of the
+-- person stays in anyone else’s records or queue. The person’s own rows go by their keys.
+--   records    the person leaves every reply run (a run with nobody left goes); every
+--              record they caused goes; a record that points at them goes
+--   the queue  every row they caused (actor_id), every row whose key or data names
+--              their id, the id of a conversation of theirs or of a spark they hosted
+--              (the older callers carry a name, not an id)
+create or replace function public.push_forget_person()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me text := old.id::text;
+begin
+  perform public.notice_run_prune(null, old.id);
+  delete from public.notifications
+   where actor_id = old.id or (dest_kind = 'person' and dest_id = me);
+  delete from public.push_outbox o
+   where o.user_id <> old.id
+     and (o.actor_id = old.id or o.key like '%' || me || '%' or o.data::text like '%' || me || '%');
+  delete from public.push_outbox o
+   using public.dm_threads t
+   where old.id in (t.a, t.b) and o.user_id <> old.id
+     and (o.key like '%' || t.id::text || '%' or o.data::text like '%' || t.id::text || '%');
+  delete from public.push_outbox o
+   using public.sparks s
+   where s.host_id = old.id and o.user_id <> old.id
+     and (o.key like '%' || s.id::text || '%' or o.data::text like '%' || s.id::text || '%');
+  return old;
+end;
+$$;
+revoke execute on function public.push_forget_person() from public, anon, authenticated;
+drop trigger if exists push_forget_person on public.profiles;
+create trigger push_forget_person
+  before delete on public.profiles
+  for each row execute function public.push_forget_person();
+
+do $$ begin
+  if to_regprocedure('public.migration_done(text, text)') is not null then
+    perform public.migration_done('130_push_recipients.sql', 'a72bbc84f8dc02fb0ce907e7b04747cdd36ac54c67f2e1a080625e58885c2138');
+  elsif to_regprocedure('public.migration_done(text)') is not null then
+    perform public.migration_done('130_push_recipients.sql');
+  end if;
+end $$;
+
+
+-- ============================================================
+--  THE SEVEN PACKAGES JOINED   (131_alignment_joins.sql)
+-- ============================================================
+
+-- afterhours — the seven packages joined (131, after 120 to 130)
+--
+-- 120 to 130 brought the person side of the sister app (KULA) here, one package at a time,
+-- each tested on its own. This file is the join: what one package asked of another, and
+-- what only shows when all of them are in. Every object below is redefined from its LAST
+-- definition (named in the line above it); nothing else of it changes.
+--
+-- A block keeps the friendship row now (124, design K4). So every reader that asked the
+-- friendships table itself counted a blocked or closed pair as friends. They ask the three
+-- doors of 123 instead (are_friends / is_friend, friends_of, bond_edges):
+--
+--   is_linked            is_friend (no reader left in the profiles rule, see below)
+--   past_feed            the circle is friends_of
+--   crowd_drawn          the walk is bond_edges: no edge across a block, none to a closed
+--   people_map           account, even between two other people
+--   people_places
+--   push_on_post         the friends of the author are friends_of (posts are off, the
+--                        trigger still fires on a row the service writes)
+--   push_edges           bond_edges, the same columns
+--   friendships_not_blocked   as 123, but the service (no auth.uid()) is refused only
+--                        across a block, not for a closed account: a bond the service
+--                        writes for a closed person waits, as their own bonds do (K12)
+--
+-- The profile row (A-040, last step): profiles_read is your own row and the admin, no
+-- friend branch. friends_kept, the one reader that joined a friend row as the caller, is
+-- definer now and asks the rule of the swipes table itself (12, 106). The is_admin column
+-- stays readable on your own row: the menu of the site that is live today reads it there.
+--
+-- What you reported is gone for you (126, K10): hidden_by_report is asked by
+--   comments_read, comment_holders     a reported comment is not there for you; a reported
+--                                      topic with replies reads as the placeholder (128)
+--   dm_thread, dm_rows                 a line of the other you reported: not in the thread,
+--                                      not the preview, not unread, not as a quote
+--   room_list, group_thread            the line of someone else you reported
+--   post_comments_of, posts_feed       the post comment you reported
+--   spark_inbox, sparks_near, spark_get   the spark of someone else you reported
+--
+-- And the rest:
+--   push_enqueue         a conversation on the shelf of the reader pushes nothing (C-016)
+--   spark_cancel/edit    the host is the sender of the push (the six argument form)
+--   retention_prune      also sweeps the notification records older than 90 days (129)
+--   assert_member        the old token of a deleted account is refused (120 tombstone)
+--   guard_banned         a closed account may still delete itself (K12): the deletion
+--                        goes through every guarded table; and a comment of a closed
+--                        account may still become a placeholder
+--   profile_me           comment_count is my_comment_count (128)
+--   venue_nights, venue_stats, venue_comments   a placeholder is not a comment
+--   export_me            the sign-in account, the status, the KULA link and its moves, the
+--                        friendships with id and note, the block list with the kept name,
+--                        the conversations and the new fields of a line, the reports with
+--                        their new fields, what you hid by reporting, the notification
+--                        records, the phones (no token). Nothing of anybody else.
+
+-- ------------------------------------------------------------ the doors
+
+-- 57: plus the tombstone of 120. A deleted account’s token lives up to an hour; the
+-- profile row is gone, so is_banned said no and the old token passed every door.
+create or replace function public.assert_member()
+returns uuid
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  u uuid := auth.uid();
+begin
+  if u is null then
+    raise exception 'sign in first' using errcode = '42501';
+  end if;
+  if public.account_gone(u) then
+    raise exception 'sign in first' using errcode = '42501';
+  end if;
+  if public.is_banned(u) then
+    raise exception 'this account is closed' using errcode = '42501';
+  end if;
+  return u;
+end;
+$$;
+revoke execute on function public.assert_member() from public, anon;
+grant execute on function public.assert_member() to authenticated;
+
+-- 52: two ways through. The deletion of the account itself (delete_account marks the
+-- person leaving, 120): the cascades and the comment update reach guarded tables, and a
+-- closed person may delete their account (K12). And a comment of a closed person turning
+-- into the placeholder of 128 (their own delete of a topic with replies).
+create or replace function public.guard_banned()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if auth.uid() is not null and public.is_banned(auth.uid()) then
+    if coalesce(current_setting('afterhours.leaving', true), '') = auth.uid()::text then
+      return coalesce(new, old);
+    end if;
+    if tg_op = 'UPDATE' and tg_table_name = 'comments'
+       and (to_jsonb(new) ->> 'removed_at') is not null and (to_jsonb(old) ->> 'removed_at') is null then
+      return new;
+    end if;
+    raise exception 'this account is closed' using errcode = '42501';
+  end if;
+  return coalesce(new, old);
+end;
+$$;
+
+-- ------------------------------------------------------------ the bond, read through its doors
+
+-- 104: a confirmed friend who can still be reached both ways.
+create or replace function public.is_linked(other uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select public.is_friend(other);
+$$;
+
+-- 123: as there, except the service. A member still cannot ask a closed account (B-017);
+-- the service (a transfer, a fixture) may write a bond with one, which counts only once the
+-- account is open again. A block refuses everyone, as since 50.
+create or replace function public.friendships_not_blocked()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if auth.uid() is not null and (public.is_guest() or public.is_banned(auth.uid())) then
+    return new;
+  end if;
+  if auth.uid() is not null
+     and not exists (select 1 from public.profiles p where p.id = new.requester_id and p.handle is not null) then
+    raise exception 'choose a handle first' using errcode = '42501';
+  end if;
+  if auth.uid() is not null then
+    if not public.reachable(new.requester_id, new.addressee_id)
+       or not public.reachable(new.addressee_id, new.requester_id) then
+      raise exception 'not possible';
+    end if;
+  elsif exists (select 1 from public.blocks b
+                 where (b.blocker_id = new.requester_id and b.blocked_id = new.addressee_id)
+                    or (b.blocker_id = new.addressee_id and b.blocked_id = new.requester_id)) then
+    raise exception 'not possible';
+  end if;
+  new.note := nullif(btrim(new.note), '');
+  return new;
+end;
+$$;
+revoke execute on function public.friendships_not_blocked() from public, anon, authenticated;
+
+-- 107: the circle is the friends that count.
+create or replace function public.past_feed(
+  p_city   text default null,
+  p_before    timestamptz default null,
+  p_before_id uuid default null,
+  p_limit     int default 12
+)
+returns table (
+  id          uuid,
+  slug        text,
+  title       text,
+  image_url   text,
+  venue_name  text,
+  city_name   text,
+  type_slug   text,
+  type_name   text,
+  starts_at   timestamptz,
+  people      text[],
+  mine        boolean
+)
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  me uuid := public.assert_member();
+begin
+  return query
+  with circle as (
+    select x as id from public.friends_of(me) x
+  ),
+  -- who of yours was there, per night: checked in (shown to friends) or kept it
+  went as (
+    select c.event_id, c.user_id, c.checked_at as at
+    from public.checkins c
+    where c.user_id = me
+       or (c.show_friends and c.user_id in (select circle.id from circle))
+    union
+    select s.event_id, s.user_id, s.created_at
+    from public.swipes s
+    where s.direction = 'right'
+      and (s.user_id = me or (s.user_id in (select circle.id from circle) and public.kept_visible(s.user_id)))
+  ),
+  named as (
+    select w.event_id,
+           array_agg(distinct lower(coalesce(p.handle, p.display_name, 'someone'))) filter (where w.user_id <> me) as people,
+           bool_or(w.user_id = me) as mine
+    from went w
+    join public.profiles p on p.id = w.user_id
+    group by w.event_id
+  )
+  select e.id, e.slug, e.title, e.image_url, v.name, ci.name, t.slug, t.name, e.starts_at,
+         coalesce(n.people, '{}'), coalesce(n.mine, false)
+  from public.events e
+  join public.event_types t on t.id = e.type_id
+  join public.cities ci on ci.id = e.city_id
+  left join public.venues v on v.id = e.venue_id
+  left join named n on n.event_id = e.id
+  where e.starts_at is not null
+    and e.starts_at < now()
+    and e.starts_at > now() - interval '365 days'
+    and (p_before is null or e.starts_at < p_before
+         or (e.starts_at = p_before and p_before_id is not null and e.id > p_before_id))
+    and e.image_url is not null
+    and public.night_shown(e)
+    and (ci.slug = p_city or n.event_id is not null)
+  order by e.starts_at desc, e.id
+  limit least(greatest(coalesce(p_limit, 12), 1), 30);
+end;
+$$;
+
+-- 116: the walk is bond_edges.
+create or replace function public.crowd_drawn(p_me uuid)
+returns table (id uuid, w int, code text)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  with f as (
+    select e.a, e.b from public.bond_edges() e
+  ),
+  open_to as (
+    select p.id from public.profiles p
+    left join public.profile_settings s on s.user_id = p.id
+    where coalesce(s.discoverable, true) and not public.is_banned(p.id)
+  ),
+  -- blocks are read for the caller, so the crowd is only ever that of the caller
+  hop1 as (
+    select distinct f.b as id from f
+    where f.a = p_me and p_me = auth.uid() and not public.hidden_by_block(f.b)
+  ),
+  hop2 as (
+    select f.b as id
+    from f join hop1 on f.a = hop1.id
+    where f.b <> p_me
+      and f.b not in (select id from hop1)
+      and f.b in (select id from open_to)
+      and not public.hidden_by_block(f.b)
+    group by f.b
+    order by count(*) desc, f.b
+    limit 80
+  ),
+  hop3 as (
+    select f.b as id
+    from f join hop2 on f.a = hop2.id
+    where f.b <> p_me
+      and f.b not in (select id from hop1)
+      and f.b not in (select id from hop2)
+      and f.b in (select id from open_to)
+      and not public.hidden_by_block(f.b)
+    group by f.b
+    order by count(*) desc, f.b
+    limit 120
+  )
+  select id, 2, public.crowd_code(p_me, id) from hop2
+  union all
+  select id, 3, public.crowd_code(p_me, id) from hop3;
+$$;
+revoke execute on function public.crowd_drawn(uuid) from public, anon, authenticated;
+
+-- 116: the walk and the lines are bond_edges.
+create or replace function public.people_map()
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  with me as (select case when auth.uid() is null then null else public.assert_member() end as id),
+  f as (
+    select e.a, e.b from public.bond_edges() e
+  ),
+  hop1 as (
+    select distinct f.b as id from f, me
+    where f.a = me.id and not public.hidden_by_block(f.b)
+  ),
+  named as (
+    select me.id, 0 as w, 'me' as code from me where me.id is not null
+    union all select h.id, 1, h.id::text from hop1 h
+    union all select c.id, c.w, c.code from me, public.crowd_drawn(me.id) c where me.id is not null
+  ),
+  lines as (
+    select distinct least(x.code, y.code) as a, greatest(x.code, y.code) as b,
+           greatest(x.w, y.w) as deep
+    from f
+    join named x on x.id = f.a
+    join named y on y.id = f.b
+    where x.code < y.code
+    order by deep, a, b
+    limit 2000
+  )
+  select case when (select id from me) is null then jsonb_build_object('nodes', '[]'::jsonb, 'edges', '[]'::jsonb)
+  else jsonb_build_object(
+    'nodes', coalesce((
+      select jsonb_agg(jsonb_build_object(
+               'id', n.code,
+               'w', n.w,
+               'h', case when n.w = 1 then p.handle end,
+               'n', case when n.w = 1 then p.display_name end,
+               'c', c.slug,
+               'cn', c.name)
+             order by n.w)
+      from named n
+      left join public.profiles p on p.id = n.id
+      left join public.cities c on c.id = p.city_id), '[]'::jsonb),
+    'edges', coalesce((select jsonb_agg(jsonb_build_array(l.a, l.b)) from lines l), '[]'::jsonb))
+  end;
+$$;
+revoke execute on function public.people_map() from public, anon;
+grant execute on function public.people_map() to authenticated;
+
+-- 110: the walk is bond_edges.
+create or replace function public.people_places()
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  with me as (select case when auth.uid() is null then null else public.assert_member() end as id),
+  f as (
+    select e.a, e.b from public.bond_edges() e
+  ),
+  open_to as (
+    select p.id from public.profiles p
+    left join public.profile_settings s on s.user_id = p.id
+    where coalesce(s.discoverable, true)
+  ),
+  hop1 as (
+    select distinct f.b as id from f, me
+    where f.a = me.id and not public.hidden_by_block(f.b)
+  ),
+  hop2 as (
+    select f.b as id
+    from f join hop1 on f.a = hop1.id, me
+    where f.b <> me.id
+      and f.b not in (select id from hop1)
+      and f.b in (select id from open_to)
+      and not public.hidden_by_block(f.b)
+    group by f.b
+    order by count(*) desc, f.b
+    limit 400
+  ),
+  hop3 as (
+    select f.b as id
+    from f join hop2 on f.a = hop2.id, me
+    where f.b <> me.id
+      and f.b not in (select id from hop1)
+      and f.b not in (select id from hop2)
+      and f.b in (select id from open_to)
+      and not public.hidden_by_block(f.b)
+    group by f.b
+    order by count(*) desc, f.b
+    limit 800
+  ),
+  everyone as (
+    select h.id, 1 as w from hop1 h
+    union all select id, 2 from hop2
+    union all select id, 3 from hop3
+  ),
+  homes as (
+    select e.id, e.w, p.handle, p.display_name, p.city_id
+    from everyone e join public.profiles p on p.id = e.id
+    where p.city_id is not null
+  ),
+  centre as (
+    select ev.city_id,
+           percentile_cont(0.5) within group (order by ev.lat) as lat,
+           percentile_cont(0.5) within group (order by ev.lng) as lng
+    from public.events ev
+    where ev.lat is not null and ev.lng is not null
+      and ev.city_id in (select city_id from homes)
+    group by ev.city_id
+  ),
+  placed as (
+    select h.*, c.slug, c.name as city_name, ce.lat, ce.lng
+    from homes h
+    join public.cities c on c.id = h.city_id
+    join centre ce on ce.city_id = h.city_id
+  )
+  select case when (select id from me) is null then jsonb_build_object('friends', '[]'::jsonb, 'crowd', '[]'::jsonb)
+  else jsonb_build_object(
+    'friends', coalesce((
+      select jsonb_agg(jsonb_build_object('id', p.id, 'h', p.handle, 'n', p.display_name, 'city', p.slug, 'name', p.city_name, 'lat', p.lat, 'lng', p.lng) order by p.slug, p.handle)
+      from placed p where p.w = 1), '[]'::jsonb),
+    'crowd', coalesce((
+      select jsonb_agg(jsonb_build_object('w', x.w, 'city', x.slug, 'name', x.city_name, 'lat', x.lat, 'lng', x.lng, 'n', x.n) order by x.w, x.n desc)
+      from (select w, slug, city_name, lat, lng, count(*) as n from placed where w >= 2 group by w, slug, city_name, lat, lng) x), '[]'::jsonb))
+  end;
+$$;
+revoke execute on function public.people_places() from public, anon;
+grant execute on function public.people_places() to authenticated;
+
+-- 130: the same two columns, from bond_edges (one answer for every walk).
+create or replace view public.push_edges
+with (security_invoker = true) as
+  select e.a as who, e.b as friend from public.bond_edges() e;
+revoke all on public.push_edges from anon, authenticated;
+
+-- 48: the friends that count, and the author as the sender (the sieve of 130).
+create or replace function public.push_on_post()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  f record;
+begin
+  for f in
+    select x as friend from public.friends_of(new.author_id) x
+  loop
+    perform public.push_enqueue(f.friend, 'post', format('post:%s:%s', new.id, f.friend),
+      jsonb_build_object('name', public.push_name(new.author_id),
+                         'text', coalesce(nullif(left(new.body, 120), ''), '📷'),
+                         'url', '/yours'),
+      new.author_id, null::bigint);
+  end loop;
+  return new;
+exception when others then
+  raise warning 'post push skipped: %', sqlerrm;
+  return new;
+end;
+$$;
+
+-- ------------------------------------------------------------ the profile row (A-040)
+
+-- 15: definer, so it no longer needs a friend’s profile row; the rule of the swipes table
+-- (12, 106) is asked here instead.
+create or replace function public.friends_kept(p_limit int default 60)
+returns table (
+  friend      text,
+  kept_at     timestamptz,
+  id          uuid,
+  slug        text,
+  title       text,
+  meta        text,
+  body        text,
+  poster_no   int,
+  type_name   text,
+  venue_name  text,
+  city_slug   text,
+  starts_at   timestamptz,
+  image_url   text
+)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select coalesce(p.handle, p.display_name, 'a friend'), s.created_at,
+         e.id, e.slug, e.title, e.meta, e.body, e.poster_no,
+         e.type_name, e.venue_name, e.city_slug, e.starts_at, e.image_url
+  from public.swipes s
+  join public.events_public e on e.id = s.event_id
+  join public.profiles p on p.id = s.user_id
+  where auth.uid() is not null
+    and s.direction = 'right'
+    and s.user_id <> auth.uid()
+    and not public.is_banned(auth.uid())
+    and public.is_friend(s.user_id)
+    and public.kept_visible(s.user_id)
+  order by s.created_at desc
+  limit p_limit;
+$$;
+revoke execute on function public.friends_kept(int) from public, anon;
+grant execute on function public.friends_kept(int) to authenticated;
+
+-- 122: your own row and the admin. Another member, a friend too, reads no profile row; every
+-- field of another person comes from a card function (person_view, 122).
+drop policy if exists profiles_read on public.profiles;
+create policy profiles_read on public.profiles for select
+  using (id = auth.uid() or public.is_admin());
+
+-- 122: comment_count is my_comment_count (128), the comments you yourself can read.
+create or replace function public.profile_me()
+returns table (
+  id              uuid,
+  handle          text,
+  display_name    text,
+  bio             text,
+  city_slug       text,
+  city_name       text,
+  is_admin        boolean,
+  onboarded       boolean,
+  created_at      timestamptz,
+  last_seen_at    timestamptz,
+  kept_count      int,
+  friend_count    int,
+  comment_count   int,
+  kept_visibility text,
+  discoverable    boolean,
+  notify_email    boolean,
+  locale          text
+)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select p.id, p.handle, p.display_name, p.bio,
+         c.slug, c.name,
+         p.is_admin, p.onboarded_at is not null,
+         p.created_at, p.last_seen_at,
+         (select count(*)::int from public.swipes s
+           where s.user_id = p.id and s.direction = 'right'),
+         (select count(*)::int from public.friendships f
+           where f.status = 'accepted'
+             and (f.requester_id = p.id or f.addressee_id = p.id)
+             and public.reachable(p.id, case when f.requester_id = p.id then f.addressee_id else f.requester_id end)),
+         public.my_comment_count(),
+         coalesce(s.kept_visibility, 'friends'),
+         coalesce(s.discoverable, true),
+         coalesce(s.notify_email, true),
+         coalesce(s.locale, 'en')
+  from public.profiles p
+  left join public.cities c on c.id = p.city_id
+  left join public.profile_settings s on s.user_id = p.id
+  where p.id = auth.uid();
+$$;
+revoke execute on function public.profile_me() from public, anon;
+grant execute on function public.profile_me() to authenticated;
+
+-- ------------------------------------------------------------ what you reported is gone for you
+
+-- 128: a comment you reported is not there for you; a topic you reported that still has a
+-- reply reads as the placeholder (no words, no name), so the replies keep their place.
+create or replace function public.comment_holders()
+returns table (id uuid, event_id uuid, created_at timestamptz)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select t.id, t.event_id, t.created_at
+  from public.comments t
+  where t.is_hidden and t.parent_id is null
+    and not public.hidden_by_block(t.author_id)
+    and exists (select 1 from public.comments r
+                where r.parent_id = t.id and not r.is_hidden and r.removed_at is null
+                  and not public.hidden_by_block(r.author_id)
+                  and not public.hidden_by_report('comment', r.id::text));
+$$;
+revoke execute on function public.comment_holders() from public;
+grant execute on function public.comment_holders() to anon, authenticated;
+
+create or replace view public.comments_read
+with (security_invoker = true) as
+select
+  c.id,
+  c.event_id,
+  c.parent_id,
+  case when c.removed_at is null and not x.hid then c.body else '' end as body,
+  c.time_text,
+  c.created_at,
+  case when c.removed_at is null and not x.hid then public.author_name(c.author_id, c.author_name) end as author,
+  c.author_id is not null and not x.hid as is_real,
+  c.edited and c.removed_at is null and not x.hid as edited,
+  c.removed_at is not null or x.hid as is_removed
+from public.comments c
+cross join lateral (select public.hidden_by_report('comment', c.id::text) as hid) x
+where not c.is_hidden
+  and not public.hidden_by_block(c.author_id)
+  and ((c.removed_at is null and not x.hid)
+       or (c.parent_id is null and exists (select 1 from public.comments r where r.parent_id = c.id)))
+union all
+select h.id, h.event_id, null::uuid, ''::text, null::text, h.created_at, null::text, false, false, true
+from public.comment_holders() h;
+
+grant select on public.comments_read, public.comments_public to anon, authenticated;
+
+-- 74: a line of someone else you reported is not in the room for you.
+create or replace function public.room_list(p_slug text)
+returns table (
+  id          uuid,
+  body        text,
+  who         text,
+  mine        boolean,
+  created_at  timestamptz
+)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select r.id, r.body, lower(left(coalesce(p.display_name, p.handle, 's'), 1)), r.user_id = auth.uid(), r.created_at
+  from public.room_posts r
+  join public.events e on e.id = r.event_id
+  left join public.profiles p on p.id = r.user_id
+  where e.slug = p_slug and public.checked_in(e.id)
+    and not public.hidden_by_block(r.user_id)
+    and not public.is_banned(r.user_id)
+    and (r.user_id = auth.uid() or not public.hidden_by_report('room_post', r.id::text))
+  order by r.created_at;
+$$;
+
+-- 109: the same for a group chat (groups are off; the call still answers).
+create or replace function public.group_thread(p_group uuid, p_after bigint default 0)
+returns table (id bigint, user_id uuid, name text, kind text, body text, event_slug text, created_at timestamptz, mine boolean)
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+begin
+  perform public.need_member(p_group);
+  return query
+    select * from (
+      select m.id, m.user_id, coalesce(p.display_name, p.handle), m.kind, m.body, e.slug, m.created_at, m.user_id = auth.uid()
+      from public.group_messages m
+      left join public.profiles p on p.id = m.user_id
+      left join public.events e on e.id = m.event_id
+      where m.group_id = p_group and m.id > coalesce(p_after, 0)
+        and not public.hidden_by_block(m.user_id)
+        and (m.user_id = auth.uid() or not public.hidden_by_report('group_message', m.id::text))
+      order by m.id desc
+      limit 80) x
+    order by x.id;
+end;
+$$;
+
+-- 55: the post comment you reported (posts are off; the call still answers).
+create or replace function public.post_comments_of(p_id uuid)
+returns table (id uuid, author_id uuid, handle text, name text, body text, created_at timestamptz, mine boolean, can_delete boolean)
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  owner uuid;
+begin
+  owner := public.need_post(p_id);
+  return query
+    select c.id, c.author_id, p.handle, p.display_name, c.body, c.created_at,
+           c.author_id = auth.uid(), c.author_id = auth.uid() or owner = auth.uid()
+    from public.post_comments c join public.profiles p on p.id = c.author_id
+    where c.post_id = p_id and not c.is_hidden
+      and (c.author_id = auth.uid() or (not public.is_blocked(c.author_id) and p.banned_at is null
+                                        and not public.hidden_by_report('post_comment', c.id::text)))
+    order by c.created_at
+    limit 300;
+end;
+$$;
+
+-- 57: the first comments of a post leave out the one you reported.
+create or replace function public.posts_feed(p_before timestamptz default null, p_limit int default 20)
+returns table (id uuid, author_id uuid, handle text, name text, body text, photo_path text,
+               event_slug text, event_title text, created_at timestamptz, mine boolean,
+               likes int, liked boolean, comments int, first_comments jsonb)
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  me uuid := public.assert_member();
+begin
+  return query
+  select p.id, p.author_id, pr.handle, pr.display_name, p.body, p.photo_path, e.slug, e.title, p.created_at,
+         p.author_id = me,
+         (select count(*)::int from public.post_likes l where l.post_id = p.id),
+         exists (select 1 from public.post_likes l where l.post_id = p.id and l.user_id = me),
+         (select count(*)::int from public.post_comments c where c.post_id = p.id and not c.is_hidden),
+         coalesce((select jsonb_agg(jsonb_build_object('who', coalesce(x.handle, x.display_name), 'text', x.body) order by x.created_at)
+                   from (select c.body, c.created_at, q.handle, q.display_name
+                         from public.post_comments c join public.profiles q on q.id = c.author_id
+                         where c.post_id = p.id and not c.is_hidden
+                           and (c.author_id = me
+                                or (public.reachable(me, c.author_id)
+                                    and not public.hidden_by_report('post_comment', c.id::text)))
+                         order by c.created_at limit 2) x), '[]'::jsonb)
+  from public.posts p
+  join public.profiles pr on pr.id = p.author_id
+  left join public.events e on e.id = p.event_id
+  where not p.is_hidden
+    and public.can_see_post(p.author_id)
+    and (p_before is null or p.created_at < p_before)
+  order by p.created_at desc
+  limit greatest(1, least(coalesce(p_limit, 20), 50));
+end;
+$$;
+
+-- 109: a spark of someone else you reported does not come to you. spark_rows itself is
+-- left as it is: report_author (126) asks it whether the reporter can see the spark.
+create or replace function public.spark_inbox()
+returns table (
+  id          uuid,
+  kind        text,
+  title       text,
+  starts_at   timestamptz,
+  place       text,
+  host_handle text,
+  host_name   text,
+  going       int,
+  wave        int
+)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  with near as (select person, hops from public.spark_waves(auth.uid()))
+  select s.id, s.kind, s.title, s.starts_at, s.place, p.handle, p.display_name,
+         (select count(*)::int from public.spark_invites g where g.spark_id = s.id and g.answer = 'in'),
+         n.hops
+  from public.sparks s
+  join public.profiles p on p.id = s.host_id
+  left join near n on n.person = s.host_id
+  left join public.spark_invites i on i.spark_id = s.id and i.user_id = auth.uid()
+  where auth.uid() is not null
+    and s.host_id <> auth.uid()
+    and public.reachable(auth.uid(), s.host_id)
+    and not public.hidden_by_report('spark', s.id::text)
+    and s.starts_at > now() - interval '6 hours'
+    and (
+      (i.user_id is not null and i.answer = 'waiting')
+      or (i.user_id is null and s.reach is not null and n.hops <= s.reach)
+    )
+  order by s.starts_at;
+$$;
+
+-- 30: the map of sparks and one spark by its id, the same.
+create or replace function public.sparks_near(p_lat double precision, p_lng double precision, p_km double precision default 3)
+returns table (
+  id          uuid,
+  kind        text,
+  title       text,
+  starts_at   timestamptz,
+  place       text,
+  host_handle text,
+  host_name   text,
+  going       int,
+  wave        int,
+  mine        boolean,
+  my_answer   text,
+  lat         double precision,
+  lng         double precision,
+  distance_km double precision
+)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select * from (
+    select r.*,
+           2 * 6371.0 * asin(sqrt(
+             power(sin(radians(r.lat - p_lat) / 2), 2)
+             + cos(radians(p_lat)) * cos(radians(r.lat))
+             * power(sin(radians(r.lng - p_lng) / 2), 2))) as distance_km
+    from public.spark_rows() r
+    where r.lat is not null
+      and (r.mine or not public.hidden_by_report('spark', r.id::text))
+  ) x
+  where x.distance_km <= least(greatest(coalesce(p_km, 3), 0.1), 60)
+  order by x.distance_km
+  limit 100;
+$$;
+
+create or replace function public.spark_get(p_spark uuid)
+returns table (
+  id          uuid,
+  kind        text,
+  title       text,
+  starts_at   timestamptz,
+  place       text,
+  host_handle text,
+  host_name   text,
+  going       int,
+  wave        int,
+  mine        boolean,
+  my_answer   text,
+  lat         double precision,
+  lng         double precision
+)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select * from public.spark_rows() r
+  where r.id = p_spark
+    and (r.mine or not public.hidden_by_report('spark', r.id::text));
+$$;
+
+-- 125: a line of the other you reported leaves the thread for you, and its quote reads as
+-- gone. The rest is that of 125.
+create or replace function public.dm_thread(p_thread uuid, p_after bigint default 0, p_before bigint default null)
+returns table (
+  id            bigint,
+  user_id       uuid,
+  name          text,
+  body          text,
+  created_at    timestamptz,
+  mine          boolean,
+  uid           uuid,
+  sender_id     uuid,
+  sender_name   text,
+  text          text,
+  type          text,
+  night_slug    text,
+  night_title   text,
+  reply_to      bigint,
+  reply_to_text text,
+  reply_to_name text,
+  reply_to_gone boolean,
+  unsent        boolean,
+  closed        boolean,
+  closed_reason text,
+  can_write     boolean
+)
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  me     uuid := public.assert_member();
+  other  uuid;
+  why    text;
+  shown  boolean;
+  mine_n text;
+  his_n  text;
+begin
+  if not exists (select 1 from public.dm_threads t where t.id = p_thread and me in (t.a, t.b)) then
+    raise exception 'no such conversation';
+  end if;
+  other := public.dm_other(p_thread, me);
+  why   := public.dm_closed(me, other);
+  shown := other is not null and public.visible_to(me, other);
+  select coalesce(p.display_name, p.handle) into mine_n from public.profiles p where p.id = me;
+  if shown then
+    select coalesce(p.display_name, p.handle) into his_n from public.profiles p where p.id = other;
+  end if;
+  return query
+  select * from (
+    select m.id, m.user_id,
+           case when m.user_id = me then mine_n else his_n end,
+           m.body, m.created_at, m.user_id = me,
+           m.uid, m.user_id,
+           case when m.user_id = me then mine_n else his_n end,
+           m.body, m.type,
+           e.slug, e.title,
+           m.reply_to,
+           case when q.id is not null and q.unsent_at is null then left(q.body, 200) end,
+           case when q.id is not null and q.unsent_at is null then (case when q.user_id = me then mine_n else his_n end) end,
+           m.reply_to is not null and (q.id is null or q.unsent_at is not null),
+           m.unsent_at is not null,
+           why is not null, why, why is null
+    from public.dm_messages m
+    left join public.events e on e.id = m.event_id and e.is_published
+    left join public.dm_messages q on q.id = m.reply_to and q.thread_id = m.thread_id
+          and (q.user_id = me or not public.hidden_by_report('dm_message', q.id::text))
+    where m.thread_id = p_thread
+      and m.id > coalesce(p_after, 0)
+      and (p_before is null or m.id < p_before)
+      and (m.user_id = me or not public.hidden_by_report('dm_message', m.id::text))
+    order by m.id desc
+    limit case when p_before is not null then 50 when coalesce(p_after, 0) = 0 then 80 else 500 end
+  ) last order by last.id;
+end;
+$$;
+revoke execute on function public.dm_thread(uuid, bigint, bigint) from public, anon;
+grant execute on function public.dm_thread(uuid, bigint, bigint) to authenticated;
+
+-- 125: the preview and the unread count leave out a line you reported, as one taken back.
+create or replace function public.dm_rows(p_me uuid, p_archived boolean)
+returns table (
+  id            uuid,
+  other_id      uuid,
+  handle        text,
+  name          text,
+  last_body     text,
+  last_mine     boolean,
+  last_id       bigint,
+  last_at       timestamptz,
+  unread        int,
+  type          text,
+  created_at    timestamptz,
+  updated_at    timestamptz,
+  last_message  text,
+  unread_by_me  boolean,
+  archived      boolean,
+  started_by_me boolean,
+  closed        boolean,
+  closed_reason text,
+  can_write     boolean
+)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select x.id,
+         case when x.shown then x.other end,
+         case when x.shown then o.handle end,
+         case when x.shown then coalesce(o.display_name, o.handle) end,
+         l.body, l.user_id = p_me, l.id, x.last_at,
+         x.unread,
+         x.type, x.created_at, x.last_at, l.body, x.unread > 0,
+         x.archived, x.started_by is not distinct from p_me,
+         x.why is not null, x.why, x.why is null
+  from (
+    select t.id, t.type, t.created_at, t.last_at, t.started_by,
+           y.other, y.why,
+           y.other is not null and public.visible_to(p_me, y.other) as shown,
+           case when t.a = p_me then t.archived_a else t.archived_b end as archived,
+           (select count(*)::int from public.dm_messages u
+             where u.thread_id = t.id and u.user_id <> p_me and u.unsent_at is null
+               and not public.hidden_by_report('dm_message', u.id::text)
+               and u.id > case when t.a = p_me then t.seen_a else t.seen_b end) as unread
+    from public.dm_threads t
+    cross join lateral (select case when t.a = p_me then t.b else t.a end as other) z
+    cross join lateral (select z.other, public.dm_closed(p_me, z.other) as why) y
+    where p_me in (t.a, t.b)
+  ) x
+  left join public.profiles o on o.id = x.other
+  left join lateral (select m.id, m.body, m.user_id from public.dm_messages m
+                      where m.thread_id = x.id and m.unsent_at is null
+                        and (m.user_id = p_me or not public.hidden_by_report('dm_message', m.id::text))
+                      order by m.id desc limit 1) l on true
+  where x.why is distinct from 'you_blocked'
+    and x.archived = p_archived
+  order by x.last_at desc;
+$$;
+revoke execute on function public.dm_rows(uuid, boolean) from public, anon, authenticated;
+
+-- ------------------------------------------------------------ push
+
+-- 130: a conversation on the shelf of the reader pushes nothing (C-016, K13), whoever calls.
+create or replace function public.push_enqueue(p_user uuid, p_kind text, p_key text, p_data jsonb, p_actor uuid, p_notice bigint)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  zone   text;
+  here   timestamp;
+  due    timestamptz := now();
+  k      text := p_key;
+  actor  uuid := p_actor;
+  thread uuid;
+  other  uuid;
+  mark   bigint;
+begin
+  if p_kind = 'dm' then
+    begin
+      thread := coalesce(p_data ->> 'thread', substring(p_data ->> 'url' from '^/dm/([0-9a-fA-F-]{36})'))::uuid;
+    exception when others then
+      thread := null;
+    end;
+    if thread is not null then
+      if public.dm_archived(thread, p_user) then
+        return;
+      end if;
+      select case when t.a = p_user then t.b else t.a end,
+             case when t.a = p_user then t.seen_a else t.seen_b end
+        into other, mark
+      from public.dm_threads t where t.id = thread and p_user in (t.a, t.b);
+      actor := coalesce(actor, other);
+      k := format('dm:%s:%s:%s', thread, p_user, coalesce(mark, 0));
+    end if;
+  end if;
+
+  if not public.notice_ok(p_user, actor) then
+    return;
+  end if;
+  if not public.push_wants(p_user, p_kind) then
+    return;
+  end if;
+  -- the daily cap for the chattier kinds
+  if p_kind in ('room_message', 'digest', 'dj_live', 'wave', 'post', 'post_like')
+     and (select count(*) from public.push_outbox o
+          where o.user_id = p_user and o.created_at > now() - interval '1 day'
+            and o.kind in ('room_message', 'digest', 'dj_live', 'wave', 'post', 'post_like')) >= 10 then
+    return;
+  end if;
+  -- quiet hours: wait for 09:00 on the phone
+  if p_kind not in ('friend_live', 'room_open', 'room_closing', 'room_message', 'night_soon', 'dj_live', 'group_live') then
+    zone := public.push_zone(p_user);
+    here := now() at time zone zone;
+    if extract(hour from here) < 9 then
+      due := (date_trunc('day', here) + interval '9 hours') at time zone zone;
+    end if;
+  end if;
+  insert into public.push_outbox (user_id, kind, key, data, send_after, actor_id, notification_id)
+  values (p_user, p_kind, k, coalesce(p_data, '{}'::jsonb), due, actor, p_notice)
+  on conflict (key) do nothing;
+exception when others then
+  raise warning 'push skipped: %', sqlerrm;
+end;
+$$;
+revoke execute on function public.push_enqueue(uuid, text, text, jsonb, uuid, bigint) from public, anon, authenticated;
+
+-- 75: the host is the sender, so the name is read when the push goes and a host who
+-- leaves takes it out of the queue (130).
+create or replace function public.spark_cancel(p_spark uuid)
+returns void
+language plpgsql
+volatile
+security definer
+set search_path = public
+as $$
+declare
+  s    public.sparks%rowtype;
+  them record;
+begin
+  select * into s from public.sparks where id = p_spark and host_id = auth.uid();
+  if s.id is null then
+    raise exception 'not yours' using errcode = '42501';
+  end if;
+  for them in select i.user_id from public.spark_invites i where i.spark_id = s.id and i.answer = 'in' loop
+    perform public.push_enqueue(them.user_id, 'spark_off',
+      format('spark_off:%s:%s', s.id, them.user_id),
+      jsonb_build_object('name', public.push_name(s.host_id), 'title', s.title, 'url', '/connect'),
+      s.host_id, null::bigint);
+  end loop;
+  delete from public.sparks where id = s.id;
+end;
+$$;
+revoke execute on function public.spark_cancel(uuid) from public, anon;
+grant execute on function public.spark_cancel(uuid)  to authenticated;
+
+-- 96: the same.
+create or replace function public.spark_edit(
+  p_spark     uuid,
+  p_title     text,
+  p_starts_at timestamptz,
+  p_place     text
+)
+returns int
+language plpgsql
+volatile
+security definer
+set search_path = public
+as $$
+declare
+  s        public.sparks%rowtype;
+  t        text := btrim(coalesce(p_title, ''));
+  pl       text := nullif(btrim(coalesce(p_place, '')), '');
+  title_ch boolean;
+  when_ch  boolean;
+  place_ch boolean;
+  told     int := 0;
+  them     record;
+  lang     text;
+begin
+  select * into s from public.sparks where id = p_spark and host_id = auth.uid();
+  if s.id is null then
+    raise exception 'not yours' using errcode = '42501';
+  end if;
+  if p_starts_at is null or p_starts_at < now() - interval '1 hour' then
+    raise exception 'that time has passed' using errcode = '22023';
+  end if;
+  title_ch := t is distinct from s.title;
+  when_ch  := p_starts_at is distinct from s.starts_at;
+  place_ch := pl is distinct from s.place;
+  if not (title_ch or when_ch or place_ch) then
+    return 0;
+  end if;
+
+  update public.sparks set title = t, starts_at = p_starts_at, place = pl where id = s.id;
+
+  for them in
+    select i.user_id from public.spark_invites i
+    where i.spark_id = s.id and i.answer = 'in' and i.user_id <> s.host_id
+  loop
+    lang := (select coalesce(nullif(x.locale, ''), 'en') from public.profile_settings x where x.user_id = them.user_id);
+    perform public.push_enqueue(them.user_id, 'spark_changed',
+      format('spark_changed:%s:%s:%s', s.id, them.user_id, md5(concat_ws('|', t, p_starts_at::text, pl))),
+      jsonb_build_object(
+        'name',  public.push_name(s.host_id),
+        'title', t,
+        'what',  public.spark_change_words(lang, title_ch,
+                   case when when_ch then public.push_when(them.user_id, p_starts_at) end, place_ch),
+        'url',   '/spark/' || s.kind || '?invite=' || s.id),
+      s.host_id, null::bigint);
+    told := told + 1;
+  end loop;
+  return told;
+end;
+$$;
+revoke execute on function public.spark_edit(uuid, text, timestamptz, text) from public, anon;
+grant execute on function public.spark_edit(uuid, text, timestamptz, text)  to authenticated;
+
+-- ------------------------------------------------------------ keeping
+
+-- 94: plus the notification records of 129 (90 days), in the same nightly job.
+create or replace function public.retention_prune()
+returns integer
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  n int := 0;
+  k int;
+begin
+  delete from public.push_outbox where (sent_at is not null and sent_at < now() - interval '30 days')
+                                    or (sent_at is null and created_at < now() - interval '7 days');
+  get diagnostics k = row_count; n := n + k;
+  delete from public.reports where handled and created_at < now() - interval '1 year';
+  get diagnostics k = row_count; n := n + k;
+  delete from public.appeals where settled_at is not null and settled_at < now() - interval '1 year';
+  get diagnostics k = row_count; n := n + k;
+  delete from public.notices where created_at < now() - interval '90 days';
+  get diagnostics k = row_count; n := n + k;
+  n := n + coalesce(public.notice_prune(), 0);
+  return n;
+end;
+$$;
+revoke execute on function public.retention_prune() from public, anon, authenticated;
+
+-- ------------------------------------------------------------ the venue desk (97)
+
+-- A placeholder of 128 is no comment: not counted, not listed.
+create or replace function public.venue_nights(p_venue uuid, p_from timestamptz default now() - interval '60 days', p_to timestamptz default now() + interval '120 days')
+returns table (id uuid, slug text, title text, starts_at timestamptz, is_published boolean, source text, review text,
+               featured_at timestamptz, image_url text, ticket_url text,
+               kept int, letgo int, checkins int, going int, maybe int, tickets int, comments int)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select e.id, e.slug, e.title, e.starts_at, e.is_published, e.source, e.review, e.featured_at, e.image_url, e.ticket_url,
+         (select count(*)::int from public.swipes s where s.event_id = e.id and s.direction = 'right'),
+         (select count(*)::int from public.swipes s where s.event_id = e.id and s.direction = 'left'),
+         (select count(*)::int from public.checkins k where k.event_id = e.id),
+         (select count(*)::int from public.rsvps r where r.event_id = e.id and r.answer = 'in'),
+         (select count(*)::int from public.rsvps r where r.event_id = e.id and r.answer = 'maybe'),
+         (select count(*)::int from public.tickets t where t.event_id = e.id and t.answer = 'got'),
+         (select count(*)::int from public.comments m where m.event_id = e.id and not m.is_hidden and m.removed_at is null)
+  from public.events e
+  where e.venue_id = p_venue and public.runs_venue(p_venue)
+    and e.starts_at >= p_from and e.starts_at <= p_to
+  order by e.starts_at;
+$$;
+
+create or replace function public.venue_stats(p_venue uuid)
+returns json
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  r json;
+begin
+  perform public.need_venue(p_venue);
+  select json_build_object(
+    'nights_30',    (select count(*) from public.events e where e.venue_id = p_venue and e.starts_at between now() - interval '30 days' and now()),
+    'nights_prev',  (select count(*) from public.events e where e.venue_id = p_venue and e.starts_at between now() - interval '60 days' and now() - interval '30 days'),
+    'nights_ahead', (select count(*) from public.events e where e.venue_id = p_venue and e.is_published and e.starts_at > now() - interval '8 hours'),
+    'kept_30',      (select count(*) from public.swipes s join public.events e on e.id = s.event_id where e.venue_id = p_venue and s.direction = 'right' and s.created_at > now() - interval '30 days'),
+    'kept_prev',    (select count(*) from public.swipes s join public.events e on e.id = s.event_id where e.venue_id = p_venue and s.direction = 'right' and s.created_at between now() - interval '60 days' and now() - interval '30 days'),
+    'letgo_30',     (select count(*) from public.swipes s join public.events e on e.id = s.event_id where e.venue_id = p_venue and s.direction = 'left' and s.created_at > now() - interval '30 days'),
+    'checkins_30',  (select count(*) from public.checkins k join public.events e on e.id = k.event_id where e.venue_id = p_venue and k.checked_at > now() - interval '30 days'),
+    'checkins_prev',(select count(*) from public.checkins k join public.events e on e.id = k.event_id where e.venue_id = p_venue and k.checked_at between now() - interval '60 days' and now() - interval '30 days'),
+    'tickets_30',   (select count(*) from public.tickets t join public.events e on e.id = t.event_id where e.venue_id = p_venue and t.answer = 'got' and t.answered_at > now() - interval '30 days'),
+    'going',        (select count(*) from public.rsvps r join public.events e on e.id = r.event_id where e.venue_id = p_venue and r.answer = 'in' and e.starts_at > now() - interval '8 hours'),
+    'comments_30',  (select count(*) from public.comments m join public.events e on e.id = m.event_id where e.venue_id = p_venue and not m.is_hidden and m.removed_at is null and m.created_at > now() - interval '30 days'),
+    'reach',        (select count(distinct u) from (
+                       select s.user_id u from public.swipes s join public.events e on e.id = s.event_id where e.venue_id = p_venue and s.direction = 'right' and s.created_at > now() - interval '365 days'
+                       union select k.user_id from public.checkins k join public.events e on e.id = k.event_id where e.venue_id = p_venue and k.checked_at > now() - interval '365 days'
+                       union select r.user_id from public.rsvps r join public.events e on e.id = r.event_id where e.venue_id = p_venue and r.answer in ('in', 'maybe') and r.updated_at > now() - interval '365 days'
+                       union select t.user_id from public.tickets t join public.events e on e.id = t.event_id where e.venue_id = p_venue and t.answer = 'got' and t.answered_at > now() - interval '365 days') x),
+    'last_push',    (select max(l.at) from public.staff_log l where l.action = 'push' and l.target = 'venue' and l.target_id = p_venue::text)
+  ) into r;
+  return r;
+end;
+$$;
+
+create or replace function public.venue_comments(p_venue uuid, p_limit int default 100)
+returns table (id uuid, body text, author text, handle text, night text, night_slug text, is_hidden boolean, created_at timestamptz)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select m.id, m.body, coalesce(p.display_name, m.author_name), p.handle, e.title, e.slug, m.is_hidden, m.created_at
+  from public.comments m
+  join public.events e on e.id = m.event_id
+  left join public.profiles p on p.id = m.author_id
+  where e.venue_id = p_venue and public.runs_venue(p_venue)
+    and m.removed_at is null
+  order by m.created_at desc
+  limit greatest(1, least(coalesce(p_limit, 100), 300));
+$$;
+
+-- ------------------------------------------------------------ the export (89)
+
+-- Everything of yours, nothing of anybody else. Since 89, in the order of 89, with:
+--   account          the sign-in account (H-039): email, when it was made, the ways in
+--   profile          plus status, host_status and the verified mark (host_id is someone else)
+--   kula             your link to a KULA account and its moves (121); empty while the door is shut
+--   friendships      plus id and note; the other side by handle only while you can both
+--                    reach each other (a block or a closed account gives no name)
+--   messages         plus uid, type, the line answered, taken back, the night; to by handle
+--                    only while that person is visible to you
+--   conversations    yours: type, who opened it, on your shelf, the other side left
+--   blocked          the name you saw when you blocked (kept_name), never the handle of today
+--   reports_made     plus type, details, status, when it was settled and what was done
+--   hidden_by_reporting   what you hid by reporting it (kind and id)
+--   notification_records  your records (129), without who caused them
+--   phones           platform, language, time zone, last seen (never the token)
+--   feedback         plus status, screen, build, platform
+--   comments         plus edited
+create or replace function public.export_me()
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select jsonb_build_object(
+    'taken_at', now(),
+    'about', 'Everything afterhours holds about you, the account you sign in with included.',
+
+    'account', (
+      select jsonb_strip_nulls(jsonb_build_object(
+               'email', u.email,
+               'created_at', u.created_at,
+               'last_sign_in_at', to_jsonb(u) -> 'last_sign_in_at',
+               'providers', to_jsonb(u) -> 'raw_app_meta_data' -> 'providers',
+               'guest', u.is_anonymous))
+      from auth.users u where u.id = auth.uid()),
+
+    'profile', (
+      select to_jsonb(x) from (
+        select p.handle, p.display_name, p.bio, c.slug as city,
+               p.created_at as joined, p.onboarded_at, p.last_seen_at,
+               p.status, p.host_status, p.is_verified
+        from public.profiles p
+        left join public.cities c on c.id = p.city_id
+        where p.id = auth.uid()
+      ) x),
+
+    'settings', (
+      select to_jsonb(x) from (
+        select s.kept_visibility, s.discoverable, s.notify_email, s.locale, s.push_enabled
+        from public.profile_settings s where s.user_id = auth.uid()
+      ) x),
+
+    'kula', jsonb_build_object(
+      'link', (select jsonb_build_object('provider', l.provider, 'external_id', l.external_id,
+                                         'linked_at', l.linked_at, 'verified_by', l.verified_by)
+               from public.identity_links l where l.user_id = auth.uid() limit 1),
+      'moves', coalesce((
+        select jsonb_agg(jsonb_build_object(
+                 'provider', j.provider, 'status', j.status, 'created_at', j.created_at,
+                 'started_at', j.started_at, 'finished_at', j.finished_at,
+                 'parts', (select coalesce(jsonb_agg(jsonb_build_object(
+                                    'part', t.part, 'step', t.step, 'status', t.status, 'moved', t.moved,
+                                    'kept', t.kept, 'skipped', t.skipped, 'note', t.note, 'at', t.updated_at)
+                                  order by t.step), '[]'::jsonb)
+                           from public.transfer_parts t where t.job_id = j.id))
+               order by j.created_at)
+        from public.transfer_jobs j where j.user_id = auth.uid()), '[]'::jsonb)),
+
+    'swipes', coalesce((
+      select jsonb_agg(jsonb_build_object(
+               'event', e.slug, 'title', e.title,
+               'direction', w.direction, 'at', w.created_at)
+             order by w.created_at)
+      from public.swipes w
+      join public.events e on e.id = w.event_id
+      where w.user_id = auth.uid()
+    ), '[]'::jsonb),
+
+    'comments', coalesce((
+      select jsonb_agg(jsonb_build_object(
+               'event', e.slug, 'body', c.body,
+               'reply_to', c.parent_id, 'edited', c.edited, 'at', c.created_at)
+             order by c.created_at)
+      from public.comments c
+      join public.events e on e.id = c.event_id
+      where c.author_id = auth.uid()
+    ), '[]'::jsonb),
+
+    'friendships', coalesce((
+      select jsonb_agg(jsonb_build_object(
+               'id', f.id,
+               'handle', case when public.reachable(auth.uid(), o.other) and public.reachable(o.other, auth.uid())
+                              then p.handle end,
+               'status', f.status,
+               'direction', case when f.requester_id = auth.uid()
+                                 then 'outgoing' else 'incoming' end,
+               'note', f.note,
+               'at', f.created_at)
+             order by f.created_at)
+      from public.friendships f
+      cross join lateral (select case when f.requester_id = auth.uid()
+                                      then f.addressee_id else f.requester_id end as other) o
+      left join public.profiles p on p.id = o.other
+      where f.requester_id = auth.uid() or f.addressee_id = auth.uid()
+    ), '[]'::jsonb),
+
+    'feedback', coalesce((
+      select jsonb_agg(jsonb_build_object(
+               'kind', g.kind, 'body', g.body, 'status', g.status, 'screen', g.screen,
+               'build', g.build, 'platform', g.platform, 'at', g.created_at)
+             order by g.created_at)
+      from public.feedback g where g.author_id = auth.uid()
+    ), '[]'::jsonb),
+
+    -- The lines you wrote, named by the friend they went to while you may see that friend.
+    'messages', coalesce((
+      select jsonb_agg(jsonb_build_object(
+               'to', case when o.other is not null and public.visible_to(auth.uid(), o.other) then p.handle end,
+               'body', m.body, 'uid', m.uid, 'type', m.type, 'reply_to', m.reply_to,
+               'unsent', m.unsent_at is not null, 'night', e.slug, 'at', m.created_at)
+             order by m.id)
+      from public.dm_messages m
+      join public.dm_threads t on t.id = m.thread_id
+      cross join lateral (select case when t.a = auth.uid() then t.b else t.a end as other) o
+      left join public.profiles p on p.id = o.other
+      left join public.events e on e.id = m.event_id
+      where m.user_id = auth.uid()
+    ), '[]'::jsonb),
+
+    'conversations', coalesce((
+      select jsonb_agg(jsonb_build_object(
+               'id', t.id, 'type', t.type,
+               'started_by_me', t.started_by is not distinct from auth.uid(),
+               'on_my_shelf', case when t.a = auth.uid() then t.archived_a else t.archived_b end,
+               'other_left', t.left_at is not null,
+               'created_at', t.created_at, 'last_at', t.last_at)
+             order by t.created_at)
+      from public.dm_threads t
+      where auth.uid() in (t.a, t.b)
+    ), '[]'::jsonb),
+
+    'checkins', coalesce((
+      select jsonb_agg(jsonb_build_object('event', e.slug, 'title', e.title, 'card_no', k.card_no,
+               'at', k.checked_at, 'lat', k.lat, 'lng', k.lng, 'shown_to_friends', k.show_friends) order by k.checked_at)
+      from public.checkins k join public.events e on e.id = k.event_id where k.user_id = auth.uid()), '[]'::jsonb),
+    'room_lines', coalesce((
+      select jsonb_agg(jsonb_build_object('event', e.slug, 'body', r.body, 'at', r.created_at) order by r.created_at)
+      from public.room_posts r join public.events e on e.id = r.event_id where r.user_id = auth.uid()), '[]'::jsonb),
+    'rsvps', coalesce((
+      select jsonb_agg(jsonb_build_object('event', e.slug, 'answer', v.answer, 'at', v.updated_at) order by v.updated_at)
+      from public.rsvps v join public.events e on e.id = v.event_id where v.user_id = auth.uid()), '[]'::jsonb),
+    'posts', coalesce((
+      select jsonb_agg(jsonb_build_object('body', p.body, 'photo', p.photo_path, 'event', e.slug, 'hidden', p.is_hidden, 'at', p.created_at) order by p.created_at)
+      from public.posts p left join public.events e on e.id = p.event_id where p.author_id = auth.uid()), '[]'::jsonb),
+    'post_likes', coalesce((
+      select jsonb_agg(jsonb_build_object('post', l.post_id, 'at', l.created_at) order by l.created_at)
+      from public.post_likes l where l.user_id = auth.uid()), '[]'::jsonb),
+    'post_comments', coalesce((
+      select jsonb_agg(jsonb_build_object('post', c.post_id, 'body', c.body, 'at', c.created_at) order by c.created_at)
+      from public.post_comments c where c.author_id = auth.uid()), '[]'::jsonb),
+    'groups', coalesce((
+      select jsonb_agg(jsonb_build_object('name', g.name, 'emoji', g.emoji, 'role', m.role, 'joined', m.joined_at,
+               'messages', (select coalesce(jsonb_agg(jsonb_build_object('body', x.body, 'kind', x.kind, 'at', x.created_at) order by x.created_at), '[]'::jsonb)
+                            from public.group_messages x where x.group_id = g.id and x.user_id = auth.uid()),
+               'photos', (select coalesce(jsonb_agg(x.path order by x.created_at), '[]'::jsonb)
+                          from public.group_photos x where x.group_id = g.id and x.user_id = auth.uid())) order by m.joined_at)
+      from public.group_members m join public.groups g on g.id = m.group_id where m.user_id = auth.uid()), '[]'::jsonb),
+    'sparks', coalesce((
+      select jsonb_agg(jsonb_build_object('kind', s.kind, 'title', s.title, 'place', s.place, 'starts_at', s.starts_at, 'at', s.created_at) order by s.created_at)
+      from public.sparks s where s.host_id = auth.uid()), '[]'::jsonb),
+    'spark_answers', coalesce((
+      select jsonb_agg(jsonb_build_object('spark', s.title, 'answer', i.answer, 'at', i.answered_at) order by i.answered_at)
+      from public.spark_invites i join public.sparks s on s.id = i.spark_id where i.user_id = auth.uid()), '[]'::jsonb),
+    'links', coalesce((
+      select jsonb_agg(jsonb_build_object('kind', l.kind, 'value', l.value) order by l.kind)
+      from public.profile_links l where l.user_id = auth.uid()), '[]'::jsonb),
+    'photo', (select f.path from public.profile_photos f where f.user_id = auth.uid()),
+    'blocked', coalesce((
+      select jsonb_agg(jsonb_build_object('name', b.kept_name, 'at', b.created_at) order by b.created_at)
+      from public.blocks b where b.blocker_id = auth.uid()), '[]'::jsonb),
+    'reports_made', coalesce((
+      select jsonb_agg(jsonb_build_object('kind', r.kind, 'type', r.type, 'reason', r.reason, 'details', r.details,
+               'status', r.status, 'handled', r.handled, 'settled_at', r.resolved_at,
+               'action', r.resolution ->> 'action', 'at', r.created_at) order by r.created_at)
+      from public.reports r where r.reporter_id = auth.uid()), '[]'::jsonb),
+    'hidden_by_reporting', coalesce((
+      select jsonb_agg(jsonb_build_object('kind', h.kind, 'target', h.target, 'at', h.at) order by h.at)
+      from public.report_hides h where h.user_id = auth.uid()), '[]'::jsonb),
+    'appeals', coalesce((
+      select jsonb_agg(jsonb_build_object('body', a.body, 'outcome', a.outcome, 'at', a.created_at) order by a.created_at)
+      from public.appeals a where a.user_id = auth.uid()), '[]'::jsonb),
+    'notifications', (
+      select to_jsonb(x) from (
+        select s.notify_requests, s.notify_accepts, s.notify_matches, s.notify_live, s.notify_nights, s.notify_rooms,
+               s.notify_replies, s.notify_digest, s.notify_djs, s.notify_waves, s.notify_sparks, s.notify_groups, s.notify_posts, s.notify_dms
+        from public.profile_settings s where s.user_id = auth.uid()) x),
+    'notification_records', coalesce((
+      select jsonb_agg(jsonb_build_object('kind', n.kind, 'data', n.data - 'a' - 'c', 'dest_kind', n.dest_kind,
+               'dest_id', n.dest_id, 'at', n.created_at, 'read_at', n.read_at) order by n.created_at)
+      from public.notifications n where n.user_id = auth.uid()), '[]'::jsonb),
+    'phones', coalesce((
+      select jsonb_agg(jsonb_build_object('platform', k.platform, 'lang', k.lang, 'tz', k.tz, 'at', k.updated_at) order by k.updated_at)
+      from public.push_tokens k where k.user_id = auth.uid()), '[]'::jsonb),
+    'dj_page', (
+      select to_jsonb(x) from (select d.slug, d.name, d.genre, d.bio, d.verified from public.djs d where d.owner_id = auth.uid()) x),
+    'nights_sent', coalesce((
+      select jsonb_agg(jsonb_build_object('title', e.title, 'starts_at', e.starts_at, 'published', e.is_published, 'at', e.created_at) order by e.created_at)
+      from public.events e where e.created_by = auth.uid()), '[]'::jsonb),
+
+    'tickets', coalesce((
+      select jsonb_agg(jsonb_build_object(
+               'event', e.slug, 'title', e.title,
+               'answer', k.answer, 'at', k.answered_at)
+             order by k.answered_at)
+      from public.tickets k
+      join public.events e on e.id = k.event_id
+      where k.user_id = auth.uid()
+    ), '[]'::jsonb)
+  )
+  where auth.uid() is not null;
+$$;
+
+do $$ begin
+  if to_regprocedure('public.migration_done(text, text)') is not null then
+    perform public.migration_done('131_alignment_joins.sql', '0bd6b1ac59088e35395daf94889decdd029a787a3808238cc0bb07975aabf490');
+  elsif to_regprocedure('public.migration_done(text)') is not null then
+    perform public.migration_done('131_alignment_joins.sql');
   end if;
 end $$;

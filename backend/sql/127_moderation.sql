@@ -700,7 +700,9 @@ revoke execute on function public.staff_verify(uuid, boolean) from public, anon;
 grant execute on function public.staff_verify(uuid, boolean) to authenticated;
 
 do $$ begin
-  if to_regprocedure('public.migration_done(text)') is not null then
+  if to_regprocedure('public.migration_done(text, text)') is not null then
+    perform public.migration_done('127_moderation.sql', 'a54353bff540b837e6be29a5193924b8c01f3e2834c1b2fe0086e1816a1eeaa2');
+  elsif to_regprocedure('public.migration_done(text)') is not null then
     perform public.migration_done('127_moderation.sql');
   end if;
 end $$;

@@ -313,7 +313,9 @@ revoke execute on function public.delete_account() from public, anon;
 grant execute on function public.delete_account()  to authenticated;
 
 do $$ begin
-  if to_regprocedure('public.migration_done(text)') is not null then
+  if to_regprocedure('public.migration_done(text, text)') is not null then
+    perform public.migration_done('120_person_status.sql', '6d74ac7f194235a3ed7ec67a0e5a23cb15aa093ec348a32c3e2c7b8fcd56fd7f');
+  elsif to_regprocedure('public.migration_done(text)') is not null then
     perform public.migration_done('120_person_status.sql');
   end if;
 end $$;

@@ -990,7 +990,9 @@ create trigger push_forget_person
   for each row execute function public.push_forget_person();
 
 do $$ begin
-  if to_regprocedure('public.migration_done(text)') is not null then
+  if to_regprocedure('public.migration_done(text, text)') is not null then
+    perform public.migration_done('130_push_recipients.sql', 'a72bbc84f8dc02fb0ce907e7b04747cdd36ac54c67f2e1a080625e58885c2138');
+  elsif to_regprocedure('public.migration_done(text)') is not null then
     perform public.migration_done('130_push_recipients.sql');
   end if;
 end $$;

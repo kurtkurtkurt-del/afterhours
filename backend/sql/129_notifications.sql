@@ -553,7 +553,9 @@ revoke execute on function public.notice_friendship_gone() from public, anon, au
 revoke execute on function public.notice_on_report()       from public, anon, authenticated;
 
 do $$ begin
-  if to_regprocedure('public.migration_done(text)') is not null then
+  if to_regprocedure('public.migration_done(text, text)') is not null then
+    perform public.migration_done('129_notifications.sql', 'e32ce4df2f8ce0e13a89cb370c9bbd639d69fa4760cea89d15adcee76ff73807');
+  elsif to_regprocedure('public.migration_done(text)') is not null then
     perform public.migration_done('129_notifications.sql');
   end if;
 end $$;

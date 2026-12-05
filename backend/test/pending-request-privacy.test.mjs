@@ -15,6 +15,9 @@ const db = new PGlite();
 for (const d of ["../test/supabase-shim.sql", "../sql/setup-1-structure.sql"]) await db.exec(await read(d));
 await db.exec(await read("../sql/104_pending_request_privacy.sql"));
 await db.exec(await read("../sql/104_pending_request_privacy.sql"));
+/* the setup holds the files after 104; the two runs above took their friends_list, profiles_read
+   and people_suggested back to 104's, so the later ones are laid over again (122, 123, 131) */
+for (const f of ["122_person_card", "123_bonds", "131_alignment_joins"]) await db.exec(await read(`../sql/${f}.sql`));
 
 const id = (c) => `${c.repeat(8)}-4444-4444-4444-444444444444`;
 const [A, B, C, D, E] = ["a", "b", "c", "d", "e"].map(id);
@@ -44,7 +47,8 @@ const list = await db.query(`select * from public.friends_list()`);
 check(list.rows.length === 1 && list.rows[0].handle === "bob" && list.rows[0].display_name === "bob"
   && list.rows[0].status === "pending" && list.rows[0].direction === "outgoing" && list.rows[0].other_id === B,
   "her list shows the pending request with bob's handle and name", JSON.stringify(list.rows));
-check(Object.keys(list.rows[0]).sort().join() === "direction,display_name,handle,other_id,status",
+/* 123 is in the setup since the merge: the bond row adds its own id, note and date, nothing of the person */
+check(Object.keys(list.rows[0]).sort().join() === "created_at,direction,display_name,handle,id,note,other_id,status",
   "and nothing else: no last_seen_at, no is_admin, no banned_reason", Object.keys(list.rows[0]).join());
 
 await as(B);
@@ -73,9 +77,11 @@ console.log("\n— the suggestion list still knows about the request —");
 console.log("\n— accepted, the row opens —");
 await as(B);
 check((await db.query(`select public.friend_accept('${A}') as ok`)).rows[0].ok === true, "bob accepts");
-check((await rowsOf(B, A)) === 1, "bob now reads ada's row");
+/* 131 is in the setup since the merge: the profile row is for its owner and the admin only (A-040);
+   a friend reads the other through the card functions, never the row */
+check((await rowsOf(B, A)) === 0, "bob still does not read ada's row: friends read the card, not the row (131)");
 await as(A);
-check((await rowsOf(A, B)) === 1, "and ada reads bob's");
+check((await rowsOf(A, B)) === 0, "nor ada bob's");
 check((await db.query(`select public.is_linked('${B}') as l`)).rows[0].l === true, "is_linked says yes");
 const after = await db.query(`select handle, status from public.friends_list()`);
 check(after.rows.length === 1 && after.rows[0].status === "accepted", "the list shows one accepted friend");

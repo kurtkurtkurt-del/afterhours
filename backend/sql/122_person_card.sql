@@ -1095,7 +1095,9 @@ revoke execute on function public.person_cards(text) from public, anon;
 grant execute on function public.person_cards(text) to authenticated;
 
 do $$ begin
-  if to_regprocedure('public.migration_done(text)') is not null then
+  if to_regprocedure('public.migration_done(text, text)') is not null then
+    perform public.migration_done('122_person_card.sql', 'a1f5b6ada76861fe1b54925862aef84926522645a9b2398485f362a44811eafd');
+  elsif to_regprocedure('public.migration_done(text)') is not null then
     perform public.migration_done('122_person_card.sql');
   end if;
 end $$;

@@ -127,7 +127,28 @@ const structure = [
   ["117_poster_uploads.sql", "A MEMBER HANGS THEIR OWN POSTER"],
   ["118_cities_offered.sql", "THE CITIES THE SERVICE OFFERS"],
   ["119_spark_kinds_3.sql", "SIXTY-ONE MORE SPARKS"],
+  ["120_person_status.sql", "A PERSON HAS ONE STATUS, A DELETION LEAVES A MARK THAT NAMES NOBODY"],
+  ["121_kula_door.sql", "THE DOOR TO KULA, BUILT AND SHUT"],
+  ["122_person_card.sql", "THE PERSON CARD — ONE DOOR, ONE LIST OF FIELDS, A NAME THAT OBEYS"],
+  ["123_bonds.sql", "THE BOND — ONE ROW, ONE WAY, A NOTE"],
+  ["124_blocks.sql", "A BLOCK CUTS CONTACT, THE BOND STAYS"],
+  ["125_dms.sql", "A CONVERSATION STAYS — CLOSED, SHELVED, ANSWERED, TAKEN BACK"],
+  ["126_reports.sql", "A REPORT — FOUR STATES, SEVEN REASONS, HIDDEN FROM WHO REPORTED IT"],
+  ["127_moderation.sql", "ONE DOOR FOR EVERY DECISION, AND A LOG THAT KEEPS THE FAILED ONES"],
+  ["128_comments.sql", "A COMMENT — FIFTEEN MINUTES TO CHANGE, A PLACEHOLDER KEEPS THE REPLIES"],
+  ["129_notifications.sql", "A RECORD OF WHAT REACHED YOU"],
+  ["130_push_recipients.sql", "ONE GATE FOR EVERY PUSH"],
+  ["131_alignment_joins.sql", "THE SEVEN PACKAGES JOINED"],
 ];
+
+/* The Supabase editor splits a paste with a naive parser that counts quotes, comments
+   included (seed.test.mjs): one ASCII apostrophe in a comment flips the count and the
+   next lines are read as code. A file may carry one in a whole-line comment (some of
+   120 to 130 do, and an applied file is not edited); the pasteable copy gets the
+   typographic ’ there instead. Only lines that are nothing but a comment are touched,
+   so no code and no string changes, and the numbered files keep their text and hash. */
+const plainQuotesOutOfComments = (text) =>
+  text.split("\n").map((line) => (/^\s*--/.test(line) ? line.replaceAll("'", "’") : line)).join("\n");
 
 /* A visible version stamp goes at the top of the file, so one look at the
    editor tells you which copy is sitting there. The clipboard has proven
@@ -152,7 +173,7 @@ for (const [file, heading] of structure) {
   one += `\n\n-- ============================================================\n`;
   one += `--  ${heading}   (${file})\n`;
   one += `-- ============================================================\n\n`;
-  one += await read(file);
+  one += plainQuotesOutOfComments(await read(file));
 }
 
 const two = `-- ============================================================

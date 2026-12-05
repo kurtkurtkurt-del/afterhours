@@ -9,12 +9,12 @@ const check = (k, name, extra = "") => {
   if (k) { passed++; console.log("  ✓ " + name); }
   else { failed++; console.log("  ✗ " + name + (extra ? "  → " + extra : "")); }
 };
-const later = (name, owner) => console.log(`  · ${name}  (left for ${owner}; the merge opens it)`);
 process.on("unhandledRejection", (e) => { console.log("\nERROR: " + ((e && e.message) || e)); if (e && e.where) console.log(e.where); process.exit(1); });
 
 const db = new PGlite();
 for (const d of ["../test/supabase-shim.sql", "../sql/setup-1-structure.sql"]) await db.exec(await read(d));
-for (const f of ["123_bonds.sql", "124_blocks.sql", "123_bonds.sql", "124_blocks.sql"]) await db.exec(await read("../sql/" + f));
+// 131 again last: it redefines objects of 123 (the merge), and is the state the database ends in
+for (const f of ["123_bonds.sql", "124_blocks.sql", "123_bonds.sql", "124_blocks.sql", "131_alignment_joins.sql"]) await db.exec(await read("../sql/" + f));
 
 const id = (c) => `${c.repeat(8)}-5555-5555-5555-555555555555`;
 const people = { ada: "a", lena: "b", tobi: "c", cem: "d", kai: "e", gus: "f", hal: "1", ivo: "2", jan: "3", zoe: "4", max: "5" };
@@ -98,7 +98,8 @@ console.log("\n— a block keeps the bond and closes it (D-009) —");
   await as(U.ada);
   check(/friend/.test((await fails(`select public.spark_create('grill', 'Again', now() + interval '1 day', 'park', array['${U.lena}']::uuid[])`)) ?? ""), "a new spark cannot invite her");
   check(Boolean(await fails(`select public.dm_start('lena')`)), "no conversation starts");
-  later("lena cannot read ada's profile row (profiles_read asks is_linked, not is_friend)", "P2 / istekler P3 #1");
+  await as(U.lena);
+  check((await rows(`select id from public.profiles where id = '${U.ada}'`)).length === 0, "lena cannot read ada's profile row (131: profiles_read is your own row and the admin)");
   await asService();
   check((await rows(`select * from public.spark_invites where spark_id = '${SPARK}' and user_id = '${U.lena}'`)).length === 1, "the spark invite is not deleted (D-060)");
   await as(U.lena);
@@ -233,6 +234,8 @@ console.log("\n— blocking from what you can see (D-047) —");
   const C = (await one(`insert into public.comments (event_id, author_id, body) values ('${EV}', '${U.cem}', 'see you there') returning id`)).id;
   const R = (await one(`insert into public.room_posts (event_id, user_id, body) values ('${EV}', '${U.kai}', 'by the bar') returning id`)).id;
   const R2 = (await one(`insert into public.room_posts (event_id, user_id, body) values ('${EV}', '${U.jan}', 'mine') returning id`)).id;
+  // jan is in the room of the night: a room line is there only for someone checked in (126)
+  await db.exec(`insert into public.checkins (user_id, event_id, show_friends) values ('${U.jan}', '${EV}', false)`);
   await db.exec(`insert into public.friendships (requester_id, addressee_id, status) values ('${U.jan}', '${U.zoe}', 'accepted')`);
   await as(U.jan);
   const T = await val(`public.dm_start('zoe')`);

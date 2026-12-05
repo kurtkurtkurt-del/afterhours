@@ -132,3 +132,29 @@ never leaves with its clock time, only as a day, and only to a friend.
 **Deliberately absent:** a profile photo. The site draws an initial;
 uploading a photo means storage plus moderation plus GDPR. Not needed for
 now.
+
+## The person side brought in line with KULA (120–131, 2026-12)
+
+Seven packages brought the person side of the sister app here, and 131 joins them.
+What changed in the model, in short:
+
+- **A person has one status**: ACTIVE, SUSPENDED (the ban) or DELETED (only for the
+  moment of a deletion). A deletion leaves a hash and a day, nothing that names anyone,
+  and the old token of a deleted account opens no door.
+- **The profile row is yours and the admin's.** Everyone else, friends included, reads a
+  person through the card functions, which hand out one fixed list of fields. The
+  privacy decision of 2026-08-30 above is narrowed by this: no friend branch on the row.
+- **A friendship is a bond**: one row per pair, one way, with a note. A block keeps the
+  row and cuts the contact (K4); a closed account keeps its bonds, which wait. Readers
+  never ask the friendships table: they ask `are_friends` / `is_friend`, `friends_of`
+  or `bond_edges`, which answer no across a block or to a closed account.
+- **A conversation stays**: a block, a closing or a deletion closes it without erasing
+  what the one left behind said; a line taken back leaves a trace; a conversation can be
+  shelved, and a shelved one pushes nothing.
+- **A report has a state** (four) and a reason (seven), and what you report is gone for
+  you on every reader. Every staff decision goes through one door and is logged, the
+  failed ones too.
+- **A comment** can be edited for fifteen minutes; a topic with replies leaves a
+  placeholder when it goes; one without replies goes with its author.
+- **Notifications** are a record of what reached you, kept 90 days.
+- Two deliberate departures from KULA, K5 and K12, are written under the promises.

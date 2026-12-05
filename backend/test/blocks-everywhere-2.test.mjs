@@ -129,8 +129,9 @@ console.log("\n· M-7 the shared group");
 console.log("\n· M-9 sparks");
 {
   await asService();
-  check((await rows(`select 1 from public.spark_invites where (spark_id = '${sB}' and user_id = '${A}') or (spark_id = '${sA}' and user_id = '${B}')`)).length === 0,
-    "the block dropped the invites between them, either host");
+  /* 124 is in the setup since the merge: a block takes no row away, the readers hide what crosses it (below) */
+  check((await rows(`select 1 from public.spark_invites where (spark_id = '${sB}' and user_id = '${A}') or (spark_id = '${sA}' and user_id = '${B}')`)).length === 2,
+    "the block keeps the invites between them, either host; the readers hide them (124)");
   check((await rows(`select 1 from public.spark_invites where spark_id = '${sC}'`)).length === 2, "a spark of cansu keeps both answers");
   /* an invite that slips back in still does not open the spark */
   await db.exec(`insert into public.spark_invites (spark_id, user_id) values ('${sB}', '${A}'), ('${sA}', '${B}') on conflict do nothing`);
@@ -164,9 +165,12 @@ console.log("\n· L-1 comments, the table itself");
 console.log("\n· L-2 dm_thread");
 {
   await as(A);
-  check(Boolean(await fails(`select * from public.dm_thread('${thread}')`)), "ada cannot open the thread with berk");
+  /* 125 is in the setup since the merge: the thread stays readable, closed, and takes no line */
+  { const ta = await rows(`select * from public.dm_thread('${thread}')`);
+    check(ta.length === 1 && ta.every((m) => m.closed === true && m.can_write === false), "ada cannot write in the thread with berk: it reads closed", JSON.stringify(ta)); }
   await as(B);
-  check(Boolean(await fails(`select * from public.dm_thread('${thread}')`)), "nor berk");
+  { const tb = await rows(`select * from public.dm_thread('${thread}')`);
+    check(tb.length === 1 && tb.every((m) => m.closed === true && m.can_write === false), "nor berk"); }
 }
 
 console.log("\n· L-9 pushes");

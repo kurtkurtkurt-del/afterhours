@@ -102,6 +102,8 @@ await sayService(null, "juli", "a sample reply", sample, ev, "3 days ago");
 const file = await read("../sql/128_comments.sql");
 await db.exec(file);
 await db.exec(file); /* a second run must not trip over the first */
+/* 131 joins the packages and lays over what the runs above took back */
+await db.exec(await read("../sql/131_alignment_joins.sql"));
 
 console.log("\n— the rows an earlier deletion left as someone —");
 {

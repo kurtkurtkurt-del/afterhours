@@ -350,7 +350,9 @@ grant execute on function public.my_comment_count() to authenticated;
 -- owner to say; the one statement for it is in the report of this package (P6).
 
 do $$ begin
-  if to_regprocedure('public.migration_done(text)') is not null then
+  if to_regprocedure('public.migration_done(text, text)') is not null then
+    perform public.migration_done('128_comments.sql', '053dae367982968d92e042c31ddc439888866ac810b502a4aae7339c7cee168f');
+  elsif to_regprocedure('public.migration_done(text)') is not null then
     perform public.migration_done('128_comments.sql');
   end if;
 end $$;

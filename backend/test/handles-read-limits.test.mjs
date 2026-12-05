@@ -150,7 +150,8 @@ console.log("\n— B-2 the word list —");
   await as(B);
   await db.exec(`update public.profiles set bio = 'a bio with kys in it' where id = '${B}'`);
   await asService();
-  check((await rows(`select count(*)::int n from public.reports where target = '${B}' and reason like 'filter:%'`))[0].n >= 1, "the watch still fires inside its trigger");
+  /* 126 is in the setup since the merge: the watch writes reason 'filter' and the word as the details */
+  check((await rows(`select count(*)::int n from public.reports where target = '${B}' and reason = 'filter' and details = 'kys'`))[0].n >= 1, "the watch still fires inside its trigger");
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

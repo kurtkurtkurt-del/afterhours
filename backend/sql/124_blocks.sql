@@ -133,7 +133,9 @@ revoke execute on function public.my_blocks() from public, anon;
 grant execute on function public.my_blocks() to authenticated;
 
 do $$ begin
-  if to_regprocedure('public.migration_done(text)') is not null then
+  if to_regprocedure('public.migration_done(text, text)') is not null then
+    perform public.migration_done('124_blocks.sql', '0c98e558680ffc8d9308a41558f4dbb8588a7b0082f740accf29d6d03afa480b');
+  elsif to_regprocedure('public.migration_done(text)') is not null then
     perform public.migration_done('124_blocks.sql');
   end if;
 end $$;

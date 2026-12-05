@@ -42,7 +42,9 @@ for (const [h, u] of Object.entries(U)) {
 await db.exec(`insert into auth.users (id, email) values ('${NOHANDLE}', 'nohandle@x')`);
 await db.exec(`update public.profiles set handle = null where id = '${NOHANDLE}'`);
 
-/* Pairs that stood both ways before 123 (a direct insert could make them). */
+/* Pairs that stood both ways before 123 (a direct insert could make them). The setup holds 123
+   since the merge, so its one-row index is taken away first, as the table was before 123. */
+await db.exec(`drop index if exists public.friendships_pair_key`);
 await db.exec(`
   insert into public.friendships (requester_id, addressee_id, status, created_at) values
     ('${U.nil}', '${U.pia}', 'pending',  now() - interval '3 days'),
@@ -56,6 +58,8 @@ await db.exec(`
 await db.exec(await read("../sql/123_bonds.sql"));
 /* a second run must not trip over the first */
 await db.exec(await read("../sql/123_bonds.sql"));
+/* and 131, which redefines objects of 123, last: the state the database ends in */
+await db.exec(await read("../sql/131_alignment_joins.sql"));
 
 console.log("\n— one row per pair (B-009) —");
 {

@@ -11,12 +11,15 @@ const check = (k, name, extra = "") => {
   if (k) { passed++; console.log("  ✓ " + name); }
   else { failed++; console.log("  ✗ " + name + (extra ? "  → " + extra : "")); }
 };
-const later = (name, owner) => console.log(`  · ${name}  (left for ${owner}; the merge opens it)`);
 process.on("unhandledRejection", (e) => { console.log("\nERROR: " + ((e && e.message) || e)); if (e && e.where) console.log(e.where); process.exit(1); });
 
 const db = new PGlite();
 for (const d of ["../test/supabase-shim.sql", "../sql/setup-1-structure.sql"]) await db.exec(await read(d));
-for (const f of ["123_bonds.sql", "124_blocks.sql"]) await db.exec(await read("../sql/" + f));
+/* setup-1 holds 120 to 131 since the merge; they are run once more here, as the setup test
+   pastes everything twice, so the checks below see every package together. */
+for (const f of ["120_person_status.sql", "121_kula_door.sql", "122_person_card.sql", "123_bonds.sql", "124_blocks.sql",
+                 "125_dms.sql", "126_reports.sql", "127_moderation.sql", "128_comments.sql", "129_notifications.sql",
+                 "130_push_recipients.sql", "131_alignment_joins.sql"]) await db.exec(await read("../sql/" + f));
 
 const id = (c) => `${c.repeat(8)}-6666-6666-6666-666666666666`;
 const U = { ada: id("a"), lena: id("b"), tobi: id("c"), kai: id("d") };
@@ -38,12 +41,20 @@ for (const [h, u] of Object.entries(U)) {
 await db.exec(`insert into public.friendships (requester_id, addressee_id, status) values ('${U.ada}', '${U.lena}', 'accepted')`);
 await as(U.ada);
 const T = await val(`public.dm_start('lena')`);
+await db.exec(`select public.dm_send('${T}', 'an old line')`);
 const SPARK = {};
 for (const h of ["ada", "lena"]) {
   await as(U[h]);
   SPARK[h] = await val(`public.spark_create('grill', 'by ${h}', now() + interval '1 day', 'park', 1)`);
 }
 const RANDOM_SPARK = "88888888-6666-6666-6666-666666666666";
+const EV = (await rows(`select id from public.events where is_published order by starts_at nulls last, id limit 1`))[0].id;
+const TOPIC = {};
+for (const h of ["ada", "lena"]) {
+  await as(U[h]);
+  TOPIC[h] = (await one(`insert into public.comments (event_id, body) values ('${EV}', 'a topic by ${h}') returning id`)).id;
+}
+const NO_TOPIC = "77777777-6666-6666-6666-666666666666";
 
 const handle = (u) => Object.keys(U).find((h) => U[h] === u);
 
@@ -63,7 +74,11 @@ async function across(me, other, blockedIt) {
   check((await refusal(`select public.dm_start('${h}')`)) === stranger && stranger !== null, `${mine} starts a conversation with ${h}: refused as for any non-friend`);
   const none = await refusal(`select public.dm_send('${NOBODY}', 'hi')`);
   check((await refusal(`select public.dm_send('${T}', 'hi')`)) === none && none !== null, `${mine} writes in their old conversation: refused as for one that does not exist`);
-  later(`${mine} still reads the old messages, the box closed (K6, D-019/020)`, "P4");
+  {
+    const lines = await rows(`select * from public.dm_thread('${T}')`);
+    check(lines.some((l) => l.body === "an old line") && lines.every((l) => l.closed === true && l.can_write === false),
+      `${mine} still reads the old messages, the box closed (K6, D-019/020)`, JSON.stringify(lines.map((l) => [l.body, l.closed, l.closed_reason])));
+  }
 
   const noFriend = await refusal(`select public.spark_create('grill', 'x', now() + interval '1 day', 'park', array['${U.tobi}']::uuid[])`);
   check((await refusal(`select public.spark_create('grill', 'x', now() + interval '1 day', 'park', array['${other}']::uuid[])`)) === noFriend && noFriend !== null,
@@ -80,8 +95,16 @@ async function across(me, other, blockedIt) {
   check((await val(`public.is_friend('${other}')`)) === false, `${h} is no friend of ${mine} while it stands`);
   check(!(await rows(`select * from public.friends_list()`)).some((r) => r.other_id === other), `${h} is not in ${mine}'s list`);
 
-  later(`${mine} replying to a comment by ${h} is refused (D-028, K9)`, "P6");
-  later(`reporting the profile of someone who blocked you is refused (D-044, K10)`, "P5");
+  {
+    const noTopic = await refusal(`insert into public.comments (event_id, parent_id, body) values ('${EV}', '${NO_TOPIC}', 'hi')`);
+    check((await refusal(`insert into public.comments (event_id, parent_id, body) values ('${EV}', '${TOPIC[h]}', 'hi')`)) === noTopic && noTopic !== null,
+      `${mine} replying to a comment by ${h} is refused (D-028, K9), as under a comment that is not there`);
+  }
+  if (!blockedIt) {
+    const nobodyThere = await refusal(`select public.report('profile', '${NOBODY}', 'Spam')`);
+    check((await refusal(`select public.report('profile', '${other}', 'Spam')`)) === nobodyThere && nobodyThere !== null,
+      `${mine} reporting the profile of ${h}, who blocked them, is refused as for nobody (D-044, K10)`);
+  }
   if (!blockedIt) {
     check((await val(`public.block_user('${other}')`)) === true, `${mine} may block ${h} back, the same true`);
     await db.exec(`select public.unblock_user('${other}')`);

@@ -358,7 +358,9 @@ revoke execute on function public.friends_list() from public, anon;
 grant execute on function public.friends_list() to authenticated;
 
 do $$ begin
-  if to_regprocedure('public.migration_done(text)') is not null then
+  if to_regprocedure('public.migration_done(text, text)') is not null then
+    perform public.migration_done('123_bonds.sql', '5e26594ab0132061ad10e95294393c6b9dd48e8584c99792a8b9dc1c80e257ff');
+  elsif to_regprocedure('public.migration_done(text)') is not null then
     perform public.migration_done('123_bonds.sql');
   end if;
 end $$;
