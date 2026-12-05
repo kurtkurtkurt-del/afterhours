@@ -21,6 +21,8 @@ for (const d of ["../test/supabase-shim.sql", "../sql/setup-1-structure.sql"]) {
 }
 /* a second run must not trip over the first */
 await db.exec(await read("../sql/74_ban_stays.sql"));
+/* 74 brings back its delete_account, ban_returns and handle_status; the setup holds the later ones (120, 132, 133, 134) */
+for (const f of ["120_person_status", "132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close"]) await db.exec(await read(`../sql/${f}.sql`));
 
 const [A, B, CM, B2] = ["aaaaaaaa-1111-1111-1111-111111111111", "bbbbbbbb-2222-2222-2222-222222222222",
                         "cccccccc-3333-3333-3333-333333333333", "bbbbbbbb-9999-9999-9999-999999999999"];
@@ -53,7 +55,8 @@ console.log("\n— the banned person deletes the account and comes back —");
   await as(B);
   await db.exec(`${fresh} select public.delete_account()`);
   await asService();
-  check((await rows(`select 1 from public.banned_marks where handle = 'berk'`)).length === 1, "a mark of the email and the handle stays behind");
+  /* 133 (R1-07): the handle is kept as a salted hash */
+  check((await rows(`select 1 from public.banned_marks where handle = public.banned_mark_of('handle', 'berk')`)).length === 1, "a mark of the email and the handle stays behind");
   check((await rows(`select 1 from public.profiles where id = '${B}'`)).length === 0, "the account itself is gone");
   await db.exec(`insert into auth.users (id, email) values ('${B2}', 'berk@example.com')`);
   const again = (await rows(`select banned_at, banned_reason from public.profiles where id = '${B2}'`))[0];

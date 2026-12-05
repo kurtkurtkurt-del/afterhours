@@ -39,6 +39,7 @@ await db.exec(await read("../sql/122_person_card.sql"));
 await db.exec(await read("../sql/122_person_card.sql"));
 /* 131 joins the packages and lays over what the runs above took back */
 await db.exec(await read("../sql/131_alignment_joins.sql"));
+for (const f of ["132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close"]) await db.exec(await read(`../sql/${f}.sql`));
 
 const id = (c) => `${c.repeat(8)}-2222-4222-8222-222222222222`;
 const A = id("a"), F = id("f"), L = id("1"), H = id("4"), B = id("b"), K = id("c"), C = id("d"), X = id("e"), G = id("0"),
@@ -131,9 +132,10 @@ for (const col of PRIVATE) {
 
 console.log("\n— the calls the site and the app make keep working —");
 {
-  const menu = await rows(`select handle, display_name, is_admin from public.profiles where id = '${A}'`);
-  check(menu.length === 1 && menu[0].handle === "ada" && menu[0].is_admin === false,
-    "the menu's own-row read (handle, display_name, is_admin) still works", JSON.stringify(menu));
+  /* 134: the menu asks profile_me (above) since 122; is_admin is no longer read through the table */
+  const menu = await rows(`select handle, display_name from public.profiles where id = '${A}'`);
+  check(menu.length === 1 && menu[0].handle === "ada" && Boolean(await fails(`select is_admin from public.profiles where id = '${A}'`)),
+    "the own-row read keeps handle and display_name; is_admin only through profile_me (134)", JSON.stringify(menu));
   const card = await rows(`select id, handle, display_name, bio, about, city_id, created_at from public.profiles where id = '${F}'`);
   /* 131 (P2 §1, A-040): the row is for its owner and the admin; friends_kept is a definer now and names fen itself */
   check(card.length === 0, "a friend's row is not read through the table any more (131); friends_kept names them below", JSON.stringify(card));
@@ -351,8 +353,13 @@ check((await one(`select public.profile_setup('fen', 'fen <3', null, 'a new line
   check(r.display_name === "fen <3" && r.bio === "a new line", "the name stays, the bio is saved", JSON.stringify(r));
 }
 await asService();
-await db.exec(`update public.profiles set last_seen_at = now() where id = '${F}'`);
-check(true, "an unrelated update of a row with an old name goes through");
+{
+  const at = "2001-02-03T04:05:06.000Z";
+  const err = await fails(`update public.profiles set last_seen_at = '${at}' where id = '${F}'`);
+  const r = await one(`select last_seen_at, display_name from public.profiles where id = '${F}'`);
+  check(!err && new Date(r.last_seen_at).toISOString() === at && r.display_name === "fen <3",
+    "an unrelated update of a row with an old name goes through, and the name stays", err ?? JSON.stringify(r));
+}
 /* at birth a name that breaks the rule is dropped, never refused */
 const born = async (uid, email, name) => {
   await db.exec(`insert into auth.users (id, email, raw_user_meta_data) values ('${uid}', ${q(email)}, ${q(JSON.stringify({ name }))}::jsonb)`);

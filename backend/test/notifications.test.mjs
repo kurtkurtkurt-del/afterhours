@@ -25,6 +25,8 @@ await db.exec(await read("../sql/129_notifications.sql"));
 await db.exec(await read("../sql/130_push_recipients.sql"));
 /* 131 joins the packages and lays over what the runs above took back */
 await db.exec(await read("../sql/131_alignment_joins.sql"));
+/* the fixes after the review lay over 131 */
+for (const f of ["132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close"]) await db.exec(await read(`../sql/${f}.sql`));
 
 const id = (c) => `${c.repeat(8)}-7777-7777-7777-777777777777`;
 const [ADA, LENA, TOBI, KAI, GUS, MOD, ZED, UMA] = ["a", "b", "c", "d", "e", "f", "9", "8"].map(id);
@@ -268,7 +270,9 @@ console.log("\n— the doors —");
   check(Boolean(await fails(`select public.notifications_read_all()`)), "signed out: no marking");
   await ban(TOBI, true);
   await as(TOBI);
-  check(Boolean(await fails(`select * from public.my_notifications()`)), "a closed account reads no list");
+  /* 133 (R3-10, promise 8): a closed account still reads its bell and marks it; it writes nothing else */
+  check((await fails(`select * from public.my_notifications()`)) === null, "a closed account still reads its list (133)");
+  check((await fails(`select public.notifications_read_all()`)) === null, "and marks it read (133)");
   await ban(TOBI, false);
   await as(GUS, `, "is_anonymous": true`);
   check((await rows(`select * from public.my_notifications()`)).length === 0, "a guest has an empty bell");

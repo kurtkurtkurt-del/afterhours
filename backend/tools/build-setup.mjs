@@ -139,6 +139,9 @@ const structure = [
   ["129_notifications.sql", "A RECORD OF WHAT REACHED YOU"],
   ["130_push_recipients.sql", "ONE GATE FOR EVERY PUSH"],
   ["131_alignment_joins.sql", "THE SEVEN PACKAGES JOINED"],
+  ["132_alignment_fixes_people.sql", "THE PERSON SIDE, AFTER A SECOND PAIR OF EYES"],
+  ["133_alignment_fixes_safety.sql", "THE SAFETY SIDE, AFTER A SECOND PAIR OF EYES"],
+  ["134_alignment_close.sql", "THE ALIGNMENT CLOSED"],
 ];
 
 /* The Supabase editor splits a paste with a naive parser that counts quotes, comments

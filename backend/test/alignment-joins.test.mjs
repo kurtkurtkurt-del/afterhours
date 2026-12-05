@@ -25,6 +25,9 @@ await db.exec(`do $$ begin
   if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role nologin bypassrls; end if;
 end $$;`);
 await db.exec(await read("../sql/setup-1-structure.sql"));
+/* the fixes after the review (132, 133) lay over what this file checks; once the setup holds them this
+   is a second paste, which they allow */
+for (const f of ["132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close"]) await db.exec(await read(`../sql/${f}.sql`));
 
 const id = (c, n) => `${c.repeat(8)}-${n}${n}${n}${n}-${n}${n}${n}${n}-${n}${n}${n}${n}-${n}${n}${n}${n}${n}${n}${n}${n}${n}${n}${n}${n}`;
 const [ADA, LENA, TOBI, MIA, JAN, PIA, BEN, GUS, ZOE, CEM, AD] =
@@ -116,7 +119,8 @@ console.log("\n— a block: every friend reader, both ways (K4) —");
   check(!fk.some((r) => r.friend === "lena"), "friends_kept of ada does not name lena (131)", JSON.stringify(fk));
   check(fk.some((r) => r.friend === "tobi"), "it names tobi");
   check((await rows(`select 1 from public.profiles where id = '${TOBI}'`)).length === 0, "and the row of tobi is not read through the table (131, A-040)");
-  check((await rows(`select is_admin from public.profiles where id = '${ADA}'`)).length === 1, "ada reads her own row, is_admin included");
+  check((await rows(`select handle from public.profiles where id = '${ADA}'`)).length === 1 && Boolean(await fails(`select is_admin from public.profiles where id = '${ADA}'`)),
+    "ada reads her own row; is_admin only through profile_me (134)");
   await as(AD);
   check((await rows(`select 1 from public.profiles where id = '${TOBI}'`)).length === 1, "the admin reads it");
   await as(LENA);
@@ -365,7 +369,9 @@ console.log("\n— a deletion, end to end —");
   check((await rows(`select 1 from public.comments where id = '${pLone}'`)).length === 0, "her comment alone went with her (128)");
   const ph = await one(`select author_id, removed_at from public.comments where id = '${pTopic}'`);
   check(ph && ph.author_id === null && ph.removed_at !== null, "her answered one stays, removed, nobody's", JSON.stringify(ph));
-  check((await rows(`select 1 from public.reports where target = '${aLine}'`)).length === 0, "the report she made went with her");
+  /* 84/F12 (owner, 20.10.2026), back since 133: the report she made stays, without her */
+  const made = await rows(`select reporter_id from public.reports where target = '${aLine}'`);
+  check(made.length === 1 && made[0].reporter_id === null, "the report she made stays, without her (133)", JSON.stringify(made));
   const about = await one(`select target_owner_id, status from public.reports where target = '${pTopic}'`);
   check(about && about.target_owner_id === null, "the report about her stays and names nobody", JSON.stringify(about));
   check((await rows(`select 1 from public.notifications where user_id = '${PIA}' or actor_id = '${PIA}'`)).length === 0, "no notification record of hers, either side");

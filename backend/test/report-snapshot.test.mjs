@@ -25,7 +25,7 @@ for (const d of ["../test/supabase-shim.sql", "../sql/setup-1-structure.sql"]) {
 /* a second run must not trip over the first */
 await db.exec(await read("../sql/84_report_snapshot.sql"));
 /* the setup holds 126 and 127, which lay their report door and staff pile over 84's; the run above took them back */
-for (const f of ["126_reports", "127_moderation", "131_alignment_joins"]) await db.exec(await read(`../sql/${f}.sql`));
+for (const f of ["126_reports", "127_moderation", "131_alignment_joins", "132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close"]) await db.exec(await read(`../sql/${f}.sql`));
 
 const [A, B, CM] = ["aaaaaaaa-1111-1111-1111-111111111111", "bbbbbbbb-2222-2222-2222-222222222222", "dddddddd-4444-4444-4444-444444444444"];
 const as = (id) => db.exec(`set role authenticated; set request.jwt.claims = '{"sub":"${id}"}';`);
@@ -63,13 +63,14 @@ console.log("\n— the reporter goes —");
   await as(A);
   await db.exec(`${fresh} select public.delete_account()`);
   await asService();
-  /* 126 is in the setup since the merge: a report goes with the one who made it (export and deletion, K7) */
+  /* 84/F12 (owner, 20.10.2026), back since 133: the report stays, without the one who made it */
   const r = (await rows(`select reporter_id, handled from public.reports where target = '${c}'`))[0];
-  check(r === undefined, "the report goes with its reporter (126)");
+  check(r && r.reporter_id === null && r.handled === false, "the report stays, with no reporter", JSON.stringify(r));
   await as(CM);
   const settle = await db.exec(`select public.staff_report_settle('comment', '${c}', false)`).then(() => null, (e) => e.message);
   await asService();
-  check((await rows(`select 1 from public.reports where target = '${c}'`)).length === 0, "settling it after finds nothing to bring back", String(settle));
+  const after = (await rows(`select handled from public.reports where target = '${c}'`))[0];
+  check(!settle && after?.handled === true, "the staff can still settle it", String(settle) + " " + JSON.stringify(after));
 }
 
 console.log("\n— the author goes —");

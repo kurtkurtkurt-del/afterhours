@@ -124,5 +124,8 @@
   "128_comments.sql": "053dae367982968d92e042c31ddc439888866ac810b502a4aae7339c7cee168f",
   "129_notifications.sql": "e32ce4df2f8ce0e13a89cb370c9bbd639d69fa4760cea89d15adcee76ff73807",
   "130_push_recipients.sql": "a72bbc84f8dc02fb0ce907e7b04747cdd36ac54c67f2e1a080625e58885c2138",
-  "131_alignment_joins.sql": "0bd6b1ac59088e35395daf94889decdd029a787a3808238cc0bb07975aabf490"
+  "131_alignment_joins.sql": "0bd6b1ac59088e35395daf94889decdd029a787a3808238cc0bb07975aabf490",
+  "132_alignment_fixes_people.sql": "d12870ad72579c3a187175f1568f4f40f688c662cde4e45aff187232f64bf86d",
+  "133_alignment_fixes_safety.sql": "47320a7700af4a261709ff77272f469f38cac1607555ded1b0817c977acab90d",
+  "134_alignment_close.sql": "4f8b03f70c4920a54c532c9bb5fcecce23fb99d4510d0f31cb6d5aa1f4859c9a"
 }

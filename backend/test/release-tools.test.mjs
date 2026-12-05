@@ -102,8 +102,9 @@ let firstRunMs = 0;
   const r = await rehearse({ query: q, files: await files(missing), probe, log });
   firstRunMs = Date.now() - t0;
   check(r.code === EXIT.OK, "all twelve go through: exit 0", `${r.code} ${r.failed && r.failed.name} ${r.failed && r.failed.message}`);
-  check(r.applied.length === 12, "each one was applied and timed", String(r.applied.length));
-  check(r.health.some((h) => h.startsWith("public.migrations would gain 12")), "the summary names the twelve stamps", r.health[0]);
+  /* the count follows the file list (120…131 at first, 132…134 since the close) */
+  check(r.applied.length === NEW.length, "each one was applied and timed", String(r.applied.length));
+  check(r.health.some((h) => h.startsWith(`public.migrations would gain ${NEW.length}`)), "the summary names every stamp (twelve before the close)", r.health[0]);
   check(r.health.some((h) => /^profiles by status: ACTIVE 4$/.test(h)), "profiles by status, as numbers (120's column, seen inside the transaction)", r.health.join(" | "));
   check(r.health.some((h) => /^friendships: 2 rows/.test(h)) && r.health.some((h) => /^blocks: 1 rows/.test(h)) && r.health.some((h) => /^reports: 1 rows/.test(h)),
     "friendships, blocks, reports counted");

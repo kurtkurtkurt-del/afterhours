@@ -59,6 +59,8 @@ const cWatch = await comment(B, `oh ${watched} off`);
 await db.exec(`alter table public.reports enable trigger reports_state`);
 for (const f of ["../sql/126_reports.sql", "../sql/126_reports.sql"]) await db.exec(await read(f));
 await db.exec(await read("../sql/131_alignment_joins.sql"));  // 131 lays over what 126 redefines again
+/* and the fixes after the review lay over 131 (133 holds the report door now) */
+for (const f of ["132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close"]) await db.exec(await read(`../sql/${f}.sql`));
 
 console.log("\n— the rows already there —");
 {
@@ -119,7 +121,9 @@ let r1;
 
   await as(A);
   check(/2000/.test(await fails(`select public.report('room_post', '${room}', 'Other', '${"x".repeat(2001)}')`) ?? ""), "details over 2000 are refused");
-  check(/already reported/.test(await fails(`select public.report('comment', '${c1}', 'again')`) ?? ""), "a second report while the first is open is refused");
+  /* 133 (R3-20): no error the old app would show raw; the open report answers */
+  const twice = (await one(`select public.report('comment', '${c1}', 'again') as id`)).id;
+  check(String(twice) === String(r1), "a second report while the first is open: the same report, quietly (133)", `${twice} vs ${r1}`);
   await db.exec(`select public.report('room_post', '${room}', null)`);
   await asService();
   check((await one(`select reason, details from public.reports where target = '${room}'`)).reason === "Other", "no reason given: Other");
@@ -167,28 +171,33 @@ console.log("\n— hidden from the reporter —");
 
 console.log("\n— the reporter must see it —");
 {
-  const nothing = "nothing to report";
+  /* 133 (R3-01, R3-02): a thing the reporter cannot see answers null, no error, so the try stays
+     counted; the hour starts fresh here (every try before counted) */
+  await asService();
+  await db.exec(`delete from public.read_counts`);
+  const val = async (sql) => { try { return Object.values((await db.query(sql)).rows[0])[0]; } catch (e) { return "ERR " + e.message; } };
+  const nothing = async (sql) => (await val(sql)) === null;
   await as(C);
-  check((await fails(`select public.report('comment', '${cHidden}', null)`) ?? "").includes(nothing), "a comment the staff hid");
+  check(await nothing(`select public.report('comment', '${cHidden}', null)`), "a comment the staff hid");
   await as(A);
-  check((await fails(`select public.report('comment', '${cD}', null)`) ?? "").includes(nothing), "a comment of someone who blocked you");
-  check((await fails(`select public.report('comment', '${cE}', null)`) ?? "").includes(nothing), "a comment of someone you blocked (neither side sees it, K5)");
+  check(await nothing(`select public.report('comment', '${cD}', null)`), "a comment of someone who blocked you");
+  check(await nothing(`select public.report('comment', '${cE}', null)`), "a comment of someone you blocked (neither side sees it, K5)");
   await as(C);
-  check((await fails(`select public.report('room_post', '${room}', null)`) ?? "").includes(nothing), "a room line, not checked in to the night");
-  check((await fails(`select public.report('spark', '${spark}', null)`) ?? "").includes(nothing), "a spark out of your reach");
-  check((await fails(`select public.report('dm_message', '${dm}', null)`) ?? "").includes(nothing), "a message of a thread you are not in");
-  const blocker = await fails(`select public.report('profile', 'dora', null)`);
+  check(await nothing(`select public.report('room_post', '${room}', null)`), "a room line, not checked in to the night");
+  check(await nothing(`select public.report('spark', '${spark}', null)`), "a spark out of your reach");
+  check(await nothing(`select public.report('dm_message', '${dm}', null)`), "a message of a thread you are not in");
+  const blocker = await val(`select public.report('profile', 'dora', null)`);
   await as(A);
-  const blockedMe = await fails(`select public.report('profile', 'dora', null)`);
-  const none = await fails(`select public.report('profile', 'nobody_here', null)`);
-  check(blocker === null, "cem may report dora's profile");
-  check(blockedMe === none && (blockedMe ?? "").includes(nothing), "dora blocked ada: her profile answers as one that is not there (D-044)", blockedMe);
+  const blockedMe = await val(`select public.report('profile', 'dora', null)`);
+  const none = await val(`select public.report('profile', 'nobody_here', null)`);
+  check(Number(blocker) > 0, "cem may report dora's profile", String(blocker));
+  check(blockedMe === null && none === null, "dora blocked ada: her profile answers as one that is not there (D-044)", `${blockedMe} | ${none}`);
   check((await fails(`select public.report('profile', 'emre', 'Harassment or bullying')`)) === null, "a profile you blocked may be reported");
   check(/yours/.test(await fails(`select public.report('comment', '${cA}', null)`) ?? ""), "your own comment: that is yours (F-048)");
   check(/yours/.test(await fails(`select public.report('profile', 'ada', null)`) ?? ""), "your own profile");
   check(/yours/.test(await fails(`select public.report('dm_message', '${dmMine}', null)`) ?? ""), "your own message");
-  check((await fails(`select public.report('nonsense', 'x', null)`) ?? "").includes(nothing), "an unknown kind");
-  check((await fails(`select public.report('comment', '00000000-0000-0000-0000-000000000000', null)`) ?? "").includes(nothing), "a thing that is not there");
+  check(await nothing(`select public.report('nonsense', 'x', null)`), "an unknown kind");
+  check(await nothing(`select public.report('comment', '00000000-0000-0000-0000-000000000000', null)`), "a thing that is not there");
 }
 
 console.log("\n— who may report —");
@@ -315,7 +324,9 @@ console.log("\n— an account deleted —");
   await asFresh(B);
   await db.exec(`select public.delete_account()`);
   await asService();
-  check((await one(`select count(*)::int as n from public.reports where details = 'ada is mean'`)).n === 0, "what berk reported went with him (as the sister app)");
+  /* 84/F12 (owner, 20.10.2026), back since 133 (R3-03): the report stays, without him */
+  const his = await rows(`select reporter_id from public.reports where details = 'ada is mean'`);
+  check(his.length === 1 && his[0].reporter_id === null, "what berk reported stays, without him (133)", JSON.stringify(his));
   check((await one(`select count(*)::int as n from public.feedback where body = 'berk would like more'`)).n === 0, "his feedback too (E-082)");
   const about = await rows(`select * from public.reports where target in ('${c1}', '${spark}', '${room}', '${cWatch}', '${c0}') or kind = 'profile'`);
   const all = JSON.stringify(about);
@@ -342,7 +353,8 @@ console.log("\n— an account deleted —");
   await asFresh(X);
   check(await fails(`select public.delete_account()`) === null, "xena, closed, with a report of hers, deletes her account");
   await asService();
-  check((await one(`select count(*)::int as n from public.reports where id = ${xr}`)).n === 0, "and her report went with her");
+  const hers = await rows(`select reporter_id from public.reports where id = ${xr}`);
+  check(hers.length === 1 && hers[0].reporter_id === null, "and her report stays, without her (133)", JSON.stringify(hers));
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

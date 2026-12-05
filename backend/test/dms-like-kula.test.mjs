@@ -23,6 +23,7 @@ await db.exec(await read("../sql/125_dms.sql"));
 await db.exec(await read("../sql/125_dms.sql"));
 /* 131 joins the packages: what 125 redefines again above, 131 lays over once more */
 await db.exec(await read("../sql/131_alignment_joins.sql"));
+for (const f of ["132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close"]) await db.exec(await read(`../sql/${f}.sql`));
 
 const id = (n) => `${String(n).repeat(8)}-0000-0000-0000-00000000000${n}`;
 const [ADA, LENA, TOBI, MIA, NOA, OLE, GAST, ZED] = [1, 2, 3, 4, 5, 6, 7, 8].map(id);

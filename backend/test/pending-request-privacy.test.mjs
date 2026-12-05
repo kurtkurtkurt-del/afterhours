@@ -17,7 +17,7 @@ await db.exec(await read("../sql/104_pending_request_privacy.sql"));
 await db.exec(await read("../sql/104_pending_request_privacy.sql"));
 /* the setup holds the files after 104; the two runs above took their friends_list, profiles_read
    and people_suggested back to 104's, so the later ones are laid over again (122, 123, 131) */
-for (const f of ["122_person_card", "123_bonds", "131_alignment_joins"]) await db.exec(await read(`../sql/${f}.sql`));
+for (const f of ["122_person_card", "123_bonds", "131_alignment_joins", "132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close"]) await db.exec(await read(`../sql/${f}.sql`));
 
 const id = (c) => `${c.repeat(8)}-4444-4444-4444-444444444444`;
 const [A, B, C, D, E] = ["a", "b", "c", "d", "e"].map(id);
@@ -97,7 +97,11 @@ await db.exec(`select public.block_user('${C}')`);
 check((await db.query(`select count(*)::int as n from public.friends_list() where handle = 'cem'`)).rows[0].n === 0, "a block takes the request off the list");
 check((await rowsOf(A, C)) === 0, "and opens no row");
 await as(C);
-check((await db.query(`select public.friend_request('ada') as s`)).rows[0].s === "notfound", "across the block the handle does not exist");
+/* 132 (R1-04): across the block the answer is that of a hidden stranger, and no row is written */
+check((await db.query(`select public.friend_request('ada') as s`)).rows[0].s === "sent", "across the block the answer of a hidden stranger");
+await asService();
+check((await db.query(`select count(*)::int as n from public.friendships where requester_id = '${C}' and addressee_id = '${A}'`)).rows[0].n === 1, "and nothing is written: only the request from before the block stands (K4)");
+await as(C);
 
 await as(D);
 await db.exec(`select public.friend_request('ada')`);

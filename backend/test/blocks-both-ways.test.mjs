@@ -19,7 +19,8 @@ for (const d of ["../test/supabase-shim.sql", "../sql/setup-1-structure.sql"]) a
    pastes everything twice, so the checks below see every package together. */
 for (const f of ["120_person_status.sql", "121_kula_door.sql", "122_person_card.sql", "123_bonds.sql", "124_blocks.sql",
                  "125_dms.sql", "126_reports.sql", "127_moderation.sql", "128_comments.sql", "129_notifications.sql",
-                 "130_push_recipients.sql", "131_alignment_joins.sql"]) await db.exec(await read("../sql/" + f));
+                 "130_push_recipients.sql", "131_alignment_joins.sql",
+                 "132_alignment_fixes_people.sql", "133_alignment_fixes_safety.sql", "134_alignment_close.sql"]) await db.exec(await read("../sql/" + f));
 
 const id = (c) => `${c.repeat(8)}-6666-6666-6666-666666666666`;
 const U = { ada: id("a"), lena: id("b"), tobi: id("c"), kai: id("d") };
@@ -63,15 +64,18 @@ async function across(me, other, blockedIt) {
   await as(me);
   console.log(`   ${mine} → ${h}`);
 
-  const nobody = await val(`public.friend_request('no_such_one')`);
-  check((await val(`public.friend_request('${h}')`)) === nobody, `${mine} asks ${h}: the answer for a handle that does not exist`);
+  /* 132 (R1-04): across a block the answer is that of a hidden stranger, 'sent', and nothing is written */
+  const pairRows = async () => { await asService(); const n = (await one(`select count(*)::int as n from public.friendships where (requester_id = '${me}' and addressee_id = '${other}') or (requester_id = '${other}' and addressee_id = '${me}')`)).n; await as(me); return n; };
+  const rowsBefore = await pairRows();
+  check((await val(`public.friend_request('${h}')`)) === "sent" && (await pairRows()) === rowsBefore, `${mine} asks ${h}: the answer of a hidden stranger, and nothing is written`);
 
   /* their accepted bond, and a request that is not there, answer alike */
   check((await val(`public.friend_accept('${other}')`)) === (await val(`public.friend_accept('${NOBODY}')`)),
     `${mine} accepts ${h}: the answer for a request that is not there`);
 
-  const stranger = await refusal(`select public.dm_start('tobi')`);
-  check((await refusal(`select public.dm_start('${h}')`)) === stranger && stranger !== null, `${mine} starts a conversation with ${h}: refused as for any non-friend`);
+  /* 132 (R1-04): a person whose card you may not see is nobody to dm_start */
+  const stranger = await refusal(`select public.dm_start('no_such_one')`);
+  check((await refusal(`select public.dm_start('${h}')`)) === stranger && stranger !== null, `${mine} starts a conversation with ${h}: refused as for nobody`);
   const none = await refusal(`select public.dm_send('${NOBODY}', 'hi')`);
   check((await refusal(`select public.dm_send('${T}', 'hi')`)) === none && none !== null, `${mine} writes in their old conversation: refused as for one that does not exist`);
   {
@@ -101,8 +105,11 @@ async function across(me, other, blockedIt) {
       `${mine} replying to a comment by ${h} is refused (D-028, K9), as under a comment that is not there`);
   }
   if (!blockedIt) {
+    /* 133 (R3-02): a thing the reporter may not see answers null, no error, as for nobody */
     const nobodyThere = await refusal(`select public.report('profile', '${NOBODY}', 'Spam')`);
-    check((await refusal(`select public.report('profile', '${other}', 'Spam')`)) === nobodyThere && nobodyThere !== null,
+    const them = await refusal(`select public.report('profile', '${other}', 'Spam')`);
+    check(them === nobodyThere && them === null && (await val(`public.report('profile', '${other}', 'Spam')`)) === null
+          && (await val(`public.report('profile', '${NOBODY}', 'Spam')`)) === null,
       `${mine} reporting the profile of ${h}, who blocked them, is refused as for nobody (D-044, K10)`);
   }
   if (!blockedIt) {

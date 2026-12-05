@@ -22,7 +22,7 @@ for (const d of ["../test/supabase-shim.sql", "../sql/setup-1-structure.sql"]) {
 /* a second run must not trip over the first */
 await db.exec(await read("../sql/86_person_file.sql"));
 /* the setup holds 127, which lays its own staff_person over 86's; the run above took it back */
-for (const f of ["127_moderation", "131_alignment_joins"]) await db.exec(await read(`../sql/${f}.sql`));
+for (const f of ["127_moderation", "131_alignment_joins", "132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close"]) await db.exec(await read(`../sql/${f}.sql`));
 
 const [AD, CM, X, Y, Z] = ["aaaaaaaa-1111-1111-1111-111111111111", "dddddddd-4444-4444-4444-444444444444",
                            "bbbbbbbb-2222-2222-2222-222222222222", "cccccccc-3333-3333-3333-333333333333", "eeeeeeee-5555-5555-5555-555555555555"];

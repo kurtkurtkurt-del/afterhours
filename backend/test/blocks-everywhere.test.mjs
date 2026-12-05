@@ -76,7 +76,8 @@ console.log("\n— a direct message is reported —");
   await as(A);
   await db.exec(`select public.report('dm_message', '${m}', 'insults')`);
   await as(B);
-  check(Boolean(await fails(`select public.report('dm_message', '${m}', 'x')`)), "someone outside the thread cannot report it");
+  /* 133 is in the setup: a thing the reporter cannot see answers null, no error, so the try stays counted (R3-02) */
+  check((await rows(`select public.report('dm_message', '${m}', 'x') as id`))[0].id === null, "someone outside the thread cannot report it");
   await as(CM);
   const list = await rows(`select kind, preview, author from public.staff_reports()`);
   const d = list.find((x) => x.kind === "dm_message");

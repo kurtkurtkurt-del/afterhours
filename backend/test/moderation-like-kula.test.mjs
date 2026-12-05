@@ -22,6 +22,8 @@ for (const d of ["../test/supabase-shim.sql", "../sql/setup-1-structure.sql",
                  "../sql/126_reports.sql", "../sql/127_moderation.sql", "../sql/126_reports.sql", "../sql/127_moderation.sql"]) {
   await db.exec(await read(d));
 }
+/* the fixes after the review lay over 126 and 127 (133 holds the gate and the door now) */
+for (const f of ["132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close"]) await db.exec(await read(`../sql/${f}.sql`));
 
 const id = (c) => `${c.repeat(8)}-2222-2222-2222-222222222222`;
 const [A, B, C, T, L, CM, CM2, AD, G] = ["a", "b", "c", "d", "e", "9", "8", "6", "5"].map(id);
@@ -158,8 +160,9 @@ console.log("\n— REMOVE_CONTENT —");
   check(m2 && m2.body === "" && m2.unsent_by === "staff" && m2.unsent_at, "with 125 a removed message stays as an empty line marked by the staff");
   const dm3 = (await one(`insert into public.dm_messages (thread_id, user_id, body, unsent_at, unsent_by) values ('33333333-0000-0000-0000-000000000002', '${B}', '', now(), 'author') returning id`)).id;
   await as(A);
-  const un = await fails(`select public.report('dm_message', '${dm3}', 'Other')`);
-  check(un && un.includes("nothing to report"), "a message taken back cannot be reported", un);
+  /* 133 (R3-01, R3-02): not there for the reporter = null, no error (the try stays counted) */
+  const un = await one(`select public.report('dm_message', '${dm3}', 'Other') as id`);
+  check(un && un.id === null, "a message taken back cannot be reported", JSON.stringify(un));
   await asService();
   /* (before the merge the columns of 125 were taken away again here; they are in the setup now and stay) */
 
@@ -168,8 +171,8 @@ console.log("\n— REMOVE_CONTENT —");
   const cPh = await comment(B, "a line taken down");
   await db.exec(`update public.comments set removed_at = now() where id = '${cPh}'`);
   await as(A);
-  const ph = await fails(`select public.report('comment', '${cPh}', 'Other')`);
-  check(ph && ph.includes("nothing to report"), "a placeholder comment cannot be reported", ph);
+  const ph = await one(`select public.report('comment', '${cPh}', 'Other') as id`);
+  check(ph && ph.id === null, "a placeholder comment cannot be reported", JSON.stringify(ph));
   await as(CM);
   const sc = await rows(`select id from public.staff_comments(300)`);
   check(!sc.some((x) => x.id === cPh) && sc.some((x) => x.id === c1), "staff_comments() leaves the placeholder out, keeps the rest");
@@ -198,7 +201,10 @@ let rStaff;
   check(audit.length === 1 && audit[0].result === "FAILED" && audit[0].action === "SUSPEND_USER" && audit[0].prior_status === "PENDING"
         && audit[0].final_status === "PENDING" && /staff cannot/.test(audit[0].error) && audit[0].who === "cmtwo" && audit[0].note === "trying",
     "the audit keeps the failed decision: who, what, before, after, why", JSON.stringify(audit[0]));
-  const ok = await decide(CM, rStaff, "DISMISS");
+  /* 133 (R3-07): nobody decides on a report about themselves; another member of the staff does */
+  await as(CM);
+  check(/not about yourself/.test(await fails(`select * from public.moderate_report(${rStaff}, 'DISMISS')`) ?? ""), "cmone cannot decide the report about her own words (133)");
+  const ok = await decide(CM2, rStaff, "DISMISS");
   check(ok.result === "SUCCESS" && (await rep(rStaff)).last_action_error === null, "a later decision goes through and clears the error");
   await as(CM);
   const all = await rows(`select * from public.staff_audit(${rStaff})`);

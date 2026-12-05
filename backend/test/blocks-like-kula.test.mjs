@@ -14,7 +14,8 @@ process.on("unhandledRejection", (e) => { console.log("\nERROR: " + ((e && e.mes
 const db = new PGlite();
 for (const d of ["../test/supabase-shim.sql", "../sql/setup-1-structure.sql"]) await db.exec(await read(d));
 // 131 again last: it redefines objects of 123 (the merge), and is the state the database ends in
-for (const f of ["123_bonds.sql", "124_blocks.sql", "123_bonds.sql", "124_blocks.sql", "131_alignment_joins.sql"]) await db.exec(await read("../sql/" + f));
+for (const f of ["123_bonds.sql", "124_blocks.sql", "123_bonds.sql", "124_blocks.sql", "131_alignment_joins.sql",
+                  "132_alignment_fixes_people.sql", "133_alignment_fixes_safety.sql", "134_alignment_close.sql"]) await db.exec(await read("../sql/" + f));
 
 const id = (c) => `${c.repeat(8)}-5555-5555-5555-555555555555`;
 const people = { ada: "a", lena: "b", tobi: "c", cem: "d", kai: "e", gus: "f", hal: "1", ivo: "2", jan: "3", zoe: "4", max: "5" };
@@ -170,10 +171,14 @@ console.log("\n— a new request, both ways, one word —");
 {
   await as(U.hal);
   await db.exec(`select public.block_user('${U.ivo}')`);
-  const none = (await one(`select public.friend_request('no_such_handle') as r`)).r;
-  check((await one(`select public.friend_request('ivo') as r`)).r === none, "the blocker asking: as for a handle that does not exist");
+  /* 132 (R1-04): across a block the answer is that of a hidden stranger, 'sent'; nothing is written either way */
+  check((await one(`select public.friend_request('ivo') as r`)).r === "sent", "the blocker asking: as for a hidden stranger");
   await as(U.ivo);
-  check((await one(`select public.friend_request('hal') as r`)).r === none, "the blocked asking: the same word");
+  check((await one(`select public.friend_request('hal') as r`)).r === "sent", "the blocked asking: the same word");
+  await asService();
+  check((await one(`select count(*)::int as n from public.friendships where (requester_id = '${U.hal}' and addressee_id = '${U.ivo}') or (requester_id = '${U.ivo}' and addressee_id = '${U.hal}')`)).n === 0,
+    "and no row was written, either way");
+  await as(U.ivo);
   check(Boolean(await fails(`insert into public.friendships (requester_id, addressee_id) values ('${U.ivo}', '${U.hal}')`)), "a direct insert is refused");
 }
 

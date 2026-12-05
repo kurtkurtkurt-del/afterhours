@@ -60,6 +60,7 @@ await db.exec(await read("../sql/123_bonds.sql"));
 await db.exec(await read("../sql/123_bonds.sql"));
 /* and 131, which redefines objects of 123, last: the state the database ends in */
 await db.exec(await read("../sql/131_alignment_joins.sql"));
+for (const f of ["132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close"]) await db.exec(await read(`../sql/${f}.sql`));
 
 console.log("\n— one row per pair (B-009) —");
 {
@@ -165,8 +166,15 @@ console.log("\n— a closed account (B-017, B-062, B-041) —");
 
   await ban(U.kai, true);
   await as(U.ada);
-  check((await ask("kai")) === "notfound", "a closed account cannot be asked");
-  check((await ask("kai")) === (await ask("no_such_one")), "in the same word as a handle that does not exist");
+  /* 132 (R1-04): a closed account is answered as a hidden stranger is, 'sent', and nothing is written */
+  await asService();
+  const kaiRows = async () => (await one(`select count(*)::int as n from public.friendships where requester_id = '${U.ada}' and addressee_id = '${U.kai}'`)).n;
+  await as(U.ada);
+  const toKai = await ask("kai");
+  await asService();
+  check(toKai === "sent" && (await kaiRows()) === 0, "a closed account cannot be asked");
+  await as(U.ada);
+  check((await ask("kai")) === "sent", "in the same word as a hidden stranger");
   check(Boolean(await fails(`insert into public.friendships (requester_id, addressee_id) values ('${U.ada}', '${U.kai}')`)), "nor by a direct insert");
   await asService();
   check((await rows(`select person from public.spark_waves('${U.ada}') where person in ('${U.kai}', '${U.zoe}')`)).length === 0, "the wave does not pass through a closed account");

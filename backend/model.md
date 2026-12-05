@@ -158,3 +158,25 @@ What changed in the model, in short:
   placeholder when it goes; one without replies goes with its author.
 - **Notifications** are a record of what reached you, kept 90 days.
 - Two deliberate departures from KULA, K5 and K12, are written under the promises.
+
+## Two schemas, two answers (132–134, 2026-12)
+
+**The schema `private`.** Since 132 the full answers about other people live in a schema of
+their own, `private`: `banned`, `blocked_either`, `hidden_by_block`, `author_name`,
+`handle_to_id`, and the narrow ones (`my_ban`, `my_block`, `name_seen`, `handle_seen`). The
+API serves `public` only (Supabase: *Exposed schemas* = `public`, `graphql_public`), so no
+browser can call a `private` function by its name over REST; it is reached only from inside
+the database. A few `private` functions (`hidden_by_block`, `author_name` and the narrow four)
+are granted to the browser roles, because the comments rule and the `comments_read` view run
+as the caller and need them; that is safe only while the API does not serve `private`. So
+`private` must never be added to the exposed schemas on the live project.
+
+**A narrow answer to the browser, the full answer inside.** The old public names
+(`is_banned`, `is_blocked`, `hidden_by_block`, `author_name`, `handle_to_id`) stay, with the
+same arguments, so no caller had to change. Each is a thin invoker that looks at who is asking:
+a browser role (`anon`, `authenticated`) gets the narrow answer (the truth about yourself, a
+block you put, a name you may see; false or null for the rest), while a definer function, a
+trigger or the service gets the full one, because inside them the asking role is the owner. A
+rule or a view that runs as the caller (a policy, a `security_invoker` view) therefore asks the
+`private` name directly, or it would get the narrow answer and show a blocked person what the
+block should hide. A new reader that runs as the caller follows the same rule.

@@ -104,6 +104,8 @@ await db.exec(file);
 await db.exec(file); /* a second run must not trip over the first */
 /* 131 joins the packages and lays over what the runs above took back */
 await db.exec(await read("../sql/131_alignment_joins.sql"));
+/* the fixes after the review lay over 131 */
+for (const f of ["132_alignment_fixes_people", "133_alignment_fixes_safety", "134_alignment_close"]) await db.exec(await read(`../sql/${f}.sql`));
 
 console.log("\n— the rows an earlier deletion left as someone —");
 {

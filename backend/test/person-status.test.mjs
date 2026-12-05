@@ -35,7 +35,9 @@ const one = async (sql) => (await db.query(sql)).rows[0];
 const rows = async (sql) => (await db.query(sql)).rows;
 const statusOf = async (id) => one(`select status, banned_at, banned_reason, banned_by, host_status, host_id from public.profiles where id = '${id}'`);
 
-/* a database as it is before 120: one account already closed */
+/* a database with one account already closed. It is built from the setup, which already
+   holds 120, so what follows sees the trigger, not 120's backfill: the backfill is checked on
+   its own at the end, on a database built file by file only up to 119. */
 await asService();
 await db.exec(`insert into auth.users (id, email) values ('${A}','ada@x'),('${B}','berk@x'),('${C}','cem@x'),('${AD}','admin@x'),('${BANNED}','dan@x');
   update public.profiles set handle = 'ada' where id = '${A}';
@@ -60,7 +62,7 @@ console.log("\n— the file runs, and runs again —");
 console.log("\n— the accounts that were there —");
 {
   check((await statusOf(A)).status === "ACTIVE", "an open account is ACTIVE");
-  check((await statusOf(BANNED)).status === "SUSPENDED", "an account closed before 120 is SUSPENDED");
+  check((await statusOf(BANNED)).status === "SUSPENDED", "an account closed before 120 is pasted again is SUSPENDED");
   check((await statusOf(A)).host_status === "APPROVED" && (await statusOf(A)).host_id === null, "everyone is APPROVED, with no host");
 }
 
@@ -230,7 +232,8 @@ console.log("\n— a banned person who deletes —");
   await as(BANNED);
   await db.exec(`${fresh} select public.delete_account()`);
   await asService();
-  check((await one(`select count(*)::int as n from public.banned_marks where mark = md5('dan@x')`)).n === 1, "is still remembered by the hash of the email (74)");
+  /* 133 (R1-07): the md5 of the email is salted once more with the server secret */
+  check((await one(`select count(*)::int as n from public.banned_marks where mark = public.banned_mark_of('mail', md5('dan@x'))`)).n === 1, "is still remembered by the hash of the email (74)");
   check((await one(`select count(*)::int as n from public.account_deletions`)).n === 2, "and has a tombstone too");
   check((await pointing(BANNED)).length === 0, "and no row points at them");
 }
@@ -244,6 +247,31 @@ console.log("\n— the tombstones are swept after 30 days —");
   check((await one(`select count(*)::int as n from public.account_deletions`)).n === 1, "and leaves the younger one");
   await as(A);
   check(Boolean(await fails(`select public.account_deletions_prune()`)), "the sweep is not a button");
+}
+
+console.log("\n— 120's backfill, on a database that has only 00…119 (R1-11) —");
+{
+  /* the setup holds 120 already; here the files run one by one, in the order the setup joins
+     them, up to 119; then an account closed the old way (banned_at only), then 120 */
+  const src = await readFile(new URL("../tools/build-setup.mjs", import.meta.url), "utf8");
+  const files = [...src.matchAll(/"(\d+_[a-z0-9_]+\.sql)"/g)].map((m) => m[1]);
+  const upTo = files.indexOf("120_person_status.sql");
+  const old = new PGlite();
+  await old.exec(await read("../test/supabase-shim.sql"));
+  for (const f of files.slice(0, upTo)) await old.exec(await read("../sql/" + f));
+  const hasStatus = (await old.query(`select 1 from information_schema.columns where table_schema = 'public' and table_name = 'profiles' and column_name = 'status'`)).rows.length;
+  const [OPEN, SHUT] = ["55555555-1111-1111-1111-111111111111", "66666666-2222-2222-2222-222222222222"];
+  await old.exec(`insert into auth.users (id, email) values ('${OPEN}', 'open@old.x'), ('${SHUT}', 'shut@old.x');
+    alter table public.profiles disable trigger user;
+    update public.profiles set banned_at = now() - interval '9 days', banned_reason = 'old ban' where id = '${SHUT}';
+    alter table public.profiles enable trigger user;`);
+  check(upTo > 100 && hasStatus === 0, "the old database has no status column yet", `${upTo} files, status column: ${hasStatus}`);
+  const ran = await old.exec(await read("../sql/120_person_status.sql")).then(() => null, (e) => e.message);
+  check(!ran, "120 runs on it", ran);
+  const st = (await old.query(`select id, status from public.profiles where id in ('${OPEN}', '${SHUT}') order by id`)).rows;
+  check(st.length === 2 && st[0].status === "ACTIVE" && st[1].status === "SUSPENDED",
+    "the account closed before 120 comes out SUSPENDED, the open one ACTIVE (120's backfill)", JSON.stringify(st));
+  await old.close();
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

@@ -147,6 +147,9 @@
   "129_notifications.sql",
   "130_push_recipients.sql",
   "131_alignment_joins.sql",
+  "132_alignment_fixes_people.sql",
+  "133_alignment_fixes_safety.sql",
+  "134_alignment_close.sql",
   ];
 
   /* A tool, not the site: its words live here, in the three languages. */

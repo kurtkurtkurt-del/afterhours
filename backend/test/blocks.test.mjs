@@ -46,7 +46,10 @@ console.log("\n— blocking —");
   await as(A);
   check((await one(`select public.block_user('${B}') as r`)).r === true, "A blocks B");
   check((await one(`select public.block_user('${B}') as r`)).r === true, "twice changes nothing");
-  check((await one(`select public.people_relation('${B}') as r`)).r === "none", "the friendship is gone");
+  /* this file loads 50 alone; since 124 the bond row stays through a block and comes back
+     when it is lifted (K4, alignment-fixes-people "the bond comes back as it was"). What is
+     read here is only what the relation says. */
+  check((await one(`select public.people_relation('${B}') as r`)).r === "none", "across the block the relation reads none");
   await asService();
   check((await rows(`select * from public.spark_waves('${A}')`)).length === 0, "the wave stops at the block");
   await as(A);
