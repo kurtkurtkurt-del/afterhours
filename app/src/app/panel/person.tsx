@@ -18,6 +18,8 @@ export default function Person() {
     if (id) personFile(id).then(setF, (e) => setSaid(why(e)));
   }, [id]);
   const when = (s: string) => s.slice(0, 16).replace('T', ' ');
+  // the reason and, since 126, the reporter's own words beside it (R3-20); either may be missing
+  const reasonOf = (r: { reason: string | null; details?: string | null }) => [r.reason ? `“${r.reason}”` : null, r.details?.trim() || null].filter(Boolean).join(' — ');
   const name = (f?.who.name ?? f?.who.handle ?? '—').toLowerCase();
   return (
     <StaffPage title={f ? name : '…'}>
@@ -38,7 +40,7 @@ export default function Person() {
             <View key={i} style={styles.card}>
               <Text style={styles.meta}>{up(`${tx('staff.reports.kind.' + r.kind, r.kind)} · ${when(r.at)} · ${r.handled ? t('staff.file.settled') : t('staff.file.open')}`)}</Text>
               <Text style={styles.body} numberOfLines={4}>{r.text ?? t('staff.reports.gone')}</Text>
-              {r.reason ? <Text style={styles.meta}>“{r.reason}”</Text> : null}
+              {reasonOf(r) ? <Text style={styles.meta}>{reasonOf(r)}</Text> : null}
             </View>
           )) : <Quiet text={t('staff.file.none')} />}
 
@@ -52,7 +54,7 @@ export default function Person() {
 
           <Text style={styles.head}>{up(t('staff.file.made', { n: f.reports_made.length }))}</Text>
           {f.reports_made.length ? f.reports_made.map((r, i) => (
-            <Text key={i} style={styles.line}>{`${when(r.at)} · ${tx('staff.reports.kind.' + r.kind, r.kind)}${r.reason ? ` · “${r.reason}”` : ''}`}</Text>
+            <Text key={i} style={styles.line}>{`${when(r.at)} · ${tx('staff.reports.kind.' + r.kind, r.kind)}${reasonOf(r) ? ` · ${reasonOf(r)}` : ''}`}</Text>
           )) : <Quiet text={t('staff.file.none')} />}
 
           <Text style={styles.head}>{up(t('staff.file.log', { n: f.log.length }))}</Text>

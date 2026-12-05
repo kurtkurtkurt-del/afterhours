@@ -9,7 +9,8 @@ import { dayLabel } from '@/data/when';
 
 // Data for the yours screen: friends, who is live, the nights they kept, matches.
 export type YoursNight = { id: string; slug: string; title: string; venue: string; when: string; startsAt?: string | null; image: string | null; friends: string[]; city?: string };
-export type YoursFriend = { id: string; name: string; handle: string | null; photo?: string; live?: string; kept: number; pending?: 'incoming' | 'outgoing' };
+// display: their display name alone (null: none), for a row that shows the name and @handle apart
+export type YoursFriend = { id: string; name: string; display?: string | null; handle: string | null; photo?: string; live?: string; kept: number; pending?: 'incoming' | 'outgoing' };
 export type YoursMatch = { friend: string; night: string };
 
 const day = (iso: string | null) => dayLabel(iso);
@@ -67,6 +68,7 @@ export function useYours() {
       const friends: YoursFriend[] = list.map((f) => ({
         id: f.other_id,
         name: nameOf(f),
+        display: f.display_name?.trim() ? f.display_name.trim().toLowerCase() : null,
         handle: f.handle,
         photo: photos.get(f.other_id),
         live: liveBy.get(f.other_id),

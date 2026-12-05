@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Linking, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Face } from '@/components/Avatar';
@@ -17,7 +17,8 @@ import SoundCorner from '@/components/SoundCorner';
 import { confirmBlock } from '@/components/People';
 import { friends, nights } from '@/content/friends';
 import { SAMPLES } from '@/content/samples';
-import { friendRemove, friendRequest } from '@/data/friends';
+import { friendRemove, friendRequest, friendWithdraw } from '@/data/friends';
+import { serverText } from '@/lib/serverText';
 import { refreshYours, useYours } from '@/data/yours';
 import { upperData, useLang } from '@/i18n';
 import { colors, fonts, radius, barStyle, scrim } from '@/theme/tokens';
@@ -35,6 +36,8 @@ export default function FriendScreen() {
   const { t, tx, up } = useLang();
   const [handle, setHandle] = useState('');
   const [sent, setSent] = useState<string | null>(null);
+  // a request taken back that failed: its own line under the list, never the send button's label
+  const [backSaid, setBackSaid] = useState<string | null>(null);
   // sent: a server code or error text, resolved at render time
   const said = sent ? tx('friend.result.' + sent, sent) : null;
   const real = useYours();
@@ -48,7 +51,21 @@ export default function FriendScreen() {
   if (id === 'add') {
     // the requests you sent and nobody answered yet, each one can be taken back (J-007)
     const sentList = real.friends.filter((x) => x.pending === 'outgoing');
-    const takeBack = (other: string) => friendRemove(other).then(refreshYours, (e) => setSent(String(e.message).toLowerCase()));
+    // Asked first, as on their profile (R4-03). Only a request still waiting goes: if they
+    // accepted meanwhile the answer is false, nothing is removed and the list is read again.
+    const whoOf = (x: (typeof sentList)[number]) => x.display ?? (x.handle ? `@${x.handle}` : x.name);
+    const takeBack = (x: (typeof sentList)[number]) =>
+      Alert.alert(t('friend.cancel'), whoOf(x), [
+        { text: t('block.keep'), style: 'cancel' },
+        {
+          text: t('friend.cancel'),
+          style: 'destructive',
+          onPress: () => {
+            setBackSaid(null);
+            friendWithdraw(x.id).then(refreshYours, (e) => setBackSaid(serverText(e)));
+          },
+        },
+      ]);
     return (
       <View style={styles.root}>
         <StatusBar style={barStyle} />
@@ -84,12 +101,14 @@ export default function FriendScreen() {
               {sentList.map((x) => (
                 <View key={x.id} style={styles.sentRow}>
                   <View style={styles.sentWho}>
-                    <Text style={styles.sentName} numberOfLines={1}>{x.name}</Text>
-                    {x.handle ? <Text style={styles.sentHandle} numberOfLines={1}>@{x.handle}</Text> : null}
+                    {/* the name, then @handle under it only when the two differ (R4-10) */}
+                    <Text style={styles.sentName} numberOfLines={1}>{whoOf(x)}</Text>
+                    {x.display && x.handle ? <Text style={styles.sentHandle} numberOfLines={1}>@{x.handle}</Text> : null}
                   </View>
-                  <PillAction small icon="close" label={t('friend.cancel')} onPress={() => takeBack(x.id)} />
+                  <PillAction small icon="close" label={t('friend.cancel')} a11y={t('friend.cancel.who', { name: whoOf(x) })} onPress={() => takeBack(x)} />
                 </View>
               ))}
+              {backSaid ? <Text style={[styles.note, { marginTop: 12 }]}>{backSaid}</Text> : null}
             </View>
           ) : null}
         </PullDownScroll>
@@ -233,7 +252,14 @@ export default function FriendScreen() {
                     surface="paper"
                     icon={rf.pending === 'outgoing' ? 'close' : 'minus'}
                     label={rf.pending === 'outgoing' ? t('friend.cancel') : t('friend.remove')}
-                    onPress={() => friendRemove(rf.id).then(() => router.back()).catch((e) => setSent(String(e.message).toLowerCase()))}
+                    onPress={() =>
+                      (rf.pending === 'outgoing' ? friendWithdraw(rf.id) : friendRemove(rf.id))
+                        .then(() => {
+                          refreshYours();
+                          router.back();
+                        })
+                        .catch((e) => setSent(serverText(e)))
+                    }
                   />
                 ) : null}
                 {rf ? <PillAction surface="paper" tone="danger" icon="block" label={t('block.do')} onPress={() => confirmBlock({ id: rf.id, name: rf.name }, t, () => router.back())} /> : null}

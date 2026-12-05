@@ -368,9 +368,9 @@ export const pages = {
   'block.do': { en: 'block', de: 'blockieren', tr: 'engelle' },
   'block.title': { en: 'block {name}?', de: '{name} blockieren?', tr: '{name} engellensin mi?' },
   'block.body': {
-    en: 'you will not see each other, find each other or be able to send requests. they are not told. unblock them and everything is as it was.',
-    de: 'ihr seht und findet euch nicht mehr und könnt keine anfragen schicken. die person erfährt es nicht. hebst du die blockierung auf, ist alles wie vorher.',
-    tr: 'birbirinizi görmez, bulamaz ve istek gönderemezsiniz. karşı tarafa söylenmez. engeli kaldırınca her şey eskisi gibi olur.',
+    en: 'you will not see each other, find each other or be able to send requests. they are not told.',
+    de: 'ihr seht und findet euch nicht mehr und könnt keine anfragen schicken. die person erfährt es nicht.',
+    tr: 'birbirinizi görmez, bulamaz ve istek gönderemezsiniz. karşı tarafa söylenmez.',
   },
   'block.keep': { en: 'cancel', de: 'abbrechen', tr: 'vazgeç' },
   'block.go': { en: 'block', de: 'blockieren', tr: 'engelle' },
@@ -379,12 +379,16 @@ export const pages = {
   'block.none': { en: 'nobody blocked', de: 'niemand blockiert', tr: 'kimse engelli değil' },
   'block.undo': { en: 'unblock', de: 'freigeben', tr: 'engeli kaldır' },
   'block.undo.title': { en: 'unblock {name}?', de: '{name} freigeben?', tr: '{name} engeli kaldırılsın mı?' },
+  // a row of the list with no name to show (R4-12)
+  'block.undo.title.someone': { en: 'unblock this member?', de: 'dieses mitglied freigeben?', tr: 'bu üyenin engeli kaldırılsın mı?' },
+  // a block made before 124 had already ended the friendship: nothing is promised back (R4-01)
   'block.undo.body': {
-    en: 'everything is as it was before the block.',
-    de: 'alles ist wieder wie vor der blockierung.',
-    tr: 'her şey engelden önceki gibi olur.',
+    en: 'once unblocked, a bond that still stands between you carries on where it left off.',
+    de: 'hebst du die blockierung auf, geht eine verbindung, die noch zwischen euch steht, dort weiter, wo sie war.',
+    tr: 'engeli kaldırınca, aranızda duran bir bağ varsa kaldığı yerden sürer.',
   },
-  // the block list keeps the name seen at the moment of the block, never the handle (124_blocks.sql)
+  // the block list keeps the name seen at the moment of the block: the display name, or the
+  // handle of that moment when there was none (124_blocks.sql kept_name)
   'block.someone': { en: 'a member you blocked', de: 'ein mitglied, das du blockiert hast', tr: 'engellediğin bir üye' },
 
   // reporting: one of seven reasons, then a few words if wanted (126_reports.sql)
@@ -394,10 +398,10 @@ export const pages = {
   'report.reason.hate': { en: 'hate speech or discrimination', de: 'hassrede oder diskriminierung', tr: 'nefret söylemi ya da ayrımcılık' },
   'report.reason.offensive': { en: 'inappropriate or offensive', de: 'unangemessen oder anstößig', tr: 'uygunsuz ya da rahatsız edici' },
   'report.reason.scam': { en: 'scam or fraud', de: 'betrug', tr: 'dolandırıcılık' },
-  'report.reason.impersonation': { en: 'pretending to be someone else', de: 'gibt sich als jemand anderes aus', tr: 'başkası gibi davranıyor' },
+  'report.reason.impersonation': { en: 'pretending to be someone else', de: 'gibt sich als jemand anderes aus', tr: 'başkasının kimliğine bürünüyor' },
   'report.reason.other': { en: 'something else', de: 'etwas anderes', tr: 'başka bir şey' },
   'report.details': { en: 'tell us more (optional)', de: 'mehr dazu (optional)', tr: 'biraz daha anlat (isteğe bağlı)' },
-  'report.block': { en: 'block {name} too', de: '{name} auch blockieren', tr: 'ayrıca engelle: {name}' },
+  'report.block': { en: 'block {name} too', de: '{name} auch blockieren', tr: '{name} de engellensin' },
 
   // a direct conversation: the way to the other person, and a conversation that ended (125_dms.sql)
   'dm.more': { en: 'more', de: 'mehr', tr: 'daha fazla' },
@@ -408,12 +412,27 @@ export const pages = {
   'dm.closed.blocked': { en: 'you blocked this member', de: 'du hast dieses mitglied blockiert', tr: 'bu üyeyi engelledin' },
   'dm.closed.inactive': { en: 'this conversation is no longer active', de: 'diese unterhaltung ist nicht mehr aktiv', tr: 'bu sohbet artık aktif değil' },
   'dm.closed.left': { en: 'a member left afterhours', de: 'ein mitglied hat afterhours verlassen', tr: 'bir üye afterhours\'tan ayrıldı' },
+  // the name on top, read aloud with where it leads (R4-11)
+  'dm.profile.of': { en: '{name}, view profile', de: '{name}, profil ansehen', tr: '{name}, profili gör' },
+  // taking your own line back: the line stays as a mark the other side sees (125, R4-06)
+  'dm.unsay': { en: 'take back', de: 'zurücknehmen', tr: 'geri al' },
+  'dm.unsay.ask': { en: 'take it back? they will see that a message was taken back.', de: 'zurücknehmen? die andere person sieht, dass eine nachricht zurückgenommen wurde.', tr: 'geri al? karşı taraf bir mesajın geri alındığını görür.' },
+  // a block through their line, when that line is no longer there (R4-05)
+  'dm.block.stale': { en: 'could not block just now; open the conversation again.', de: 'blockieren ging gerade nicht; öffne die unterhaltung noch einmal.', tr: 'şu an engellenemedi; sohbeti yeniden aç.' },
+  // the line's own actions, for a screen reader and for the web (R4-11)
+  'dm.line.more': { en: 'what to do with this message', de: 'was mit dieser nachricht tun', tr: 'bu mesajla ne yapılsın' },
   'messages.archive': { en: 'archive', de: 'archivieren', tr: 'arşivle' },
   'messages.archived': { en: 'archived', de: 'archiviert', tr: 'arşiv' },
   'messages.restore': { en: 'bring back', de: 'zurückholen', tr: 'geri getir' },
+  // unread lines waiting on the shelf, read aloud (R4-04)
+  'messages.archived.unread': { en: '{n} unread', de: '{n} ungelesen', tr: '{n} okunmamış' },
 
   // requests you sent, on the add-a-friend page
   'friend.sent': { en: 'requests you sent', de: 'gesendete anfragen', tr: 'gönderdiğin istekler' },
+  // whose request a button is about, read aloud (R4-11)
+  'friend.cancel.who': { en: 'take back the request to {name}', de: 'anfrage an {name} zurückziehen', tr: 'isteği geri al: {name}' },
+  'friend.decline.who': { en: 'decline the request from {name}', de: 'anfrage von {name} ablehnen', tr: 'isteği reddet: {name}' },
+  'friend.accept.who': { en: 'accept the request from {name}', de: 'anfrage von {name} annehmen', tr: 'isteği kabul et: {name}' },
 
   // a note to the team from inside the app (13_feedback.sql, 126)
   'feedback.send': { en: 'send', de: 'senden', tr: 'gönder' },
@@ -532,11 +551,12 @@ export const pages = {
   'settings.leave.stay': { en: 'stay', de: 'bleiben', tr: 'kal' },
   'settings.leave.go': { en: 'leave', de: 'verlassen', tr: 'çık' },
   'settings.delete': { en: 'delete account', de: 'konto löschen', tr: 'hesabı sil' },
-  'settings.delete.hint': { en: 'comments stay, name becomes “someone”', de: 'kommentare bleiben, der name wird „jemand“', tr: 'yorumlar kalır, isim “biri” olur' },
+  // what a deletion does to comments (128) and conversations (125): R2-06
+  'settings.delete.hint': { en: 'comments lose their words, conversations close', de: 'kommentare verlieren ihren text, chats schließen sich', tr: 'yorumların metni gider, sohbetler kapanır' },
   'settings.delete.body': {
-    en: 'your comments stay, your name becomes "someone". this cannot be undone.',
-    de: 'deine kommentare bleiben, dein name wird „jemand“. das lässt sich nicht rückgängig machen.',
-    tr: 'yorumların kalır, ismin “biri” olur. bunun geri dönüşü yok.',
+    en: 'the words of your comments go; where someone replied, a “removed” mark stays so their replies hold. your messages go; a conversation stays with the other person, closed, with the note “a member left afterhours”. this cannot be undone.',
+    de: 'der text deiner kommentare geht; wo jemand geantwortet hat, bleibt ein vermerk „entfernt“, damit die antworten stehen bleiben. deine nachrichten gehen; ein chat bleibt bei der anderen person, geschlossen, mit dem hinweis „ein mitglied hat afterhours verlassen“. das lässt sich nicht rückgängig machen.',
+    tr: 'yorumlarının metni gider; yanıt almış olanların yerinde, yanıtlar kopmasın diye “kaldırıldı” izi kalır. mesajların gider; sohbet karşı tarafta kapanmış olarak, “bir üye afterhours’tan ayrıldı” notuyla kalır. bunun geri dönüşü yok.',
   },
   'settings.delete.keep': { en: 'keep it', de: 'behalten', tr: 'kalsın' },
   'settings.delete.go': { en: 'delete', de: 'löschen', tr: 'sil' },

@@ -16,6 +16,7 @@ const KIND: Record<string, string> = {
   friendRequest: 'offline.kind.friend',
   friendAccept: 'offline.kind.friend',
   friendRemove: 'offline.kind.friend',
+  friendWithdraw: 'offline.kind.friend',
   rsvp: 'offline.kind.rsvp',
   djFollow: 'offline.kind.dj',
   sparkAnswer: 'offline.kind.spark',

@@ -50,8 +50,11 @@ export const server = {
   'err.not.guest': { en: 'not a guest', de: 'kein gast', tr: 'misafir değil' },
   'err.wrong.password': { en: 'that is not the password', de: 'das ist nicht das passwort', tr: 'şifre bu değil' },
   'err.too.many': { en: 'too many for today; try tomorrow', de: 'zu viele für heute; versuch es morgen', tr: 'bugünlük çok fazla; yarın dene' },
+  // "slow down: too many in a short time" (107 read_rate, 126 guard_feedback): a limit that
+  // opens again soon, not tomorrow (R4-08); the site's feedback page says the same
+  'err.slow': { en: 'too many in a short time; try again a bit later', de: 'zu viele in kurzer zeit; versuch es etwas später noch mal', tr: 'kısa sürede çok fazla; biraz sonra yeniden dene' },
   // reports, blocks, requests and messages after the kula alignment (123–126)
-  'err.report.twice': { en: 'you reported this already; the team has it', de: 'du hast das schon gemeldet; das team hat es', tr: 'bunu zaten şikayet ettin; ekipte' },
+  'err.report.twice': { en: 'you reported this already; the team has it', de: 'du hast das schon gemeldet; das team hat es', tr: 'bunu zaten şikayet ettin; ekip ilgileniyor' },
   'err.report.day': { en: 'that is enough reports for today; the team is on it', de: 'genug meldungen für heute; das team ist dran', tr: 'bugünlük yeterince şikayet; ekip ilgileniyor' },
   'err.report.nothing': { en: 'there is nothing to report here', de: 'hier gibt es nichts zu melden', tr: 'burada şikayet edilecek bir şey yok' },
   'err.report.yours': { en: 'that is yours', de: 'das ist deins', tr: 'bu senin' },

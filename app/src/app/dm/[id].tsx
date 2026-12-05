@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type AccessibilityActionEvent } from 'react-native';
 import KeyboardSafe from '@/components/KeyboardSafe';
 import { StatusBar } from 'expo-status-bar';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -11,7 +11,7 @@ import { confirmBlock } from '@/components/People';
 import { DM_EARLIER_PAGE, DM_FIRST_PAGE, dmEarlier, dmListen, dmSend, dmState, dmThread, dmUnsay, dmWaiting, why, type DmLine, type DmState } from '@/data/dms';
 import { blockFrom, blockUser } from '@/data/friends';
 import { markDmSeen } from '@/data/messages';
-import { closedLine, withEarlier } from '@/lib/safetyRules';
+import { closedLine, theirLastLine, withEarlier, withFresh } from '@/lib/safetyRules';
 import { useLang } from '@/i18n';
 import type { Key } from '@/i18n/dict';
 import { colors, fonts, barStyle } from '@/theme/tokens';
@@ -115,11 +115,12 @@ export default function DmScreen() {
       },
     );
   };
-  // Taken back: since 125 the line stays as a mark; before, it was gone after the next read.
+  // Taken back: since 125 the line stays as a mark the other side sees ("a message was taken
+  // back"), and the question says so (R4-06); before 125 it was gone after the next read.
   const drop = (l: DmLine) =>
-    Alert.alert(t('staff.delete'), t('groups.chat.delete'), [
-      { text: t('staff.delete.keep'), style: 'cancel' },
-      { text: t('staff.delete'), style: 'destructive', onPress: () => dmUnsay(l.id).then(() => setLines((x) => x.map((y) => (y.id === l.id ? { ...y, body: '', unsent: true } : y))), (e) => setSaid(why(e))) },
+    Alert.alert(t('dm.unsay.ask'), undefined, [
+      { text: t('block.keep'), style: 'cancel' },
+      { text: t('dm.unsay'), style: 'destructive', onPress: () => dmUnsay(l.id).then(() => setLines((x) => x.map((y) => (y.id === l.id ? { ...y, body: '', unsent: true } : y))), (e) => setSaid(why(e))) },
     ]);
   const reporting = useReport();
   const time = (iso: string) => iso.slice(11, 16);
@@ -142,11 +143,33 @@ export default function DmScreen() {
 
   // Who they are, and how to block them: by id when their card is open to you, otherwise by a
   // line they wrote (124 block_from). Nothing to block once you have (the line says so).
+  // Which line is theirs is the server's mine (dm_thread), never user_id: since 132 user_id is
+  // null on their lines while their card is hidden from you.
   const shownName = name || t('dm.member');
-  const theirLast = [...lines].reverse().find((l) => !l.mine && !l.unsent) ?? null;
+  const theirLast = theirLastLine(lines);
   const otherId = head?.other_id ?? null;
+  // Through a line (R4-05): block_from says yes even when the line is gone, so the lines are read
+  // again from the start first (the screen only reads new ids and misses one taken back since).
+  // The line pressed if it is still there, else their last one still there; none: no block, and
+  // the screen says so instead of a success.
+  const blockByLine = async (prefer: number) => {
+    let page = await dmThread(id, 0);
+    const read = [...page];
+    const still = (p: DmLine[]) => p.find((l) => l.id === prefer && !l.mine && !l.unsent) ?? null;
+    let line = still(page) ?? theirLastLine(page);
+    let more = page.length >= DM_FIRST_PAGE;
+    for (let n = 0; !line && more && page.length && n < 10; n++) {
+      page = await dmEarlier(id, page[0].id);
+      read.push(...page);
+      line = still(page) ?? theirLastLine(page);
+      more = page.length >= DM_EARLIER_PAGE;
+    }
+    setLines((l) => withFresh(l, read));
+    if (!line) throw new Error(t('dm.block.stale'));
+    await blockFrom('dm_message', String(line.id));
+  };
   const blockWith = (line: DmLine | null): (() => Promise<unknown>) | null =>
-    shut === 'dm.closed.blocked' ? null : otherId ? () => blockUser(otherId) : line ? () => blockFrom('dm_message', String(line.id)) : null;
+    shut === 'dm.closed.blocked' ? null : otherId ? () => blockUser(otherId) : line ? () => blockByLine(line.id) : null;
   const whoFor = (line: DmLine | null): ReportWho | undefined => {
     const block = blockWith(line);
     return block ? { name: shownName, block, done: () => router.back() } : undefined;
@@ -174,11 +197,22 @@ export default function DmScreen() {
     ]);
   };
 
+  // A line's actions without a long press (R4-11): a screen reader offers them on the line, and
+  // the web shows ··· beside its time (a mouse does not hold).
+  const web = Platform.OS === 'web';
+  const mineActions = [{ name: 'unsay', label: t('dm.unsay') }];
+  const theirActions = (l: DmLine) => [{ name: 'report', label: t('posts.report') }, ...(blockWith(l) ? [{ name: 'block', label: t('block.do') }] : [])];
+  const onTheirAction = (l: DmLine) => (e: AccessibilityActionEvent) => {
+    if (e.nativeEvent.actionName === 'report') reporting.ask('dm_message', String(l.id), whoFor(l));
+    const block = e.nativeEvent.actionName === 'block' ? blockWith(l) : null;
+    if (block) askBlock(block);
+  };
+
   return (
     <View style={styles.root}>
       <StatusBar style={barStyle} />
       <View style={styles.band}>
-        <Pressable onPress={openProfile} disabled={!head?.handle} accessibilityRole={head?.handle ? 'button' : undefined} accessibilityLabel={head?.handle ? t('dm.profile') : undefined} style={styles.titleWrap}>
+        <Pressable onPress={openProfile} disabled={!head?.handle} accessibilityRole={head?.handle ? 'button' : undefined} accessibilityLabel={head?.handle ? t('dm.profile.of', { name: shownName }) : undefined} style={styles.titleWrap}>
           <Text style={styles.title} numberOfLines={1}>{name || (head ? t('dm.member') : t('messages.title'))}</Text>
         </Pressable>
         {hasMenu ? (
@@ -218,7 +252,7 @@ export default function DmScreen() {
                 <Text style={l.mine ? styles.metaMine : styles.metaSmall}>{time(l.created_at)}</Text>
               </View>
             ) : l.mine ? (
-              <Pressable key={l.id} onLongPress={shut ? undefined : () => drop(l)} style={styles.mineWrap}>
+              <Pressable key={l.id} onLongPress={shut ? undefined : () => drop(l)} accessibilityActions={shut ? undefined : mineActions} onAccessibilityAction={() => drop(l)} style={styles.mineWrap}>
                 <View style={styles.bubbleMine}>
                   <Text style={[styles.text, styles.onSpot]}>{nightOf(l.body).text}</Text>
                   {nightOf(l.body).slug ? (
@@ -227,10 +261,17 @@ export default function DmScreen() {
                     </Pressable>
                   ) : null}
                 </View>
-                <Text style={styles.metaMine}>{time(l.created_at)}</Text>
+                <View style={styles.metaRow}>
+                  {web && !shut ? (
+                    <Pressable onPress={() => drop(l)} hitSlop={8} accessibilityRole="button" accessibilityLabel={t('dm.unsay')} style={({ pressed }) => pressed && styles.pressed}>
+                      <Text style={styles.lineMore}>···</Text>
+                    </Pressable>
+                  ) : null}
+                  <Text style={styles.metaMine}>{time(l.created_at)}</Text>
+                </View>
               </Pressable>
             ) : (
-              <Pressable key={l.id} onLongPress={() => lineMenu(l)} style={styles.theirsWrap}>
+              <Pressable key={l.id} onLongPress={() => lineMenu(l)} accessibilityActions={theirActions(l)} onAccessibilityAction={onTheirAction(l)} style={styles.theirsWrap}>
                 <View style={styles.bubble}>
                   <Text style={styles.text}>{nightOf(l.body).text}</Text>
                   {nightOf(l.body).slug ? (
@@ -239,7 +280,14 @@ export default function DmScreen() {
                     </Pressable>
                   ) : null}
                 </View>
-                <Text style={styles.metaSmall}>{time(l.created_at)}</Text>
+                <View style={styles.metaRow}>
+                  <Text style={styles.metaSmall}>{time(l.created_at)}</Text>
+                  {web ? (
+                    <Pressable onPress={() => lineMenu(l)} hitSlop={8} accessibilityRole="button" accessibilityLabel={t('dm.line.more')} style={({ pressed }) => pressed && styles.pressed}>
+                      <Text style={styles.lineMore}>···</Text>
+                    </Pressable>
+                  ) : null}
+                </View>
               </Pressable>
             ),
           )}
@@ -307,6 +355,8 @@ const styles = StyleSheet.create({
   bubbleMine: { backgroundColor: colors.spot, borderRadius: 18, borderBottomRightRadius: 5, paddingHorizontal: 13, paddingVertical: 9 },
   metaSmall: { fontFamily: fonts.regular, fontSize: 10, color: colors.meta, marginLeft: 4 },
   metaMine: { fontFamily: fonts.regular, fontSize: 10, color: colors.meta, marginRight: 4 },
+  metaRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  lineMore: { fontFamily: fonts.medium, fontSize: 12, letterSpacing: 1, color: colors.meta },
   text: { fontFamily: fonts.regular, fontSize: 15, lineHeight: 21, color: colors.paper },
   input: { paddingHorizontal: 10, paddingTop: 8, backgroundColor: colors.ink },
   pill: { flexDirection: 'row', alignItems: 'flex-end', minHeight: 46, borderRadius: 23, borderWidth: 1, borderColor: colors.ink3, paddingLeft: 16, paddingRight: 5, paddingVertical: 5 },

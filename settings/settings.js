@@ -246,9 +246,10 @@
         rows.forEach((r) => {
           const b = document.createElement("button");
           b.type = "button";
-          /* since 124 the list keeps the name seen at the moment of the block and no
-             handle; it may have neither */
-          b.textContent = (r.display_name || r.handle || AH.t("settings.blocked.someone")) + " · " + AH.t("settings.blocked.undo");
+          /* since 124 the list keeps the name seen at the moment of the block (their
+             display name, or their handle then) and gives no handle; a database from
+             before 124 gives the handle of now, shown as @handle, as in the app */
+          b.textContent = (r.display_name || (r.handle ? "@" + r.handle : "") || AH.t("settings.blocked.someone")) + " · " + AH.t("settings.blocked.undo");
           b.onclick = () => call("unblock_user", { p_other: r.id }).then(loadBlocked, () => {});
           box.appendChild(b);
         });

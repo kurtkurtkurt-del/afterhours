@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Alert, Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Alert, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import Animated, { Easing, SlideInDown } from 'react-native-reanimated';
 import Scrim from '@/components/Scrim';
 import KeyboardSafe from '@/components/KeyboardSafe';
@@ -64,8 +64,9 @@ export default function MessagesScreen() {
   const [mapData, setMapData] = useState<MapData | null>(null);
   const mapLay = useMemo(() => (mapData && mapData.nodes.length > 1 ? mapLayout(mapData) : null), [mapData]);
   const liveIds = useMemo(() => new Set(live.map((l) => l.friend_id)), [live]);
-  // the conversations you put away (125 dm_shelf), shown under the list when opened
-  const [shelf, setShelf] = useState<DmThread[]>([]);
+  // the conversations you put away (125 dm_shelf), shown under the list when opened; null until
+  // the shelf was read once (a database without it never is): no archive is offered then (R4-09)
+  const [shelf, setShelf] = useState<DmThread[] | null>(null);
   const [shelfOpen, setShelfOpen] = useState(false);
 
   // The inbox opens from the phone's copy at once and is refreshed behind it (no "loading" on
@@ -77,7 +78,8 @@ export default function MessagesScreen() {
     friendsList().then(setFriends, () => {});
     friendPhotos().then(setPhotos, () => {});
     peopleMap().then(setMapData, () => {});
-    dmShelf().then(setShelf);
+    // a read that fails keeps what was there
+    dmShelf().then((r) => setShelf((cur) => r ?? cur));
   }, [uid]);
   useEffect(load, [load, tick]);
 
@@ -108,19 +110,32 @@ export default function MessagesScreen() {
             () => {
               if (away) {
                 setDms((cur) => (cur ?? dms ?? []).filter((x) => x.id !== d.id));
-                setShelf((cur) => [d, ...cur]);
-              } else setShelf((cur) => cur.filter((x) => x.id !== d.id));
+                setShelf((cur) => [d, ...(cur ?? [])]);
+              } else setShelf((cur) => (cur ?? []).filter((x) => x.id !== d.id));
               load();
             },
             (e) => setSaid(why(e)),
           ),
       },
     ]);
+  // Archiving needs the shelf (125): a database without it offers none (R4-09). Besides the
+  // long press: a screen reader's action, and ··· on the web, where a mouse does not hold (R4-11).
+  const canShelve = shelf !== null;
+  const web = Platform.OS === 'web';
   const threadRow = (d: DmThread, away: boolean) => {
     const out = liveOf(d.other_id);
     const photo = d.other_id ? photos.get(d.other_id) : undefined;
+    const move = away ? t('messages.archive') : t('messages.restore');
     return (
-      <Pressable key={d.id} onPress={() => router.push({ pathname: '/dm/[id]', params: { id: d.id, name: (d.name ?? d.handle ?? '').toLowerCase() } })} onLongPress={() => shelve(d, away)} accessibilityRole="button" style={({ pressed }) => [styles.row, pressed && styles.pressed]}>
+      <Pressable
+        key={d.id}
+        onPress={() => router.push({ pathname: '/dm/[id]', params: { id: d.id, name: (d.name ?? d.handle ?? '').toLowerCase() } })}
+        onLongPress={canShelve ? () => shelve(d, away) : undefined}
+        accessibilityRole="button"
+        accessibilityActions={canShelve ? [{ name: 'shelve', label: move }] : undefined}
+        onAccessibilityAction={(e) => e.nativeEvent.actionName === 'shelve' && shelve(d, away)}
+        style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+      >
         <View style={[styles.face, out && styles.faceLive]}>
           <Face uri={photo} size={34} />
         </View>
@@ -131,9 +146,17 @@ export default function MessagesScreen() {
           </Text>
         </View>
         {d.unread ? <Text style={styles.count}>{d.unread}</Text> : null}
+        {canShelve && web ? (
+          <Pressable onPress={() => shelve(d, away)} hitSlop={8} accessibilityRole="button" accessibilityLabel={move} style={({ pressed }) => pressed && styles.pressed}>
+            <Text style={styles.rowMore}>···</Text>
+          </Pressable>
+        ) : null}
       </Pressable>
     );
   };
+  // what waits unread on the shelf (R4-04): its row says so, as a conversation's row does;
+  // push and the tab's count stay quiet for it (K13)
+  const shelfUnread = (shelf ?? []).reduce((n, d) => n + (d.unread ?? 0), 0);
   // out right now first, then by the last line
   const threads = [...(dms ?? [])].sort((a, b) => Number(!!liveOf(b.other_id)) - Number(!!liveOf(a.other_id)) || b.last_at.localeCompare(a.last_at));
 
@@ -222,12 +245,19 @@ export default function MessagesScreen() {
                 </View>
               </View>
             ) : null}
-            {shelf.length ? (
-              <Pressable onPress={() => setShelfOpen((o) => !o)} accessibilityRole="button" accessibilityState={{ expanded: shelfOpen }} style={({ pressed }) => [styles.newRow, pressed && styles.pressed]}>
-                <Text style={styles.shelfText}>{`${t('messages.archived')} (${shelf.length}) ${shelfOpen ? '▴' : '▾'}`}</Text>
+            {shelf?.length ? (
+              <Pressable
+                onPress={() => setShelfOpen((o) => !o)}
+                accessibilityRole="button"
+                accessibilityState={{ expanded: shelfOpen }}
+                accessibilityLabel={[`${t('messages.archived')} (${shelf.length})`, shelfUnread ? t('messages.archived.unread', { n: shelfUnread }) : null].filter(Boolean).join(', ')}
+                style={({ pressed }) => [styles.newRow, pressed && styles.pressed]}
+              >
+                <Text style={[styles.shelfText, styles.text]}>{`${t('messages.archived')} (${shelf.length}) ${shelfOpen ? '▴' : '▾'}`}</Text>
+                {shelfUnread ? <Text style={styles.count}>{shelfUnread}</Text> : null}
               </Pressable>
             ) : null}
-            {shelf.length && shelfOpen ? (
+            {shelf?.length && shelfOpen ? (
               <View style={styles.panel}>
                 <View style={styles.panelIn}>{shelf.map((d) => threadRow(d, false))}</View>
               </View>
@@ -311,6 +341,7 @@ const styles = StyleSheet.create({
   newPlus: { fontFamily: fonts.medium, fontSize: 20, lineHeight: 22, color: colors.paper },
   newText: { fontFamily: fonts.medium, fontSize: 15, color: colors.paper },
   shelfText: { fontFamily: fonts.medium, fontSize: 13, color: colors.mute },
+  rowMore: { fontFamily: fonts.medium, fontSize: 14, letterSpacing: 1, color: colors.meta },
   lift: { flex: 1 },
   sheet: { backgroundColor: colors.ink, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, borderTopWidth: 1, borderColor: colors.ink3, paddingHorizontal: brand.left, paddingTop: 18, flexShrink: 1, gap: 12 },
   sheetTitle: { fontFamily: fonts.semibold, fontSize: 20, letterSpacing: -0.5, color: colors.paper },

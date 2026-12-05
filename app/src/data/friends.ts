@@ -1,6 +1,7 @@
 import { supabase } from '@/lib/supabase';
 import { stashNights, type Night } from '@/data/deck';
 import { invalidate, must, outbox, pendingJobs, remember, send } from '@/lib/offline';
+import { withdrawRequest } from '@/lib/safetyRules';
 
 // 07_friends.sql + 12_profiles.sql + 15 (friends_kept) + 19 (friends_live)
 export type FriendRow = { other_id: string; handle: string | null; display_name: string | null; status: 'pending' | 'accepted'; direction: 'incoming' | 'outgoing' };
@@ -39,6 +40,15 @@ outbox(
   FRIEND_SHELVES,
 );
 
+// A request you sent, taken back (R4-03): only while it still waits (friend_withdraw, 132);
+// false when it no longer did (they accepted meanwhile: the friendship stays). A database
+// without friend_withdraw gets the old friend_remove (lib/safetyRules.ts withdrawRequest).
+outbox(
+  'friendWithdraw',
+  async (j) => withdrawRequest((fn, args) => supabase.rpc(fn, args), j.other as string),
+  FRIEND_SHELVES,
+);
+
 // The server's answer ('sent', 'accepted', 'notfound' …), or 'queued' while offline.
 export async function friendRequest(handle: string): Promise<string> {
   const r = await send({ kind: 'friendRequest', handle });
@@ -50,6 +60,12 @@ export async function friendAccept(other: string) {
 export async function friendRemove(other: string) {
   await send({ kind: 'friendRemove', other });
 }
+// true: the request is gone (or waits in the outbox to go); false: there was none waiting any
+// more, nothing was removed, and the list should be read again.
+export async function friendWithdraw(other: string): Promise<boolean> {
+  const r = await send({ kind: 'friendWithdraw', other });
+  return r.queued || r.result !== false;
+}
 
 // What is still waiting for this person: their handle or id → the relation it leads to.
 export function waitingRelations(): Map<string, Relation | 'none'> {
@@ -57,7 +73,7 @@ export function waitingRelations(): Map<string, Relation | 'none'> {
   pendingJobs().forEach((j) => {
     if (j.kind === 'friendRequest') m.set(j.handle as string, 'outgoing');
     else if (j.kind === 'friendAccept') m.set(j.other as string, 'friend');
-    else if (j.kind === 'friendRemove') m.set(j.other as string, 'none');
+    else if (j.kind === 'friendRemove' || j.kind === 'friendWithdraw') m.set(j.other as string, 'none');
   });
   return m;
 }
@@ -105,11 +121,13 @@ export async function person(handle: string): Promise<{ card: PersonCard; found:
 }
 
 // 50_blocks.sql, 124_blocks.sql: blocking. Across a block neither side sees the other's card,
-// finds them, or can ask; the friendship stays but rests, and is back as it was when the
-// block is lifted. The other side is not told. Online only: a block that waits in the
-// outbox would leave them seeing you meanwhile.
-// display_name: since 124 the name kept at the moment of the block (null: none to keep);
-// handle is always null since 124 and is not shown.
+// finds them, or can ask; since 124 a friendship rests under the block and carries on when it
+// is lifted (a block made before 124 had already ended it, so nothing comes back then: the
+// words say "if a bond still stands", R4-01). The other side is not told. Online only: a
+// block that waits in the outbox would leave them seeing you meanwhile.
+// display_name: since 124 the name kept at the moment of the block (their display name, or
+// their handle then; null: none to keep). handle is null since 124; a database from before
+// it gives the handle of now, and the list shows that (lib/safetyRules.ts blockedName).
 export type Blocked = { id: string; handle: string | null; display_name: string | null };
 export async function blockUser(other: string) {
   await must(supabase.rpc('block_user', { p_other: other }));

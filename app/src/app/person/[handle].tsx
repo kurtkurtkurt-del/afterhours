@@ -14,7 +14,7 @@ import Sleeve from '@/components/Sleeve';
 import SoundCorner from '@/components/SoundCorner';
 import { ActionButton, SAMPLES, confirmBlock, useConnect } from '@/components/People';
 import { useReport } from '@/components/ReportSheet';
-import { blockUser, friendRemove, person, personPeople, type Found, type PersonCard } from '@/data/friends';
+import { blockUser, friendRemove, friendWithdraw, person, personPeople, type Found, type PersonCard } from '@/data/friends';
 import { dmStart } from '@/data/dms';
 import { friendPhotos, personPhoto } from '@/data/photo';
 import { cardSounds, personCards, toCardData } from '@/data/checkin';
@@ -94,17 +94,19 @@ export default function PersonScreen() {
     : state?.data?.card;
   const found = state?.data?.found ?? null;
   const relation = example ? (sampleAsked ? 'outgoing' : 'none') : found ? (after[found.id] ?? (removed ? 'none' : found.relation)) : card?.is_friend ? 'friend' : 'none';
-  // Remove a friend or take a request back, asked first.
-  const unfriend = (other: string, label: string) =>
+  // Remove a friend or take a request back, asked first. A request goes only while it still
+  // waits (friend_withdraw, R4-03): accepted meanwhile, nothing is removed and the page reads
+  // again (the outbox touches personCards).
+  const unfriend = (other: string, label: string, request = false) =>
     Alert.alert(label, undefined, [
       { text: t('block.keep'), style: 'cancel' },
       {
         text: label,
         style: 'destructive',
         onPress: () =>
-          friendRemove(other)
-            .then(() => {
-              setRemoved(true);
+          (request ? friendWithdraw(other) : friendRemove(other).then(() => true))
+            .then((gone) => {
+              if (gone) setRemoved(true);
               refreshYours();
             })
             .catch((e) => Alert.alert(serverText(e))),
@@ -205,7 +207,7 @@ export default function PersonScreen() {
                       <PillAction
                         icon={relation === 'friend' ? 'minus' : 'close'}
                         label={t(relation === 'friend' ? 'friend.remove' : 'friend.cancel')}
-                        onPress={() => unfriend(found.id, t(relation === 'friend' ? 'friend.remove' : 'friend.cancel'))}
+                        onPress={() => unfriend(found.id, t(relation === 'friend' ? 'friend.remove' : 'friend.cancel'), relation === 'outgoing')}
                       />
                     ) : null}
                     <PillAction icon="flag" label={t('posts.report')} onPress={() => reporting.ask('profile', found.id, { name: card.display_name ?? card.handle, block: () => blockUser(found.id), done: () => router.back() })} />

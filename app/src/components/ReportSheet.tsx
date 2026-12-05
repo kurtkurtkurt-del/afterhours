@@ -27,9 +27,13 @@ export function useReport() {
   const [step, setStep] = useState<'why' | 'more' | null>(null);
   // the picker says "closed" right after "picked": this tells the two apart, before a render
   const reason = useRef<ReasonId | null>(null);
+  // one report per ask: a second tap on "report" in the same frame still reads the old state,
+  // so the lock is a ref, set on the first tap and opened again by the next ask
+  const sent = useRef(false);
 
   const ask = (kind: ReportKind, target: string, who?: ReportWho) => {
     reason.current = null;
+    sent.current = false;
     setWhat({ kind, target, who });
     setStep('why');
   };
@@ -46,10 +50,12 @@ export function useReport() {
     ]);
   };
   const submit = (details: string) => {
+    if (sent.current) return;
     const w = what;
     const why = w?.reason;
     shut();
     if (!w || !why) return;
+    sent.current = true;
     report(w.kind, w.target, why, details).then(
       () => thanks(w),
       (e) => Alert.alert(t('posts.report'), serverText(e)),
@@ -81,6 +87,7 @@ export function useReport() {
         error={null}
         multiline
         maxLength={2000}
+        label={t('report.details')}
         onSubmit={submit}
         onClose={shut}
       />

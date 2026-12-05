@@ -11,7 +11,9 @@ import { oldSignature, type ClosedReason } from '@/lib/safetyRules';
 // after `unread` come from 125; a database from before it leaves them undefined.
 type Closed = { closed?: boolean; closed_reason?: ClosedReason; can_write?: boolean };
 export type DmThread = { id: string; other_id: string | null; handle: string | null; name: string | null; last_body: string | null; last_mine: boolean | null; last_id: number | null; last_at: string; unread?: number; archived?: boolean } & Closed;
-export type DmLine = { id: number; user_id: string; name: string | null; body: string; created_at: string; mine: boolean; unsent?: boolean } & Closed;
+// mine is the server's (dm_thread compares with the caller); since 132 user_id is null on the
+// other's lines while their card is hidden from you, so nothing here reads it to tell sides apart.
+export type DmLine = { id: number; user_id: string | null; name: string | null; body: string; created_at: string; mine: boolean; unsent?: boolean } & Closed;
 // The head of one conversation, even one without a line yet (125 dm_state).
 export type DmState = { id: string; other_id: string | null; handle: string | null; name: string | null } & Closed;
 
@@ -22,8 +24,9 @@ const rpc = async <T,>(name: string, args?: Record<string, unknown>): Promise<T>
 };
 
 export const dmList = () => rpc<DmThread[]>('dm_list');
-// The conversations you put away (125 dm_shelf); empty on a database without the shelf.
-export const dmShelf = () => rpc<DmThread[]>('dm_shelf').catch(() => [] as DmThread[]);
+// The conversations you put away (125 dm_shelf); null when the shelf cannot be read (a database
+// without it): then there is nothing to put away either, and the screen offers no archive (R4-09).
+export const dmShelf = () => rpc<DmThread[]>('dm_shelf').then((r) => r ?? [], () => null);
 // Put a conversation away or bring it back: your side only (125 dm_archive).
 export async function dmArchive(thread: string, on: boolean) {
   await rpc<void>('dm_archive', { p_thread: thread, p_on: on });

@@ -154,8 +154,9 @@ export default function SettingsScreen() {
     };
   }, [uid, section, tick]);
   const confirmUnblock = (b: Blocked) => {
-    const name = blockedName(b) ?? t('block.someone');
-    Alert.alert(t('block.undo.title', { name }), t('block.undo.body'), [
+    // a row with no name asks about "this member" (R4-12), not "a member you blocked unblock?"
+    const name = blockedName(b);
+    Alert.alert(name ? t('block.undo.title', { name }) : t('block.undo.title.someone'), t('block.undo.body'), [
       { text: t('block.keep'), style: 'cancel' },
       {
         text: t('block.undo'),

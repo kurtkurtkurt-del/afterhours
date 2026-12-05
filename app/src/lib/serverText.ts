@@ -15,6 +15,10 @@ const known: [RegExp, Key][] = [
   [/choose a handle first/i, 'err.handle.first'],
   [/^no such message$/i, 'err.no.message'],
   [/^at most 2000 characters$/i, 'err.text.len'],
+  // a limit for a short while (107 read_rate, 126 guard_feedback): "try again later", not tomorrow
+  [/slow down/i, 'err.slow'],
+  // a note to the team the server counts shorter than 10 characters (13_feedback.sql)
+  [/feedback_body_check/i, 'feedback.short'],
   [/^sign in first$|^signedout$/i, 'err.signin'],
   [/make an account first|sign up (first|to write)/i, 'err.account'],
   [/this account is closed/i, 'err.closed'],

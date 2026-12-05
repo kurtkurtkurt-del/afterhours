@@ -1,7 +1,7 @@
 import { Platform } from 'react-native';
 import Constants from 'expo-constants';
 import { supabase } from '@/lib/supabase';
-import { oldColumns } from '@/lib/safetyRules';
+import { charSlice, oldColumns } from '@/lib/safetyRules';
 
 // A note to the team from inside the app (13_feedback.sql): the same table the site's
 // feedback page writes, read by the admin only. 10–2000 characters; five a day for a
@@ -12,7 +12,7 @@ export const FEEDBACK_MAX = 2000;
 export type FeedbackScreen = 'deck' | 'map' | 'people' | 'sparks' | 'messages' | 'profile' | 'settings' | 'other';
 
 export async function sendFeedback(body: string, screen: FeedbackScreen = 'other') {
-  const text = body.trim().slice(0, FEEDBACK_MAX);
+  const text = charSlice(body.trim(), FEEDBACK_MAX);
   const base = { kind: 'other', body: text };
   const build = String(Constants.expoConfig?.version ?? '').slice(0, 40) || null;
   const platform = Platform.OS === 'ios' || Platform.OS === 'android' || Platform.OS === 'web' ? Platform.OS : null;

@@ -240,8 +240,9 @@ export const roleCounts = () => rpc<RoleCounts>('admin_role_counts');
 // 86_person_file.sql: everything the staff know about one person, in one read.
 export type PersonFile = {
   who: { id: string; handle: string | null; name: string | null; role: string; created_at: string; banned_at: string | null; banned_reason: string | null; banned_by: string | null; banned_by_admin: boolean | null };
-  reports_about: { kind: string; target: string; text: string | null; reason: string | null; handled: boolean; at: string }[];
-  reports_made: { kind: string; reason: string | null; handled: boolean; at: string }[];
+  // details: the reporter's own words beside the reason (126); absent on a database before it
+  reports_about: { kind: string; target: string; text: string | null; reason: string | null; details?: string | null; handled: boolean; at: string }[];
+  reports_made: { kind: string; reason: string | null; details?: string | null; handled: boolean; at: string }[];
   appeals: { body: string; outcome: 'unban' | 'keep' | null; at: string; settled_at: string | null }[];
   log: { action: string; note: string | null; at: string; by: string | null }[];
 };

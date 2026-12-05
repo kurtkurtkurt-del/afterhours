@@ -395,9 +395,9 @@
     "tr": "gönderilemedi. yazdıkların hâlâ burada."
   },
   "feedback.slow": {
-    "en": "that is a lot of notes in a short time. the words are still here; try again later.",
-    "de": "das sind viele notizen in kurzer zeit. die worte sind noch da; versuch es später noch mal.",
-    "tr": "kısa sürede çok fazla not oldu. yazdıkların hâlâ burada; sonra yeniden dene."
+    "en": "that is a lot of notes in a short time. the words are still here; try again a bit later.",
+    "de": "das sind viele notizen in kurzer zeit. die worte sind noch da; versuch es etwas später noch mal.",
+    "tr": "kısa sürede çok fazla not oldu. yazdıkların hâlâ burada; biraz sonra yeniden dene."
   },
   "admin.title": {
     "en": "admin | afterhours",

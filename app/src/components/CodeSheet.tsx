@@ -23,11 +23,13 @@ type Props = {
   multiline?: boolean;
   maxLength?: number;
   placeholder?: string;
+  // what a screen reader calls the field (R4-11); a placeholder alone is not a name
+  label?: string;
 };
 
 // Bottom sheet with one field: asks for a code. Same look as PickerSheet.
 // Give it a key per request so the field starts empty each time.
-export default function CodeSheet({ open, title, go, error, onSubmit, onClose, secure, keyboardType, multiline, maxLength, placeholder }: Props) {
+export default function CodeSheet({ open, title, go, error, onSubmit, onClose, secure, keyboardType, multiline, maxLength, placeholder, label }: Props) {
   const insets = useSafeAreaInsets();
   const { up } = useLang();
   const [code, setCode] = useState('');
@@ -38,9 +40,9 @@ export default function CodeSheet({ open, title, go, error, onSubmit, onClose, s
         <View style={[styles.sheet, { paddingBottom: insets.bottom + 24 }]}>
           <Text style={styles.head}>{up(title)}</Text>
           {multiline ? (
-            <Input value={code} onChangeText={setCode} autoFocus multiline maxLength={maxLength} placeholder={placeholder} autoCorrect textAlignVertical="top" style={styles.many} />
+            <Input value={code} onChangeText={setCode} autoFocus multiline maxLength={maxLength} placeholder={placeholder} accessibilityLabel={label} autoCorrect textAlignVertical="top" style={styles.many} />
           ) : (
-            <Input value={code} onChangeText={setCode} autoFocus returnKeyType="done" onSubmitEditing={() => onSubmit(code)} secureTextEntry={secure} keyboardType={keyboardType} maxLength={maxLength} placeholder={placeholder} textContentType={secure ? 'newPassword' : keyboardType === 'email-address' ? 'emailAddress' : undefined} />
+            <Input value={code} onChangeText={setCode} autoFocus returnKeyType="done" onSubmitEditing={() => onSubmit(code)} secureTextEntry={secure} keyboardType={keyboardType} maxLength={maxLength} placeholder={placeholder} accessibilityLabel={label} textContentType={secure ? 'newPassword' : keyboardType === 'email-address' ? 'emailAddress' : undefined} />
           )}
           {error ? <Text style={styles.error}>{error}</Text> : null}
           <View style={styles.button}>

@@ -19,6 +19,7 @@ import { useLang } from '@/i18n';
 import { barStyle, colors, fonts, radius } from '@/theme/tokens';
 import { brand } from '@/theme/layout';
 import { closedUnless } from '@/lib/closed';
+import { serverText } from '@/lib/serverText';
 import { INTRO_LINES_ON, PEOPLE_MAP_ON } from '@/content/flags';
 
 // Your people as a map (messages → the your people card; owner, 28.10.2026). You in the
@@ -48,6 +49,8 @@ function PeopleMapScreen() {
   const asked = useRef('');
   // friend requests waiting for you (they lived in the row on messages before the map took its place)
   const [requests, setRequests] = useState<FriendRow[]>([]);
+  // a decline or an accept that did not go: said under the requests, not swallowed (R4-10)
+  const [reqSaid, setReqSaid] = useState<string | null>(null);
   const loadRequests = () => friendsList().then((l) => setRequests(l.filter((f) => f.status === 'pending' && f.direction === 'incoming')), () => {});
   const map = useRef<PeopleMapHandle>(null);
   useEffect(() => {
@@ -56,11 +59,18 @@ function PeopleMapScreen() {
     friendsLive().then((l) => setLive(new Set(l.map((x) => x.friend_id))), () => {});
     loadRequests();
   }, []);
-  const accept = (f: FriendRow) => friendAccept(f.other_id).then(() => { loadRequests(); peopleMap().then(setData, () => {}); }, () => {});
+  const accept = (f: FriendRow) => {
+    setReqSaid(null);
+    friendAccept(f.other_id).then(() => { loadRequests(); peopleMap().then(setData, () => {}); }, (e) => setReqSaid(serverText(e)));
+  };
   // × beside accept: the request goes, as "no" on the request page does (J-008); nothing is said to them
   const decline = (f: FriendRow) => {
+    setReqSaid(null);
     setRequests((l) => l.filter((x) => x.other_id !== f.other_id));
-    friendRemove(f.other_id).then(loadRequests, loadRequests);
+    friendRemove(f.other_id).then(loadRequests, (e) => {
+      setReqSaid(serverText(e));
+      loadRequests();
+    });
   };
   // the filters on top: how far out, and which city; each reshapes the map its own way
   const [wave, setWave] = useState<0 | 1 | 2 | 3>(0);
@@ -189,7 +199,7 @@ function PeopleMapScreen() {
         </View>
       ) : null}
 
-      {requests.length ? (
+      {requests.length || reqSaid ? (
         <View style={[styles.requests, { top: insets.top + (cities.length ? 166 : 126) }]}>
           {requests.slice(0, 3).map((f) => (
             <View key={f.other_id} style={styles.request}>
@@ -200,14 +210,15 @@ function PeopleMapScreen() {
                   <Text style={styles.requestLine} numberOfLines={1}>{up(t('pmap.wants'))}</Text>
                 </View>
               </Pressable>
-              <Pressable onPress={() => decline(f)} hitSlop={6} style={({ pressed }) => [styles.declineBtn, pressed && styles.pressed]} accessibilityRole="button" accessibilityLabel={t('friend.decline')}>
+              <Pressable onPress={() => decline(f)} hitSlop={6} style={({ pressed }) => [styles.declineBtn, pressed && styles.pressed]} accessibilityRole="button" accessibilityLabel={t('friend.decline.who', { name: (f.display_name ?? f.handle ?? '').toLowerCase() })}>
                 <Text style={styles.declineText}>×</Text>
               </Pressable>
-              <Pressable onPress={() => accept(f)} style={({ pressed }) => [styles.acceptBtn, pressed && styles.pressed]} accessibilityRole="button">
+              <Pressable onPress={() => accept(f)} style={({ pressed }) => [styles.acceptBtn, pressed && styles.pressed]} accessibilityRole="button" accessibilityLabel={t('friend.accept.who', { name: (f.display_name ?? f.handle ?? '').toLowerCase() })}>
                 <Text style={styles.acceptText}>{t('people.accept')}</Text>
               </Pressable>
             </View>
           ))}
+          {reqSaid ? <Text style={styles.reqSaid}>{reqSaid}</Text> : null}
         </View>
       ) : null}
 
@@ -350,6 +361,7 @@ const styles = StyleSheet.create({
   acceptText: { fontFamily: fonts.semibold, fontSize: 12, color: colors.onSpot },
   declineBtn: { width: 30, height: 30, borderRadius: 15, borderWidth: 1, borderColor: colors.ink3, alignItems: 'center', justifyContent: 'center' },
   declineText: { fontFamily: fonts.medium, fontSize: 16, lineHeight: 18, color: colors.mute },
+  reqSaid: { fontFamily: fonts.regular, fontSize: 12, color: colors.spotText, backgroundColor: colors.card, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 6, overflow: 'hidden' },
   zoom: { position: 'absolute', right: brand.left, backgroundColor: colors.card, borderRadius: 22, alignItems: 'center', shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 10, elevation: 4 },
   zoomBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   zoomRule: { width: 22, height: 1, backgroundColor: colors.ink3 },

@@ -17,9 +17,11 @@ type Props = {
   small?: boolean;
   wide?: boolean;
   disabled?: boolean;
+  // what a screen reader says when the label alone does not tell which one (a list of them)
+  a11y?: string;
 };
 
-export default function PillAction({ label, onPress, icon, tone = 'quiet', surface = 'ink', small, wide, disabled }: Props) {
+export default function PillAction({ label, onPress, icon, tone = 'quiet', surface = 'ink', small, wide, disabled, a11y }: Props) {
   const look = LOOK[surface][tone];
   const size = small ? 13 : 15;
   return (
@@ -28,7 +30,7 @@ export default function PillAction({ label, onPress, icon, tone = 'quiet', surfa
       disabled={disabled}
       hitSlop={6}
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={a11y ?? label}
       style={({ pressed }) => [
         styles.base,
         small ? styles.small : styles.normal,
