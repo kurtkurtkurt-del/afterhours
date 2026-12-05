@@ -27,7 +27,8 @@ const box = async (kind) => { await asService(); return rows(`select user_id, ke
 const who = (list) => list.map((r) => r.user_id).sort().join(",");
 
 await asService();
-await db.exec(`insert into auth.users (id, email) values ('${A}','a@x'),('${B}','b@x'),('${C}','c@x'),('${D}','d@x')`);
+/* the names come from the sign-in, never from the email (120) */
+await db.exec(`insert into auth.users (id, email, raw_user_meta_data) values ('${A}','a@x','{"name":"a"}'),('${B}','b@x','{"name":"b"}'),('${C}','c@x','{"name":"c"}'),('${D}','d@x','{"name":"d"}')`);
 for (const x of [B, C]) await db.exec(`insert into public.friendships (requester_id, addressee_id, status) values ('${A}', '${x}', 'accepted')`);
 await db.exec(`delete from public.push_outbox`);
 const ns = (await rows(`select id from public.events where is_published order by slug limit 3`)).map((r) => r.id);

@@ -23,7 +23,8 @@ const one = async (sql) => (await db.query(sql)).rows[0];
 const rows = async (sql) => (await db.query(sql)).rows;
 
 await asService();
-await db.exec(`insert into auth.users (id, email) values ('${A}','a@x'),('${B}','b@x'),('${C}','c@x')`);
+/* the names come from the sign-in, never from the email (120) */
+await db.exec(`insert into auth.users (id, email, raw_user_meta_data) values ('${A}','a@x','{"name":"a"}'),('${B}','b@x','{"name":"b"}'),('${C}','c@x','{"name":"c"}')`);
 await db.exec(`insert into public.friendships (requester_id, addressee_id, status) values ('${A}', '${B}', 'accepted')`);
 await db.exec(`update public.profiles set is_admin = true where id = '${A}'`);
 await db.exec(`update public.profiles set account_type = 'dj' where id = '${B}'`);
