@@ -14,7 +14,7 @@ import Sleeve from '@/components/Sleeve';
 import SoundCorner from '@/components/SoundCorner';
 import { ActionButton, SAMPLES, confirmBlock, useConnect } from '@/components/People';
 import { useReport } from '@/components/ReportSheet';
-import { friendRemove, person, personPeople, type Found, type PersonCard } from '@/data/friends';
+import { blockUser, friendRemove, person, personPeople, type Found, type PersonCard } from '@/data/friends';
 import { dmStart } from '@/data/dms';
 import { friendPhotos, personPhoto } from '@/data/photo';
 import { cardSounds, personCards, toCardData } from '@/data/checkin';
@@ -208,7 +208,7 @@ export default function PersonScreen() {
                         onPress={() => unfriend(found.id, t(relation === 'friend' ? 'friend.remove' : 'friend.cancel'))}
                       />
                     ) : null}
-                    <PillAction icon="flag" label={t('posts.report')} onPress={() => reporting.ask('profile', found.id)} />
+                    <PillAction icon="flag" label={t('posts.report')} onPress={() => reporting.ask('profile', found.id, { name: card.display_name ?? card.handle, block: () => blockUser(found.id), done: () => router.back() })} />
                     <PillAction icon="block" tone="danger" label={t('block.do')} onPress={() => confirmBlock({ id: found.id, name: card.display_name ?? card.handle }, t, () => router.back())} />
                   </PillRow>
                 </View>

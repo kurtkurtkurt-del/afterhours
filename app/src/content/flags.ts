@@ -90,3 +90,12 @@ export const GALLERY_FILLER_ON = false;
 // its gallery, the group chats in messages, and the invitation links (they open connect).
 // The /groups screens stay in the code, with no way in.
 export const GROUPS_ON = false;
+
+// The kula door (owner, 05.12.2026; backend 121_kula_door.sql): "sign in with kula" on the
+// sign-up screen, under google and apple. KULA_DOOR_ON shows the button; KULA_DOOR_LIVE says
+// whether there is anything behind it. Today the door is shut: the button only says it opens
+// soon (auth/kula.ts throws "not open yet", and kula_link() refuses on the server too). When
+// the sister app can prove who someone is, auth/kula.ts is filled in and only the second
+// line flips; google, apple, reauth.ts and safety.ts learn the 'kula' provider then.
+export const KULA_DOOR_ON = true;
+export const KULA_DOOR_LIVE = false;

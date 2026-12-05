@@ -133,7 +133,7 @@ function loadKnob() {
   // A classic script, not a module: modules are blocked on file:// pages
   /* the mvp has no music (i18n.js AH.off.music): the knob turns, the radio stays silent */
   const music = !(window.AH && AH.off && AH.off.music);
-  for (const src of music ? ["knob.js?v=207", "radio.js?v=207"] : ["knob.js?v=207"]) {
+  for (const src of music ? ["knob.js?v=208", "radio.js?v=208"] : ["knob.js?v=208"]) {
     const s = document.createElement("script");
     s.src = src;
     s.async = false;            // radio.js runs after knob.js

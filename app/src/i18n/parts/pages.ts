@@ -368,9 +368,9 @@ export const pages = {
   'block.do': { en: 'block', de: 'blockieren', tr: 'engelle' },
   'block.title': { en: 'block {name}?', de: '{name} blockieren?', tr: '{name} engellensin mi?' },
   'block.body': {
-    en: 'you will not see each other, find each other or be able to send requests. your friendship ends. they are not told.',
-    de: 'ihr seht und findet euch nicht mehr und könnt keine anfragen schicken. eure freundschaft endet. die person erfährt es nicht.',
-    tr: 'birbirinizi görmez, bulamaz ve istek gönderemezsiniz. arkadaşlığınız biter. karşı tarafa söylenmez.',
+    en: 'you will not see each other, find each other or be able to send requests. they are not told. unblock them and everything is as it was.',
+    de: 'ihr seht und findet euch nicht mehr und könnt keine anfragen schicken. die person erfährt es nicht. hebst du die blockierung auf, ist alles wie vorher.',
+    tr: 'birbirinizi görmez, bulamaz ve istek gönderemezsiniz. karşı tarafa söylenmez. engeli kaldırınca her şey eskisi gibi olur.',
   },
   'block.keep': { en: 'cancel', de: 'abbrechen', tr: 'vazgeç' },
   'block.go': { en: 'block', de: 'blockieren', tr: 'engelle' },
@@ -380,9 +380,53 @@ export const pages = {
   'block.undo': { en: 'unblock', de: 'freigeben', tr: 'engeli kaldır' },
   'block.undo.title': { en: 'unblock {name}?', de: '{name} freigeben?', tr: '{name} engeli kaldırılsın mı?' },
   'block.undo.body': {
-    en: 'you can find each other again. the friendship does not come back by itself.',
-    de: 'ihr könnt euch wieder finden. die freundschaft kommt nicht von selbst zurück.',
-    tr: 'birbirinizi yeniden bulabilirsiniz. arkadaşlık kendiliğinden geri gelmez.',
+    en: 'everything is as it was before the block.',
+    de: 'alles ist wieder wie vor der blockierung.',
+    tr: 'her şey engelden önceki gibi olur.',
+  },
+  // the block list keeps the name seen at the moment of the block, never the handle (124_blocks.sql)
+  'block.someone': { en: 'a member you blocked', de: 'ein mitglied, das du blockiert hast', tr: 'engellediğin bir üye' },
+
+  // reporting: one of seven reasons, then a few words if wanted (126_reports.sql)
+  'report.why': { en: 'why are you reporting this?', de: 'warum meldest du das?', tr: 'neden şikayet ediyorsun?' },
+  'report.reason.spam': { en: 'spam or fake', de: 'spam oder fake', tr: 'spam ya da sahte' },
+  'report.reason.harassment': { en: 'harassment or bullying', de: 'belästigung oder mobbing', tr: 'taciz ya da zorbalık' },
+  'report.reason.hate': { en: 'hate speech or discrimination', de: 'hassrede oder diskriminierung', tr: 'nefret söylemi ya da ayrımcılık' },
+  'report.reason.offensive': { en: 'inappropriate or offensive', de: 'unangemessen oder anstößig', tr: 'uygunsuz ya da rahatsız edici' },
+  'report.reason.scam': { en: 'scam or fraud', de: 'betrug', tr: 'dolandırıcılık' },
+  'report.reason.impersonation': { en: 'pretending to be someone else', de: 'gibt sich als jemand anderes aus', tr: 'başkası gibi davranıyor' },
+  'report.reason.other': { en: 'something else', de: 'etwas anderes', tr: 'başka bir şey' },
+  'report.details': { en: 'tell us more (optional)', de: 'mehr dazu (optional)', tr: 'biraz daha anlat (isteğe bağlı)' },
+  'report.block': { en: 'block {name} too', de: '{name} auch blockieren', tr: 'ayrıca engelle: {name}' },
+
+  // a direct conversation: the way to the other person, and a conversation that ended (125_dms.sql)
+  'dm.more': { en: 'more', de: 'mehr', tr: 'daha fazla' },
+  'dm.profile': { en: 'view profile', de: 'profil ansehen', tr: 'profili gör' },
+  'dm.hold': { en: 'hold a message to report it', de: 'nachricht halten, um sie zu melden', tr: 'şikayet etmek için mesaja basılı tut' },
+  'dm.member': { en: 'a member', de: 'ein mitglied', tr: 'bir üye' },
+  'dm.unsent': { en: 'a message was taken back', de: 'eine nachricht wurde zurückgenommen', tr: 'bir mesaj geri alındı' },
+  'dm.closed.blocked': { en: 'you blocked this member', de: 'du hast dieses mitglied blockiert', tr: 'bu üyeyi engelledin' },
+  'dm.closed.inactive': { en: 'this conversation is no longer active', de: 'diese unterhaltung ist nicht mehr aktiv', tr: 'bu sohbet artık aktif değil' },
+  'dm.closed.left': { en: 'a member left afterhours', de: 'ein mitglied hat afterhours verlassen', tr: 'bir üye afterhours\'tan ayrıldı' },
+  'messages.archive': { en: 'archive', de: 'archivieren', tr: 'arşivle' },
+  'messages.archived': { en: 'archived', de: 'archiviert', tr: 'arşiv' },
+  'messages.restore': { en: 'bring back', de: 'zurückholen', tr: 'geri getir' },
+
+  // requests you sent, on the add-a-friend page
+  'friend.sent': { en: 'requests you sent', de: 'gesendete anfragen', tr: 'gönderdiğin istekler' },
+
+  // a note to the team from inside the app (13_feedback.sql, 126)
+  'feedback.send': { en: 'send', de: 'senden', tr: 'gönder' },
+  'feedback.sent': { en: 'thanks. it reached us.', de: 'danke. es ist angekommen.', tr: 'teşekkürler. bize ulaştı.' },
+  'feedback.short': { en: 'at least 10 characters', de: 'mindestens 10 zeichen', tr: 'en az 10 karakter' },
+
+  // the name rule (122_person_card.sql): profile_setup answers name:<reason>
+  'name.long': { en: 'a name is at most 80 characters', de: 'ein name hat höchstens 80 zeichen', tr: 'isim en fazla 80 karakter olabilir' },
+  'name.reserved': { en: 'a name cannot start with that word', de: 'ein name kann nicht mit diesem wort beginnen', tr: 'isim bu sözcükle başlayamaz' },
+  'name.character': {
+    en: 'a name holds letters, numbers, spaces, emoji and a few marks',
+    de: 'ein name enthält buchstaben, zahlen, leerzeichen, emoji und ein paar zeichen',
+    tr: 'isimde harf, rakam, boşluk, emoji ve birkaç işaret olabilir',
   },
 
   // settings

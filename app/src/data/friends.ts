@@ -104,13 +104,23 @@ export async function person(handle: string): Promise<{ card: PersonCard; found:
   return card ? { card, found } : null;
 }
 
-// 50_blocks.sql: blocking. Across a block neither side sees the other's card, finds
-// them, or can ask; the friendship goes. The other side is not told. Online only:
-// a block that waits in the outbox would leave them seeing you meanwhile.
+// 50_blocks.sql, 124_blocks.sql: blocking. Across a block neither side sees the other's card,
+// finds them, or can ask; the friendship stays but rests, and is back as it was when the
+// block is lifted. The other side is not told. Online only: a block that waits in the
+// outbox would leave them seeing you meanwhile.
+// display_name: since 124 the name kept at the moment of the block (null: none to keep);
+// handle is always null since 124 and is not shown.
 export type Blocked = { id: string; handle: string | null; display_name: string | null };
 export async function blockUser(other: string) {
   await must(supabase.rpc('block_user', { p_other: other }));
-  invalidate(...FRIEND_SHELVES, 'personKept', 'personPeople');
+  invalidate(...FRIEND_SHELVES, 'personKept', 'personPeople', 'dms');
+}
+// Block the one who wrote something you can see, without knowing who they are (124 block_from):
+// their card may be hidden from you. The answer is always true; nothing about them comes back.
+export type BlockFromKind = 'dm_message' | 'comment' | 'room_post';
+export async function blockFrom(kind: BlockFromKind, target: string) {
+  await must(supabase.rpc('block_from', { p_kind: kind, p_target: target }));
+  invalidate(...FRIEND_SHELVES, 'personKept', 'personPeople', 'dms');
 }
 export async function unblockUser(other: string) {
   await must(supabase.rpc('unblock_user', { p_other: other }));

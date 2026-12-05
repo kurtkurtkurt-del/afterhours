@@ -82,6 +82,15 @@
     AH.signOut().then(() => { render(); report(AH.t("login.out"), "ok"); });
   });
 
+  /* The kula door (i18n.js, AH.off.kula): shown, empty for now. A tap says it opens
+     soon and nothing leaves the page. Once the sign-in behind it exists it sets
+     AH.kulaLive and AH.signInWithKula, and the same tap goes through. */
+  const kulaDoor = form.querySelector('[data-door="kula"]');
+  if (kulaDoor) kulaDoor.addEventListener("click", () => {
+    if (AH.kulaLive && AH.signInWithKula) AH.signInWithKula();
+    else report(AH.t("login.kula.soon"), "waiting");
+  });
+
   /* The handle and the friends used to live here; they moved to the
      friends&more page (since closed on the web). Copies were left behind, went
      looking for elements that were not there, and stopped the file

@@ -74,7 +74,11 @@
       })
       .catch((h) => {
         el("fb-send").disabled = false;
-        say(AH.errorText(h, AH.t("feedback.failed")), "error");
+        /* The limit (107; since 126 five a day signed in, sixty an hour for all signed-out
+           notes together) answers "slow down": trying again at once would only fail again. */
+        say(/slow down|too many in a short time/i.test(String((h && h.message) || ""))
+          ? AH.t("feedback.slow")
+          : AH.errorText(h, AH.t("feedback.failed")), "error");
       });
   };
 

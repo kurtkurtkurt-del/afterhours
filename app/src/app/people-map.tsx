@@ -10,7 +10,7 @@ import { peopleMap, type MapData } from '@/data/peopleMap';
 import { friendPhotos, usePhoto } from '@/data/photo';
 import { friendsLive } from '@/data/checkin';
 import { dmStart } from '@/data/dms';
-import { friendAccept, friendsList, type FriendRow } from '@/data/friends';
+import { friendAccept, friendRemove, friendsList, type FriendRow } from '@/data/friends';
 import { introHints, introLines, REASONS, type IntroHints, type Reason } from '@/data/intro';
 import Avatar from '@/components/Avatar';
 import Svg, { Path } from 'react-native-svg';
@@ -57,6 +57,11 @@ function PeopleMapScreen() {
     loadRequests();
   }, []);
   const accept = (f: FriendRow) => friendAccept(f.other_id).then(() => { loadRequests(); peopleMap().then(setData, () => {}); }, () => {});
+  // × beside accept: the request goes, as "no" on the request page does (J-008); nothing is said to them
+  const decline = (f: FriendRow) => {
+    setRequests((l) => l.filter((x) => x.other_id !== f.other_id));
+    friendRemove(f.other_id).then(loadRequests, loadRequests);
+  };
   // the filters on top: how far out, and which city; each reshapes the map its own way
   const [wave, setWave] = useState<0 | 1 | 2 | 3>(0);
   const [city, setCity] = useState<string | null>(null);
@@ -194,6 +199,9 @@ function PeopleMapScreen() {
                   <Text style={styles.requestName} numberOfLines={1}>{(f.display_name ?? f.handle ?? '').toLowerCase()}</Text>
                   <Text style={styles.requestLine} numberOfLines={1}>{up(t('pmap.wants'))}</Text>
                 </View>
+              </Pressable>
+              <Pressable onPress={() => decline(f)} hitSlop={6} style={({ pressed }) => [styles.declineBtn, pressed && styles.pressed]} accessibilityRole="button" accessibilityLabel={t('friend.decline')}>
+                <Text style={styles.declineText}>×</Text>
               </Pressable>
               <Pressable onPress={() => accept(f)} style={({ pressed }) => [styles.acceptBtn, pressed && styles.pressed]} accessibilityRole="button">
                 <Text style={styles.acceptText}>{t('people.accept')}</Text>
@@ -340,6 +348,8 @@ const styles = StyleSheet.create({
   requestLine: { fontFamily: fonts.jet, fontSize: 8.5, letterSpacing: 1, color: colors.spotText, marginTop: 1 },
   acceptBtn: { backgroundColor: colors.spot, borderRadius: radius.pill, paddingHorizontal: 14, paddingVertical: 8 },
   acceptText: { fontFamily: fonts.semibold, fontSize: 12, color: colors.onSpot },
+  declineBtn: { width: 30, height: 30, borderRadius: 15, borderWidth: 1, borderColor: colors.ink3, alignItems: 'center', justifyContent: 'center' },
+  declineText: { fontFamily: fonts.medium, fontSize: 16, lineHeight: 18, color: colors.mute },
   zoom: { position: 'absolute', right: brand.left, backgroundColor: colors.card, borderRadius: 22, alignItems: 'center', shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 10, elevation: 4 },
   zoomBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   zoomRule: { width: 22, height: 1, backgroundColor: colors.ink3 },

@@ -46,7 +46,9 @@ export async function handleStatus(handle: string): Promise<string> {
   return String(data);
 }
 
-// Finishes registration / updates the profile. Returns 'ok' or an error code.
+// Finishes registration / updates the profile. Returns 'ok' or an error code; since 122 a
+// refused name answers name:long · name:reserved · name:character (a name is 1–80 characters).
+// A database from before 122 still holds names to 40 with a check: read as name:long.
 export async function saveProfile(p: { handle: string; name: string; city: string | null; bio: string }): Promise<string> {
   const { data, error } = await supabase.rpc('profile_setup', {
     p_handle: p.handle,
@@ -54,6 +56,7 @@ export async function saveProfile(p: { handle: string; name: string; city: strin
     p_city_slug: p.city,
     p_bio: p.bio,
   });
+  if (error && /profiles_name_length/.test(error.message)) return 'name:long';
   if (error) throw error;
   return String(data);
 }

@@ -6,6 +6,15 @@ import type { Key } from '@/i18n/dict';
 // wins, an unknown message comes back as it was, lower-cased. Screens that have
 // their own code tables (check-in, comments, auth) fall back to this one.
 const known: [RegExp, Key][] = [
+  // 123–126 (kula alignment): first, so the wider patterns below do not take them
+  [/already reported/i, 'err.report.twice'],
+  [/thirty today is enough/i, 'err.report.day'],
+  [/^nothing to report$/i, 'err.report.nothing'],
+  [/^that is yours$/i, 'err.report.yours'],
+  [/five hundred blocks/i, 'err.blocks.max'],
+  [/choose a handle first/i, 'err.handle.first'],
+  [/^no such message$/i, 'err.no.message'],
+  [/^at most 2000 characters$/i, 'err.text.len'],
   [/^sign in first$|^signedout$/i, 'err.signin'],
   [/make an account first|sign up (first|to write)/i, 'err.account'],
   [/this account is closed/i, 'err.closed'],

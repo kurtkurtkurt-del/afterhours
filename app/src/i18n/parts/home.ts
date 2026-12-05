@@ -76,6 +76,13 @@ export const home = {
   'signup.in.line1': { en: 'welcome back.', de: 'willkommen zurück.', tr: 'tekrar hoş geldin.' },
   'signup.in.line2': { en: 'sign in.', de: 'melde dich an.', tr: 'giriş yap.' },
   'signup.google': { en: 'continue with google', de: 'weiter mit google', tr: 'google ile devam et' },
+  // the kula door (content/flags.ts KULA_DOOR_ON / KULA_DOOR_LIVE): shown now, opens later
+  'signup.kula': { en: 'sign in with kula', de: 'mit kula anmelden', tr: 'kula ile giriş yap' },
+  'signup.kula.soon': {
+    en: 'kula sign-in opens soon. your people and messages will come with you.',
+    de: 'die anmeldung mit kula öffnet bald. deine leute und nachrichten kommen mit.',
+    tr: 'kula ile giriş yakında açılıyor. çevren ve mesajların seninle gelecek.',
+  },
   'signup.or': { en: 'or with email', de: 'oder mit e-mail', tr: 'ya da e-postayla' },
   'film.skip': { en: 'skip', de: 'überspringen', tr: 'geç' },
   'signup.email': { en: 'email', de: 'e-mail', tr: 'e-posta' },

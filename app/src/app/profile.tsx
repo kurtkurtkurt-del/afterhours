@@ -32,6 +32,10 @@ const handleWords: Record<string, Key | null> = {
   taken: 'settings.handle.taken',
   signedout: 'settings.handle.signedout',
   nocity: 'settings.handle.nocity',
+  // the name rule (122_person_card.sql)
+  'name:long': 'name.long',
+  'name:reserved': 'name.reserved',
+  'name:character': 'name.character',
 };
 const fine = (code: string) => code === 'ok' || code === 'yours';
 
@@ -152,7 +156,7 @@ export default function ProfileScreen() {
           </View>
 
           <Text style={styles.label}>{up(t('settings.name'))}</Text>
-          <Input value={name} onChangeText={setName} placeholder={t('settings.name.placeholder')} maxLength={40} />
+          <Input value={name} onChangeText={setName} placeholder={t('settings.name.placeholder')} maxLength={80} />
 
           <View style={styles.labelRow}>
             <Text style={styles.label}>{up(t('settings.handle'))}</Text>

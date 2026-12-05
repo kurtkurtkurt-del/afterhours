@@ -394,6 +394,11 @@
     "de": "konnte nicht gesendet werden. die worte sind noch da.",
     "tr": "gönderilemedi. yazdıkların hâlâ burada."
   },
+  "feedback.slow": {
+    "en": "that is a lot of notes in a short time. the words are still here; try again later.",
+    "de": "das sind viele notizen in kurzer zeit. die worte sind noch da; versuch es später noch mal.",
+    "tr": "kısa sürede çok fazla not oldu. yazdıkların hâlâ burada; sonra yeniden dene."
+  },
   "admin.title": {
     "en": "admin | afterhours",
     "de": "admin | afterhours",

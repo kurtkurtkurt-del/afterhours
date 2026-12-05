@@ -16,7 +16,7 @@ import { colors, fonts, barStyle } from '@/theme/tokens';
 import { brand } from '@/theme/layout';
 
 // Server code → string key, resolved at render time.
-const words: Record<string, Key> = { ok: 'signup.handle.ok', yours: 'signup.handle.yours', empty: 'signup.handle.empty', format: 'signup.handle.format', taken: 'signup.handle.taken', signedout: 'signup.handle.signedout', nocity: 'signup.handle.nocity' };
+const words: Record<string, Key> = { ok: 'signup.handle.ok', yours: 'signup.handle.yours', empty: 'signup.handle.empty', format: 'signup.handle.format', taken: 'signup.handle.taken', signedout: 'signup.handle.signedout', nocity: 'signup.handle.nocity', 'name:long': 'name.long', 'name:reserved': 'name.reserved', 'name:character': 'name.character' };
 
 // Last registration step: handle (how friends find you), name, city.
 // Same rule as the website: registration is complete once a handle is chosen.
@@ -74,7 +74,7 @@ export default function WelcomeScreen() {
           <Input value={handle} onChangeText={(v) => setHandle(v.toLowerCase())} placeholder={t('signup.handle.hint')} autoCapitalize="none" maxLength={20} autoFocus />
           {handle && status ? <Text style={styles.hint}>{say(status)}</Text> : null}
           <Text style={styles.label}>{up(t('signup.name'))}</Text>
-          <Input value={name} onChangeText={setName} placeholder={t('signup.name.hint')} maxLength={40} />
+          <Input value={name} onChangeText={setName} placeholder={t('signup.name.hint')} maxLength={80} />
           <Row label={t('signup.city')} hint={t('signup.city.hint')} right={<Value text={cityName} />} onPress={() => setSheet(true)} />
           {note ? <Text style={styles.hint}>{say(note)}</Text> : null}
           <View style={styles.cta}>

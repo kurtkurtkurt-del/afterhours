@@ -143,6 +143,10 @@
     ok: AH.t("word.saved"), taken: AH.t("settings.answer.taken"),
     format: AH.t("settings.answer.format"), empty: AH.t("settings.answer.empty"),
     nocity: AH.t("settings.answer.nocity"), signedout: AH.t("settings.answer.signedout"),
+    /* the name rule of 122 (an older database never gives these) */
+    "name:long": AH.t("settings.answer.name.long"),
+    "name:reserved": AH.t("settings.answer.name.reserved"),
+    "name:character": AH.t("settings.answer.name.character"),
   };
 
   el("set-save").onclick = function () {
@@ -242,7 +246,9 @@
         rows.forEach((r) => {
           const b = document.createElement("button");
           b.type = "button";
-          b.textContent = (r.display_name || r.handle || "") + " · " + AH.t("settings.blocked.undo");
+          /* since 124 the list keeps the name seen at the moment of the block and no
+             handle; it may have neither */
+          b.textContent = (r.display_name || r.handle || AH.t("settings.blocked.someone")) + " · " + AH.t("settings.blocked.undo");
           b.onclick = () => call("unblock_user", { p_other: r.id }).then(loadBlocked, () => {});
           box.appendChild(b);
         });

@@ -13,13 +13,14 @@ import Input from '@/components/Input';
 import { authMessage, useAuth } from '@/auth/AuthContext';
 import { signInWithGoogle } from '@/auth/google';
 import { appleAvailable, signInWithApple } from '@/auth/apple';
+import { signInWithKula } from '@/auth/kula';
 import * as AppleAuthentication from 'expo-apple-authentication';
 import GoogleMark from '@/components/GoogleMark';
 import { useT } from '@/i18n';
 import { supabase } from '@/lib/supabase';
 import { colors, fonts, radius, barStyle } from '@/theme/tokens';
 import { brand } from '@/theme/layout';
-import { GUEST_ON } from '@/content/flags';
+import { GUEST_ON, KULA_DOOR_LIVE, KULA_DOOR_ON } from '@/content/flags';
 
 // Sign up / sign in.
 export default function SignUpScreen() {
@@ -77,6 +78,8 @@ export default function SignUpScreen() {
   // Google and Apple: one door for both sign-up and sign-in; first visit continues to
   // the handle step.
   const google = () => provider(signInWithGoogle);
+  // kula: shown now, opens later (content/flags.ts); until then it only says so in the note line
+  const kula = () => (KULA_DOOR_LIVE ? provider(signInWithKula) : setNote(t('signup.kula.soon')));
   const provider = async (signInWith: () => Promise<boolean>) => {
     if (busy) return;
     setBusy(true);
@@ -119,6 +122,11 @@ export default function SignUpScreen() {
               style={styles.apple}
               onPress={() => provider(signInWithApple)}
             />
+          ) : null}
+          {KULA_DOOR_ON ? (
+            <Pressable onPress={kula} disabled={busy} accessibilityRole="button" accessibilityLabel={t('signup.kula')} style={({ pressed }) => [styles.google, pressed && styles.pressed]}>
+              <Text style={styles.googleText}>{t('signup.kula')}</Text>
+            </Pressable>
           ) : null}
           <View style={styles.or}>
             <View style={styles.orLine} />

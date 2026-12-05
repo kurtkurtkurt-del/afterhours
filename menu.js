@@ -131,9 +131,12 @@
     const id = AH.session && AH.session.user && AH.session.user.id;
     if (!id) { removeAdminLink(); unGreet(); return; }
 
-    AH.request("/profiles?id=eq." + id + "&select=handle,display_name,is_admin")
+    /* Your own row through profile_me() (12, definer since 122), not the table: the
+       private columns of profiles are closed to the browser, is_admin among them, and
+       profile_me answers the same three fields on the old database and the new. */
+    AH.request("/rpc/profile_me", { method: "POST", body: "{}" })
       .then((rows) => {
-        const profile = (rows && rows[0]) || null;
+        const profile = (Array.isArray(rows) ? rows[0] : rows) || null;
         greet(nameFor(profile));
         if (profile && profile.is_admin) addAdminLink(); else removeAdminLink();
         stampSeen();

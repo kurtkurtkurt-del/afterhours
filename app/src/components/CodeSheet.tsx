@@ -19,11 +19,15 @@ type Props = {
   // a password, an email address
   secure?: boolean;
   keyboardType?: KeyboardTypeOptions;
+  // a few lines of words (a report's details, a note to the team) instead of a code
+  multiline?: boolean;
+  maxLength?: number;
+  placeholder?: string;
 };
 
 // Bottom sheet with one field: asks for a code. Same look as PickerSheet.
 // Give it a key per request so the field starts empty each time.
-export default function CodeSheet({ open, title, go, error, onSubmit, onClose, secure, keyboardType }: Props) {
+export default function CodeSheet({ open, title, go, error, onSubmit, onClose, secure, keyboardType, multiline, maxLength, placeholder }: Props) {
   const insets = useSafeAreaInsets();
   const { up } = useLang();
   const [code, setCode] = useState('');
@@ -33,7 +37,11 @@ export default function CodeSheet({ open, title, go, error, onSubmit, onClose, s
         <Scrim onPress={onClose} />
         <View style={[styles.sheet, { paddingBottom: insets.bottom + 24 }]}>
           <Text style={styles.head}>{up(title)}</Text>
-          <Input value={code} onChangeText={setCode} autoFocus returnKeyType="done" onSubmitEditing={() => onSubmit(code)} secureTextEntry={secure} keyboardType={keyboardType} textContentType={secure ? 'newPassword' : keyboardType === 'email-address' ? 'emailAddress' : undefined} />
+          {multiline ? (
+            <Input value={code} onChangeText={setCode} autoFocus multiline maxLength={maxLength} placeholder={placeholder} autoCorrect textAlignVertical="top" style={styles.many} />
+          ) : (
+            <Input value={code} onChangeText={setCode} autoFocus returnKeyType="done" onSubmitEditing={() => onSubmit(code)} secureTextEntry={secure} keyboardType={keyboardType} maxLength={maxLength} placeholder={placeholder} textContentType={secure ? 'newPassword' : keyboardType === 'email-address' ? 'emailAddress' : undefined} />
+          )}
           {error ? <Text style={styles.error}>{error}</Text> : null}
           <View style={styles.button}>
             <Button label={go} onPress={() => onSubmit(code)} />
@@ -48,6 +56,8 @@ const styles = StyleSheet.create({
   wrap: { flex: 1 },
   sheet: { backgroundColor: colors.ink, borderWidth: 1, borderBottomWidth: 0, borderColor: colors.ink3, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, paddingHorizontal: brand.left, paddingTop: 12 },
   head: { fontFamily: fonts.regular, fontSize: 11, letterSpacing: 1.4, color: colors.mute, marginBottom: 6 },
+  // the underline field, grown to a few lines
+  many: { height: undefined, minHeight: 48, maxHeight: 140, paddingTop: 12, paddingBottom: 10 },
   error: { fontFamily: fonts.regular, fontSize: 12, color: colors.spot, marginTop: 10 },
   button: { marginTop: 20 },
 });

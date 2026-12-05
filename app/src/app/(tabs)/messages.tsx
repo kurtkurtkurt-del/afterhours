@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Alert, Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import Animated, { Easing, SlideInDown } from 'react-native-reanimated';
 import Scrim from '@/components/Scrim';
 import KeyboardSafe from '@/components/KeyboardSafe';
@@ -16,7 +16,7 @@ import { useAuth } from '@/auth/AuthContext';
 import { friendsLive, type LiveFriend } from '@/data/checkin';
 import { inbox, type Dm, type Inbox } from '@/data/messages';
 import { peek, remember, useShelf } from '@/lib/offline';
-import { dmStart, why } from '@/data/dms';
+import { dmArchive, dmShelf, dmStart, why, type DmThread } from '@/data/dms';
 import { friendsList, type FriendRow } from '@/data/friends';
 import { friendPhotos, usePhoto } from '@/data/photo';
 import { Face } from '@/components/Avatar';
@@ -64,6 +64,9 @@ export default function MessagesScreen() {
   const [mapData, setMapData] = useState<MapData | null>(null);
   const mapLay = useMemo(() => (mapData && mapData.nodes.length > 1 ? mapLayout(mapData) : null), [mapData]);
   const liveIds = useMemo(() => new Set(live.map((l) => l.friend_id)), [live]);
+  // the conversations you put away (125 dm_shelf), shown under the list when opened
+  const [shelf, setShelf] = useState<DmThread[]>([]);
+  const [shelfOpen, setShelfOpen] = useState(false);
 
   // The inbox opens from the phone's copy at once and is refreshed behind it (no "loading" on
   // every visit — owner, 22.10.2026); a refresh that lands on the shelf redraws the list.
@@ -74,6 +77,7 @@ export default function MessagesScreen() {
     friendsList().then(setFriends, () => {});
     friendPhotos().then(setPhotos, () => {});
     peopleMap().then(setMapData, () => {});
+    dmShelf().then(setShelf);
   }, [uid]);
   useEffect(load, [load, tick]);
 
@@ -92,7 +96,44 @@ export default function MessagesScreen() {
   const requests = friends.filter((f) => f.status === 'pending' && f.direction === 'incoming');
   const q = who.trim().toLowerCase().replace(/^@/, '');
   const shownFriends = accepted.filter((f) => !q || (f.handle ?? '').includes(q) || (f.display_name ?? '').toLowerCase().includes(q));
-  const liveOf = (id: string) => live.find((l) => l.friend_id === id);
+  const liveOf = (id: string | null) => (id ? live.find((l) => l.friend_id === id) : undefined);
+  // Put away or bring back (J-009): a long press on the row asks; only your side moves.
+  const shelve = (d: DmThread, away: boolean) =>
+    Alert.alert((d.name ?? d.handle ?? t('dm.member')).toLowerCase(), undefined, [
+      { text: t('block.keep'), style: 'cancel' },
+      {
+        text: away ? t('messages.archive') : t('messages.restore'),
+        onPress: () =>
+          dmArchive(d.id, away).then(
+            () => {
+              if (away) {
+                setDms((cur) => (cur ?? dms ?? []).filter((x) => x.id !== d.id));
+                setShelf((cur) => [d, ...cur]);
+              } else setShelf((cur) => cur.filter((x) => x.id !== d.id));
+              load();
+            },
+            (e) => setSaid(why(e)),
+          ),
+      },
+    ]);
+  const threadRow = (d: DmThread, away: boolean) => {
+    const out = liveOf(d.other_id);
+    const photo = d.other_id ? photos.get(d.other_id) : undefined;
+    return (
+      <Pressable key={d.id} onPress={() => router.push({ pathname: '/dm/[id]', params: { id: d.id, name: (d.name ?? d.handle ?? '').toLowerCase() } })} onLongPress={() => shelve(d, away)} accessibilityRole="button" style={({ pressed }) => [styles.row, pressed && styles.pressed]}>
+        <View style={[styles.face, out && styles.faceLive]}>
+          <Face uri={photo} size={34} />
+        </View>
+        <View style={styles.text}>
+          <Text style={styles.name} numberOfLines={1}>{(d.name ?? d.handle ?? t('dm.member')).toLowerCase()}</Text>
+          <Text style={[styles.meta, out && styles.metaLive]} numberOfLines={1}>
+            {out ? `${up(t('messages.outNow'))} · ${upperData(out.venue_name ?? out.title)}` : d.last_body ? `${d.last_mine ? t('posts.you') + ': ' : ''}${d.last_body}` : t('messages.quiet')}
+          </Text>
+        </View>
+        {d.unread ? <Text style={styles.count}>{d.unread}</Text> : null}
+      </Pressable>
+    );
+  };
   // out right now first, then by the last line
   const threads = [...(dms ?? [])].sort((a, b) => Number(!!liveOf(b.other_id)) - Number(!!liveOf(a.other_id)) || b.last_at.localeCompare(a.last_at));
 
@@ -177,25 +218,18 @@ export default function MessagesScreen() {
             {threads.length ? (
               <View style={styles.panel}>
                 <View style={styles.panelIn}>
-                  {threads.map((d) => {
-                    const out = liveOf(d.other_id);
-                    const photo = photos.get(d.other_id);
-                    return (
-                      <Pressable key={d.id} onPress={() => router.push({ pathname: '/dm/[id]', params: { id: d.id, name: (d.name ?? d.handle ?? '').toLowerCase() } })} accessibilityRole="button" style={({ pressed }) => [styles.row, pressed && styles.pressed]}>
-                        <View style={[styles.face, out && styles.faceLive]}>
-                          <Face uri={photo} size={34} />
-                        </View>
-                        <View style={styles.text}>
-                          <Text style={styles.name} numberOfLines={1}>{(d.name ?? d.handle ?? '').toLowerCase()}</Text>
-                          <Text style={[styles.meta, out && styles.metaLive]} numberOfLines={1}>
-                            {out ? `${up(t('messages.outNow'))} · ${upperData(out.venue_name ?? out.title)}` : d.last_body ? `${d.last_mine ? t('posts.you') + ': ' : ''}${d.last_body}` : t('messages.quiet')}
-                          </Text>
-                        </View>
-                        {d.unread ? <Text style={styles.count}>{d.unread}</Text> : null}
-                      </Pressable>
-                    );
-                  })}
+                  {threads.map((d) => threadRow(d, true))}
                 </View>
+              </View>
+            ) : null}
+            {shelf.length ? (
+              <Pressable onPress={() => setShelfOpen((o) => !o)} accessibilityRole="button" accessibilityState={{ expanded: shelfOpen }} style={({ pressed }) => [styles.newRow, pressed && styles.pressed]}>
+                <Text style={styles.shelfText}>{`${t('messages.archived')} (${shelf.length}) ${shelfOpen ? '▴' : '▾'}`}</Text>
+              </Pressable>
+            ) : null}
+            {shelf.length && shelfOpen ? (
+              <View style={styles.panel}>
+                <View style={styles.panelIn}>{shelf.map((d) => threadRow(d, false))}</View>
               </View>
             ) : null}
           </>
@@ -276,6 +310,7 @@ const styles = StyleSheet.create({
   newMark: { width: 34, height: 34, borderRadius: 17, backgroundColor: colors.spot, alignItems: 'center', justifyContent: 'center' },
   newPlus: { fontFamily: fonts.medium, fontSize: 20, lineHeight: 22, color: colors.paper },
   newText: { fontFamily: fonts.medium, fontSize: 15, color: colors.paper },
+  shelfText: { fontFamily: fonts.medium, fontSize: 13, color: colors.mute },
   lift: { flex: 1 },
   sheet: { backgroundColor: colors.ink, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, borderTopWidth: 1, borderColor: colors.ink3, paddingHorizontal: brand.left, paddingTop: 18, flexShrink: 1, gap: 12 },
   sheetTitle: { fontFamily: fonts.semibold, fontSize: 20, letterSpacing: -0.5, color: colors.paper },

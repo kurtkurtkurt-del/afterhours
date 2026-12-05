@@ -79,14 +79,15 @@ export function useConnect() {
 }
 
 // Blocking (50_blocks.sql), asked first; done() runs once it went through.
-export function confirmBlock(p: { id: string; name: string }, t: (k: Key, v?: Record<string, string | number>) => string, done: () => void) {
+// run: how to block when the person's id is not known (124 block_from, from something they wrote).
+export function confirmBlock(p: { id?: string; name: string; run?: () => Promise<unknown> }, t: (k: Key, v?: Record<string, string | number>) => string, done: () => void) {
   Alert.alert(t('block.title', { name: p.name }), t('block.body'), [
     { text: t('block.keep'), style: 'cancel' },
     {
       text: t('block.go'),
       style: 'destructive',
       onPress: () =>
-        blockUser(p.id)
+        (p.run ? p.run() : p.id ? blockUser(p.id) : Promise.reject(new Error('no such person')))
           .then(() => {
             refreshYours();
             done();

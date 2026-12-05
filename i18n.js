@@ -313,8 +313,15 @@
                 that need their artists named; the knob itself still turns)
        cards  — the afterhours cards: cards/ sends home and leaves the menus, the night
                 page has no card band, a profile no shelf, help no card section
-       rooms  — the room after check-in (help loses its room section) */
-  AH.off = { host: true, listen: true, about: true, apple: true, music: true, cards: true, rooms: true };
+       rooms  — the room after check-in (help loses its room section)
+       kula   — "sign in with kula" on login/ and register/ (05.12.2026, owner: the door is
+                built now, empty). Shown: a tap says it opens soon (login.js, register.js).
+                It carries data-door, never data-provider: session.js sends every
+                [data-provider] to Supabase, which knows no such provider.
+     AH.kulaLive — false while the door is empty (backend 121: kula_door() answers open =
+                false). Only when the sign-in behind it exists does this turn true. */
+  AH.off = { host: true, listen: true, about: true, apple: true, music: true, cards: true, rooms: true, kula: false };
+  AH.kulaLive = false;
   AH.cities = ["berlin", "istanbul", "munchen"];
   AH.offers = function (slug) { return !AH.cities || AH.cities.indexOf(slug) !== -1; };
 
@@ -326,6 +333,10 @@
     if (AH.off.apple) {
       var apple = document.querySelectorAll('[data-provider="apple"]');
       for (var a = 0; a < apple.length; a++) apple[a].parentNode.removeChild(apple[a]);
+    }
+    if (AH.off.kula) {
+      var kula = document.querySelectorAll('[data-door="kula"]');
+      for (var k = 0; k < kula.length; k++) kula[k].parentNode.removeChild(kula[k]);
     }
     /* the closed pages send whoever lands on them home; every link to them leaves the menus */
     var closed = [];

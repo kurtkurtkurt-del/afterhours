@@ -50,4 +50,12 @@ export const server = {
   'err.not.guest': { en: 'not a guest', de: 'kein gast', tr: 'misafir değil' },
   'err.wrong.password': { en: 'that is not the password', de: 'das ist nicht das passwort', tr: 'şifre bu değil' },
   'err.too.many': { en: 'too many for today; try tomorrow', de: 'zu viele für heute; versuch es morgen', tr: 'bugünlük çok fazla; yarın dene' },
+  // reports, blocks, requests and messages after the kula alignment (123–126)
+  'err.report.twice': { en: 'you reported this already; the team has it', de: 'du hast das schon gemeldet; das team hat es', tr: 'bunu zaten şikayet ettin; ekipte' },
+  'err.report.day': { en: 'that is enough reports for today; the team is on it', de: 'genug meldungen für heute; das team ist dran', tr: 'bugünlük yeterince şikayet; ekip ilgileniyor' },
+  'err.report.nothing': { en: 'there is nothing to report here', de: 'hier gibt es nichts zu melden', tr: 'burada şikayet edilecek bir şey yok' },
+  'err.report.yours': { en: 'that is yours', de: 'das ist deins', tr: 'bu senin' },
+  'err.blocks.max': { en: '500 blocks is the most', de: 'mehr als 500 blockierungen gehen nicht', tr: 'en fazla 500 kişi engellenebilir' },
+  'err.handle.first': { en: 'choose a handle first', de: 'wähl zuerst ein handle', tr: 'önce bir kullanıcı adı seç' },
+  'err.no.message': { en: 'that message is gone', de: 'diese nachricht ist weg', tr: 'o mesaj yok' },
 } as const;

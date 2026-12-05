@@ -80,6 +80,14 @@
       });
   });
 
+  /* The kula door (i18n.js, AH.off.kula): shown, empty for now. A tap says it opens
+     soon and nothing leaves the page; as on login/. */
+  const kulaDoor = el("reg-form").querySelector('[data-door="kula"]');
+  if (kulaDoor) kulaDoor.addEventListener("click", function () {
+    if (AH.kulaLive && AH.signInWithKula) AH.signInWithKula();
+    else say(el("reg-note"), AH.t("login.kula.soon"), "waiting");
+  });
+
   /* ---------------- 2 · handle ---------------- */
 
   const HANDLE_WORDS = {

@@ -18,7 +18,7 @@ import { confirmBlock } from '@/components/People';
 import { friends, nights } from '@/content/friends';
 import { SAMPLES } from '@/content/samples';
 import { friendRemove, friendRequest } from '@/data/friends';
-import { useYours } from '@/data/yours';
+import { refreshYours, useYours } from '@/data/yours';
 import { upperData, useLang } from '@/i18n';
 import { colors, fonts, radius, barStyle, scrim } from '@/theme/tokens';
 import { brand } from '@/theme/layout';
@@ -46,6 +46,9 @@ export default function FriendScreen() {
   const extra = useProfileExtra(rf?.handle ?? null, 0, !rf?.handle);
 
   if (id === 'add') {
+    // the requests you sent and nobody answered yet, each one can be taken back (J-007)
+    const sentList = real.friends.filter((x) => x.pending === 'outgoing');
+    const takeBack = (other: string) => friendRemove(other).then(refreshYours, (e) => setSent(String(e.message).toLowerCase()));
     return (
       <View style={styles.root}>
         <StatusBar style={barStyle} />
@@ -75,6 +78,20 @@ export default function FriendScreen() {
             />
           </View>
           <Text style={[styles.note, { marginTop: 24 }]}>{t('friend.qr')}</Text>
+          {sentList.length ? (
+            <View style={styles.sent}>
+              <Text style={styles.mono}>{up(t('friend.sent'))}</Text>
+              {sentList.map((x) => (
+                <View key={x.id} style={styles.sentRow}>
+                  <View style={styles.sentWho}>
+                    <Text style={styles.sentName} numberOfLines={1}>{x.name}</Text>
+                    {x.handle ? <Text style={styles.sentHandle} numberOfLines={1}>@{x.handle}</Text> : null}
+                  </View>
+                  <PillAction small icon="close" label={t('friend.cancel')} onPress={() => takeBack(x.id)} />
+                </View>
+              ))}
+            </View>
+          ) : null}
         </PullDownScroll>
       </View>
     );
@@ -244,6 +261,11 @@ const styles = StyleSheet.create({
   mono: { fontFamily: fonts.regular, fontSize: 11, letterSpacing: 1.4, color: colors.mute, marginTop: 6 },
   note: { fontFamily: fonts.regular, fontSize: 14, color: colors.mute, marginTop: 8, marginBottom: 16 },
   pressed: { opacity: 0.7 },
+  sent: { marginTop: 28 },
+  sentRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: colors.ink3 },
+  sentWho: { flexShrink: 1 },
+  sentName: { fontFamily: fonts.medium, fontSize: 15, color: colors.paper },
+  sentHandle: { fontFamily: fonts.regular, fontSize: 12, color: colors.mute, marginTop: 2 },
   // the profile, in the account page's language: poster on top, paper below
   poster: { backgroundColor: colors.ink, overflow: 'hidden' },
   shadeTop: { position: 'absolute', top: 0, left: 0, right: 0, height: brand.top + 60 },

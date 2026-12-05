@@ -6,16 +6,24 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import BackButton from '@/components/BackButton';
 import { Said } from '@/components/StaffPage';
-import { useReport } from '@/components/ReportSheet';
-import { dmListen, dmSend, dmThread, dmUnsay, dmWaiting, why, type DmLine } from '@/data/dms';
+import { useReport, type ReportWho } from '@/components/ReportSheet';
+import { confirmBlock } from '@/components/People';
+import { DM_EARLIER_PAGE, DM_FIRST_PAGE, dmEarlier, dmListen, dmSend, dmState, dmThread, dmUnsay, dmWaiting, why, type DmLine, type DmState } from '@/data/dms';
+import { blockFrom, blockUser } from '@/data/friends';
 import { markDmSeen } from '@/data/messages';
+import { closedLine, withEarlier } from '@/lib/safetyRules';
 import { useLang } from '@/i18n';
+import type { Key } from '@/i18n/dict';
 import { colors, fonts, barStyle } from '@/theme/tokens';
 import { brand } from '@/theme/layout';
 
-// A direct conversation (59_dms.sql): you and one friend. New lines are read every
-// 3 s while the page is open; a long press on your own line takes it back. The
-// other person's name comes with their first line (?name= until then).
+// A direct conversation (59_dms.sql, 125_dms.sql): you and one friend. New lines are read
+// every 3 s while the page is open; a long press on your own line takes it back, on theirs
+// it asks: report or block. The other person's name comes with the conversation's head
+// (dm_state) or their first line (?name= until then); the name on top opens their profile
+// and ··· offers profile · report · block. Scrolling to the top reads the lines before.
+// A closed conversation (a block, a closed or a deleted account) is still read, and a
+// single line stands where the writing box was; only the one who blocked is told why.
 // A night in a message (nudge a friend sends the site link): the link becomes a button that
 // opens the night in the app, and the words stay (owner, 22.10.2026: no link to read).
 const NIGHT_LINK = /https?:\/\/\S*?(?:explore\/event\/index\.html\?slug=|\/night\/)([A-Za-z0-9-]+)\S*/;
@@ -36,14 +44,44 @@ export default function DmScreen() {
   const [said, setSaid] = useState<string | null>(null);
   const last = useRef(0);
   const scroll = useRef<ScrollView>(null);
+  // the head of the conversation (who, whether it is closed); null until read or on an old database
+  const [head, setHead] = useState<DmState | null>(null);
+  const [shut, setShut] = useState<Key | null>(null);
+  // paging back (125): whether lines may wait before the first one shown
+  const [hasEarlier, setHasEarlier] = useState(false);
+  const firstRead = useRef(true);
+  const earlierBusy = useRef(false);
+  const contentH = useRef(0);
+  const offset = useRef(0);
+  const keepFrom = useRef<number | null>(null);
+  const settled = useRef(false);
+
+  useEffect(() => {
+    let live = true;
+    dmState(id).then((s) => {
+      if (!live || !s) return;
+      setHead(s);
+      if (s.name) setName(s.name.toLowerCase());
+      if (s.closed !== undefined || s.can_write !== undefined) setShut(closedLine(s));
+    });
+    return () => {
+      live = false;
+    };
+  }, [id]);
 
   const more = useCallback(
     () =>
       dmThread(id, last.current).then((got) => {
+        if (firstRead.current) {
+          firstRead.current = false;
+          setHasEarlier(got.length >= DM_FIRST_PAGE);
+        }
         if (!got.length) return;
-        last.current = got[got.length - 1].id;
+        const newest = got[got.length - 1];
+        if (newest.closed !== undefined || newest.can_write !== undefined) setShut(closedLine(newest));
+        last.current = newest.id;
         markDmSeen(id, last.current);
-        const theirs = got.find((l) => !l.mine);
+        const theirs = got.find((l) => !l.mine && l.name);
         if (theirs?.name) setName(theirs.name.toLowerCase());
         setLines((l) => [...l, ...got.filter((g) => !l.some((x) => x.id === g.id))]);
       }, (e) => setSaid(why(e))),
@@ -77,27 +115,110 @@ export default function DmScreen() {
       },
     );
   };
+  // Taken back: since 125 the line stays as a mark; before, it was gone after the next read.
   const drop = (l: DmLine) =>
     Alert.alert(t('staff.delete'), t('groups.chat.delete'), [
       { text: t('staff.delete.keep'), style: 'cancel' },
-      { text: t('staff.delete'), style: 'destructive', onPress: () => dmUnsay(l.id).then(() => setLines((x) => x.filter((y) => y.id !== l.id)), () => {}) },
+      { text: t('staff.delete'), style: 'destructive', onPress: () => dmUnsay(l.id).then(() => setLines((x) => x.map((y) => (y.id === l.id ? { ...y, body: '', unsent: true } : y))), (e) => setSaid(why(e))) },
     ]);
-  // A long press on their line reports it (70); on yours it takes it back.
   const reporting = useReport();
   const time = (iso: string) => iso.slice(11, 16);
+
+  // Lines before the first one shown, when scrolled to the top (125 p_before).
+  const earlier = () => {
+    if (!hasEarlier || earlierBusy.current || !lines.length) return;
+    earlierBusy.current = true;
+    dmEarlier(id, lines[0].id)
+      .then((got) => {
+        setHasEarlier(got.length >= DM_EARLIER_PAGE);
+        if (!got.length) return;
+        keepFrom.current = contentH.current;
+        setLines((l) => withEarlier(l, got));
+      })
+      .finally(() => {
+        earlierBusy.current = false;
+      });
+  };
+
+  // Who they are, and how to block them: by id when their card is open to you, otherwise by a
+  // line they wrote (124 block_from). Nothing to block once you have (the line says so).
+  const shownName = name || t('dm.member');
+  const theirLast = [...lines].reverse().find((l) => !l.mine && !l.unsent) ?? null;
+  const otherId = head?.other_id ?? null;
+  const blockWith = (line: DmLine | null): (() => Promise<unknown>) | null =>
+    shut === 'dm.closed.blocked' ? null : otherId ? () => blockUser(otherId) : line ? () => blockFrom('dm_message', String(line.id)) : null;
+  const whoFor = (line: DmLine | null): ReportWho | undefined => {
+    const block = blockWith(line);
+    return block ? { name: shownName, block, done: () => router.back() } : undefined;
+  };
+  const askBlock = (block: () => Promise<unknown>) => confirmBlock({ name: shownName, run: block }, t, () => router.back());
+  const openProfile = () => head?.handle && router.push({ pathname: '/person/[handle]', params: { handle: head.handle } });
+  // ··· in the band: their profile, report them, block them (J-001).
+  const headMenu = () => {
+    const block = blockWith(theirLast);
+    Alert.alert(shownName, undefined, [
+      ...(head?.handle ? [{ text: t('dm.profile'), onPress: openProfile }] : []),
+      ...(otherId ? [{ text: t('posts.report'), onPress: () => reporting.ask('profile', otherId, whoFor(theirLast)) }] : []),
+      ...(block ? [{ text: t('block.do'), style: 'destructive' as const, onPress: () => askBlock(block) }] : []),
+      { text: t('block.keep'), style: 'cancel' as const },
+    ]);
+  };
+  const hasMenu = !!head?.handle || !!otherId || !!blockWith(theirLast);
+  // A long press on their line: report it, or block whoever wrote it (J-003, J-012).
+  const lineMenu = (l: DmLine) => {
+    const block = blockWith(l);
+    Alert.alert(shownName, undefined, [
+      { text: t('posts.report'), onPress: () => reporting.ask('dm_message', String(l.id), whoFor(l)) },
+      ...(block ? [{ text: t('block.do'), style: 'destructive' as const, onPress: () => askBlock(block) }] : []),
+      { text: t('block.keep'), style: 'cancel' as const },
+    ]);
+  };
 
   return (
     <View style={styles.root}>
       <StatusBar style={barStyle} />
       <View style={styles.band}>
-        <Text style={styles.title} numberOfLines={1}>{name || t('messages.title')}</Text>
+        <Pressable onPress={openProfile} disabled={!head?.handle} accessibilityRole={head?.handle ? 'button' : undefined} accessibilityLabel={head?.handle ? t('dm.profile') : undefined} style={styles.titleWrap}>
+          <Text style={styles.title} numberOfLines={1}>{name || (head ? t('dm.member') : t('messages.title'))}</Text>
+        </Pressable>
+        {hasMenu ? (
+          <Pressable onPress={headMenu} hitSlop={10} accessibilityRole="button" accessibilityLabel={t('dm.more')} style={({ pressed }) => [styles.more, pressed && styles.pressed]}>
+            <Text style={styles.moreText}>···</Text>
+          </Pressable>
+        ) : null}
       </View>
       <KeyboardSafe style={styles.root}>
-        <ScrollView ref={scroll} contentContainerStyle={styles.body} onContentSizeChange={() => scroll.current?.scrollToEnd({ animated: false })}>
+        <ScrollView
+          ref={scroll}
+          contentContainerStyle={styles.body}
+          scrollEventThrottle={100}
+          onScroll={(e) => {
+            offset.current = e.nativeEvent.contentOffset.y;
+            if (settled.current && offset.current < 80) earlier();
+          }}
+          onContentSizeChange={(_w, h) => {
+            const before = keepFrom.current;
+            contentH.current = h;
+            // earlier lines went in on top: stay on the line that was being read
+            if (before !== null) {
+              keepFrom.current = null;
+              scroll.current?.scrollTo({ y: offset.current + (h - before), animated: false });
+              return;
+            }
+            scroll.current?.scrollToEnd({ animated: false });
+            if (h > 0) settled.current = true;
+          }}
+        >
           {!lines.length ? <Text style={styles.quiet}>{t('messages.dm.none')}</Text> : null}
+          {theirLast ? <Text style={styles.hint}>{t('dm.hold')}</Text> : null}
           {lines.map((l) =>
-            l.mine ? (
-              <Pressable key={l.id} onLongPress={() => drop(l)} style={styles.mineWrap}>
+            l.unsent ? (
+              <View key={l.id} style={l.mine ? styles.mineWrap : styles.theirsWrap}>
+                <Text style={styles.unsent}>{t('dm.unsent')}</Text>
+                <Text style={l.mine ? styles.metaMine : styles.metaSmall}>{time(l.created_at)}</Text>
+              </View>
+            ) : l.mine ? (
+              <Pressable key={l.id} onLongPress={shut ? undefined : () => drop(l)} style={styles.mineWrap}>
                 <View style={styles.bubbleMine}>
                   <Text style={[styles.text, styles.onSpot]}>{nightOf(l.body).text}</Text>
                   {nightOf(l.body).slug ? (
@@ -109,7 +230,7 @@ export default function DmScreen() {
                 <Text style={styles.metaMine}>{time(l.created_at)}</Text>
               </Pressable>
             ) : (
-              <Pressable key={l.id} onLongPress={() => reporting.ask('dm_message', String(l.id))} style={styles.theirsWrap}>
+              <Pressable key={l.id} onLongPress={() => lineMenu(l)} style={styles.theirsWrap}>
                 <View style={styles.bubble}>
                   <Text style={styles.text}>{nightOf(l.body).text}</Text>
                   {nightOf(l.body).slug ? (
@@ -133,6 +254,11 @@ export default function DmScreen() {
           <Said text={said} bad />
         </ScrollView>
         {reporting.sheet}
+        {shut ? (
+          <View style={[styles.input, { paddingBottom: insets.bottom + 18 }]}>
+            <Text style={styles.shut}>{t(shut)}</Text>
+          </View>
+        ) : (
         <View style={[styles.input, { paddingBottom: insets.bottom + 10 }]}>
           <View style={styles.pill}>
             <TextInput
@@ -150,6 +276,7 @@ export default function DmScreen() {
             </Pressable>
           </View>
         </View>
+        )}
       </KeyboardSafe>
       <BackButton lift={70} />
     </View>
@@ -165,7 +292,13 @@ const styles = StyleSheet.create({
   nightBtnTextOnSpot: { color: colors.spot },
   root: { flex: 1, backgroundColor: colors.ink },
   band: { position: 'absolute', top: 0, left: 0, right: 0, height: brand.top + 40, backgroundColor: colors.ink, zIndex: 2 },
-  title: { position: 'absolute', top: brand.top, left: brand.left + 40, right: brand.left + 40, textAlign: 'center', fontFamily: fonts.medium, fontSize: brand.smallSize, letterSpacing: -0.3, color: colors.paper },
+  titleWrap: { position: 'absolute', top: brand.top, left: brand.left + 40, right: brand.left + 40 },
+  title: { textAlign: 'center', fontFamily: fonts.medium, fontSize: brand.smallSize, letterSpacing: -0.3, color: colors.paper },
+  more: { position: 'absolute', top: brand.top - 4, right: brand.left, paddingHorizontal: 6 },
+  moreText: { fontFamily: fonts.medium, fontSize: 18, letterSpacing: 1, color: colors.paper },
+  hint: { fontFamily: fonts.regular, fontSize: 11, color: colors.meta, textAlign: 'center' },
+  unsent: { fontFamily: fonts.regular, fontSize: 13, color: colors.mute, borderWidth: 1, borderColor: colors.ink3, borderRadius: 18, paddingHorizontal: 13, paddingVertical: 8 },
+  shut: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 19, color: colors.mute, textAlign: 'center', paddingVertical: 8 },
   body: { paddingTop: brand.top + 52, paddingHorizontal: brand.left, paddingBottom: 16, gap: 12 },
   quiet: { fontFamily: fonts.regular, fontSize: 13, color: colors.mute, textAlign: 'center', marginTop: 40 },
   theirsWrap: { alignSelf: 'flex-start', gap: 3, maxWidth: '80%' },

@@ -6,6 +6,7 @@ import * as Crypto from 'expo-crypto';
 import * as SecureStore from 'expo-secure-store';
 import { supabase } from '@/lib/supabase';
 import { isNetworkError, must } from '@/lib/offline';
+import { oldReportReason, oldSignature, reportArgs, type ReasonId } from '@/lib/safetyRules';
 
 // 51_safety.sql: what the stores require — the terms (16+ since the owner's decision of 04.11.2026), reports, client errors —
 // and an account deletion that takes the files and the Apple link with it.
@@ -136,8 +137,13 @@ export async function missingSql(): Promise<string[] | null> {
 
 // Posts keep their own (data/posts.ts postReport); everything else comes here.
 export type ReportKind = 'comment' | 'room_post' | 'group_message' | 'profile' | 'group' | 'spark' | 'post_comment' | 'dm_message';
-export async function report(kind: ReportKind, target: string, reason: string | null) {
-  await must(supabase.rpc('report', { p_kind: kind, p_target: target, p_reason: reason }));
+// reason: one of the seven (lib/safetyRules.ts), details: the person's own words, optional.
+// A database from before 126 knows only the three-argument call: both go in its one reason line.
+export async function report(kind: ReportKind, target: string, reason: ReasonId, details?: string | null) {
+  const { error } = await supabase.rpc('report', { p_kind: kind, p_target: target, ...reportArgs(reason, details) });
+  if (!error) return;
+  if (!oldSignature(error)) throw error;
+  await must(supabase.rpc('report', { p_kind: kind, p_target: target, p_reason: oldReportReason(reason, details) }));
 }
 export type OpenReport = { kind: ReportKind; target: string; preview: string | null; author: string | null; reports: number; reasons: string[]; first_at: string };
 export async function staffReports(): Promise<OpenReport[]> {

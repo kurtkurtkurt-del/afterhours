@@ -27,6 +27,8 @@ import { signInAgain } from '@/auth/reauth';
 import { exportToFile } from '@/data/settings';
 import { DJS_ON, FILM_ON, GROUPS_ON, POSTS_ON, TAP_ON, TIPS_ON, WAVES_ON } from '@/content/flags';
 import CodeSheet from '@/components/CodeSheet';
+import { useFeedback } from '@/components/FeedbackSheet';
+import { blockedName } from '@/lib/safetyRules';
 import { ACCOUNT_TYPES, fetchSettings, saveSettings, setAccountType, type AccountType, type Settings } from '@/data/settings';
 import { isStaff, refreshRole, useRole } from '@/data/staff';
 import { pushStatus, registerPush, type PushStatus } from '@/lib/push';
@@ -97,6 +99,8 @@ export default function SettingsScreen() {
   const insets = useSafeAreaInsets();
   const { photo, broken } = usePhoto();
   const { t, tx, up, lang, setLang } = useLang();
+  // "send us a note": a sheet in the app (J-010), no longer the site's page
+  const feedback = useFeedback('settings');
   const [settings, setSettings] = useState<Settings | null>(null);
   const [sheet, setSheet] = useState<'sound' | 'locale' | 'kept' | 'type' | 'accent' | 'theme' | null>(null);
   // Changing the sign-in (53): the field being asked for, and what came back.
@@ -150,7 +154,7 @@ export default function SettingsScreen() {
     };
   }, [uid, section, tick]);
   const confirmUnblock = (b: Blocked) => {
-    const name = b.display_name ?? b.handle ?? '';
+    const name = blockedName(b) ?? t('block.someone');
     Alert.alert(t('block.undo.title', { name }), t('block.undo.body'), [
       { text: t('block.keep'), style: 'cancel' },
       {
@@ -260,8 +264,7 @@ export default function SettingsScreen() {
                 blocked.map((b) => (
                   <Row
                     key={b.id}
-                    label={(b.display_name ?? b.handle ?? '').toLowerCase()}
-                    hint={b.handle ? `@${upperData(b.handle)}` : undefined}
+                    label={blockedName(b) ?? t('block.someone')}
                     right={<Value text={t('block.undo')} />}
                     onPress={() => confirmUnblock(b)}
                   />
@@ -437,7 +440,7 @@ export default function SettingsScreen() {
           ) : null}
           {/* The site's help and feedback pages had no way in from the app (C5, 20.10.2026). */}
           <Row label={t('settings.help')} hint={t('settings.help.hint')} right={<Mark kind="out" />} onPress={() => Linking.openURL(SITE + 'help/')} />
-          <Row label={t('settings.feedback')} hint={t('settings.feedback.hint')} right={<Mark kind="out" />} onPress={() => Linking.openURL(SITE + 'feedback/')} />
+          <Row label={t('settings.feedback')} hint={t('settings.feedback.hint')} right={<Mark kind="more" />} onPress={feedback.open} />
           <Row label={t('settings.web')} hint={t('settings.web.hint')} right={<Mark kind="out" />} onPress={() => Linking.openURL(SITE)} />
           <Row label={t('settings.credits')} hint={t('settings.credits.hint')} right={<Mark kind="more" />} onPress={() => router.push('/credits')} />
           <Row label={t('settings.privacy.link')} hint={t('settings.privacy.hint')} right={<Mark kind="out" />} onPress={() => Linking.openURL('https://kurtkurtkurt-del.github.io/afterhours/datenschutz/')} />
@@ -525,6 +528,7 @@ export default function SettingsScreen() {
         }}
         onClose={() => setSheet(null)}
       />
+      {feedback.sheet}
       <CodeSheet
         key={ask ?? 'shut'}
         open={ask !== null}
