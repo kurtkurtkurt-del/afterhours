@@ -87,6 +87,8 @@ tools/local-server.mjs   an imitation of Supabase — for development
 tools/world-sql.mjs      turns the world data into 11_world.sql
 tools/backup.mjs         backs the content up to JSON
 tools/restore.mjs        turns a backup back into SQL
+tools/snapshot.mjs       full read-only copy of every table, people's included (direct address)
+tools/rehearse.mjs       runs the missing migrations in one transaction on the live data, always rolls back
 tools/health.mjs         the status check
 tools/sync-ticketmaster.mjs  the daily Ticketmaster pull (GitHub Action; --dry to look without writing)
 tools/upload-sound.mjs   puts the 30 music excerpts into the sound bucket (service key, once)
@@ -237,6 +239,49 @@ which are people's and were never in the backup.
 `backup.test.mjs` is the reason to trust it: it builds a full database,
 takes a backup, restores into an empty one, and compares the two field for
 field.
+
+**12 · Before migrations touch the live database: snapshot, then rehearse.**
+Both read the address the way `migrate.mjs` does (`SUPABASE_DB_URL`, else
+`backend/.env.local`, session mode). Neither prints the address or a row.
+
+```bash
+npm run snapshot                                   # full read-only copy, people's tables included
+node tools/snapshot.mjs --verify backup/snapshot-20261205-102030   # recheck it, no network
+npm run rehearse                                   # all missing files in ONE transaction, then rollback
+node tools/rehearse.mjs --lock-timeout 2s --statement-timeout 60s --probe questions.sql
+```
+
+`snapshot` copies every base table in `public` plus `auth.users` and
+`auth.identities`, inside one `repeatable read read only` transaction, into
+`backup/snapshot-YYYYMMDD-HHMMSS/` (folder 0700, files 0600: it holds people's
+data and password hashes; never share it). Exit 0 done, 1 a table failed (the
+folder then ends in `-INCOMPLETE`), 2 no address.
+
+It is a dump, not a restore tool: one `<schema>.<table>.ndjson` per table, one
+JSON object per row keyed by column name (bytea as `{"$base64": …}`, bigint and
+numeric as strings), and `manifest.json` with counts, sha256 and column types.
+To put a table back by hand, load a file into a scratch table and insert from
+`json_populate_record(null::public.<table>, line::json)` (decode the `$base64`
+columns first), auth tables first, then the rest in foreign-key order.
+
+`rehearse` asks `public.migrations` which files of `EXPECTED_SQL` are missing,
+refuses before starting anything that cannot run inside one transaction
+(begin, commit, end, rollback, `create index concurrently`, vacuum, …, with
+file:line), then applies them all in order inside one transaction with
+`lock_timeout` 4s, `statement_timeout` 120s and
+`idle_in_transaction_session_timeout` 180s, each behind a savepoint, and
+reports: per file ok and time, or the error code, message, hint and line
+(values in the detail are hidden); rows a table lost (WARNING); new tables and
+columns; a summary in numbers; the `--probe` file's select/with/explain
+answers. Then it rolls back, always, and counts `public.migrations` again to
+prove nothing stayed. It has no `--write`: that is still `migrate.mjs`.
+Exit 0 all went through, 1 a file broke, 2 refused / not started, 3 the
+rollback could not be confirmed, 4 a probe query failed.
+
+While it runs it holds the locks the files take (`alter table`, triggers and
+policies take ACCESS EXCLUSIVE on their tables) until the rollback; live
+requests on those tables wait that long. Run it when traffic is low.
+`release-tools.test.mjs` is the reason to trust both.
 
 ## The profile (12_profiles.sql)
 
