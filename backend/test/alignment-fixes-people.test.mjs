@@ -136,9 +136,10 @@ console.log("\n— the full answers are the database's own (R1-03, R2-01) —");
       has_function_privilege('anon', p.oid, 'execute') as a, has_function_privilege('authenticated', p.oid, 'execute') as u
     from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'private' order by 1`);
   const open = priv.filter((r) => r.a || r.u).map((r) => r.f);
-  check(JSON.stringify(open) === JSON.stringify(["private.author_name(uuid,text)", "private.handle_seen(text)", "private.hidden_by_block(uuid)",
+  /* 135 (R6-02) took back hidden_by_block: the comment readers no longer ask it */
+  check(JSON.stringify(open) === JSON.stringify(["private.author_name(uuid,text)", "private.handle_seen(text)",
                                                   "private.my_ban(uuid)", "private.my_block(uuid)", "private.name_seen(uuid,text)"]),
-    "in `private` a browser role may run only the two the comment readers need and the four narrow ones", JSON.stringify(open));
+    "in `private` a browser role may run only the one comments_read needs and the four narrow ones (135)", JSON.stringify(open));
   await as(P.ada);
   for (const f of [`private.banned('${P.sus}')`, `private.blocked_either('${P.blk}')`, `private.handle_to_id('sus')`]) {
     check(/permission denied/.test((await fails(`select ${f}`)) ?? ""), `a member cannot run ${f.replace(/\(.*/, "")}`);

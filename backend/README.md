@@ -79,7 +79,7 @@ sql/131_alignment_joins.sql the seven packages joined: every friend reader asks 
 sql/132_alignment_fixes_people.sql the person side after the reviewers: the full answers of is_banned / is_blocked / hidden_by_block / author_name / handle_to_id move to the schema private, the browser gets the narrow one; a hidden stranger, a block either way and a closed account answer alike; the cards and the export through the sieve of room_list; friend_withdraw; old blocks get their name
 sql/133_alignment_fixes_safety.sql the safety side after the reviewers: report() counts first and answers null for what you cannot see, one open report per thing, the ban has one trigger (ban_effects), banned_marks salted, a deletion leaves no name in reports or the staff log, sparks and groups leave out blocks and closed accounts
 sql/134_alignment_close.sql the alignment closed: the sign-up and the handle guard ask the salted mark, room_info counts whom room_list shows, an old token hears "sign in first" at the read ceiling, is_admin no longer read through the table (profile_me gives it)
-sql/135_alignment_owner_calls.sql two calls of the owner: a block no longer hides comments (K5′, as on KULA: read, count and report across it; no reply, no bell), the comments of a closed account stay hidden; a line in a closed conversation stays (K16: dm_unsay unchanged, held by a test)
+sql/135_alignment_owner_calls.sql two calls of the owner: a block no longer hides comments (K5′, as on KULA: read, count and report across it; no reply, no bell), the comments of a closed account stay hidden; a line in a closed conversation stays (K16: dm_unsay unchanged, held by a test); private.hidden_by_block no longer granted to the browser roles (R6-02)
 sql/fix-clipboard-text.sql  ONE-SHOT, plain ASCII: repairs text that pbcopy turned into Mac Roman garbage on its way to the SQL editor
 sql/about-munich.sql     ONE-SHOT: the texts for 18 Munich nights in en · de · tr, from Wikipedia summaries, by slug
 sql/cleanup-seed-events.sql  ONE-SHOT for the live project: drops the invented nights and the out-of-coverage cities
@@ -105,8 +105,9 @@ in the project settings, *Data API → Exposed schemas* is `public` and `graphql
 else. Since 132 the full answers about other people (`private.banned`, `private.blocked_either`,
 `private.hidden_by_block`, `private.author_name`, `private.handle_to_id`) live in the schema
 `private`; the browser reaches them only through the narrow `public` wrappers. A few `private`
-functions are granted to `anon` and `authenticated` because the comments rule runs as the
-caller; that is safe only while `private` is not served. **Never add `private` to the exposed schemas on the
+functions are granted to `anon` and `authenticated` because the `comments_read` view runs as
+the caller (since 135 that is `author_name` and the narrow four; `hidden_by_block` is no longer
+granted); that is safe only while `private` is not served. **Never add `private` to the exposed schemas on the
 live project**: it would hand every member the answers 132 took away.
 
 ## Day to day

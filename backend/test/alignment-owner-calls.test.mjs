@@ -185,6 +185,11 @@ console.log("\n— a closed account: its comments stay hidden, block or no block
     const v = await look(w);
     check(!v.pub.some((r) => r.includes("kai asks about the coats")) && !v.table.includes(kaiTopic), `${w}: kai's topic is not there`);
   }
+  /* the known price of K5′ (R6-01), as on KULA: signed in, the comments tell a block from a
+     closed account; with the refused reply above, ada can work out that lena blocked her */
+  { const a = await look("ada");
+    check(a.pub.some((r) => r.startsWith(lenaReply + "|") && r.includes("|lena answers ada|lena|")) && !a.pub.some((r) => r.includes("kai asks about the coats")),
+      "the known price (R6-01): ada, blocked by lena, reads lena's comment but not closed kai's, so the two tell apart"); }
   await as(P.ada); await db.exec(`select public.block_user('${P.kai}')`); await asService();
   const v = await look("ada");
   check(!v.pub.some((r) => r.includes("kai asks about the coats")), "ada blocks kai too: still not there");
@@ -208,6 +213,26 @@ console.log("\n— across the block nothing else opened (no regression) —");
   check((await rows(`select * from public.profile_card('ada')`)).length === 0, "lena: ada's card is not there");
   check(!(await rows(`select handle from public.friends_list()`)).some((r) => r.handle === "ada"), "lena: ada is not in her friends list");
   check(/no such person/.test((await fails(`select public.dm_start('ada')`)) ?? ""), "lena: no conversation starts with ada");
+  await asService();
+}
+
+console.log("\n— the full block answer is closed to the browser (R6-02) —");
+{
+  await asAnon();
+  check(/permission denied/.test((await fails(`select private.hidden_by_block('${P.lena}')`)) ?? ""), "anon cannot run private.hidden_by_block");
+  check((await val(`select public.hidden_by_block('${P.lena}')`)) === false, "public.hidden_by_block still answers anon (nobody signed in: no block)");
+  await as(P.ada);
+  check(/permission denied/.test((await fails(`select private.hidden_by_block('${P.lena}')`)) ?? ""), "nor can a member (authenticated)");
+  check((await val(`select public.hidden_by_block('${P.lena}')`)) === false, "public.hidden_by_block answers ada only about a block she put: none on lena");
+  await as(P.lena);
+  check((await val(`select public.hidden_by_block('${P.ada}')`)) === true, "and lena about hers on ada");
+  await as(P.ada);
+  check((await rows(`select * from public.profile_card('bob')`)).length === 1 && (await rows(`select * from public.profile_card('lena')`)).length === 0,
+    "the definer doors that ask the full answer still work: bob's card opens, lena's does not");
+  const lenaAgain = await say(P.lena, "lena asks once more");
+  await as(P.ada);
+  check(/this comment takes no replies/.test((await fails(`insert into public.comments (event_id, parent_id, body) values ('${ev}', '${lenaAgain}', 'ada tries')`)) ?? ""),
+    "and the reply gate still refuses across the block");
   await asService();
 }
 

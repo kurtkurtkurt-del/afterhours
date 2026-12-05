@@ -22,8 +22,12 @@
 --                    door: across a block that door answers as for nobody (122, unchanged)
 --    Not this call: the comments of a closed account. A ban hides them (is_hidden, 52, 133’s
 --    ban_effects) and the hide still holds for everybody; lifting the ban brings them back
---    (K12). The blocked pair now reads like any stranger, so the comments no longer tell a
---    block from a closed account (R2-07).
+--    (K12). The blocked pair now reads like any stranger. That is KULA’s way and the
+--    owner’s call (K5′), and it has a price: signed in, the comments tell a block from a
+--    closed account (the blocker’s comments are there, a closed account’s are not), and a
+--    refused reply to a topic in sight tells a block from a stranger nobody can find; so a
+--    member can work out that they were blocked (R6-01). Before 135 the same took a
+--    comparison with a signed-out reader (R2-07).
 --    The comment rule and comments_read stay invokers: they no longer ask about a block at
 --    all, so nothing new reaches the browser. Post comments (posts are off since 81) keep
 --    their filter; they hand out author ids and are to be looked at when posts come back.
@@ -33,6 +37,11 @@
 --                            shows wherever a reply under it can be read
 --      my_comment_count()    that of 128: every comment of yours not hidden by the staff
 --      report_author(k, t)   that of 133: a comment, across a block too
+--    And private.hidden_by_block (132), the full two-way answer, is no longer granted to the
+--    browser roles: 132 gave it to them for the comment rule and comments_read, and neither
+--    asks it now. public.hidden_by_block, the one reader that runs as the caller, asks
+--    private.my_block for them and the full answer only for a definer, a trigger or the
+--    service (R6-02). private.author_name keeps its grant: comments_read still asks it.
 --
 -- 2. K16 — your own line in a closed conversation, as on KULA.
 --    KULA has no way for a member to take a line back at all: a line is changed only in
@@ -175,9 +184,12 @@ end;
 $$;
 revoke all on function public.report_author(text, text) from public, anon, authenticated;
 
+-- 132 granted it to the browser roles for the two readers above; they no longer ask it.
+revoke execute on function private.hidden_by_block(uuid) from public, anon, authenticated;
+
 do $$ begin
   if to_regprocedure('public.migration_done(text, text)') is not null then
-    perform public.migration_done('135_alignment_owner_calls.sql', '644eb13f0e2b57281e6d6b59839eaacd21d2265c012d1930bd5ec380a8755024');
+    perform public.migration_done('135_alignment_owner_calls.sql', '50c1bc078de503a44c9f71d22e091ab9ac1f1e59b46ab19c315967a1b04734e9');
   elsif to_regprocedure('public.migration_done(text)') is not null then
     perform public.migration_done('135_alignment_owner_calls.sql');
   end if;

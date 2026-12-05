@@ -69,6 +69,9 @@ console.log("\n— the file —");
 {
   check((await fails(file)) === null, "133 pastes on a populated database");
   check((await fails(file)) === null, "and a second time");
+  /* 135 comes after 133 in the setup and took back the grant 133's comment rule asks for:
+     a lone paste of 133 is put right by pasting what follows it (R6-02) */
+  check((await fails(await read("../sql/135_alignment_owner_calls.sql"))) === null, "and 135 after it, as the setup holds it");
 }
 
 /* ------------------------------------------------------------ R3-01, R3-02, R3-20 */
@@ -364,7 +367,7 @@ console.log("\n— comments: the table asks the report too (R3-08) —");
   check((await rows(`select 1 from public.comments where id = '${topic}'`)).length === 1, "everyone else still reads it");
   await asService();
   const pol = (await one(`select qual from pg_policies where tablename = 'comments' and policyname = 'comments_read'`)).qual;
-  check(/hidden_by_report/.test(pol) && /hidden_by_block/.test(pol), "the rule names both questions", pol);
+  check(/hidden_by_report/.test(pol) && !/hidden_by_block/.test(pol), "the rule names the report question, and since 135 no block (K5′)", pol);
   /* every table a member may read directly: none other holds what a reader hides by report */
   const open = (await rows(`select c.relname as t from pg_class c join pg_namespace n on n.oid = c.relnamespace
       where n.nspname = 'public' and c.relkind in ('r', 'p', 'v') and has_table_privilege('authenticated', c.oid, 'select')

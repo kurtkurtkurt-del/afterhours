@@ -168,10 +168,11 @@ their own, `private`: `banned`, `blocked_either`, `hidden_by_block`, `author_nam
 `handle_to_id`, and the narrow ones (`my_ban`, `my_block`, `name_seen`, `handle_seen`). The
 API serves `public` only (Supabase: *Exposed schemas* = `public`, `graphql_public`), so no
 browser can call a `private` function by its name over REST; it is reached only from inside
-the database. A few `private` functions (`hidden_by_block`, `author_name` and the narrow four)
-are granted to the browser roles, because the comments rule and the `comments_read` view run
-as the caller and need them (since 135 they ask `author_name` only; a block no longer hides a
-comment); that is safe only while the API does not serve `private`. So
+the database. A few `private` functions (`author_name` and the narrow four) are granted to
+the browser roles, because the `comments_read` view runs as the caller and needs `author_name`;
+`hidden_by_block` was too until 135, which took its grant back since no reader that runs as
+the caller asks it any more (a block no longer hides a comment). That is safe only while the
+API does not serve `private`. So
 `private` must never be added to the exposed schemas on the live project.
 
 **A narrow answer to the browser, the full answer inside.** The old public names
