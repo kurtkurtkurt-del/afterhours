@@ -140,16 +140,89 @@ console.log("\n— the migration log —");
   check(siteCopy.join() === EXPECTED_SQL.join(), "the site panel's copy of the file list matches", siteCopy.length + " vs " + EXPECTED_SQL.length);
 }
 
+/* The promises. Every row is read, not only its last column: a citation inside the
+   sentence (`file.test.mjs` · "the check's own words", and more words after a comma
+   for the same file) is held to the same rule as the one in "Proved by", every file in
+   "Enforced in" has to be on disk, and how many promises there are comes from the
+   numbers themselves (1, 2, 3 … with no gap and no repeat), not from a figure typed here. */
 console.log("\n— the promises —");
 {
-  const text = await readFile(new URL("../promises.md", import.meta.url), "utf8");
-  const rows = [...text.matchAll(/^\| (\d+) \| .*? \| .*? \| `([a-z0-9-]+\.test\.mjs)` · "([^"]+)" \|$/gm)];
-  check(rows.length === 19, "nineteen promises, each with a test", String(rows.length));
-  for (const [, n, file, words] of rows) {
-    let body = "";
-    try { body = await readFile(new URL("./" + file, import.meta.url), "utf8"); } catch {}
-    check(body.includes(words), `promise ${n}: ${file} says "${words}"`);
+  /* a citation that is broken today and waits for the owner's fix; it is named here,
+     shown as known, and turns red again the day it holds (so the list only shrinks).
+     form: "<promise>|<file>|<words>" */
+  const KNOWN_BROKEN = new Set([]);
+
+  /* PROMISES_MD points at a changed copy, to see this turn red without touching the book */
+  const text = await readFile(process.env.PROMISES_MD || new URL("../promises.md", import.meta.url), "utf8");
+  const lines = text.split("\n");
+  const numbered = lines.filter((l) => /^\| \d+ \|/.test(l));
+  const rows = numbered.map((l) => l.match(/^\| (\d+) \| (.+) \| ([^|]+) \| ([^|]+) \|$/));
+  check(rows.every(Boolean), "every promise row has four columns",
+    numbered.filter((l, i) => !rows[i]).map((l) => l.slice(0, 40)).join(" / "));
+  const parsed = rows.filter(Boolean);
+  const numbers = parsed.map((r) => Number(r[1]));
+  const count = numbers.length;
+  check(count > 0 && numbers.every((n, i) => n === i + 1),
+    `the promises are numbered 1 to ${count}, no gap, no repeat`, numbers.join(","));
+
+  const cite = /`([a-z0-9-]+\.test\.mjs)` · ((?:"[^"]+"(?:, )?)+)/g;
+  const proved = parsed.filter((r) => /^`[a-z0-9-]+\.test\.mjs` · "[^"]+"$/.test(r[4].trim()));
+  check(proved.length === count, `${count} promises, each with a test in its last column`,
+    parsed.filter((r) => !proved.includes(r)).map((r) => "promise " + r[1]).join(", "));
+
+  /* every citation of the file, each sentence on its own; where it stands tells whose it is */
+  const cites = [];
+  for (const line of lines) {
+    const row = line.match(/^\| (\d+) \|/);
+    const where = row ? "promise " + row[1] : "outside the table";
+    for (const m of line.matchAll(cite)) {
+      for (const w of m[2].matchAll(/"([^"]+)"/g)) cites.push({ where, file: m[1], words: w[1] });
+    }
   }
+  const bodies = new Map();
+  const body = async (file) => {
+    if (!bodies.has(file)) {
+      let b = null;
+      try { b = await readFile(new URL("./" + file, import.meta.url), "utf8"); } catch {}
+      bodies.set(file, b);
+    }
+    return bodies.get(file);
+  };
+  let held = 0, known = 0;
+  for (const c of cites) {
+    const b = await body(c.file);
+    const ok = b !== null && b.includes(c.words);
+    const key = `${c.where.replace("promise ", "")}|${c.file}|${c.words}`;
+    if (KNOWN_BROKEN.has(key)) {
+      known++;
+      check(!ok, `${c.where}: ${c.file} · "${c.words}" — known broken`,
+        "it holds now: take it off the known-broken list");
+      continue;
+    }
+    if (ok) held++;
+    check(ok, `${c.where}: ${c.file} says "${c.words}"`,
+      b === null ? "no such test file" : "the words are not in the file");
+  }
+  const stale = [...KNOWN_BROKEN].filter((k) => !cites.some((c) =>
+    `${c.where.replace("promise ", "")}|${c.file}|${c.words}` === k));
+  check(stale.length === 0, "every known-broken citation is still cited", stale.join(" / "));
+  check(cites.length >= count, `${cites.length} citations read (${held} hold, ${known} known broken)`);
+
+  /* every file a promise says enforces it is a file of sql/ */
+  let sqlRefs = 0;
+  const missingSql = [];
+  for (const r of parsed) {
+    const files = [...r[3].matchAll(/`([^`]+)`/g)].map((m) => m[1]);
+    if (!files.length || files.some((f) => !/^\d{2,3}_[a-z0-9_]+\.sql$/.test(f))) {
+      missingSql.push(`promise ${r[1]}: "${r[3].trim()}" is not a list of sql files`);
+    }
+    for (const f of files) {
+      sqlRefs++;
+      try { await readFile(new URL("../sql/" + f, import.meta.url), "utf8"); }
+      catch { missingSql.push(`promise ${r[1]}: ${f}`); }
+    }
+  }
+  check(missingSql.length === 0, `every file in "Enforced in" is in sql/ (${sqlRefs} named)`, missingSql.join(", "));
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

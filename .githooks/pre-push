@@ -3,31 +3,70 @@
 # Installed by `npm install` in backend/ (postinstall → git config core.hooksPath).
 # A push of documents alone (.md, .claude/, prototypes/) is let through: prose cannot
 # break code. Everything else: commit → `npm run gate` (in backend/) → push.
-# Bypassing this with --no-verify is a lie to yourself; the CI runs the same checks.
+#
+# `git push --no-verify` skips this file on purpose: small app and site changes go
+# that way (the owner's call, 06.12.2026), and the CI runs the gate's own list then.
+# What this file makes sure of is that when it runs, it cannot be talked round
+# (five ways it was, measured 06.12.2026; backend/test/release-guards.test.mjs
+# feeds them to it in a throwaway repository):
+#   - a line is read from the right: a local ref may hold spaces (HEAD@{0 seconds ago})
+#   - main is the live site: it is never deleted
+#   - main only moves forward: a push that does not build on it is refused (no rewind)
+#   - a move is a delete plus an add: code moved into prototypes/ is still code
+#   - the proof is the one the gate writes (backend/tools/gate.mjs --verify-proof),
+#     not three hand-written fields
+# Anything this file cannot read or ask (an unknown remote tip, a failed git question,
+# no node) is a refusal, never a pass.
 
-while read local_ref local_sha remote_ref remote_sha; do
+refuse() {
+  echo "REFUSED: $1" >&2
+  exit 1
+}
+zero() {
+  case "$1" in *[!0]*) return 1 ;; *) return 0 ;; esac
+}
+hex() {
+  case "$1" in '' | *[!0-9a-f]*) return 1 ;; *) return 0 ;; esac
+}
+
+while IFS= read -r line; do
+  [ -n "$line" ] || continue
+  set -f
+  # shellcheck disable=SC2086
+  set -- $line
+  set +f
+  [ $# -ge 4 ] || refuse "a push line this hook cannot read: $line"
+  shift $(($# - 3))
+  local_sha=$1
+  remote_ref=$2
+  remote_sha=$3
+  hex "$local_sha" && hex "$remote_sha" || refuse "a push line this hook cannot read: $line"
+
   case "$remote_ref" in
     refs/heads/main) ;;
     *) continue ;;
   esac
-  [ "$local_sha" = "0000000000000000000000000000000000000000" ] && continue
 
-  # docs only?
-  if [ "$remote_sha" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$remote_sha" 2>/dev/null; then
-    changed=$(git diff --name-only "$remote_sha" "$local_sha")
+  zero "$local_sha" && refuse "main is the live site; it is never deleted."
+  git cat-file -e "$local_sha^{commit}" 2>/dev/null || refuse "the commit pushed to main ($local_sha) is not in this clone."
+
+  if zero "$remote_sha"; then
+    # a new main: every file it holds is new, so it is code
+    :
   else
-    changed=$(git diff-tree --no-commit-id --name-only -r "$local_sha")
+    git cat-file -e "$remote_sha^{commit}" 2>/dev/null ||
+      refuse "main is at $remote_sha on the remote, which this clone does not have; fetch and build on it first."
+    git merge-base --is-ancestor "$remote_sha" "$local_sha" 2>/dev/null ||
+      refuse "this push does not build on main ($remote_sha); main only moves forward."
+    changed=$(git diff --no-renames --no-ext-diff --name-only "$remote_sha" "$local_sha") ||
+      refuse "git could not list what this push changes."
+    code=$(printf '%s\n' "$changed" | grep -vE '(\.md$|^\.claude/|^prototypes/)' | grep -v '^$')
+    [ -z "$code" ] && continue
   fi
-  code=$(printf '%s\n' "$changed" | grep -vE '(\.md$|^\.claude/|^prototypes/|^\.claude/prompts/)' | grep -v '^$' || true)
-  [ -z "$code" ] && continue
 
-  tree=$(git rev-parse "$local_sha^{tree}")
-  if ! node -e "
-    const fs = require('fs');
-    let p; try { p = JSON.parse(fs.readFileSync('.qa/gate-proof.json', 'utf8')); } catch (e) { process.exit(2); }
-    process.exit(p.ok && !p.dirty && p.tree === '$tree' ? 0 : 1);
-  "; then
-    echo "REFUSED: no passing gate proof for this tree ($tree)." >&2
+  tree=$(git rev-parse --verify --quiet "$local_sha^{tree}") || refuse "git could not read the tree of $local_sha."
+  if ! why=$(node backend/tools/gate.mjs --verify-proof "$tree" 2>&1); then
+    echo "REFUSED: no passing gate proof for this tree ($tree): ${why:-no answer}." >&2
     echo "         commit everything, then in backend/: npm run gate   — then push again." >&2
     exit 1
   fi

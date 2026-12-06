@@ -150,11 +150,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   // everywhere: every phone and browser signed in to the account loses its session (F19).
+  // Otherwise only this phone signs out (S29): supabase-js ends every session by default.
   const signOut = useCallback(async (everywhere = false) => {
     const { data } = await supabase.auth.getSession();
+    // Everywhere: every phone of the account leaves the push list, a lost one included (136).
+    // An older server without the call answers with an error, a call that hangs is let go
+    // after five seconds; either way this phone still leaves below.
+    if (everywhere) {
+      await Promise.race([
+        supabase.rpc('push_unregister_all').then(() => {}, () => {}),
+        new Promise<void>((done) => setTimeout(done, 5000)),
+      ]);
+    }
     // Stop this phone receiving the account's notifications while the session still works.
     await unregisterPush();
-    await supabase.auth.signOut(everywhere ? { scope: 'global' } : undefined);
+    await supabase.auth.signOut(everywhere ? { scope: 'global' } : { scope: 'local' });
     // Drop this account's cached copies from the phone (someone else may use it).
     if (data.session) forgetCache(data.session.user.id);
   }, []);

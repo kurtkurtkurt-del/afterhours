@@ -179,12 +179,12 @@ listing: §6.
 | `explore/event/?slug=…` | **The night page** (a contact sheet): where · when · kind (ticket / szene), the ticket, who's coming, the after, beforehours, the card it leaves you. One shell for every night; the night is fetched by slug from `events_public`, and when there is no row the `night_page` RPC (`95_past_night_page.sql`) opens a night that is over or was cancelled, so a shared link keeps working (`explore/event.js`). §5 | works |
 | `messages/` · `friends/` · `maps/` | **Closed on the web.** The title (`messages.` / `connect.` / `go local.`), then "only available in the app." and a `preview.` button that opens a phone (`phone.js`) playing the app's real screenshots from `phone/` with a finger tapping and dragging (`yours-1/2`, `map-1/2/3` .jpg, portrait phone captures; finger positions per shot are set in `phone.js`; `djs-1/2.jpg` are still there for the old djs scene) | closed, live in the app |
 | `djs/` | A redirect (`meta refresh` + canonical) to `host/`. Nothing of its own any more; the old scene in `phone.js` is unreachable | redirect |
-| `host/` | **Host an event** (`host/host.js`): the poster on the left (a 2:3 drop zone, jpeg or png up to 3 MB; `117_poster_uploads.sql` lets a signed-in member write `posters/<their id>/…` into the public `posters` bucket, anything else is refused before upload), the facts on the right (name · kind · who is it for · city · venue · date · doors · ticket link · a line). `publish` → the `event_submit` RPC; staff look at it, then it is on the wall and in the app. `just my people` is refused with a pointer to the app: a night for your own people is a spark (make → among friends), not a listing | works, signed in |
+| `host/` | **Host an event** (`host/host.js`): the poster on the left (a 2:3 drop zone, jpeg or png up to 3 MB; `117_poster_uploads.sql` lets a signed-in member write `posters/<their id>/…` into the public `posters` bucket, anything else is refused before upload; since 06.12.2026 the chosen picture is redrawn on a canvas in the browser and uploaded as a jpeg at most 1440 wide, so no place and no camera name leave with it — `tools-poster-test.py`), the facts on the right (name · kind · who is it for · city · venue · date · doors · ticket link · a line). `publish` → the `event_submit` RPC; staff look at it, then it is on the wall and in the app. `just my people` is refused with a pointer to the app: a night for your own people is a spark (make → among friends), not a listing | works, signed in |
 | `cards/` | **The collection** — afterhours cards. Signed out: a note and `sign in`, no cards (the samples went on 03.11.2026); signed in, your own from `my_cards` (`cards/session-state.js`). §7 | works |
 | `login/` | Sign-in (`account` in the menu). Three columns: sign in · (first time? / settings) · give feedback | works |
 | `register/` | **Registration** — two steps: email + password, then the handle (+ city). Not finished until a handle is chosen | works |
 | `reset/` | **A new password** — sends the recovery link signed out; sets the new password once the link lands you back signed in. The app's reset mail points here too | works |
-| `settings/` | **Settings** — profile (handle, name, one line, city) · privacy (who sees what you kept, findable by handle, the blocked list) · sign-in (change the email: a link goes to the new address; `change the password` → `reset/`; `sign out everywhere`) · account (download my data, delete account — type your handle to confirm) | works |
+| `settings/` | **Settings** — profile (handle, name, one line, city) · privacy (who sees what you kept, findable by handle, the blocked list) · sign-in (change the email: a link goes to the new address; `change the password` → `reset/`; `sign out` ends this browser only, `sign out everywhere` ends every session and first takes every phone of the account off the push list, `136_push_sign_out_everywhere.sql`) · account (download my data, delete account — type your handle to confirm) | works |
 | `delete/` | **Delete your account** from outside the app, signed out: enter the account's email, a link comes, then "for good, then." and it is gone (profile, cards, messages, groups, photos). The Play listing's account-deletion address | works |
 | `p/?h=…` | **Someone you met** — where the tap/NFC card lands (`app/src/lib/tap.ts` writes the link): the handle large, `try afterhours` (the PWA) and `open in the app`; "in the app: search their name to add them". No data of its own; the handle comes from `?h=` | works |
 | `g/?c=…` | **A group invite** — the 8-letter code large, "in the app: people → groups → join with a code" and `open in the app` (`afterhours://groups/join?code=…`) | works |
@@ -423,6 +423,7 @@ language) and `upperData()` (data) do it by hand.
 | `tools-favicon.py` | Generates the favicons from the logo set: the `a.` mark on ink (16/32 a centred `a` without the dot, 48/64 `a.` centred, 180 the app icon with the mark bottom-left, 512 maskable). Type from `app/assets/fonts/ArchivoLogo.ttf` |
 | `tools-previews.py` | Generates the `og/` previews for all 142 nights: the poster through Chrome to PNG, the card assembled with PIL |
 | `tools-site-check.py` | Walks every reference on the site: every href/src resolves, every event has page+poster+og, one `?v=` (the CI `site` job) |
+| `tools-poster-test.py` | Puts a photo with a place and a camera name in its Exif through `host/host.js` in a headless Chrome and refuses a poster that still carries either, is not a jpeg, is wider than 1440 or over 3 MB (`AH_BROWSER` names the browser; none found → exit 2) |
 | `fonts/` | The three typefaces as woff2 + `fonts.css`, served from here — no request leaves for Google |
 | `manifest.webmanifest` | The site as an installable app: name, colours, icons |
 
@@ -1121,7 +1122,9 @@ is gone.
 the Supabase editor by hand — or, since 12.10.2026, applied by `npm run migrate`
 (`backend/tools/migrate.mjs`: asks `public.migrations` what is in, lists what is
 missing, applies it in order with `--write`, each file its own transaction; needs
-`SUPABASE_DB_URL`, the session-mode connection string) — and until then a project
+`SUPABASE_DB_URL`, the session-mode connection string; since 06.12.2026 `--write` runs
+only on a clean tree with a passing gate proof for it, and when `public.migrations`
+cannot be read nothing runs, dry or not: an unread list is not an empty one) — and until then a project
 could sit a file behind while everything still looked fine — a page just answers PGRST202 because the
 function it wanted was never created. Every numbered file now stamps its
 own name into `public.migrations` (00_migrations.sql), and
@@ -1167,6 +1170,14 @@ and then a proof, `.qa/gate-proof.json`, bound to the tree hash of the commit it
 The pre-push hook (`.githooks/pre-push`, installed by `npm install` in `backend/`) refuses
 a push to `main` whose commit has no passing proof; a push of documents alone goes
 through. Order: commit → `npm run gate` → push. "I ran the tests" is a file now.
+Since 06.12.2026 the gate is one list of ten layers (`LAYERS` in `gate.mjs`: list, stamps,
+backend, generated, app-types, app-lint, app-tests, versions, site, lang) and the CI
+(`.github/workflows/test.yml`) runs the same list, each step `gate.mjs --layer <id>`; the
+first layer turns red on a test file that is not in the `npm test` chain. The proof sits
+beside its log (`.qa/gate-log.txt`, its sha256 in the proof), and the hook asks
+`gate.mjs --verify-proof` instead of reading it: a hand-written proof, a proof of another
+tree, a push that deletes `main` or does not build on it are refused, moved code counts
+as code. `git push --no-verify` stays open (the owner's call); the CI runs the same ten.
 
 For the setup, the tests (over 950 checks) and the local imitation of Supabase
 (`tools/local-server.mjs`, PostgREST + GoTrue on top of PGlite) →
@@ -1245,15 +1256,32 @@ the generated SQL, so that is what is watched.
 
 `backup.yml` has a second job since 12.10.2026: a `pg_dump` of the public schema's
 data — profiles, friendships, cards, groups, messages — encrypted with `gpg` and kept 30
-days, once the two secrets `SUPABASE_DB_URL` and `BACKUP_PASSPHRASE` are set; without
-them the job says so and ends green. The content backup above stays as it was.
+days, once the two secrets `SUPABASE_DB_URL` and `BACKUP_PASSPHRASE` are set; since
+06.12.2026 without them the job ends red (a backup that is not there is not a green
+morning), and either upload fails when it finds no file. The content backup above stays as it was.
 
 A second workflow, `health.yml`, asks the live database how it is every
 morning at 06:20 UTC — after the 05:30 job that drops past events, so what
 it reports is the settled state. It needs no secret: the key in
 `config.js` is the public one. `npm run health` exits non-zero when the
 content is gone, when a SQL file has not been run, or when past events are
-still on the deck, and a failed run is what sends the email.
+still on the deck, and a failed run is what sends the email. Since 06.12.2026 it also
+says, one line each:
+
+```
+closed doors        12/12 · open as meant 1/1
+last backup         personal 3.1 h ago · content 3.2 h ago
+sweeps              9/9 ran in time
+past their period   none
+```
+
+the doors that must stay shut, knocked on with the public key and GET only (`DOORS` in
+`health.mjs`: the `private` schema, `profile_me`, `staff_reports`, `profiles.is_admin`,
+the closed tables; `events` must stay open); the age of the newest backup of each kind,
+read from `backup.yml`'s artifacts (red past 48 hours or none; the workflow has
+`actions: read`, no secret); each nightly sweep's own last good run (`JOBS`, read through
+`cron_jobs()`, `139_sweep_checks.sql`); and, table by table, the rows a day past their
+period (`retention_overdue()`). Any of them off is red.
 
 `backend/package-lock.json` is committed — CI installs with `npm ci`, and
 a lockfile is the only thing that makes that reproducible.
@@ -1279,7 +1307,7 @@ browser keeps using the old file:
 find . -name "*.html" -not -path "./.git/*" -not -path "./backend/*" -not -path "./app/*" | xargs perl -pi -e 's/\?v=135/?v=135/g'
 ```
 
-The current version: **211**.
+The current version: **213**.
 
 The explore date filter is real (every synced night carries a true
 date): tonight / tomorrow / this weekend / this week / this month /

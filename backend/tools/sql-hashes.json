@@ -128,5 +128,10 @@
   "132_alignment_fixes_people.sql": "d12870ad72579c3a187175f1568f4f40f688c662cde4e45aff187232f64bf86d",
   "133_alignment_fixes_safety.sql": "47320a7700af4a261709ff77272f469f38cac1607555ded1b0817c977acab90d",
   "134_alignment_close.sql": "4f8b03f70c4920a54c532c9bb5fcecce23fb99d4510d0f31cb6d5aa1f4859c9a",
-  "135_alignment_owner_calls.sql": "50c1bc078de503a44c9f71d22e091ab9ac1f1e59b46ab19c315967a1b04734e9"
+  "135_alignment_owner_calls.sql": "50c1bc078de503a44c9f71d22e091ab9ac1f1e59b46ab19c315967a1b04734e9",
+  "136_push_sign_out_everywhere.sql": "b808b0ac1455f8b4f4699f56047278dafcb0106f1294c7a9ba09192dad9f9b8d",
+  "137_staff_calls_logged.sql": "2d91617f10c6fdabe2a4fa35f5894dff0d3d4605abb5754b5715e8d765ba4273",
+  "138_admission_door.sql": "17d5ba0ec8b699c8b6dfa180dee483834cf1491a25fd3cc8528bf5b0661cd0c9",
+  "139_sweep_checks.sql": "ca6e2dd283d33b23e630d6cc49088b60458da55075c71e9f9a96cf7f1bca901b",
+  "140_table_grants.sql": "aa220d7763aa11e326f732297cfcaba48a6619c85cc4d647eda0e5972f701fe9"
 }

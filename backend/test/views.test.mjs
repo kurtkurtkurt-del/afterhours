@@ -140,12 +140,13 @@ console.log("\n— the counters —");
   check(k.rows[0].n === 1, "signed in they answer (the count, never who)");
   await asAnon();
 
-  /* Anonymous has no privilege on the swipes table at all: not an empty
-     dogrudan yetki hatasi almali. */
-  let gotError = false;
-  try { await db.query(`select count(*) from public.swipes`); }
-  catch (e) { gotError = /permission denied/i.test(e.message); }
-  check(gotError, "but the swipes themselves are entirely closed to anonymous");
+  /* Anonymous reads no swipe of the table, though there are some. As on the live
+     database (the shim hands public to the browser roles, as Supabase does) the table
+     grant may be there; then the rule answers no row, or a function it asks refuses. */
+  let closed = false;
+  try { closed = (await db.query(`select count(*)::int as n from public.swipes`)).rows[0].n === 0; }
+  catch (e) { closed = /permission denied/i.test(e.message); }
+  check(closed, "but the swipes themselves are entirely closed to anonymous");
 }
 
 console.log("\n— moderation sticks —");

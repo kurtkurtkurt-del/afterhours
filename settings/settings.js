@@ -167,19 +167,27 @@
 
   /* --- signing out --- */
 
+  /* This browser only (S29): the session ends on the server too, not just here. */
   el("set-signout").onclick = function () {
-    AH.dropSession();
-    location.href = "../login/index.html";
+    AH.signOut().then(() => { location.href = "../login/index.html"; });
   };
 
-  /* Every phone and browser on this account loses its session (scope=global). */
+  /* Every phone and browser on this account loses its session (scope=global).
+     First, while the session still works, every phone of the account leaves the
+     push list (push_unregister_all, 136); an older server without the call
+     answers with an error, a call that hangs is let go after five seconds, and
+     the sign-out goes on either way. */
   el("set-signout-all").onclick = function () {
-    const token = AH.token;
-    AH.dropSession();
-    const out = token
-      ? AH.auth("/logout?scope=global", { method: "POST", headers: { Authorization: "Bearer " + token } }).catch(() => {})
+    const phones = AH.token
+      ? Promise.race([call("push_unregister_all").catch(() => {}), new Promise((done) => setTimeout(done, 5000))])
       : Promise.resolve();
-    out.then(() => { location.href = "../login/index.html"; });
+    phones.then(() => {
+      const token = AH.token;   /* the call may have renewed it */
+      AH.dropSession();
+      return token
+        ? AH.auth("/logout?scope=global", { method: "POST", headers: { Authorization: "Bearer " + token } }).catch(() => {})
+        : null;
+    }).then(() => { location.href = "../login/index.html"; });
   };
 
   /* A new email: Supabase mails the new address (and the old, when "secure email

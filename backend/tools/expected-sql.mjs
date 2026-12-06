@@ -143,4 +143,9 @@ export const EXPECTED_SQL = [
   "133_alignment_fixes_safety.sql",
   "134_alignment_close.sql",
   "135_alignment_owner_calls.sql",
+  "136_push_sign_out_everywhere.sql",
+  "137_staff_calls_logged.sql",
+  "138_admission_door.sql",
+  "139_sweep_checks.sql",
+  "140_table_grants.sql",
 ];

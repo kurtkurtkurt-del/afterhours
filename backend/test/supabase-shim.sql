@@ -39,6 +39,33 @@ $$;
 grant usage on schema auth to anon, authenticated;
 grant execute on function auth.uid() to anon, authenticated;
 
+-- The server key's role. Supabase makes it with bypassrls; a test that
+-- needs it uses it, the files that grant to it (121, 132) find it here.
+do $$
+begin
+  if not exists (select 1 from pg_roles where rolname = 'service_role') then
+    create role service_role nologin bypassrls;
+  end if;
+end
+$$;
+
+-- As loose as live (G2-03). A new Supabase project hands every table,
+-- view, sequence and function that lands in public to the browser roles
+-- and the server key: the default privileges below, and the same grant
+-- on whatever already sits there. Without this a test that says "anon
+-- cannot read it" could pass only because nothing was ever granted; with
+-- it, it passes because a revoke or RLS holds, as on the live database.
+-- It has to run before the first numbered file, so that every revoke in
+-- the files meets the grant it takes back, as it does live. Not private:
+-- Supabase gives that schema nothing, a file opens what it means to.
+grant usage on schema public to anon, authenticated, service_role;
+alter default privileges in schema public grant all on tables    to anon, authenticated, service_role;
+alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
+alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
+grant all on all tables    in schema public to anon, authenticated, service_role;
+grant all on all sequences in schema public to anon, authenticated, service_role;
+grant all on all functions in schema public to anon, authenticated, service_role;
+
 -- The whole claims object, as Supabase defines it (111 reads amr from it).
 create or replace function auth.jwt()
 returns jsonb

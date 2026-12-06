@@ -143,6 +143,11 @@ const structure = [
   ["133_alignment_fixes_safety.sql", "THE SAFETY SIDE, AFTER A SECOND PAIR OF EYES"],
   ["134_alignment_close.sql", "THE ALIGNMENT CLOSED"],
   ["135_alignment_owner_calls.sql", "TWO CALLS OF THE OWNER: COMMENTS ACROSS A BLOCK, A LINE IN A CLOSED CONVERSATION"],
+  ["136_push_sign_out_everywhere.sql", "SIGN OUT EVERYWHERE TAKES EVERY PHONE OFF THE PUSH LIST"],
+  ["137_staff_calls_logged.sql", "THE STAFF CALLS THAT LEFT NO LINE NOW LEAVE ONE"],
+  ["138_admission_door.sql", "THE DOOR, BUILT AND SHUT: IS THIS PERSON LET IN, ASKED IN ONE PLACE"],
+  ["139_sweep_checks.sql", "EACH SWEEP, AND WHAT IT SHOULD HAVE TAKEN"],
+  ["140_table_grants.sql", "THE BROWSER ROLES LOSE THE TABLE RIGHTS ROW SECURITY CANNOT HOLD"],
 ];
 
 /* The Supabase editor splits a paste with a naive parser that counts quotes, comments

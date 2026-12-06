@@ -373,7 +373,9 @@ console.log("\n— comments: the table asks the report too (R3-08) —");
       where n.nspname = 'public' and c.relkind in ('r', 'p', 'v') and has_table_privilege('authenticated', c.oid, 'select')
       order by 1`)).map((r) => r.t);
   const known = ["cities", "comments", "comments_public", "comments_read", "dj_follows", "dj_sets", "djs", "event_types", "events",
-                 "events_public", "feedback", "friendships", "profile_photos", "profile_settings", "push_tokens", "swipes", "venues"];
+                 "events_public", "feedback", "friendships", "profile_photos", "profile_settings", "push_tokens", "swipes", "venues",
+                 /* granted by Supabase's default as on live (the shim, G2-03); the rule hands a member no row of either */
+                 "migrations", "venue_managers"];
   const extra = open.filter((t) => !known.includes(t));
   check(extra.length === 0, "the tables a member reads directly are the known ones (a new one is asked here first)", extra.join(", "));
 }

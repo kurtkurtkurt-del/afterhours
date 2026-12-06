@@ -11,7 +11,10 @@
 # The second job needs two secrets (Settings → Secrets and variables → Actions):
 #   SUPABASE_DB_URL     Supabase → Settings → Database → connection string, session mode
 #   BACKUP_PASSPHRASE   any long sentence; the dump is useless without it
-# Without them the job says so and ends green. Restoring: download the artifact,
+# Without them the job says so and ends RED (06.12.2026; it used to end green, so
+# a missing backup looked like a taken one). An upload that finds no file is red
+# too, and health.mjs reads the newest artifact of each kind every morning.
+# Restoring: download the artifact,
 # `gpg --decrypt afterhours-data-<run>.sql.gpg > data.sql` (auth.users first, then public), then psql it into a
 # fresh project whose structure is in (setup-1, setup-2) — never into the live one
 # without a look first.
@@ -42,26 +45,24 @@ jobs:
           name: afterhours-${{ github.run_id }}
           path: backend/backup/afterhours-*.json
           retention-days: 90
+          if-no-files-found: error
 
   personal:
     runs-on: ubuntu-latest
     steps:
+      # No secrets, no backup: the run fails here and the steps below are skipped.
       - name: Are the secrets there?
-        id: secrets
         env:
           DB: ${{ secrets.SUPABASE_DB_URL }}
           PASS: ${{ secrets.BACKUP_PASSPHRASE }}
         run: |
           if [ -z "$DB" ] || [ -z "$PASS" ]; then
-            echo "SUPABASE_DB_URL or BACKUP_PASSPHRASE is not set; no personal-data backup tonight."
-            echo "ready=no" >> "$GITHUB_OUTPUT"
-          else
-            echo "ready=yes" >> "$GITHUB_OUTPUT"
+            echo "::error::SUPABASE_DB_URL or BACKUP_PASSPHRASE is not set; no personal-data backup tonight."
+            exit 1
           fi
 
       # pg_dump must be at least the server's version (Supabase runs 17).
       - name: Postgres 17 client
-        if: steps.secrets.outputs.ready == 'yes'
         run: |
           sudo install -d /usr/share/postgresql-common/pgdg
           sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
@@ -70,7 +71,6 @@ jobs:
           sudo apt-get install -y -qq postgresql-client-17
 
       - name: Dump the public schema's data, encrypted
-        if: steps.secrets.outputs.ready == 'yes'
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
@@ -85,8 +85,8 @@ jobs:
           ls -la afterhours-data-*.sql.gpg
 
       - uses: actions/upload-artifact@v4
-        if: steps.secrets.outputs.ready == 'yes'
         with:
           name: afterhours-data-${{ github.run_id }}
           path: afterhours-data-*.sql.gpg
           retention-days: 30
+          if-no-files-found: error

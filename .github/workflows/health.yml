@@ -6,7 +6,9 @@
 #
 # What makes this worth having is not uptime — GitHub Pages does not fall
 # over. It is the quieter kind of wrong: a database whose content vanished,
-# a project that is a SQL file behind, past events still on the deck.
+# a project that is a SQL file behind, past events still on the deck, a
+# door that must be shut answering the public key, a backup that stopped,
+# a nightly sweep that died under the five-minute job.
 # health.mjs exits non-zero for those, and a failed run sends the email.
 
 name: health
@@ -21,6 +23,11 @@ on:
 jobs:
   live:
     runs-on: ubuntu-latest
+    # actions: read lets health.mjs see backup.yml's artifacts (how old the last
+    # backup is) with this job's own token; still no secret to add.
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v4
 
@@ -30,4 +37,6 @@ jobs:
 
       - name: Ask the database how it is
         working-directory: backend
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: node tools/health.mjs

@@ -17,9 +17,15 @@ const TEAMS: Record<string, string[]> = {
   munchen: ['133664'], // bayern munich
   istanbul: ['133804', '133807', '133794'], // galatasaray, fenerbahçe, beşiktaş
 };
+// The forecast is asked for the city centre only, never for where the phone is (the
+// privacy page says "city centre"). The cities of content/cities.ts, centres as on the map.
 const CENTRES: Record<string, [number, number]> = {
   munchen: [48.137, 11.575],
   istanbul: [41.015, 28.979],
+  berlin: [52.52, 13.405],
+  wien: [48.208, 16.373],
+  koln: [50.937, 6.96],
+  ankara: [39.93, 32.85],
 };
 
 type Match = { at: Date; title: string; league: string; teams: string[] };
@@ -113,7 +119,8 @@ const atHour = (date: string, spark: Spark) => {
   return new Date(y, m - 1, d, spark.hour, spark.minute);
 };
 
-export async function sparkHint(spark: Spark, city: string | null, coords: [number, number] | null, now = new Date()): Promise<SparkHint | null> {
+// _coords: kept for the callers, not read; the phone's position does not leave the phone here.
+export async function sparkHint(spark: Spark, city: string | null, _coords: [number, number] | null, now = new Date()): Promise<SparkHint | null> {
   try {
     if (spark.kind === 'derby') {
       // The next matches in the coming ten days, at kick-off (the spark starts
@@ -130,7 +137,7 @@ export async function sparkHint(spark: Spark, city: string | null, coords: [numb
     }
     // Only the sparks outdoors read the forecast; the rest keep their own hour.
     if (!OUTDOORS.includes(spark.kind)) return null;
-    const at = coords ?? CENTRES[city ?? ''];
+    const at = CENTRES[city ?? ''];
     if (!at) return null;
     const days = await forecast(at);
     const ranked = days

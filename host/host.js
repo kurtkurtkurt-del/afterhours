@@ -8,6 +8,42 @@
   const t = (k, v) => (AH.t ? AH.t(k, v) : k);
   const $ = (id) => document.getElementById(id);
 
+  /* 117_poster_uploads.sql takes jpeg or png up to 3 MB */
+  const POSTER_MAX = 3 * 1024 * 1024;
+  /* the posters bucket is public: the picked file itself never goes up. It is drawn
+     again on a canvas and a fresh jpeg is made from that, so whatever the camera wrote
+     into the file (the place it was taken, the phone, the time) stays behind. Like the
+     app: at most 1440 wide, jpeg at 0.82; a little lower if that is still over 3 MB.
+     A file the browser cannot draw is refused. Kept on AH for tools-poster-test.py. */
+  const POSTER_WIDE = 1440, POSTER_QUALITY = [0.82, 0.7, 0.6];
+  function cleanPoster(f) {
+    return new Promise((done, fail) => {
+      const url = URL.createObjectURL(f);
+      const img = new Image();
+      img.onerror = () => { URL.revokeObjectURL(url); fail(new Error("poster")); };
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        const w = Math.min(img.naturalWidth, POSTER_WIDE);
+        const h = Math.round((img.naturalHeight * w) / (img.naturalWidth || 1));
+        if (!w || !h) return fail(new Error("poster"));
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        const g = c.getContext("2d");
+        g.fillStyle = "#fff"; /* a see-through png lands on white, not black */
+        g.fillRect(0, 0, w, h);
+        g.drawImage(img, 0, 0, w, h);
+        const at = (i) => c.toBlob((b) => {
+          if (b && b.size <= POSTER_MAX) return done(b);
+          if (b && i + 1 < POSTER_QUALITY.length) return at(i + 1);
+          fail(new Error(b ? "size" : "poster"));
+        }, "image/jpeg", POSTER_QUALITY[i]);
+        at(0);
+      };
+      img.src = url;
+    });
+  }
+  AH.cleanPoster = cleanPoster;
+
   const form = $("host-form");
   if (!form) return;
   const file = $("host-file"), preview = $("host-preview"), words = $("host-poster-words"), poster = $("host-poster");
@@ -15,18 +51,25 @@
   let kind = "", who = "tickets";
 
   /* --- the poster: pick or drop, then show it in the frame --- */
-  /* 117_poster_uploads.sql takes jpeg or png up to 3 MB; anything else is refused here,
-     not silently dropped at the bucket */
-  const POSTER_MAX = 3 * 1024 * 1024;
+  /* jpeg or png up to 3 MB; anything else is refused here, not silently dropped at the
+     bucket. file.chosen holds the redrawn jpeg on its way (a promise), never the file */
   function showFile(f) {
     if (!f || !/^image\/(jpeg|png)$/.test(f.type)) { if (f) say("host.err.poster.type", true); return; }
     if (f.size > POSTER_MAX) return say("host.err.poster.size", true);
-    file.chosen = f;
-    const url = URL.createObjectURL(f);
-    preview.src = url;
-    preview.hidden = false;
-    words.hidden = true;
-    poster.classList.add("has");
+    const pick = (file.chosen = cleanPoster(f));
+    pick
+      .then((clean) => {
+        if (file.chosen !== pick) return;
+        preview.src = URL.createObjectURL(clean);
+        preview.hidden = false;
+        words.hidden = true;
+        poster.classList.add("has");
+      })
+      .catch(() => {
+        if (file.chosen !== pick) return;
+        file.chosen = null;
+        say("host.err.poster.type", true);
+      });
   }
   file.addEventListener("change", () => showFile(file.files[0]));
   ["dragenter", "dragover"].forEach((ev) => poster.addEventListener(ev, (e) => { e.preventDefault(); poster.classList.add("over"); }));
@@ -63,17 +106,16 @@
     said.classList.toggle("bad", Boolean(bad));
   }
 
-  /* --- the poster goes to storage: posters/<user>/<time>.<ext> --- */
-  function uploadPoster(f) {
-    const ext = (f.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+  /* --- the poster goes to storage: posters/<user>/<time>.jpg, the redrawn one only --- */
+  function uploadPoster(chosen) {
     const me = AH.session && AH.session.user && AH.session.user.id;
-    const path = (me || "anon") + "/" + Date.now() + "." + ext;
+    const path = (me || "anon") + "/" + Date.now() + ".jpg";
     const base = (window.AH_CONFIG && AH_CONFIG.url || "").replace(/\/$/, "");
-    return fetch(base + "/storage/v1/object/posters/" + path, {
+    return chosen.then((clean) => fetch(base + "/storage/v1/object/posters/" + path, {
       method: "POST",
-      headers: { apikey: AH_CONFIG.anonKey, Authorization: "Bearer " + AH.token, "Content-Type": f.type, "x-upsert": "false" },
-      body: f,
-    }).then((r) => { if (!r.ok) throw new Error("upload " + r.status); uploaded = path; return base + "/storage/v1/object/public/posters/" + path; });
+      headers: { apikey: AH_CONFIG.anonKey, Authorization: "Bearer " + AH.token, "Content-Type": "image/jpeg", "x-upsert": "false" },
+      body: clean,
+    })).then((r) => { if (!r.ok) throw new Error("upload " + r.status); uploaded = path; return base + "/storage/v1/object/public/posters/" + path; });
   }
   /* a poster whose night never went in is taken down again (ten per person at most) */
   let uploaded = "";

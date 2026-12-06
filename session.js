@@ -275,11 +275,13 @@
     });
   };
 
+  /* This browser only (S29): without a scope Supabase ends every session of
+     the account. Every session is settings/ "sign out everywhere". */
   AH.signOut = function () {
     const token = AH.token;
     write(null);
     if (!token) return Promise.resolve();
-    return auth("/logout", { method: "POST", headers: { Authorization: "Bearer " + token } })
+    return auth("/logout?scope=local", { method: "POST", headers: { Authorization: "Bearer " + token } })
       .catch(() => {});          /* whatever the server says, we are out locally */
   };
 
